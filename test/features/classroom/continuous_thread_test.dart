@@ -10,6 +10,7 @@ import 'support/chat_harness.dart';
 /// the thread is never cleared between them. The only Continue is the one after
 /// the video reward (design M-C05).
 void main() {
+  resubmitTests();
   late ChatHarness h;
   setUp(() async => h = await ChatHarness.start());
   tearDown(() async => h.close());
@@ -123,4 +124,22 @@ void main() {
       expect(h.controller.isAwaitingInput, isTrue);
     },
   );
+}
+
+/// Product bug #56 / #24 (P1): after a work that was not valid, the student
+/// could not send again.
+void resubmitTests() {
+  late ChatHarness h;
+  setUp(() async => h = await ChatHarness.start(notValid: true));
+  tearDown(() async => h.close());
+
+  test('not valid: Add my work, then a new photo is sent', () async {
+    expect(h.has('NOT-VALID'), isTrue);
+    h.controller.continueCheckpoint('send_again');
+    await h.until(() => h.has('AF-007') && h.controller.isAwaitingInput);
+    await h.controller.submitAssignmentAnswer(
+      SubmissionAnswer.image('p.jpg', bytes: Uint8List.fromList([9, 9])),
+    );
+    await h.until(() => h.has('WAITING'));
+  });
 }

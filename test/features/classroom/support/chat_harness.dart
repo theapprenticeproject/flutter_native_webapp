@@ -9,7 +9,9 @@ import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:tapapp/core/cache/local_cache.dart';
 import 'package:tapapp/core/cache/secure_token_store.dart';
 import 'package:tapapp/core/network/http_client.dart';
+import 'package:tapapp/domain/learner/enrollment_model.dart';
 import 'package:tapapp/domain/learner/learner_state_repository.dart';
+import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/domain/program_content/course_detail_model.dart';
 import 'package:tapapp/domain/progress/progress_repository.dart';
 import 'package:tapapp/domain/progress/step_recorder.dart';
@@ -63,6 +65,9 @@ class FakeRecorder implements StepRecorder {
 }
 
 class FakeSubmitter implements WorkSubmitter {
+  @override
+  void startNewAttempt(String assignmentId) {}
+
   @override
   Future<ArtworkResult> submit({
     required String assignmentId,
@@ -162,7 +167,12 @@ class ChatHarness {
   late final ClassChatController controller;
   final recorder = FakeRecorder();
 
-  static Future<ChatHarness> start({int questions = 2}) async {
+  /// [notValid]: the student comes back after a work that was not valid (video
+  /// and quiz done, work sent).
+  static Future<ChatHarness> start({
+    int questions = 2,
+    bool notValid = false,
+  }) async {
     final h = ChatHarness();
     FlutterSecureStorage.setMockInitialValues({});
     h._dir = await Directory.systemTemp.createTemp('tap_chat_');
@@ -192,6 +202,12 @@ class ChatHarness {
           as Map<String, dynamic>,
     );
     final state = await learner.fetchState(learnerId: 'S1');
+    if (notValid) {
+      state.enrollment = const EnrollmentModel(
+        videosCompleted: 1,
+        quizzesCompleted: 1,
+      );
+    }
     h.controller = ClassChatController(
       learnerId: 'S1',
       phone: '',
@@ -206,6 +222,7 @@ class ChatHarness {
       stepRecorder: h.recorder,
       workSubmitter: FakeSubmitter(),
       feedbackTracker: FakeTracker(),
+      initialFeedback: notValid ? FeedbackStage.notValid : null,
       stepPause: const Duration(milliseconds: 50),
     );
     return h;
