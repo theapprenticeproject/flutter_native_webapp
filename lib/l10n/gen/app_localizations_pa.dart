@@ -860,10 +860,10 @@ class AppLocalizationsPa extends AppLocalizations {
   String get classChangeFile => 'Change file';
 
   @override
-  String get classRightPhoto => 'Photo - right kind for this activity';
+  String get classRightPhoto => 'Photo · right kind for this activity';
 
   @override
-  String get classRightVideo => 'Video - right kind for this activity';
+  String get classRightVideo => 'Video · right kind for this activity';
 
   @override
   String classSendingPercent(int percent) {

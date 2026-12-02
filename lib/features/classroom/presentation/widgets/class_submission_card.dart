@@ -272,6 +272,8 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
         context: context,
         builder: (dialog) => Dialog.fullscreen(
           child: SubmissionConfirmDialog(
+            title: widget.controller.unitName,
+            onClose: () => Navigator.pop(dialog),
             bytes: _pickedMediaBytes,
             isVideo: _isVideoPick,
             onSend: () {

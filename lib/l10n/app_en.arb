@@ -512,8 +512,8 @@
   "classCheckBeforeSending": "Check your work before sending",
   "classSendToBuddy": "Send to TAP Buddy",
   "classChangeFile": "Change file",
-  "classRightPhoto": "Photo - right kind for this activity",
-  "classRightVideo": "Video - right kind for this activity",
+  "classRightPhoto": "Photo · right kind for this activity",
+  "classRightVideo": "Video · right kind for this activity",
   "classSendingPercent": "Sending… {percent}%",
   "@classSendingPercent": {
     "placeholders": {

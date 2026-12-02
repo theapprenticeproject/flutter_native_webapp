@@ -1565,13 +1565,13 @@ abstract class AppLocalizations {
   /// No description provided for @classRightPhoto.
   ///
   /// In en, this message translates to:
-  /// **'Photo - right kind for this activity'**
+  /// **'Photo · right kind for this activity'**
   String get classRightPhoto;
 
   /// No description provided for @classRightVideo.
   ///
   /// In en, this message translates to:
-  /// **'Video - right kind for this activity'**
+  /// **'Video · right kind for this activity'**
   String get classRightVideo;
 
   /// No description provided for @classSendingPercent.
