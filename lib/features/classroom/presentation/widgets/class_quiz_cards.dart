@@ -172,7 +172,7 @@ class ClassQuizFeedbackCard extends StatelessWidget {
                     : context.l10n.classNotQuite,
                 style: GoogleFonts.inter(
                   fontSize: 15,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],

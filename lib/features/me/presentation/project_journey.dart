@@ -51,7 +51,7 @@ class ProjectJourney extends StatelessWidget {
                   context.l10n.meProjectsTitle,
                   style: GoogleFonts.inter(
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: AppTheme.headingText,
                   ),
                 ),

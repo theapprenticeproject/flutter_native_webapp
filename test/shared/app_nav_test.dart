@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tapapp/core/router/app_routes.dart';
+import 'package:tapapp/shared/widgets/app_icon.dart';
 import 'package:tapapp/shared/widgets/app_nav.dart';
 
 /// R-1: the bottom bar has 3 items: Home, Gallery, Me. There is no Class tab
@@ -90,5 +93,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Home PAGE'), findsOneWidget);
     expect(router.state.matchedLocation, AppRoutes.home);
+  });
+
+  group('the icons are the Figma icons', () {
+    String icon(WidgetTester tester, String label) => tester
+        .widget<AppIcon>(
+          find.descendant(
+            of: find.widgetWithText(InkWell, label),
+            matching: find.byType(AppIcon),
+          ),
+        )
+        .asset;
+
+    testWidgets('outline when not selected, solid when selected', (
+      tester,
+    ) async {
+      await _pump(tester);
+      expect(icon(tester, 'Home'), AppIcons.homeSolid);
+      expect(icon(tester, 'Gallery'), AppIcons.skillPassport);
+      expect(icon(tester, 'Me'), AppIcons.profile);
+
+      await tester.tap(find.widgetWithText(InkWell, 'Gallery'));
+      await tester.pumpAndSettle();
+      expect(icon(tester, 'Gallery'), AppIcons.skillPassportSolid);
+      expect(icon(tester, 'Home'), AppIcons.home);
+    });
+
+    test('the nav and the header use no Material icons', () {
+      for (final file in [
+        'lib/shared/widgets/app_nav.dart',
+        'lib/shared/widgets/app_header.dart',
+      ]) {
+        expect(
+          RegExp(
+            r'(?<![A-Za-z])Icons\.',
+          ).hasMatch(File(file).readAsStringSync()),
+          isFalse,
+          reason: '$file: use AppIcon with the Figma icons',
+        );
+      }
+    });
   });
 }

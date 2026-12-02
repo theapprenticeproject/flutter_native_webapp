@@ -98,7 +98,7 @@ class PictureQuarters extends StatelessWidget {
             '?',
             style: GoogleFonts.inter(
               fontSize: (half * 0.4).clamp(8, 32).toDouble(),
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               color: dark ? Colors.white : _purple,
             ),
           ),

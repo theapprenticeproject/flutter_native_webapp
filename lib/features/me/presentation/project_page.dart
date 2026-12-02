@@ -69,7 +69,7 @@ class ProjectPage extends StatelessWidget {
               project.unitName,
               style: GoogleFonts.inter(
                 fontSize: 22,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppTheme.textColor,
               ),
             ),
@@ -121,7 +121,7 @@ class ProjectPage extends StatelessWidget {
               l.projectThinks,
               style: GoogleFonts.inter(
                 fontSize: 15,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w500,
               ),
             ),
             const SizedBox(height: 6),

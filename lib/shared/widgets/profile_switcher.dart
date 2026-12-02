@@ -129,7 +129,7 @@ class _SwitchProfileDialogState extends ConsumerState<SwitchProfileDialog> {
                       context.l10n.profileSwitch,
                       style: GoogleFonts.inter(
                         fontSize: 15,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),

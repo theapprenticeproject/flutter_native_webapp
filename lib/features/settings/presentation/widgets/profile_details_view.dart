@@ -309,7 +309,7 @@ class _StudentSummaryCard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.inter(
                               fontSize: 18,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w600,
                               color: AppTheme.textColor,
                             ),
                           ),
@@ -421,7 +421,7 @@ class _EditableSection extends StatelessWidget {
             title,
             style: GoogleFonts.inter(
               fontSize: 14,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w500,
               color: AppTheme.textColor,
             ),
           ),

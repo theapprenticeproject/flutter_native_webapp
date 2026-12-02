@@ -5,6 +5,7 @@ import '../../l10n/l10n.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/app_theme.dart';
+import 'app_icon.dart';
 import 'app_tonal_button.dart';
 
 class AppHeader extends StatelessWidget {
@@ -62,7 +63,7 @@ class AppHeader extends StatelessWidget {
             IconButton(
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
               onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-              icon: const Icon(Icons.arrow_back_rounded, size: 22),
+              icon: const AppIcon(AppIcons.arrowLeft, size: 24),
               style: IconButton.styleFrom(
                 backgroundColor: const Color(0xFFF0F0F4),
                 fixedSize: const Size(48, 48),
@@ -173,7 +174,7 @@ class AppHeader extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.inter(
                         fontSize: compact ? 14 : 15,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: AppTheme.textColor,
                         letterSpacing: 0,
                       ),
@@ -336,6 +337,7 @@ class AskTapButton extends StatelessWidget {
     onPressed: onPressed,
     height: 48,
     minWidth: 96,
+    radius: 20,
   );
 }
 

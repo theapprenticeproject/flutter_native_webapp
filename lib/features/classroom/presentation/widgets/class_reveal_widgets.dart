@@ -67,7 +67,7 @@ class ClassPendingActivityChoiceBody extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
                     fontSize: 24,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -123,7 +123,7 @@ class ClassPendingActivityChoiceBody extends StatelessWidget {
                               unit.unitName,
                               style: GoogleFonts.inter(
                                 fontSize: 17,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
@@ -191,7 +191,7 @@ class ClassNextActivityInlineCard extends ConsumerWidget {
                 context.l10n.classCourseComplete,
                 style: GoogleFonts.inter(
                   fontSize: 18,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 8),
@@ -281,7 +281,7 @@ class ClassNextActivityInlineCard extends ConsumerWidget {
                         controller.nextUnitName,
                         style: GoogleFonts.inter(
                           fontSize: 16,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -289,7 +289,7 @@ class ClassNextActivityInlineCard extends ConsumerWidget {
                         context.l10n.classYoullEarn,
                         style: GoogleFonts.inter(
                           fontSize: 10,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w500,
                           letterSpacing: 0.4,
                           color: AppTheme.imagePlaceholder,
                         ),
@@ -359,7 +359,7 @@ class ClassNoActivityBody extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: GoogleFonts.inter(
                       fontSize: 20,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -535,7 +535,7 @@ Future<void> showRevealSheet(
                     context.l10n.classTodaysPicture,
                     style: GoogleFonts.inter(
                       fontSize: 18,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: AppTheme.textColor,
                     ),
                   ),
@@ -597,7 +597,7 @@ Future<void> showRevealSheet(
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 18,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
                 color: AppTheme.textColor,
               ),
             ),

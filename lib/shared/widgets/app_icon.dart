@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../core/theme/app_theme.dart';
+
+/// The icons of the Figma icon library (24px grid, 2px stroke, outline and solid),
+/// exported as SVG into `assets/icons/`. Add one here when a screen needs it,
+/// and use it with [AppIcon]. Use Material `Icons.*` only for an icon Figma does
+/// not have.
+class AppIcons {
+  const AppIcons._();
+
+  static const home = 'assets/icons/home.svg';
+  static const homeSolid = 'assets/icons/home-solid.svg';
+  static const skillPassport = 'assets/icons/skill-passport.svg';
+  static const skillPassportSolid = 'assets/icons/skill-passport-solid.svg';
+  static const profile = 'assets/icons/profile.svg';
+  static const profileSolid = 'assets/icons/profile-solid.svg';
+  static const arrowLeft = 'assets/icons/arrow-left.svg';
+
+  static const all = [
+    home,
+    homeSolid,
+    skillPassport,
+    skillPassportSolid,
+    profile,
+    profileSolid,
+    arrowLeft,
+  ];
+}
+
+/// A Figma icon in one colour. The SVG has a fixed dark colour; [color] replaces it.
+class AppIcon extends StatelessWidget {
+  const AppIcon(
+    this.asset, {
+    super.key,
+    this.size = 24,
+    this.color = AppTheme.textColor,
+  });
+
+  final String asset;
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SvgPicture.asset(
+    asset,
+    width: size,
+    height: size,
+    colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+  );
+}

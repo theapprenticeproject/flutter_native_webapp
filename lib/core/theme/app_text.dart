@@ -39,7 +39,11 @@ class AppText {
   static TextStyle body({Color color = AppTheme.textColor}) =>
       _inter(14, 20, FontWeight.w400, color);
 
-  /// 14 / 18, medium. Buttons and small labels.
+  /// 16 / 24, medium. Secondary buttons.
+  static TextStyle labelLarge({Color color = AppTheme.textColor}) =>
+      _inter(16, 24, FontWeight.w500, color);
+
+  /// 14 / 18, medium. Chips and small labels.
   static TextStyle label({Color color = AppTheme.textColor}) =>
       _inter(14, 18, FontWeight.w500, color);
 
@@ -54,6 +58,7 @@ class AppText {
     titleLarge: heading(), // Heading
     bodyLarge: bodyLarge(), // Body Large
     bodyMedium: body(), // Body, the default of a plain Text
+    titleMedium: labelLarge(), // Label Large
     labelLarge: label(), // Label
     bodySmall: caption(), // Caption
   );

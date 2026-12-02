@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_theme.dart';
+import 'app_icon.dart';
 
 class AppNav extends StatelessWidget {
   final Widget child;
@@ -14,15 +15,23 @@ class AppNav extends StatelessWidget {
   /// The bottom bar has 3 items (R-1). There is no Class tab: the activity
   /// opens from Home (R-2), so Home stays the active tab while it runs.
   static final _items = [
-    _NavDestination(AppRoutes.home, Icons.home_outlined, (l) => l.navHome),
+    _NavDestination(
+      AppRoutes.home,
+      AppIcons.home,
+      AppIcons.homeSolid,
+      (l) => l.navHome,
+    ),
+    // The Figma Gallery icon is the skill passport (a card with a star).
     _NavDestination(
       AppRoutes.gallery,
-      Icons.photo_library_outlined,
+      AppIcons.skillPassport,
+      AppIcons.skillPassportSolid,
       (l) => l.navGallery,
     ),
     _NavDestination(
       AppRoutes.me,
-      Icons.account_circle_outlined,
+      AppIcons.profile,
+      AppIcons.profileSolid,
       (l) => l.navMe,
     ),
   ];
@@ -126,7 +135,7 @@ class _NavItem extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(item.icon, size: 18, color: Colors.white),
+                    AppIcon(item.solidIcon, size: 22, color: Colors.white),
                     const SizedBox(height: 2),
                     Text(
                       item.label(context.l10n),
@@ -144,14 +153,14 @@ class _NavItem extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 26,
-                    height: 24,
+                    width: 36,
+                    height: 32,
                     decoration: BoxDecoration(
                       color: const Color(0xFF747583),
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(
-                      child: Icon(item.icon, size: 14, color: Colors.white),
+                      child: AppIcon(item.icon, size: 20, color: Colors.white),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -172,8 +181,11 @@ class _NavItem extends StatelessWidget {
 
 class _NavDestination {
   final String route;
-  final IconData icon;
+
+  /// The Figma icon, outline (not selected) and solid (selected).
+  final String icon;
+  final String solidIcon;
   final String Function(AppLocalizations) label;
 
-  const _NavDestination(this.route, this.icon, this.label);
+  const _NavDestination(this.route, this.icon, this.solidIcon, this.label);
 }

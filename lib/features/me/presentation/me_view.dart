@@ -104,7 +104,7 @@ class MeView extends StatelessWidget {
                         'TAP',
                         style: GoogleFonts.inter(
                           fontSize: 12,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w500,
                           color: AppTheme.imagePlaceholder,
                         ),
                       ),
@@ -158,7 +158,7 @@ class _Top extends StatelessWidget {
                       context.l10n.meWelcome(firstName(name)),
                       style: GoogleFonts.inter(
                         fontSize: 22,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppTheme.textColor,
                       ),
                     ),
@@ -251,7 +251,7 @@ class _ProfileCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.inter(
                     fontSize: 18,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: AppTheme.textColor,
                   ),
                 ),
@@ -444,7 +444,7 @@ class _LevelCard extends StatelessWidget {
                     level.name,
                     style: GoogleFonts.inter(
                       fontSize: 16,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: AppTheme.headingText,
                     ),
                   ),
@@ -536,7 +536,7 @@ class _PointsCard extends StatelessWidget {
                     '$points',
                     style: GoogleFonts.inter(
                       fontSize: 24,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppTheme.textColor,
                     ),
                   ),

@@ -39,7 +39,7 @@ class ProjectSheet extends StatelessWidget {
                     project.unitName,
                     style: GoogleFonts.inter(
                       fontSize: 20,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),

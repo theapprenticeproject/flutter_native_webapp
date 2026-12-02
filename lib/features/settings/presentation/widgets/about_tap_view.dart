@@ -162,7 +162,7 @@ class _AboutTextBlock extends StatelessWidget {
           title,
           style: GoogleFonts.inter(
             fontSize: 14,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w500,
             color: AppTheme.textColor,
           ),
         ),

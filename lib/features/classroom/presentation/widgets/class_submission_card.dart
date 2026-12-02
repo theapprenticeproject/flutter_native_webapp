@@ -333,7 +333,7 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
             style: GoogleFonts.inter(
               fontSize: 16,
               height: 1.35,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               color: AppTheme.textColor,
             ),
           ),
@@ -785,7 +785,7 @@ class SubmissionHelpDialog extends StatelessWidget {
               context.l10n.classHowToSubmit,
               style: GoogleFonts.inter(
                 fontSize: 16,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
@@ -850,7 +850,7 @@ class _SubmissionChip extends StatelessWidget {
         label,
         style: GoogleFonts.inter(
           fontSize: 11,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w500,
           color: foregroundColor,
         ),
       ),
@@ -980,7 +980,7 @@ class ClassSubmissionReviewCard extends StatelessWidget {
                     context.l10n.classScore('$score'),
                     style: GoogleFonts.inter(
                       fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w500,
                       color: failed
                           ? AppTheme.dangerText
                           : AppTheme.successText,
@@ -1052,7 +1052,7 @@ class ClassSubmissionRewardCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(
               fontSize: 22,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.textColor,
             ),
           ),
@@ -1084,7 +1084,7 @@ class ClassSubmissionRewardCard extends StatelessWidget {
                   context.l10n.classPointsPill(points),
                   style: GoogleFonts.inter(
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: const Color(0xFF9A5B00),
                   ),
                 ),

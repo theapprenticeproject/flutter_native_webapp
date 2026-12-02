@@ -35,7 +35,7 @@ class CompletedCard extends StatelessWidget {
                   context.l10n.homeCongrats(name),
                   style: GoogleFonts.inter(
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: const Color(0xFF747583),
                     height: 1,
                     letterSpacing: 0,
