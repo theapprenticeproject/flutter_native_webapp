@@ -6,19 +6,28 @@ const videoDoneFraction = 0.9;
 
 bool isVideoDone(double fraction) => fraction >= videoDoneFraction;
 
-/// How much of the video was played (0 to 1), from a message the YouTube iframe
-/// posted to the page. Null when the message has no time or no length.
-double? playerFraction(Object? message) {
-  if (message is! String) return null;
-  try {
-    final data = jsonDecode(message);
-    final info = data is Map ? data['info'] : null;
-    if (info is! Map) return null;
-    final time = info['currentTime'];
-    final length = info['duration'];
-    if (time is! num || length is! num || length <= 0) return null;
-    return (time / length).clamp(0.0, 1.0);
-  } on FormatException {
-    return null;
+/// Reads the messages the YouTube iframe posts to the page. The player sends the
+/// length of the video once, early, and then only the current time. So the length
+/// is kept between messages.
+class PlayerProgress {
+  double? _length;
+
+  /// How much of the video was played (0 to 1) after this message. Null when the
+  /// message has no time, or the length is not known yet.
+  double? feed(Object? message) {
+    if (message is! String) return null;
+    try {
+      final data = jsonDecode(message);
+      final info = data is Map ? data['info'] : null;
+      if (info is! Map) return null;
+      final length = info['duration'];
+      if (length is num) _length = length > 0 ? length.toDouble() : null;
+      final time = info['currentTime'];
+      final total = _length;
+      if (time is! num || total == null) return null;
+      return (time / total).clamp(0.0, 1.0);
+    } on FormatException {
+      return null;
+    }
   }
 }

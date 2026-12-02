@@ -87,4 +87,40 @@ void main() {
     expect(h.has('AF-004'), isTrue);
     expect(hasButton(), isFalse);
   });
+
+  test(
+    'work postponed, quiz done: the ask to send comes in the same thread',
+    () async {
+      h.controller.openVideo();
+      await h.controller.markVideoWatched();
+      h.controller.continueCheckpoint('video_reward');
+      await h.until(() => h.has('AF-007'));
+      h.controller.postponeSubmission(); // "I'll do it later"
+      for (var i = 0; i < 2; i++) {
+        await h.until(() => h.controller.isAwaitingInput);
+        h.controller.submitQuizAnswer('1');
+        await h.until(
+          () =>
+              h.thread.where((m) => m.stepId == 'AF-QUIZ-FEEDBACK').length > i,
+        );
+      }
+      await h.until(
+        () =>
+            h.thread
+                .where(
+                  (m) =>
+                      m.stepId == 'AF-007' && m.sender == ClassChatSender.bot,
+                )
+                .length ==
+            2,
+      );
+      expect(
+        h.has('SHARE-WORK'),
+        isFalse,
+        reason: 'a full screen replaced the chat',
+      );
+      expect(h.has('AF-004'), isTrue, reason: 'the thread was cleared');
+      expect(h.controller.isAwaitingInput, isTrue);
+    },
+  );
 }

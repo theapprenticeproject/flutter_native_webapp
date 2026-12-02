@@ -810,18 +810,13 @@ class ClassChatController extends ChangeNotifier {
     _runStep('AF-006');
   }
 
-  /// After the quiz: ask again if the student is ready to share the work.
+  /// After the quiz: ask again if the student is ready to share the work. The
+  /// bubble and the work step come in the same thread; its "I'll do it later"
+  /// is the way out (Home).
   void _askToShareWork() {
-    _messages.clear();
-    _pushCheckpoint(
-      stepId: 'SHARE-WORK',
-      image: null,
-      text: l.chatReadyShare,
-      buttonLabel: l.classAddMyWork,
-      action: 'share_work',
-      secondaryLabel: l.chatNotToday,
-      secondaryAction: 'not_today',
-    );
+    _say(l.chatReadyShare);
+    _submissionPostponed = false;
+    _runStep('AF-006');
   }
 
   /// "Not today": back to Home. The unit stays open and Home shows the
@@ -1110,11 +1105,6 @@ class ClassChatController extends ChangeNotifier {
         _runStep('AF-006');
         return;
       case 'submission':
-        _messages.clear();
-        _runStep('AF-006');
-        return;
-      case 'share_work':
-        _submissionPostponed = false;
         _messages.clear();
         _runStep('AF-006');
         return;

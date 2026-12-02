@@ -148,7 +148,6 @@ class ClassCheckpointCard extends StatelessWidget {
     if (action == 'video' ||
         action == 'submission' ||
         action == 'submission_retry' ||
-        action == 'share_work' ||
         action == 'not_today' ||
         action == 'send_again' ||
         action == 'quiz') {

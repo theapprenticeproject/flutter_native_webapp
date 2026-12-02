@@ -30,6 +30,7 @@ class _YoutubeEmbed extends StatefulWidget {
 class _YoutubeEmbedState extends State<_YoutubeEmbed> {
   final _viewType = 'youtube-iframe-${_embeds++}';
   StreamSubscription<web.MessageEvent>? _messages;
+  final _progress = PlayerProgress();
 
   @override
   void initState() {
@@ -58,7 +59,7 @@ class _YoutubeEmbedState extends State<_YoutubeEmbed> {
         .forTarget(web.window)
         .listen((event) {
           final data = event.data;
-          final fraction = playerFraction(
+          final fraction = _progress.feed(
             data.isA<JSString>() ? (data as JSString).toDart : null,
           );
           if (fraction != null) widget.onProgress(fraction);
