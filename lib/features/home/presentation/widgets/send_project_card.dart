@@ -7,7 +7,7 @@ import 'activity_card.dart';
 class SendProjectCard extends StatelessWidget {
   final String courseDisplay;
   final String unitName;
-  final String? thumbnailAsset;
+  final String? thumbnailUrl;
   final VoidCallback onSend;
 
   const SendProjectCard({
@@ -15,14 +15,14 @@ class SendProjectCard extends StatelessWidget {
     required this.courseDisplay,
     required this.unitName,
     required this.onSend,
-    this.thumbnailAsset,
+    this.thumbnailUrl,
   });
 
   @override
   Widget build(BuildContext context) {
     return ActivityCard(
       title: unitName,
-      thumbnailAsset: thumbnailAsset,
+      thumbnailUrl: thumbnailUrl,
       chip: ActivityChip(
         icon: Icons.info_outline_rounded,
         text: context.l10n.homeToDoSend,

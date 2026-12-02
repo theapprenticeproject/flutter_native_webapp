@@ -8,7 +8,7 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import 'class_video_prompt.dart';
 import 'youtube_progress.dart';
-import 'youtube_thumbnail.dart';
+import '../../../../core/media/youtube_thumbnail.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../models/class_chat_message_model.dart';
 import '../../providers/class_chat_controller.dart';

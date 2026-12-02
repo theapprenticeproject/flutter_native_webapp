@@ -11,6 +11,8 @@ mkdocs build --strict
 
 Current Flutter tests cover onboarding flow parsing, classroom stage resolution, learner/course submission index separation, local progress restoration, archetype step selection, and that the old weekly limit fields are ignored. Error tests check that every failure becomes a plain message with a button that can fix the cause (R-44), and that no screen prints a raw error. Guard tests fail if removed features (the AI review, the TapBuddy chat, the weekly cap, streaks, gems and the archetype calculation) come back into `lib/`.
 
+Widget tests use the real Inter font. `test/flutter_test_config.dart` loads the bundled files from `assets/google_fonts/` before every test file. Without it, Flutter draws text with a wide square font (for example "Ask TAP" is 144 wide, and 96 with Inter), so a layout that overflows in a test can fit on a phone, and the other way round.
+
 Add tests when changing cache behavior, progress indexes, flow JSON parsing, or API response models.
 
 ### Browser test of the saved sign-in

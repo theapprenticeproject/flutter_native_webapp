@@ -36,7 +36,7 @@ class AppTonalButton extends StatelessWidget {
         foregroundColor: const Color(0xFF3E3EA8),
         minimumSize: Size(minWidth, height),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        padding: const EdgeInsets.symmetric(horizontal: 18),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius),

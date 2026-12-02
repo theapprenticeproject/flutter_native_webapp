@@ -1,3 +1,4 @@
+import '../../core/media/youtube_thumbnail.dart';
 import '../program_content/course_detail_model.dart';
 import '../submission/feedback_state.dart';
 import 'classroom_progress_stage.dart';
@@ -42,13 +43,15 @@ class CourseUnit {
   const CourseUnit({
     required this.courseDisplay,
     required this.unitName,
-    required this.thumbnailAsset,
+    required this.thumbnailUrl,
     this.quizQuestions = 0,
   });
 
   final String courseDisplay;
   final String unitName;
-  final String thumbnailAsset;
+
+  /// The first video's picture from YouTube. Empty when the unit has no video.
+  final String thumbnailUrl;
 
   /// How many quiz questions the unit has (each right answer earns points).
   final int quizQuestions;
@@ -58,7 +61,9 @@ class CourseUnit {
     return CourseUnit(
       courseDisplay: course.vertical.isNotEmpty ? course.vertical : course.name,
       unitName: unit.name,
-      thumbnailAsset: 'assets/data/courses/thumbnail/${course.id}.webp',
+      thumbnailUrl: unit.videos.isEmpty || unit.videos.first.youtubeId.isEmpty
+          ? ''
+          : youtubeThumbnailUrl(unit.videos.first.youtubeId),
       quizQuestions: unit.quiz?.questions.length ?? 0,
     );
   }

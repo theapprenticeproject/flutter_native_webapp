@@ -89,8 +89,8 @@ class ClassPendingActivityChoiceBody extends StatelessWidget {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          unit.thumbnailAsset,
+                        child: Image.network(
+                          unit.thumbnailUrl,
                           width: 112,
                           height: 96,
                           fit: BoxFit.cover,

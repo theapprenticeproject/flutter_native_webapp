@@ -141,7 +141,7 @@ class _Top extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Long-press the logos to see which build this is.
-          const BuildInfoToggle(child: PostOnboardingBrand(compact: true)),
+          const BuildInfoToggle(child: PostOnboardingBrand()),
           const SizedBox(height: 16),
           Row(
             children: [

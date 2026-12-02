@@ -14,7 +14,7 @@ class ActivityCard extends StatelessWidget {
     required this.title,
     required this.buttonLabel,
     required this.onPressed,
-    this.thumbnailAsset,
+    this.thumbnailUrl,
     this.chip,
     this.body,
   });
@@ -23,8 +23,9 @@ class ActivityCard extends StatelessWidget {
   final String buttonLabel;
   final VoidCallback? onPressed;
 
-  /// The activity's picture. Without one, or if it does not load, a grey tile.
-  final String? thumbnailAsset;
+  /// The activity's picture: the video's picture from YouTube (product bug #35).
+  /// Without one, or if it does not load, a grey tile.
+  final String? thumbnailUrl;
 
   /// What is going on (an [ActivityChip]), under the title.
   final Widget? chip;
@@ -64,10 +65,10 @@ class ActivityCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     clipBehavior: Clip.antiAlias,
-                    child: thumbnailAsset == null
+                    child: thumbnailUrl == null || thumbnailUrl!.isEmpty
                         ? const _Placeholder()
-                        : Image.asset(
-                            thumbnailAsset!,
+                        : Image.network(
+                            thumbnailUrl!,
                             width: double.infinity,
                             fit: BoxFit.cover,
                             errorBuilder: (_, _, _) => const _Placeholder(),

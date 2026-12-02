@@ -15,7 +15,7 @@ class SubmissionPendingCard extends ConsumerWidget {
     required this.slow,
     this.ready = false,
     this.onOpen,
-    this.thumbnailAsset,
+    this.thumbnailUrl,
   });
 
   final String courseDisplay;
@@ -27,14 +27,14 @@ class SubmissionPendingCard extends ConsumerWidget {
   /// The feedback is valid and waiting to be seen (R-68): the button opens it.
   final bool ready;
   final VoidCallback? onOpen;
-  final String? thumbnailAsset;
+  final String? thumbnailUrl;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     return ActivityCard(
       title: unitName,
-      thumbnailAsset: thumbnailAsset,
+      thumbnailUrl: thumbnailUrl,
       chip: ActivityChip(
         icon: ready
             ? Icons.check_circle_outline_rounded

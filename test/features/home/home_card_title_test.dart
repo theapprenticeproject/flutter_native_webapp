@@ -30,7 +30,7 @@ void main() {
     'start activity': StartActivityCard(
       courseDisplay: '003',
       unitName: _title,
-      thumbnailAsset: 'assets/none.webp',
+      thumbnailUrl: 'assets/none.webp',
       onStart: () {},
     ),
     'quiz pending': QuizPendingCard(

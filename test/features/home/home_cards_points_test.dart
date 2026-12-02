@@ -30,7 +30,7 @@ void main() {
       StartActivityCard(
         courseDisplay: 'Science',
         unitName: 'Glowing LED Card',
-        thumbnailAsset: 'assets/none.webp',
+        thumbnailUrl: 'assets/none.webp',
         onStart: () => taps++,
       ),
     );

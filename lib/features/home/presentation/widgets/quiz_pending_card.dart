@@ -7,7 +7,7 @@ import 'activity_card.dart';
 class QuizPendingCard extends StatelessWidget {
   final String courseDisplay;
   final String unitName;
-  final String? thumbnailAsset;
+  final String? thumbnailUrl;
   final VoidCallback onStartQuiz;
 
   const QuizPendingCard({
@@ -15,14 +15,14 @@ class QuizPendingCard extends StatelessWidget {
     required this.courseDisplay,
     required this.unitName,
     required this.onStartQuiz,
-    this.thumbnailAsset,
+    this.thumbnailUrl,
   });
 
   @override
   Widget build(BuildContext context) {
     return ActivityCard(
       title: unitName,
-      thumbnailAsset: thumbnailAsset,
+      thumbnailUrl: thumbnailUrl,
       chip: ActivityChip(
         icon: Icons.assignment_outlined,
         text: context.l10n.homePendingQuiz,

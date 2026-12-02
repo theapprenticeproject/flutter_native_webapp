@@ -172,7 +172,7 @@ class _Top extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const PostOnboardingBrand(compact: true),
+          const PostOnboardingBrand(),
           if (activityTitle != null) ...[
             const SizedBox(height: 14),
             Text(

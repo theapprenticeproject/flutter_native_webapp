@@ -39,25 +39,25 @@ void main() {
     'start activity': StartActivityCard(
       courseDisplay: '003',
       unitName: _title,
-      thumbnailAsset: _thumb,
+      thumbnailUrl: _thumb,
       onStart: () {},
     ),
     'quiz pending': QuizPendingCard(
       courseDisplay: '003',
       unitName: _title,
-      thumbnailAsset: _thumb,
+      thumbnailUrl: _thumb,
       onStartQuiz: () {},
     ),
     'send project': SendProjectCard(
       courseDisplay: '003',
       unitName: _title,
-      thumbnailAsset: _thumb,
+      thumbnailUrl: _thumb,
       onSend: () {},
     ),
     'submission pending': const SubmissionPendingCard(
       courseDisplay: '003',
       unitName: _title,
-      thumbnailAsset: _thumb,
+      thumbnailUrl: _thumb,
       slow: false,
     ),
   };
@@ -130,7 +130,7 @@ void main() {
         StartActivityCard(
           courseDisplay: '003',
           unitName: _title,
-          thumbnailAsset: _thumb,
+          thumbnailUrl: _thumb,
           points: 40,
           onStart: () {},
         ),

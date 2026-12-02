@@ -9,7 +9,7 @@ import 'activity_card.dart';
 class StartActivityCard extends StatelessWidget {
   final String courseDisplay;
   final String unitName;
-  final String thumbnailAsset;
+  final String thumbnailUrl;
   final VoidCallback? onStart;
 
   /// The points of the activity, when the server tells them. Without them the
@@ -20,7 +20,7 @@ class StartActivityCard extends StatelessWidget {
     super.key,
     required this.courseDisplay,
     required this.unitName,
-    required this.thumbnailAsset,
+    required this.thumbnailUrl,
     required this.onStart,
     this.points,
   });
@@ -29,7 +29,7 @@ class StartActivityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return ActivityCard(
       title: unitName,
-      thumbnailAsset: thumbnailAsset,
+      thumbnailUrl: thumbnailUrl,
       chip: points == null
           ? null
           : ActivityChip(

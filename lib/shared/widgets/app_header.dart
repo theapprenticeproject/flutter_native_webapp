@@ -115,7 +115,7 @@ class AppHeader extends StatelessWidget {
               Expanded(
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: PostOnboardingBrand(compact: compact),
+                  child: const PostOnboardingBrand(),
                 ),
               ),
             ],
@@ -126,6 +126,8 @@ class AppHeader extends StatelessWidget {
               Text(
                 context.l10n.headerHi(studentName),
                 textAlign: TextAlign.left,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.inter(
                   fontSize: compact ? 18 : 17,
                   fontWeight: FontWeight.w700,
@@ -165,7 +167,7 @@ class AppHeader extends StatelessWidget {
               height: compact ? 48 : 54,
               child: Row(
                 children: [
-                  PostOnboardingBrand(compact: compact),
+                  const PostOnboardingBrand(),
                   const SizedBox(width: 18),
                   Expanded(
                     child: Text(
@@ -186,6 +188,8 @@ class AppHeader extends StatelessWidget {
           }
 
           if (compact) {
+            // Figma M-F2-01: the greeting, the pill and Ask TAP are one row. A
+            // long name wraps to two lines instead of pushing the buttons down.
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -195,10 +199,15 @@ class AppHeader extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(child: greeting),
-                    const SizedBox(width: 12),
-                    Flexible(child: actions),
+                    const SizedBox(width: 8),
+                    _MetricPill(label: context.l10n.headerPoints(points)),
+                    if (onAskTap != null) ...[
+                      const SizedBox(width: 6),
+                      AskTapButton(onPressed: onAskTap!),
+                    ],
                   ],
                 ),
+                const _HeaderDivider(),
               ],
             );
           }
@@ -216,6 +225,7 @@ class AppHeader extends StatelessWidget {
                   actions,
                 ],
               ),
+              const _HeaderDivider(),
             ],
           );
         },
@@ -224,29 +234,42 @@ class AppHeader extends StatelessWidget {
   }
 }
 
-/// The two logos with a thin line between them.
-class PostOnboardingBrand extends StatelessWidget {
-  final bool compact;
+/// A 1 px line under the Home header (Figma M-F2-01).
+class _HeaderDivider extends StatelessWidget {
+  const _HeaderDivider();
 
-  const PostOnboardingBrand({super.key, required this.compact});
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 16),
+    child: Container(
+      key: const ValueKey('header-divider'),
+      height: 1,
+      color: AppTheme.borderColor,
+    ),
+  );
+}
+
+/// The two logos with a thin line between them: the Figma "Co-brand Lockup"
+/// (M-F2-01): both logos 42 high, a 1 x 14 divider, gaps of 6 and 7.
+class PostOnboardingBrand extends StatelessWidget {
+  const PostOnboardingBrand({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset('assets/logos/gov-logo.png', height: compact ? 26 : 30),
-        Container(
-          key: const ValueKey('logo-divider'),
-          width: 1,
-          height: compact ? 26 : 30,
-          margin: const EdgeInsets.symmetric(horizontal: 10),
-          color: AppTheme.borderColor,
+        Image.asset('assets/logos/gov-logo.png', height: 42),
+        Padding(
+          padding: const EdgeInsets.only(left: 6, right: 7),
+          child: Container(
+            key: const ValueKey('logo-divider'),
+            width: 1,
+            height: 14,
+            color: AppTheme.borderColor,
+          ),
         ),
-        Image.asset(
-          'assets/logos/tap-otherLogo.png',
-          height: compact ? 26 : 30,
-        ),
+        Image.asset('assets/logos/tap-otherLogo.png', height: 42),
       ],
     );
   }
