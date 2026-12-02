@@ -53,4 +53,30 @@ void main() {
     await tester.tap(find.text('2/4'));
     expect(taps, 1);
   });
+
+  // Product bug #44.4: the "n/4" pill is Figma's Caption (12, regular), 36 x 24.
+  testWidgets('the n/4 text is Caption: 12, regular, line 16', (tester) async {
+    await _pump(tester, 2);
+    final style = tester.widget<Text>(find.text('2/4')).style!;
+    expect(style.fontSize, 12);
+    expect(style.fontWeight, FontWeight.w400);
+    expect(style.height, 16 / 12);
+    expect(style.color, Colors.white);
+  });
+
+  testWidgets('the pill is 36 wide and 24 high for "2/4" (Figma Badge)', (
+    tester,
+  ) async {
+    await _pump(tester, 2);
+    final pill = find.ancestor(
+      of: find.text('2/4'),
+      matching: find.byType(Container),
+    );
+    final size = tester.getSize(pill.first);
+    expect(size.height, 24);
+    expect(
+      size.width,
+      closeTo(36, 6),
+    ); // the text width differs a little by font
+  });
 }

@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import '../../../../l10n/l10n.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/theme/app_text.dart';
 import '../../providers/reveal_asset_resolver.dart';
 import 'picture_quarters.dart';
 
@@ -95,8 +95,9 @@ class PictureBadge extends StatelessWidget {
                 top: -4,
                 right: -4,
                 child: Container(
+                  // Figma "Badge": 36 x 24 for "2/4", with the 2 px white border.
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
+                    horizontal: 6,
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
@@ -104,13 +105,10 @@ class PictureBadge extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                     border: Border.all(color: Colors.white, width: 2),
                   ),
+                  // Figma Caption: 12, regular.
                   child: Text(
                     '$n/4',
-                    style: GoogleFonts.inter(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                    ),
+                    style: AppText.caption(color: Colors.white),
                   ),
                 ),
               ),
