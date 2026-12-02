@@ -281,8 +281,8 @@ abstract class AppLocalizations {
   /// No description provided for @homeCongrats.
   ///
   /// In en, this message translates to:
-  /// **'Congrats Champ!'**
-  String get homeCongrats;
+  /// **'Congrats {name}!'**
+  String homeCongrats(String name);
 
   /// No description provided for @homeActivityComplete.
   ///
@@ -1469,8 +1469,8 @@ abstract class AppLocalizations {
   /// No description provided for @chatSendCorrectedOnly.
   ///
   /// In en, this message translates to:
-  /// **'Hi Champ 👋\nI couldn\'t review your work 🥺 Because the photo was either a bit unclear or not of today\'s activity.\n\nNo worries; please send it again!'**
-  String get chatSendCorrectedOnly;
+  /// **'Hi {name} 👋\nI couldn\'t review your work 🥺 Because the photo was either a bit unclear or not of today\'s activity.\n\nNo worries; please send it again!'**
+  String chatSendCorrectedOnly(String name);
 
   /// No description provided for @profileWelcome.
   ///

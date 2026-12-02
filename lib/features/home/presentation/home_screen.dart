@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../domain/learning_progress/activity_models.dart';
 import '../../../domain/learning_progress/home_dashboard_provider.dart';
+import '../../../shared/text/first_name.dart';
 import '../../../shared/widgets/app_header.dart';
 import '../../../shared/widgets/app_nav.dart';
 import '../../../shared/widgets/load_error_view.dart';
@@ -106,6 +107,7 @@ class _HomeDashboard extends StatelessWidget {
                               unit: unit,
                               isWide: isWide,
                               completionPoints: dashboard.completionPoints,
+                              name: firstName(progress.studentName),
                               slowFeedback:
                                   dashboard.feedback == FeedbackStage.slow,
                               onContinue: dashboard.showCompletionCelebration
@@ -151,6 +153,7 @@ class _StageContent extends StatelessWidget {
   final CourseUnit? unit;
   final bool isWide;
   final int completionPoints;
+  final String name;
   final VoidCallback? onContinue;
   final bool slowFeedback;
 
@@ -159,6 +162,7 @@ class _StageContent extends StatelessWidget {
     required this.unit,
     required this.isWide,
     required this.completionPoints,
+    required this.name,
     required this.onContinue,
     this.slowFeedback = false,
   });
@@ -170,6 +174,7 @@ class _StageContent extends StatelessWidget {
         unit: unit,
         isWide: isWide,
         points: completionPoints,
+        name: name,
         onContinue: onContinue,
       );
     }
@@ -193,18 +198,24 @@ class _CompletedStage extends StatelessWidget {
   final CourseUnit? unit;
   final bool isWide;
   final int points;
+  final String name;
   final VoidCallback? onContinue;
 
   const _CompletedStage({
     required this.unit,
     required this.isWide,
     required this.points,
+    required this.name,
     required this.onContinue,
   });
 
   @override
   Widget build(BuildContext context) {
-    final card = CompletedCard(points: points, onContinue: onContinue);
+    final card = CompletedCard(
+      points: points,
+      name: name,
+      onContinue: onContinue,
+    );
 
     if (!isWide) {
       return Column(

@@ -107,7 +107,9 @@ class AppLocalizationsMr extends AppLocalizations {
       'Your course is not ready yet. Please tell your teacher.';
 
   @override
-  String get homeCongrats => 'Congrats Champ!';
+  String homeCongrats(String name) {
+    return 'Congrats $name!';
+  }
 
   @override
   String get homeActivityComplete => 'Activity\ncomplete 🥳';
@@ -792,8 +794,9 @@ class AppLocalizationsMr extends AppLocalizations {
       'Points are given only the first time you watch the video 🎬\n\nNow it’s time to do the activity submission 🌟';
 
   @override
-  String get chatSendCorrectedOnly =>
-      'Hi Champ 👋\nI couldn\'t review your work 🥺 Because the photo was either a bit unclear or not of today\'s activity.\n\nNo worries; please send it again!';
+  String chatSendCorrectedOnly(String name) {
+    return 'Hi $name 👋\nI couldn\'t review your work 🥺 Because the photo was either a bit unclear or not of today\'s activity.\n\nNo worries; please send it again!';
+  }
 
   @override
   String get profileWelcome => 'Welcome';

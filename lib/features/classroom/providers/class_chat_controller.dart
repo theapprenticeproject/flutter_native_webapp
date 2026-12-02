@@ -794,7 +794,14 @@ class ClassChatController extends ChangeNotifier {
   void _showNotValid() {
     _messages.clear();
     // Design M-C25: the reason, a pro tip, then the upload box.
-    _say(notValidText(l, feedback: _latestSubmission?.feedback), warning: true);
+    _say(
+      notValidText(
+        l,
+        feedback: _latestSubmission?.feedback,
+        name: firstName(studentName),
+      ),
+      warning: true,
+    );
     _say(l.chatProTip, warning: true);
     _pushCheckpoint(
       stepId: 'NOT-VALID',

@@ -39,7 +39,14 @@
     }
   },
   "homeCourseNotReady": "Your course is not ready yet. Please tell your teacher.",
-  "homeCongrats": "Congrats Champ!",
+  "homeCongrats": "Congrats {name}!",
+  "@homeCongrats": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeActivityComplete": "Activity\ncomplete 🥳",
   "homeDoneForWeek": "Done for the\nweek 🥳",
   "homeKeepWinning": "Keep winning",
@@ -447,7 +454,14 @@
   },
   "classPicturePartBody": "Finish each step to open the whole picture",
   "chatVideoRepeat": "Points are given only the first time you watch the video 🎬\n\nNow it’s time to do the activity submission 🌟",
-  "chatSendCorrectedOnly": "Hi Champ 👋\nI couldn't review your work 🥺 Because the photo was either a bit unclear or not of today's activity.\n\nNo worries; please send it again!",
+  "chatSendCorrectedOnly": "Hi {name} 👋\nI couldn't review your work 🥺 Because the photo was either a bit unclear or not of today's activity.\n\nNo worries; please send it again!",
+  "@chatSendCorrectedOnly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "profileWelcome": "Welcome",
   "profileClass": "Class {grade}",
   "@profileClass": {

@@ -13,7 +13,7 @@ final _en = lookupAppLocalizations(const Locale('en'));
 void main() {
   test('can send again, with the Worker\'s feedback: it, then the hint', () {
     expect(
-      notValidText(_en, feedback: 'Too dark.'),
+      notValidText(_en, feedback: 'Too dark.', name: 'Asha'),
       'Too dark.\n\nNo worries; please send it again!',
     );
   });
@@ -21,8 +21,8 @@ void main() {
   test('can send again, no feedback: one sentence only', () {
     for (final none in [null, '', '   ']) {
       expect(
-        notValidText(_en, feedback: none),
-        'Hi Champ 👋\nI couldn\'t review your work 🥺 Because the photo was either '
+        notValidText(_en, feedback: none, name: 'Asha'),
+        'Hi Asha 👋\nI couldn\'t review your work 🥺 Because the photo was either '
         'a bit unclear or not of today\'s activity.\n\n'
         'No worries; please send it again!',
       );

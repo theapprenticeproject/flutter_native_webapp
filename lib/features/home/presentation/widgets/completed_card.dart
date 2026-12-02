@@ -8,9 +8,15 @@ import '../../../../shared/widgets/app_primary_button.dart';
 
 class CompletedCard extends StatelessWidget {
   final int points;
+  final String name;
   final VoidCallback? onContinue;
 
-  const CompletedCard({super.key, required this.points, this.onContinue});
+  const CompletedCard({
+    super.key,
+    required this.points,
+    required this.name,
+    this.onContinue,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +32,7 @@ class CompletedCard extends StatelessWidget {
                   : CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.l10n.homeCongrats,
+                  context.l10n.homeCongrats(name),
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
