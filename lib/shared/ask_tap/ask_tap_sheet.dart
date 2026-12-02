@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../core/theme/app_text.dart';
 import '../../core/theme/app_theme.dart';
+import '../widgets/app_icon.dart';
 import '../../domain/profile/student_language_provider.dart';
 import '../../domain/tap_buddy/tap_buddy_provider.dart';
 import '../../l10n/l10n.dart';
@@ -205,7 +207,7 @@ class _Header extends StatelessWidget {
           IconButton(
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
             onPressed: onClose,
-            icon: const Icon(Icons.close_rounded),
+            icon: const AppIcon(AppIcons.close),
             style: IconButton.styleFrom(
               backgroundColor: const Color(0xFFF0F0F4),
             ),
@@ -259,10 +261,12 @@ class _Bubble extends StatelessWidget {
   );
 }
 
-/// The text box and the send button. There is no microphone: the WhatsApp
-/// browser has no speech input.
-// shortcut: no microphone (design M-S-06), because speech is not available in
-// the WhatsApp browser. Add it when voice input is built.
+/// The Figma "Dual-Input Bar": a grey pill field (Body Large) and a 48 round
+/// purple send button with an arrow that points right. The `+`, emoji and mic
+/// of the Figma are left out: Ask TAP takes text only (no attachments), the
+/// phone keyboard has emojis, and the WhatsApp browser has no speech input.
+// shortcut: no `+`, emoji or microphone (product bug #61). Add them when the
+// Worker takes attachments and speech to text is available.
 class _InputBar extends StatelessWidget {
   const _InputBar({
     required this.controller,
@@ -280,11 +284,13 @@ class _InputBar extends StatelessWidget {
   Widget build(BuildContext context) => SafeArea(
     top: false,
     child: Container(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       decoration: const BoxDecoration(
+        color: Colors.white,
         border: Border(top: BorderSide(color: AppTheme.borderColor)),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
             child: TextField(
@@ -295,17 +301,19 @@ class _InputBar extends StatelessWidget {
               maxLines: 3,
               textInputAction: TextInputAction.send,
               onSubmitted: onSend,
+              style: AppText.bodyLarge(),
               decoration: InputDecoration(
                 hintText: hint,
+                hintStyle: AppText.bodyLarge(color: const Color(0xFF6E6E7A)),
                 counterText: '',
                 filled: true,
-                fillColor: const Color(0xFFF3F3F7),
+                fillColor: const Color(0xFFEEEEF1),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 12,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(9999),
                   borderSide: BorderSide.none,
                 ),
               ),
@@ -314,8 +322,11 @@ class _InputBar extends StatelessWidget {
           const SizedBox(width: 8),
           IconButton.filled(
             onPressed: enabled ? () => onSend(controller.text) : null,
-            icon: const Icon(Icons.arrow_upward_rounded),
-            style: IconButton.styleFrom(backgroundColor: AppTheme.buttonColor),
+            icon: const AppIcon(AppIcons.arrowRight, color: Colors.white),
+            style: IconButton.styleFrom(
+              backgroundColor: AppTheme.buttonColor,
+              fixedSize: const Size(48, 48),
+            ),
           ),
         ],
       ),

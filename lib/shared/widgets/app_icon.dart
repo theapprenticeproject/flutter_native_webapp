@@ -17,6 +17,8 @@ class AppIcons {
   static const profile = 'assets/icons/profile.svg';
   static const profileSolid = 'assets/icons/profile-solid.svg';
   static const arrowLeft = 'assets/icons/arrow-left.svg';
+  static const arrowRight = 'assets/icons/arrow-right.svg';
+  static const close = 'assets/icons/close.svg';
   static const settings = 'assets/icons/settings.svg';
   static const successSolid = 'assets/icons/success-solid.svg';
   static const book = 'assets/icons/book.svg';
@@ -31,6 +33,8 @@ class AppIcons {
     profile,
     profileSolid,
     arrowLeft,
+    arrowRight,
+    close,
     settings,
     successSolid,
     book,

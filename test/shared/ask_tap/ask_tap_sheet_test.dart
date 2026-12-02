@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +7,7 @@ import 'package:tapapp/domain/profile/student_language_provider.dart';
 import 'package:tapapp/domain/tap_buddy/tap_buddy_provider.dart';
 import 'package:tapapp/domain/tap_buddy/tap_buddy_repository.dart';
 import 'package:tapapp/shared/ask_tap/ask_tap_sheet.dart';
+import 'package:tapapp/shared/widgets/app_icon.dart';
 
 class _FakeRepo implements TapBuddyRepository {
   final asked = <(String, Map<String, Object?>)>[];
@@ -66,7 +69,7 @@ void main() {
   ) async {
     final repo = await _pump(tester, fromActivity: true);
     await tester.enterText(find.byType(TextField), 'Photo kaise bhejte hain?');
-    await tester.tap(find.byIcon(Icons.arrow_upward_rounded));
+    await tester.tap(find.byType(IconButton).last);
     await tester.pump();
     await tester.pump();
     expect(repo.asked.single.$1, 'Photo kaise bhejte hain?');
@@ -83,7 +86,7 @@ void main() {
   testWidgets('opened from Home: no "Back to my activity"', (tester) async {
     await _pump(tester);
     await tester.enterText(find.byType(TextField), 'What is a sprite?');
-    await tester.tap(find.byIcon(Icons.arrow_upward_rounded));
+    await tester.tap(find.byType(IconButton).last);
     await tester.pump();
     await tester.pump();
     expect(find.text('Back to my activity'), findsNothing);
@@ -122,4 +125,56 @@ void main() {
       findsOneWidget,
     );
   });
+
+  group(
+    'the composer follows the Figma "Dual-Input Bar" (product bug #61)',
+    () {
+      testWidgets('a grey pill field, Body Large text, no border', (
+        tester,
+      ) async {
+        await _pump(tester);
+        final field = tester.widget<TextField>(find.byType(TextField));
+        final d = field.decoration!;
+        expect(d.fillColor, const Color(0xFFEEEEF1)); // bg-surface-alt
+        final border = d.border! as OutlineInputBorder;
+        expect(border.borderRadius, BorderRadius.circular(9999));
+        expect(border.borderSide, BorderSide.none);
+        expect(d.hintStyle!.fontSize, 16);
+        expect(d.hintStyle!.color, const Color(0xFF6E6E7A)); // text-secondary
+        expect(field.style!.fontSize, 16);
+        expect(field.style!.height, 24 / 16);
+      });
+
+      testWidgets(
+        'the send button is 48 round, purple, and the arrow points right',
+        (tester) async {
+          await _pump(tester);
+          final button = find.byType(IconButton).last;
+          expect(tester.getSize(button), const Size(48, 48));
+          final icon = tester.widget<AppIcon>(
+            find.descendant(of: button, matching: find.byType(AppIcon)),
+          );
+          expect(icon.asset, AppIcons.arrowRight);
+          expect(icon.color, Colors.white);
+        },
+      );
+
+      testWidgets('the sheet closes with the Figma close icon', (tester) async {
+        await _pump(tester);
+        expect(
+          tester
+              .widgetList<AppIcon>(find.byType(AppIcon))
+              .any((i) => i.asset == AppIcons.close),
+          isTrue,
+        );
+      });
+
+      test('the sheet uses no Material icons', () {
+        final text = File(
+          'lib/shared/ask_tap/ask_tap_sheet.dart',
+        ).readAsStringSync();
+        expect(RegExp(r'(?<![A-Za-z])Icons\.').hasMatch(text), isFalse);
+      });
+    },
+  );
 }
