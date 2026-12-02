@@ -46,4 +46,15 @@ class AppText {
   /// 12 / 16, regular.
   static TextStyle caption({Color color = AppTheme.textColor}) =>
       _inter(12, 16, FontWeight.w400, color);
+
+  /// The Figma styles in the Material slots, so a plain `Text` (bodyMedium) and
+  /// `Theme.of(context).textTheme` give the Figma look.
+  static TextTheme textTheme() => TextTheme(
+    headlineSmall: title(), // Title
+    titleLarge: heading(), // Heading
+    bodyLarge: bodyLarge(), // Body Large
+    bodyMedium: body(), // Body, the default of a plain Text
+    labelLarge: label(), // Label
+    bodySmall: caption(), // Caption
+  );
 }

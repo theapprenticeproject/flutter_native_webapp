@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'app_text.dart';
+
 class AppTheme {
   static const Color imageBgColor = Color(0xFFE8E8FB);
   static const Color buttonColor = Color(0xFF5B5BD6);
@@ -52,23 +54,7 @@ class AppTheme {
         onPrimary: Colors.white,
         onSurface: textColor,
       ),
-      textTheme: TextTheme(
-        headlineLarge: GoogleFonts.inter(
-          fontSize: 28,
-          fontWeight: FontWeight.w700,
-          color: textColor,
-          height: 36 / 28,
-          letterSpacing: -0.005 * 28,
-        ),
-
-        bodyLarge: GoogleFonts.inter(
-          fontSize: 18,
-          fontWeight: FontWeight.w400,
-          color: subheadingColor,
-          height: 27 / 18,
-          letterSpacing: 0,
-        ),
-      ),
+      textTheme: AppText.textTheme(),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: buttonColor,
