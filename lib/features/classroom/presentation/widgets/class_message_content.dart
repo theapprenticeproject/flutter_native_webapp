@@ -195,51 +195,7 @@ class ClassCheckpointCard extends StatelessWidget {
     }
 
     if (action == 'video_reward' && image != null) {
-      return ClassVideoRewardCard(
-        image: image,
-        text: message.text ?? '',
-        buttonLabel: buttonLabel,
-        onContinue: () => controller.continueCheckpoint(action),
-      );
-    }
-
-    if (action == 'finish' && image != null) {
-      return Align(
-        alignment: Alignment.centerLeft,
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 320),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: AppTheme.classroomMessageSurface,
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.asset(image, height: 210, fit: BoxFit.contain),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                message.text ?? '',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  height: 1.4,
-                  fontWeight: FontWeight.w600,
-                  color: AppTheme.textColor,
-                ),
-              ),
-              const SizedBox(height: 12),
-              AppPrimaryButton(
-                label: buttonLabel,
-                onPressed: () => controller.continueCheckpoint(action),
-              ),
-            ],
-          ),
-        ),
-      );
+      return ClassVideoRewardCard(image: image, text: message.text ?? '');
     }
 
     return Container(

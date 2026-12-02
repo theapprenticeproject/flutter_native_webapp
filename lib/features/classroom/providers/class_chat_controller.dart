@@ -50,6 +50,7 @@ class ClassChatController extends ChangeNotifier {
     required FeedbackTracker feedbackTracker,
     FeedbackStage? initialFeedback,
     VoidCallback? onProgressSaved,
+    this.stepPause = const Duration(milliseconds: 800),
   }) : _flow = flow,
        _unit = unit,
        _nextUnit = nextUnit,
@@ -63,6 +64,10 @@ class ClassChatController extends ChangeNotifier {
        _onProgressSaved = onProgressSaved {
     _begin();
   }
+
+  /// The wait before the chat goes on by itself to the next step. Short: the
+  /// student can scroll back to read.
+  final Duration stepPause;
 
   final String learnerId;
   final String phone;
@@ -443,15 +448,25 @@ class ClassChatController extends ChangeNotifier {
     }
 
     _awaitingInput = false;
+    _showVideoReward();
+  }
+
+  /// The points picture after the video. The work step follows by itself, in
+  /// the same thread (product feedback 2026-12: no Continue between steps).
+  void _showVideoReward() {
+    final reward = _videoReward();
     _pushCheckpoint(
       stepId: 'VIDEO-CHECKPOINT',
-      image: _videoReward().image,
-      text: _videoReward().text,
-      buttonLabel: l.buttonContinue,
+      image: reward.image,
+      text: reward.text,
+      buttonLabel: '',
       action: 'video_reward',
     );
     _videoRewardOpen = true;
-    notifyListeners();
+    _scheduleAutoAdvance(stepPause.inMilliseconds, () {
+      _videoRewardOpen = false;
+      _runStep('AF-006');
+    });
   }
 
   void _emitAssignmentStep(FlowStepModel step) {
@@ -1030,16 +1045,11 @@ class ClassChatController extends ChangeNotifier {
     unawaited(_saveQuizThenShowEnd());
   }
 
-  void _showQuizStartCheckpoint({bool replaceThread = false}) {
-    if (replaceThread) {
-      _messages.clear();
-    }
-    _pushCheckpoint(
-      stepId: 'QUIZ-START',
-      image: 'assets/class-screen/lets_begin.png',
-      text: l.chatStartQuiz(_currentUnit.name),
-      buttonLabel: l.chatQuizButton,
-      action: 'quiz',
+  void _showQuizStartCheckpoint() {
+    _say(l.chatStartQuiz(_currentUnit.name));
+    _scheduleAutoAdvance(
+      stepPause.inMilliseconds,
+      () => _runStep('AF-QUIZ-QUESTION'),
     );
   }
 
@@ -1114,14 +1124,6 @@ class ClassChatController extends ChangeNotifier {
         _messages.clear();
         _runStep('AF-006');
         return;
-      case 'video_reward':
-        _videoRewardOpen = false;
-        _messages.clear();
-        _runStep('AF-006');
-        return;
-      case 'submission_continue':
-        continueAfterSubmissionReward();
-        return;
       case 'share_work':
         _submissionPostponed = false;
         _messages.clear();
@@ -1147,26 +1149,6 @@ class ClassChatController extends ChangeNotifier {
         final step = _flow.step('AF-007');
         if (step != null) _emitAssignmentStep(step);
         return;
-      case 'quiz':
-        _messages.clear();
-        _push(
-          ClassChatMessage(
-            id: _newId(),
-            stepId: 'QUIZ-START-ECHO',
-            sender: ClassChatSender.user,
-            contentType: ClassChatContentType.text,
-            text: l.chatQuizButton,
-          ),
-        );
-        _pushCheckpoint(
-          stepId: 'QUIZ-BEGIN',
-          image: 'assets/class-screen/lets_begin.png',
-          text: '',
-          buttonLabel: '',
-          action: 'quiz_begin_art',
-        );
-        _scheduleAutoAdvance(1200, () => _runStep('AF-QUIZ-QUESTION'));
-        return;
       case 'save_submission':
         _messages.removeWhere((m) => m.stepId == 'ERROR');
         unawaited(_retrySaveSubmissionThenShowQuiz());
@@ -1182,9 +1164,6 @@ class ClassChatController extends ChangeNotifier {
       case 'save_quiz':
         _messages.removeWhere((m) => m.stepId == 'ERROR');
         unawaited(_saveQuizThenShowEnd());
-        return;
-      case 'finish':
-        unawaited(_completeUnitThenReveal());
         return;
     }
   }
@@ -1234,13 +1213,9 @@ class ClassChatController extends ChangeNotifier {
     }
     // What comes next depends on the work: send it, wait for the feedback, or
     // the results. `_completeUnitThenReveal` decides (design M-S-08, M-C29, M-C24).
-    _pushCheckpoint(
-      stepId: 'QUIZ-END',
-      image: null,
-      text: '',
-      buttonLabel: l.buttonContinue,
-      action: 'finish',
-      extra: {'bare': true},
+    _scheduleAutoAdvance(
+      stepPause.inMilliseconds,
+      () => unawaited(_completeUnitThenReveal()),
     );
   }
 
@@ -1321,19 +1296,15 @@ class ClassChatController extends ChangeNotifier {
           ),
         );
       }
-      // Design M-C19: TAP Buddy's words are a bubble under the card, then Continue.
+      // Design M-C19: TAP Buddy's words are a bubble under the card.
       _say(
         _sentBefore
             ? l.chatAlreadySent
             : l.chatSubmissionProud(firstName(studentName)),
       );
-      _pushCheckpoint(
-        stepId: 'SUBMISSION-PROUD',
-        image: null,
-        text: '',
-        buttonLabel: l.buttonContinue,
-        action: 'submission_continue',
-        extra: {'bare': true},
+      _scheduleAutoAdvance(
+        stepPause.inMilliseconds,
+        continueAfterSubmissionReward,
       );
       _submissionRewardShown = true;
       notifyListeners();
@@ -1342,7 +1313,6 @@ class ClassChatController extends ChangeNotifier {
 
   void continueAfterSubmissionReward() {
     if (!_submissionRewardShown) return;
-    _messages.clear();
     // The quiz may be done already (the student postponed the work, R-66).
     if (_quizNotRequired || _quizProgressSaved) {
       unawaited(_completeUnitThenReveal());
@@ -1362,14 +1332,7 @@ class ClassChatController extends ChangeNotifier {
       return;
     }
 
-    _pushCheckpoint(
-      stepId: 'VIDEO-CHECKPOINT',
-      image: _videoReward().image,
-      text: _videoReward().text,
-      buttonLabel: l.buttonContinue,
-      action: 'video_reward',
-    );
-    _videoRewardOpen = true;
+    _showVideoReward();
   }
 
   VideoReward _videoReward() => videoReward(

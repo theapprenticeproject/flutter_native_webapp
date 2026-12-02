@@ -12,14 +12,16 @@ class ClassVideoRewardCard extends StatelessWidget {
     super.key,
     required this.image,
     required this.text,
-    required this.buttonLabel,
-    required this.onContinue,
+    this.buttonLabel,
+    this.onContinue,
   });
 
   final String image;
   final String text;
-  final String buttonLabel;
-  final VoidCallback onContinue;
+
+  /// No button: the chat goes on by itself (product feedback 2026-12).
+  final String? buttonLabel;
+  final VoidCallback? onContinue;
 
   @override
   Widget build(BuildContext context) {
@@ -66,17 +68,19 @@ class ClassVideoRewardCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
-            // The Figma button is 343 wide (M-C05): it does not grow on a wide window.
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 343),
-                child: AppPrimaryButton(
-                  label: buttonLabel,
-                  onPressed: onContinue,
+            if (onContinue != null && buttonLabel != null) ...[
+              const SizedBox(height: 14),
+              // The Figma button is 343 wide (M-C05): it does not grow on a wide window.
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 343),
+                  child: AppPrimaryButton(
+                    label: buttonLabel!,
+                    onPressed: onContinue,
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
         ),
       ),
