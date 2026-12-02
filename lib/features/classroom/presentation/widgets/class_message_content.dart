@@ -13,6 +13,7 @@ import 'class_submission_card.dart';
 import 'class_submitted_preview.dart';
 import 'class_video_reward_card.dart';
 import 'class_video_card.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
 import '../../../../shared/widgets/app_tonal_button.dart';
 import '../../../../shared/text/first_name.dart';
@@ -268,64 +269,43 @@ class ClassTextBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Figma "Message Bubble/mobile": radius 20, padding 12 and 16, at most 300.
+    final style = AppText.bodyLarge();
     if (isUser) {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: const Color(0xFFE2F5E9),
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(16),
-            topRight: Radius.circular(4),
-            bottomLeft: Radius.circular(16),
-            bottomRight: Radius.circular(16),
-          ),
+          borderRadius: BorderRadius.circular(20),
         ),
-        child: Text(
-          text,
-          style: GoogleFonts.inter(
-            fontSize: 15,
-            height: 1.4,
-            color: AppTheme.textColor,
-          ),
-        ),
+        child: Text(text, style: style),
       );
     }
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: BoxDecoration(
-        color: isWarning
-            ? const Color(0xFFFBE4E4)
-            : AppTheme.classroomMessageSurface,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(4),
-          topRight: Radius.circular(16),
-          bottomLeft: Radius.circular(16),
-          bottomRight: Radius.circular(16),
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Text(
-              text,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                height: 1.5,
-                fontStyle: isMuted ? FontStyle.italic : FontStyle.normal,
-                color: AppTheme.textColor,
-              ),
-            ),
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 300),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: isWarning
+                ? const Color(0xFFFBE4E4)
+                : AppTheme.classroomMessageSurface,
+            borderRadius: BorderRadius.circular(20),
           ),
-        ],
+          child: Text(
+            text,
+            style: isMuted
+                ? style.copyWith(fontStyle: FontStyle.italic)
+                : style,
+          ),
+        ),
       ),
     );
   }
 }
 
-/// A save or a send failed (design M-C23): the sad TAP Buddy and Retry.
 class ClassErrorRetryCard extends StatelessWidget {
   const ClassErrorRetryCard({
     super.key,
