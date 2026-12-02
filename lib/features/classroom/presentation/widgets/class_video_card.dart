@@ -135,9 +135,11 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
               const SizedBox(height: 12),
               Text(
                 context.l10n.classWatchTitle(title),
+                // Figma Body: 14, regular.
                 style: GoogleFonts.inter(
                   fontSize: 14,
-                  fontWeight: FontWeight.w500,
+                  height: 20 / 14,
+                  fontWeight: FontWeight.w400,
                   color: AppTheme.textColor,
                 ),
               ),

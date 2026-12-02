@@ -29,6 +29,10 @@ void main() {
     );
     // The cover shows the video's own picture from YouTube.
     expect(find.byKey(const Key('video-thumb')), findsOneWidget);
+    // The title under the video is Figma's Body: 14, regular.
+    final title = tester.widget<Text>(find.text('Watch: Video')).style!;
+    expect(title.fontWeight, FontWeight.w400);
+    expect(title.fontSize, 14);
     expect(find.byType(ElevatedButton), findsNothing);
     expect(find.textContaining('I watched'), findsNothing);
 
