@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../../../l10n/l10n.dart';
@@ -5,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import 'class_video_prompt.dart';
+import 'youtube_progress.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../models/class_chat_message_model.dart';
 import '../../providers/class_chat_controller.dart';
@@ -32,12 +35,29 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
   YoutubePlayerController? _ytController;
   String? _initializedForYoutubeId;
 
-  /// The student tapped the video: like in WhatsApp, that marks it as watched.
+  /// The student tapped the video and it plays. On the web it counts as watched
+  /// when 90% was played (the iframe reports the time). Elsewhere the tap counts.
   late bool _started = widget.message.data['watched'] == true;
+  Timer? _noProgress;
+  bool _gotProgress = false;
 
   void _start() {
     setState(() => _started = true);
-    widget.controller.markVideoWatched();
+    if (!kIsWeb) {
+      widget.controller.markVideoWatched();
+      return;
+    }
+    // shortcut: if the player never reports the time (blocked in some in-app
+    // browsers), the video counts as watched after 10 seconds of playing. Make
+    // it stricter once we know which browsers send nothing.
+    _noProgress = Timer(const Duration(seconds: 10), () {
+      if (!_gotProgress) widget.controller.markVideoWatched();
+    });
+  }
+
+  void _onProgress(double fraction) {
+    _gotProgress = true;
+    if (isVideoDone(fraction)) widget.controller.markVideoWatched();
   }
 
   @override
@@ -47,6 +67,7 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
 
   @override
   void dispose() {
+    _noProgress?.cancel();
     _ytController?.dispose();
     super.dispose();
   }
@@ -94,7 +115,10 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
                     : !_started
                     ? _VideoCover(onTap: _start)
                     : kIsWeb
-                    ? _WebYoutubePlayer(youtubeId: youtubeId)
+                    ? _WebYoutubePlayer(
+                        youtubeId: youtubeId,
+                        onProgress: _onProgress,
+                      )
                     : AspectRatio(
                         aspectRatio: 16 / 9,
                         child: _nativePlayer(youtubeId) == null
@@ -169,9 +193,10 @@ class _EmptyVideoPlaceholder extends StatelessWidget {
 }
 
 class _WebYoutubePlayer extends StatelessWidget {
-  const _WebYoutubePlayer({required this.youtubeId});
+  const _WebYoutubePlayer({required this.youtubeId, required this.onProgress});
 
   final String youtubeId;
+  final ValueChanged<double> onProgress;
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +204,7 @@ class _WebYoutubePlayer extends StatelessWidget {
       aspectRatio: 16 / 9,
       child: ColoredBox(
         color: AppTheme.classroomMessageSurface,
-        child: buildYoutubeEmbed(youtubeId),
+        child: buildYoutubeEmbed(youtubeId, onProgress: onProgress),
       ),
     );
   }
