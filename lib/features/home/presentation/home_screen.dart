@@ -96,7 +96,7 @@ class _HomeDashboard extends StatelessWidget {
                       physics: const BouncingScrollPhysics(),
                       padding: EdgeInsets.fromLTRB(
                         horizontalPadding,
-                        isWide ? 56 : 38,
+                        isWide ? 56 : 16,
                         horizontalPadding,
                         34,
                       ),

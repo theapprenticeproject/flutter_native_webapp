@@ -30,6 +30,7 @@ class GalleryView extends StatelessWidget {
     required this.onLoadMore,
     required this.onRetry,
     required this.onOpen,
+    this.shareBonus = 0,
     this.ownName,
     this.grade,
     super.key,
@@ -56,6 +57,9 @@ class GalleryView extends StatelessWidget {
   final VoidCallback onRetry;
   final void Function(int index) onOpen;
 
+  /// The points the Worker gives for the first work of an activity. 0: not known.
+  final int shareBonus;
+
   @override
   Widget build(BuildContext context) {
     final grade = this.grade?.trim() ?? '';
@@ -77,6 +81,7 @@ class GalleryView extends StatelessWidget {
                 url: ownWorkUrl,
                 shared: shared,
                 name: ownName,
+                shareBonus: shareBonus,
                 onShare: onShare,
               ),
               const SizedBox(height: 26),
@@ -298,12 +303,14 @@ class _OwnWork extends StatelessWidget {
     required this.url,
     required this.shared,
     required this.name,
+    required this.shareBonus,
     required this.onShare,
   });
 
   final String? url;
   final bool shared;
   final String? name;
+  final int shareBonus;
   final VoidCallback onShare;
 
   @override
@@ -330,7 +337,9 @@ class _OwnWork extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              context.l10n.galleryNotHereBody,
+              shareBonus > 0
+                  ? context.l10n.galleryNotHerePoints(shareBonus)
+                  : context.l10n.galleryNotHereBody,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 11,

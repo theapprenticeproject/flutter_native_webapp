@@ -26,6 +26,7 @@ Future<void> _pump(
   bool hasMore = false,
   bool loadingMore = false,
   bool moreFailed = false,
+  int shareBonus = 0,
   VoidCallback? onShare,
   VoidCallback? onLoadMore,
   VoidCallback? onRetry,
@@ -49,6 +50,7 @@ Future<void> _pump(
           hasMore: hasMore,
           loadingMore: loadingMore,
           moreFailed: moreFailed,
+          shareBonus: shareBonus,
           onShare: onShare ?? () {},
           onLoadMore: onLoadMore ?? () {},
           onRetry: onRetry ?? () {},
@@ -271,6 +273,41 @@ void main() {
     testWidgets('the logos are at the top', (tester) async {
       await _pump(tester);
       expect(find.byKey(const ValueKey('logo-divider')), findsOneWidget);
+    });
+  });
+
+  // Product bug #39: the Figma M-GA-02 sentence without the timer.
+  group('the "not shared yet" sentence', () {
+    testWidgets('with the points: no timer, the rest as in the Figma', (
+      tester,
+    ) async {
+      await _pump(tester, shared: false, shareBonus: 25);
+      expect(
+        find.text('Share it to earn +25 points and show it to TAP students.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('timer'), findsNothing);
+    });
+
+    testWidgets(
+      'the points are the ones it is given (they come from the Worker)',
+      (tester) async {
+        await _pump(tester, shared: false, shareBonus: 30);
+        expect(
+          find.text('Share it to earn +30 points and show it to TAP students.'),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets('without the points (not known yet): the plain sentence', (
+      tester,
+    ) async {
+      await _pump(tester, shared: false);
+      expect(
+        find.text('Share your work to show it to TAP students.'),
+        findsOneWidget,
+      );
     });
   });
 }

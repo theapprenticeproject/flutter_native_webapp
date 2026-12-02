@@ -1760,6 +1760,18 @@ abstract class AppLocalizations {
   /// **'Share your work to show it to TAP students.'**
   String get galleryNotHereBody;
 
+  /// Gallery, not shared yet (design M-GA-02) without the timer part of the sentence. The points are the Worker's submission points.
+  ///
+  /// In en, this message translates to:
+  /// **'Share it to earn +{points} points and show it to TAP students.'**
+  String galleryNotHerePoints(int points);
+
+  /// Gallery viewer, not shared yet (design M-GA-03b) without the timer part of the sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Share it to earn +{points} points.'**
+  String galleryWantToSharePoints(int points);
+
   /// No description provided for @galleryYouSuffix.
   ///
   /// In en, this message translates to:
@@ -2083,18 +2095,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ends in {days} days {hours} hrs'**
   String galleryEndsIn(int days, int hours);
-
-  /// NOT IN THE APP YET (design M-GA-01 to M-GA-03b, Gallery. No deadline in v1 (R-72))
-  ///
-  /// In en, this message translates to:
-  /// **'Share it before the timer ends to earn +{points} points and show it to TAP students.'**
-  String galleryNotHereTimer(int points);
-
-  /// NOT IN THE APP YET (design M-GA-01 to M-GA-03b, Gallery. No deadline in v1 (R-72))
-  ///
-  /// In en, this message translates to:
-  /// **'Share it before the timer ends to earn +{points} points.'**
-  String galleryWantToShareTimer(int points);
 
   /// The points of the activity, on the Home card (design M-F2-01)
   ///

@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import '../../../l10n/l10n.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import '../../../core/theme/app_text.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_icon.dart';
 import '../../../domain/gallery/gallery_models.dart';
 import '../../../shared/widgets/app_primary_button.dart';
-import 'gallery_view.dart';
+
+/// Figma text-secondary and text-accent.
+const _secondary = Color(0xFF6E6E7A);
+const _accent = Color(0xFF3E3EA8);
 
 /// The full-screen viewer (R-6): "1 of 9", previous and next, swipe, close. A
 /// student who has not shared is invited to ("Want to share your work too?").
@@ -16,6 +20,7 @@ class GalleryViewer extends StatefulWidget {
     required this.canShare,
     required this.onShare,
     required this.onOpenVideo,
+    this.shareBonus = 0,
     super.key,
   });
 
@@ -24,6 +29,9 @@ class GalleryViewer extends StatefulWidget {
   final bool canShare;
   final VoidCallback onShare;
   final void Function(String url) onOpenVideo;
+
+  /// The points the Worker gives for the first work of an activity. 0: not known.
+  final int shareBonus;
 
   @override
   State<GalleryViewer> createState() => _GalleryViewerState();
@@ -56,15 +64,17 @@ class _GalleryViewerState extends State<GalleryViewer> {
   Widget build(BuildContext context) {
     final last = widget.items.length - 1;
     final item = widget.items[_index];
-    // Design M-GA-03: a white page. "1 of 9" and the close button on top, the
-    // work, who made it, and the way to share your own (M-GA-03b).
+    // Figma "Gallery Viewer/mobile" (M-GA-03, M-GA-03b): a white page, padding 16,
+    // gap 16. "1 of 9" and the close button on top, the work in a grey rounded
+    // box, who made it, the way to share your own, and the swipe row (only when
+    // there is more than one work).
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 12, 4),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: Row(
                 children: [
                   Expanded(
@@ -73,96 +83,125 @@ class _GalleryViewerState extends State<GalleryViewer> {
                         _index + 1,
                         widget.items.length,
                       ),
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: AppTheme.subheadingColor,
-                      ),
+                      style: AppText.label(color: _secondary),
                     ),
                   ),
                   IconButton(
+                    key: const ValueKey('viewer-close'),
                     tooltip: context.l10n.galleryClose,
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const AppIcon(AppIcons.close),
                     style: IconButton.styleFrom(
-                      backgroundColor: const Color(0xFFF0F0F4),
+                      backgroundColor: const Color(0xFFEEEEF1),
+                      fixedSize: const Size(48, 48),
                     ),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
               ),
             ),
+            const SizedBox(height: 16),
             Expanded(
-              child: PageView.builder(
-                controller: _controller,
-                itemCount: widget.items.length,
-                onPageChanged: (i) => setState(() => _index = i),
-                itemBuilder: (context, i) => _Page(
-                  item: widget.items[i],
-                  onOpenVideo: widget.onOpenVideo,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Container(
+                  key: const ValueKey('viewer-image-box'),
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEEEEF1),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: PageView.builder(
+                    controller: _controller,
+                    itemCount: widget.items.length,
+                    onPageChanged: (i) => setState(() => _index = i),
+                    itemBuilder: (context, i) => _Page(
+                      item: widget.items[i],
+                      onOpenVideo: widget.onOpenVideo,
+                    ),
+                  ),
                 ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-              child: Row(children: [InitialsCircle(item.initials)]),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: Row(
+                children: [
+                  Container(
+                    key: const ValueKey('viewer-avatar'),
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFE8E8FB),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      item.initials,
+                      style: AppText.body(color: _accent),
+                    ),
+                  ),
+                  // shortcut: initials only, as the requirements say (R-85). The
+                  // Figma shows "Priya S." (first name and last initial).
+                ],
+              ),
             ),
             if (widget.canShare)
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const Divider(height: 1, color: AppTheme.borderColor),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
                     Text(
                       context.l10n.galleryWantToShare,
-                      style: GoogleFonts.inter(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: AppText.heading(),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 12),
                     Text(
-                      context.l10n.galleryNotHereBody,
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: AppTheme.subheadingColor,
-                      ),
+                      widget.shareBonus > 0
+                          ? context.l10n.galleryWantToSharePoints(
+                              widget.shareBonus,
+                            )
+                          : context.l10n.galleryNotHereBody,
+                      style: AppText.body(color: _secondary),
                     ),
                     const SizedBox(height: 12),
                     AppPrimaryButton(
                       label: context.l10n.galleryShareWork,
                       onPressed: widget.onShare,
+                      tall: true,
                     ),
                   ],
                 ),
               ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-              child: Row(
-                children: [
-                  _Arrow(
-                    tooltip: context.l10n.galleryPrevious,
-                    icon: Icons.arrow_back_rounded,
-                    onPressed: _index > 0 ? () => _go(_index - 1) : null,
-                  ),
-                  Expanded(
-                    child: Text(
-                      context.l10n.gallerySwipe,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: AppTheme.subheadingColor,
+            if (widget.items.length > 1)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                child: Row(
+                  children: [
+                    _Arrow(
+                      tooltip: context.l10n.galleryPrevious,
+                      icon: AppIcons.arrowLeft,
+                      onPressed: _index > 0 ? () => _go(_index - 1) : null,
+                    ),
+                    Expanded(
+                      child: Text(
+                        context.l10n.gallerySwipe,
+                        textAlign: TextAlign.center,
+                        style: AppText.body(color: _secondary),
                       ),
                     ),
-                  ),
-                  _Arrow(
-                    tooltip: context.l10n.galleryNext,
-                    icon: Icons.arrow_forward_rounded,
-                    onPressed: _index < last ? () => _go(_index + 1) : null,
-                  ),
-                ],
-              ),
-            ),
+                    _Arrow(
+                      tooltip: context.l10n.galleryNext,
+                      icon: AppIcons.arrowRight,
+                      onPressed: _index < last ? () => _go(_index + 1) : null,
+                    ),
+                  ],
+                ),
+              )
+            else
+              const SizedBox(height: 16),
           ],
         ),
       ),
@@ -178,14 +217,19 @@ class _Arrow extends StatelessWidget {
   });
 
   final String tooltip;
-  final IconData icon;
+
+  /// A Figma icon (`AppIcons`).
+  final String icon;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) => IconButton(
     tooltip: tooltip,
-    icon: Icon(icon, size: 20),
-    style: IconButton.styleFrom(backgroundColor: const Color(0xFFF0F0F4)),
+    icon: AppIcon(icon),
+    style: IconButton.styleFrom(
+      backgroundColor: const Color(0xFFEEEEF1),
+      fixedSize: const Size(48, 48),
+    ),
     onPressed: onPressed,
   );
 }

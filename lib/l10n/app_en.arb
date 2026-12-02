@@ -600,6 +600,24 @@
   },
   "galleryNotHere": "Your work isn't here yet",
   "galleryNotHereBody": "Share your work to show it to TAP students.",
+  "galleryNotHerePoints": "Share it to earn +{points} points and show it to TAP students.",
+  "@galleryNotHerePoints": {
+    "description": "Gallery, not shared yet (design M-GA-02) without the timer part of the sentence. The points are the Worker's submission points.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryWantToSharePoints": "Share it to earn +{points} points.",
+  "@galleryWantToSharePoints": {
+    "description": "Gallery viewer, not shared yet (design M-GA-03b) without the timer part of the sentence.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "galleryYouSuffix": "{name} (You)",
   "@galleryYouSuffix": {
     "placeholders": {
@@ -813,24 +831,6 @@
         "type": "int"
       },
       "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "galleryNotHereTimer": "Share it before the timer ends to earn +{points} points and show it to TAP students.",
-  "@galleryNotHereTimer": {
-    "description": "NOT IN THE APP YET (design M-GA-01 to M-GA-03b, Gallery. No deadline in v1 (R-72))",
-    "placeholders": {
-      "points": {
-        "type": "int"
-      }
-    }
-  },
-  "galleryWantToShareTimer": "Share it before the timer ends to earn +{points} points.",
-  "@galleryWantToShareTimer": {
-    "description": "NOT IN THE APP YET (design M-GA-01 to M-GA-03b, Gallery. No deadline in v1 (R-72))",
-    "placeholders": {
-      "points": {
         "type": "int"
       }
     }

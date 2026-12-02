@@ -50,8 +50,12 @@ class ClassSectionCheckpoint extends StatelessWidget {
         fillAvailableHeight ? 24 : 40,
       ),
       child: Center(
+        // The start page (Figma M-C01): the text and the button are both 343 wide,
+        // so they line up on a phone wider than 375 too.
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 740),
+          constraints: BoxConstraints(
+            maxWidth: fillAvailableHeight ? 343 : 740,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

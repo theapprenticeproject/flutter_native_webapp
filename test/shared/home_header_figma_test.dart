@@ -59,4 +59,12 @@ void main() {
       1,
     );
   });
+
+  testWidgets('the divider is 343 wide, 16 from the sides (Figma M-F2-01)', (
+    tester,
+  ) async {
+    await _pump(tester);
+    final line = tester.getRect(find.byKey(const ValueKey('header-divider')));
+    expect([line.left, line.width], [16, 343]);
+  });
 }

@@ -980,6 +980,16 @@ class AppLocalizationsHi extends AppLocalizations {
       'Share your work to show it to TAP students.';
 
   @override
+  String galleryNotHerePoints(int points) {
+    return 'Share it to earn +$points points and show it to TAP students.';
+  }
+
+  @override
+  String galleryWantToSharePoints(int points) {
+    return 'Share it to earn +$points points.';
+  }
+
+  @override
   String galleryYouSuffix(String name) {
     return '$name (You)';
   }
@@ -1170,16 +1180,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String galleryEndsIn(int days, int hours) {
     return 'Ends in $days days $hours hrs';
-  }
-
-  @override
-  String galleryNotHereTimer(int points) {
-    return 'Share it before the timer ends to earn +$points points and show it to TAP students.';
-  }
-
-  @override
-  String galleryWantToShareTimer(int points) {
-    return 'Share it before the timer ends to earn +$points points.';
   }
 
   @override

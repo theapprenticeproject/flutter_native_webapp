@@ -6,6 +6,7 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/gallery/gallery_header_provider.dart';
 import '../../../domain/gallery/gallery_provider.dart';
+import '../../../domain/progress/app_config_provider.dart';
 import '../../../shared/media/open_in_new_tab.dart';
 import '../../../shared/widgets/app_nav.dart';
 import 'gallery_view.dart';
@@ -21,6 +22,14 @@ class GalleryScreen extends ConsumerWidget {
     final notifier = ref.read(galleryProvider.notifier);
     final header = ref.watch(galleryHeaderProvider).valueOrNull;
     final shared = header?.shared ?? false;
+    // The points for the first work of an activity, from the Worker's settings.
+    final shareBonus =
+        ref
+            .watch(appConfigProvider)
+            .valueOrNull
+            ?.rules
+            .submissionFirstAttempt ??
+        0;
 
     // "Share your work" goes to Home, where the activity card waits.
     void share() => context.go(AppRoutes.home);
@@ -45,6 +54,7 @@ class GalleryScreen extends ConsumerWidget {
                   hasMore: gallery.hasMore,
                   loadingMore: gallery.loadingMore,
                   moreFailed: gallery.moreFailed,
+                  shareBonus: shareBonus,
                   onShare: share,
                   onLoadMore: notifier.loadMore,
                   onRetry: notifier.load,
@@ -54,6 +64,7 @@ class GalleryScreen extends ConsumerWidget {
                         items: gallery.items,
                         initialIndex: i,
                         canShare: !shared,
+                        shareBonus: shareBonus,
                         onShare: () {
                           Navigator.of(context).pop();
                           share();

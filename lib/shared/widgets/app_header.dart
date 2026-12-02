@@ -101,9 +101,9 @@ class AppHeader extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.fromLTRB(
-        isCompact ? 20 : 28,
-        isCompact ? 18 : 16,
-        isCompact ? 20 : 28,
+        isCompact ? 16 : 28, // Figma: 16 at the sides on a phone
+        16,
+        isCompact ? 16 : 28,
         0,
       ),
       color: Colors.white,
