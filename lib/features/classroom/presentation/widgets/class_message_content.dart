@@ -145,7 +145,8 @@ class ClassCheckpointCard extends StatelessWidget {
       );
     }
 
-    if (action == 'submission' ||
+    if (action == 'video' ||
+        action == 'submission' ||
         action == 'submission_retry' ||
         action == 'share_work' ||
         action == 'not_today' ||
@@ -153,6 +154,7 @@ class ClassCheckpointCard extends StatelessWidget {
         action == 'quiz') {
       return ClassSectionCheckpoint(
         kind: switch (action) {
+          'video' => ClassSectionCheckpointKind.video,
           'quiz' => ClassSectionCheckpointKind.quiz,
           _ => ClassSectionCheckpointKind.submission,
         },

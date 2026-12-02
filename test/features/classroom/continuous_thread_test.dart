@@ -22,6 +22,7 @@ void main() {
   test(
     'after the video the work step follows by itself, thread kept',
     () async {
+      h.controller.openVideo();
       await h.controller.markVideoWatched();
       expect(h.recorder.calls, ['video']);
       await h.until(() => h.has('AF-007'));
@@ -34,6 +35,7 @@ void main() {
     'a failed video save stops the flow and shows the retry bubble',
     () async {
       h.recorder.failVideo = true;
+      h.controller.openVideo();
       await h.controller.markVideoWatched();
       await Future<void>.delayed(const Duration(milliseconds: 3000));
       expect(h.has('ERROR'), isTrue);
@@ -42,6 +44,7 @@ void main() {
   );
 
   test('work, then quiz, then the end: no button, no clearing', () async {
+    h.controller.openVideo();
     await h.controller.markVideoWatched();
     await h.until(() => h.has('AF-007'));
     await h.controller.submitAssignmentAnswer(

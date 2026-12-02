@@ -13,6 +13,7 @@ void main() {
   ) async {
     late ChatHarness h;
     await tester.runAsync(() async => h = await ChatHarness.start());
+    h.controller.openVideo();
     final video = h.thread.firstWhere((m) => m.stepId == 'AF-004');
 
     await tester.pumpWidget(

@@ -1050,12 +1050,23 @@ class ClassChatController extends ChangeNotifier {
     );
   }
 
-  /// The class opens as one thread: TAP Buddy's hello, then the video (product
-  /// feedback 2026-12). There is no start screen and no video page.
+  /// Design M-C01: the start screen (activity name, TAP Buddy, Watch).
   void _showVideoStartCheckpoint() {
-    _say(l.chatTodayPlay(_currentUnit.name));
+    _pushCheckpoint(
+      stepId: 'VIDEO-START',
+      image: null,
+      text: l.chatTodayPlay(_currentUnit.name),
+      buttonLabel: l.chatWatchButton,
+      action: 'video',
+    );
+  }
+
+  /// Watch was tapped: the video comes in the chat. No other page opens.
+  void openVideo() {
+    _messages.clear();
     final step = _flow.step('AF-004');
     if (step != null) _emitVideoStep(step);
+    notifyListeners();
   }
 
   void _pushCheckpoint({
@@ -1094,6 +1105,9 @@ class ClassChatController extends ChangeNotifier {
 
   void continueCheckpoint(String action) {
     switch (action) {
+      case 'video':
+        openVideo();
+        return;
       case 'submission':
         _messages.clear();
         _runStep('AF-006');

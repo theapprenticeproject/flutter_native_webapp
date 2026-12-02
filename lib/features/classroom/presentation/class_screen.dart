@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_routes.dart';
 import 'ask_tap_launcher.dart';
 import '../../../core/theme/app_theme.dart';
+import '../models/class_chat_message_model.dart';
 import '../providers/class_chat_controller.dart';
 import '../providers/class_chat_provider.dart';
 import '../../../domain/learning_progress/class_session_bootstrap_provider.dart';
@@ -19,6 +20,7 @@ import '../../../shared/widgets/load_error_view.dart';
 import 'widgets/activity_step_bar.dart';
 import 'widgets/class_chat_row.dart';
 import 'widgets/class_loading_skeleton.dart';
+import 'widgets/class_message_content.dart';
 import 'widgets/class_reveal_widgets.dart';
 import '../../../domain/learning_progress/picture_pieces.dart';
 import '../../../domain/progress/app_config_provider.dart';
@@ -190,6 +192,12 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
       builder: (context, _) {
         final showChoiceReveal =
             widget.controller.outcome == ClassSessionOutcome.choice;
+        final isVideoStartCheckpoint =
+            widget.controller.messages.length == 1 &&
+            widget.controller.messages.first.contentType ==
+                ClassChatContentType.checkpoint &&
+            widget.controller.messages.first.data['action'] == 'video';
+
         final activityPoints = ref
             .watch(appConfigProvider)
             .valueOrNull
@@ -201,24 +209,44 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
           children: [
             Column(
               children: [
+                // Design M-C01: the start screen has the activity name and no
+                // points. Design M-C03: the later screens have the points and
+                // the step bar, and no name.
                 AppHeader(
-                  title: '',
+                  title: isVideoStartCheckpoint
+                      ? widget.controller.unitName
+                      : '',
                   // The pill shows what THIS activity can earn (design M-C03),
                   // from the server's point rules. Without them, the total.
                   pointsAreActivity: activityPoints != null,
                   points:
                       activityPoints ?? widget.controller.displayedTotalPoints,
                   showBack: true,
+                  showPoints: !isVideoStartCheckpoint,
                   onBack: () => context.go(AppRoutes.home),
                   onAskTap: () => openAskTapFor(context, widget.controller),
                 ),
-                ActivityStepBar(state: widget.controller.stepBar),
+                if (!isVideoStartCheckpoint)
+                  ActivityStepBar(state: widget.controller.stepBar),
                 Expanded(
                   child: Container(
                     color: AppTheme.appBackground,
                     child: LayoutBuilder(
                       builder: (context, constraints) {
                         final showRail = constraints.maxWidth >= 640;
+
+                        if (isVideoStartCheckpoint) {
+                          return Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 1060),
+                              child: ClassCheckpointCard(
+                                message: widget.controller.messages.first,
+                                controller: widget.controller,
+                                fillAvailableHeight: true,
+                              ),
+                            ),
+                          );
+                        }
 
                         final chatColumn = ListView.builder(
                           controller: _scrollController,
