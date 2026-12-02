@@ -9,6 +9,8 @@ import '../../../domain/me/my_projects.dart';
 import '../../../shared/text/first_name.dart';
 import '../../../shared/widgets/app_header.dart'
     show PointsCoin, PostOnboardingBrand;
+import '../../../core/theme/app_text.dart';
+import '../../../shared/widgets/app_icon.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../../../shared/widgets/build_info_toggle.dart';
 import 'project_journey.dart';
@@ -96,20 +98,6 @@ class MeView extends StatelessWidget {
                     onOpen: onOpenProject,
                     onStart: onStartActivity,
                   ),
-                  const SizedBox(height: 26),
-                  // Long-press "TAP" to see which build this is.
-                  Center(
-                    child: BuildInfoToggle(
-                      child: Text(
-                        'TAP',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: AppTheme.imagePlaceholder,
-                        ),
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -120,9 +108,15 @@ class MeView extends StatelessWidget {
   }
 }
 
+/// Figma text-secondary.
+const _secondary = Color(0xFF6E6E7A);
+
+/// Figma text-accent.
+const _accent = Color(0xFF3E3EA8);
+
 BoxDecoration _card() => BoxDecoration(
   color: Colors.white,
-  borderRadius: BorderRadius.circular(16),
+  borderRadius: BorderRadius.circular(20),
   border: Border.all(color: AppTheme.borderColor),
 );
 
@@ -146,7 +140,8 @@ class _Top extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const PostOnboardingBrand(compact: true),
+          // Long-press the logos to see which build this is.
+          const BuildInfoToggle(child: PostOnboardingBrand(compact: true)),
           const SizedBox(height: 16),
           Row(
             children: [
@@ -156,21 +151,14 @@ class _Top extends StatelessWidget {
                   children: [
                     Text(
                       context.l10n.meWelcome(firstName(name)),
-                      style: GoogleFonts.inter(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                        color: AppTheme.textColor,
-                      ),
+                      style: AppText.title(),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       isNew
                           ? context.l10n.meSubtitleNew
                           : context.l10n.meSubtitle,
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: AppTheme.subheadingColor,
-                      ),
+                      style: AppText.body(color: _secondary),
                     ),
                   ],
                 ),
@@ -178,8 +166,9 @@ class _Top extends StatelessWidget {
               IconButton(
                 tooltip: context.l10n.meSettings,
                 onPressed: onSettings,
-                icon: const Icon(Icons.settings_outlined),
+                icon: const AppIcon(AppIcons.settings),
                 style: IconButton.styleFrom(
+                  fixedSize: const Size(48, 48),
                   side: const BorderSide(color: AppTheme.borderColor),
                 ),
               ),
@@ -249,17 +238,13 @@ class _ProfileCard extends StatelessWidget {
                 child: Text(
                   name,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.textColor,
-                  ),
+                  style: AppText.heading(),
                 ),
               ),
               const SizedBox(width: 6),
-              const Icon(
-                Icons.check_circle_rounded,
-                size: 18,
+              const AppIcon(
+                AppIcons.successSolid,
+                size: 20,
                 color: AppTheme.successGreen,
               ),
             ],
@@ -272,14 +257,14 @@ class _ProfileCard extends StatelessWidget {
             runSpacing: 4,
             children: [
               if (grade.isNotEmpty)
-                _Fact(Icons.menu_book_outlined, context.l10n.meClass(grade)),
+                _Fact(AppIcons.book, context.l10n.meClass(grade)),
               if (subject != null && subject!.isNotEmpty)
-                _Fact(Icons.science_outlined, subject!),
+                _Fact(AppIcons.science, subject!),
             ],
           ),
           if (school != null && school!.isNotEmpty) ...[
             const SizedBox(height: 4),
-            _Fact(Icons.school_outlined, school!),
+            _Fact(AppIcons.school, school!),
           ],
           if (level != null) ...[
             const SizedBox(height: 14),
@@ -287,20 +272,10 @@ class _ProfileCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               context.l10n.meMyLevel,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                color: AppTheme.subheadingColor,
-              ),
+              style: AppText.caption(color: _secondary),
             ),
             const SizedBox(height: 2),
-            Text(
-              level!.name,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.buttonColor,
-              ),
-            ),
+            Text(level!.name, style: AppText.label(color: _accent)),
             // shortcut: every level shows the Bronze pictures until the designer
             // sends the art for Silver, Gold and Platinum. Then pick by level.id.
             ...[
@@ -320,18 +295,14 @@ class _ProfileCard extends StatelessWidget {
             Text(
               context.l10n.meSkillsNone,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(fontSize: 11, color: AppTheme.textColor),
+              style: AppText.caption(),
             )
           else ...[
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
                 context.l10n.meSkillsTitle,
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: AppTheme.textColor,
-                ),
+                style: AppText.bodyLarge(),
               ),
             ),
             const SizedBox(height: 8),
@@ -355,23 +326,18 @@ class _ProfileCard extends StatelessWidget {
 class _Fact extends StatelessWidget {
   const _Fact(this.icon, this.text);
 
-  final IconData icon;
+  /// A Figma icon (`AppIcons`).
+  final String icon;
   final String text;
 
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: 14, color: AppTheme.successGreen),
+      AppIcon(icon, size: 16, color: AppTheme.successGreen),
       const SizedBox(width: 4),
       Flexible(
-        child: Text(
-          text,
-          style: GoogleFonts.inter(
-            fontSize: 11,
-            color: AppTheme.subheadingColor,
-          ),
-        ),
+        child: Text(text, style: AppText.label(color: _secondary)),
       ),
     ],
   );
@@ -390,10 +356,7 @@ class _SkillChip extends StatelessWidget {
       borderRadius: BorderRadius.circular(999),
       border: Border.all(color: AppTheme.borderColor),
     ),
-    child: Text(
-      text,
-      style: GoogleFonts.inter(fontSize: 12, color: AppTheme.textColor),
-    ),
+    child: Text(text, style: AppText.label()),
   );
 }
 
@@ -435,19 +398,9 @@ class _LevelCard extends StatelessWidget {
                 children: [
                   Text(
                     context.l10n.meYourLevel,
-                    style: GoogleFonts.inter(
-                      fontSize: 11,
-                      color: AppTheme.subheadingColor,
-                    ),
+                    style: AppText.caption(color: _secondary),
                   ),
-                  Text(
-                    level.name,
-                    style: GoogleFonts.inter(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.headingText,
-                    ),
-                  ),
+                  Text(level.name, style: AppText.heading()),
                 ],
               ),
             ],
@@ -465,24 +418,14 @@ class _LevelCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            context.l10n.meLevelPoints(level.label),
-            style: GoogleFonts.inter(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.textColor,
-            ),
-          ),
+          Text(context.l10n.meLevelPoints(level.label), style: AppText.label()),
           if (level.nextName != null) ...[
             const SizedBox(height: 2),
             Text(
               isNew
                   ? context.l10n.meFirstActivity
                   : context.l10n.meMorePoints(level.remaining, level.nextName!),
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                color: AppTheme.subheadingColor,
-              ),
+              style: AppText.caption(color: _secondary),
             ),
           ],
           const SizedBox(height: 14),
@@ -516,7 +459,7 @@ class _PointsCard extends StatelessWidget {
                 height: 44,
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFFDEBD2),
+                  color: Color(0xFFFCEFD6), // Figma bg-warn-soft
                   shape: BoxShape.circle,
                 ),
                 child: const PointsCoin(size: 24),
@@ -527,19 +470,9 @@ class _PointsCard extends StatelessWidget {
                 children: [
                   Text(
                     context.l10n.meTotalPoints,
-                    style: GoogleFonts.inter(
-                      fontSize: 11,
-                      color: AppTheme.subheadingColor,
-                    ),
+                    style: AppText.caption(color: _secondary),
                   ),
-                  Text(
-                    '$points',
-                    style: GoogleFonts.inter(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: AppTheme.textColor,
-                    ),
-                  ),
+                  Text('$points', style: AppText.title()),
                 ],
               ),
             ],
@@ -548,28 +481,15 @@ class _PointsCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFFDEBD2),
-              borderRadius: BorderRadius.circular(10),
+              color: const Color(0xFFFCEFD6), // Figma bg-warn-soft
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  context.l10n.mePointsHelpTitle,
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppTheme.textColor,
-                  ),
-                ),
+                Text(context.l10n.mePointsHelpTitle, style: AppText.label()),
                 const SizedBox(height: 2),
-                Text(
-                  context.l10n.mePointsHelp,
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    color: AppTheme.textColor,
-                  ),
-                ),
+                Text(context.l10n.mePointsHelp, style: AppText.body()),
               ],
             ),
           ),

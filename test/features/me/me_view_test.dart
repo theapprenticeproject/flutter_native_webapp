@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tapapp/core/constants/build_info.dart';
 import 'package:tapapp/domain/me/level.dart';
 import 'package:tapapp/domain/me/my_projects.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/features/me/presentation/me_view.dart';
+import 'package:tapapp/shared/widgets/app_header.dart' show PostOnboardingBrand;
 
 /// R-7: Me has the profile, the level, the points, "My projects this year", the
 /// skill chips (placeholders, R-95), settings and switch profile.
@@ -274,6 +276,86 @@ void main() {
         find.text('Earn points by doing TAP Activities every week!'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('Figma M-ME-01 (product bug #40)', () {
+    TextStyle style(WidgetTester t, Finder f) => t.widget<Text>(f).style!;
+    void expectStyle(TextStyle s, double size, int weight, [double? line]) {
+      expect(s.fontSize, size);
+      expect(s.fontWeight!.value, weight);
+      if (line != null) expect(s.height, line / size);
+    }
+
+    testWidgets('no "TAP" mark; the build line opens from the logos', (
+      tester,
+    ) async {
+      await _pump(tester);
+      expect(find.text('TAP'), findsNothing);
+      await tester.longPress(find.byType(PostOnboardingBrand));
+      await tester.pump();
+      expect(find.text(BuildInfo.label), findsOneWidget);
+    });
+
+    testWidgets('the welcome line is Title, the subtitle is Body', (
+      tester,
+    ) async {
+      await _pump(tester);
+      expectStyle(
+        style(tester, find.textContaining('Welcome Asha')),
+        24,
+        700,
+        32,
+      );
+      expectStyle(
+        style(tester, find.text('Here is how you are doing this year')),
+        14,
+        400,
+        20,
+      );
+    });
+
+    testWidgets('the level card: Caption, Heading, Label, Caption', (
+      tester,
+    ) async {
+      await _pump(tester);
+      expectStyle(style(tester, find.text('Your level')), 12, 400, 16);
+      expectStyle(style(tester, find.text('Bronze Buddy').last), 18, 600, 24);
+      expectStyle(style(tester, find.text('120 / 400 points')), 14, 500, 18);
+      expectStyle(
+        style(tester, find.textContaining('more points to reach')),
+        12,
+        400,
+        16,
+      );
+    });
+
+    testWidgets('the points card: Caption and a Title number', (tester) async {
+      await _pump(tester);
+      expectStyle(style(tester, find.text('Total points earned')), 12, 400, 16);
+      expectStyle(style(tester, find.text('120').first), 24, 700, 32);
+    });
+
+    testWidgets('the profile card: level name is Label in the accent colour', (
+      tester,
+    ) async {
+      await _pump(tester);
+      final s = style(tester, find.text('Bronze Buddy').first);
+      expectStyle(s, 14, 500, 18);
+      expect(s.color, const Color(0xFF3E3EA8));
+    });
+
+    testWidgets('the three cards have radius 20', (tester) async {
+      await _pump(tester);
+      final cards = tester
+          .widgetList<Container>(find.byType(Container))
+          .where(
+            (c) =>
+                c.decoration is BoxDecoration &&
+                (c.decoration! as BoxDecoration).borderRadius ==
+                    BorderRadius.circular(20),
+          );
+      expect(cards.length, greaterThanOrEqualTo(3));
     });
   });
 }

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/core/constants/build_info.dart';
 import 'package:tapapp/features/auth/presentation/open_link_screen.dart';
 import 'package:tapapp/features/me/presentation/me_view.dart';
+import 'package:tapapp/shared/widgets/app_header.dart' show PostOnboardingBrand;
 import 'package:tapapp/shared/widgets/build_info_toggle.dart';
 
 /// Before a deploy, the tester must read which commit, which Flutter and which
@@ -83,8 +84,8 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.scrollUntilVisible(find.text('TAP'), 300);
-    await tester.longPress(find.text('TAP'));
+    // The logos at the top of Me (the grey "TAP" mark is gone, product bug #40).
+    await tester.longPress(find.byType(PostOnboardingBrand));
     await tester.pump();
     expect(find.text(BuildInfo.label), findsOneWidget);
   });

@@ -17,6 +17,11 @@ class AppIcons {
   static const profile = 'assets/icons/profile.svg';
   static const profileSolid = 'assets/icons/profile-solid.svg';
   static const arrowLeft = 'assets/icons/arrow-left.svg';
+  static const settings = 'assets/icons/settings.svg';
+  static const successSolid = 'assets/icons/success-solid.svg';
+  static const book = 'assets/icons/book.svg';
+  static const school = 'assets/icons/school.svg';
+  static const science = 'assets/icons/science.svg';
 
   static const all = [
     home,
@@ -26,6 +31,11 @@ class AppIcons {
     profile,
     profileSolid,
     arrowLeft,
+    settings,
+    successSolid,
+    book,
+    school,
+    science,
   ];
 }
 
