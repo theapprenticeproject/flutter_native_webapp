@@ -5,6 +5,7 @@ import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/features/me/presentation/project_journey.dart';
 import 'package:tapapp/features/me/presentation/project_page.dart';
 import 'package:tapapp/features/me/presentation/project_sheet.dart';
+import 'package:tapapp/shared/widgets/app_icon.dart';
 
 /// Design M-ME-01: the project path, the bottom sheet and the project page.
 MyProject _p(
@@ -63,7 +64,8 @@ void main() {
         ),
       );
       expect(find.text('My projects this year'), findsOneWidget);
-      expect(find.text('1 / 4 done'), findsOneWidget);
+      expect(find.text('1'), findsWidgets); // the counter: the number ...
+      expect(find.text('/ 4 done'), findsOneWidget); // ... and the rest
       expect(
         find.text('Tap a project to see your work and feedback 👆'),
         findsOneWidget,
@@ -93,8 +95,12 @@ void main() {
           onStart: () {},
         ),
       );
-      await tester.tap(find.text('Paper Circuit'));
-      await tester.tap(find.text('Robot Hand'));
+      // The map is a scroll box: bring a node into view before the tap.
+      for (final name in ['Paper Circuit', 'Robot Hand']) {
+        await tester.ensureVisible(find.text(name));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(name));
+      }
       expect(opened, ['Paper Circuit', 'Robot Hand']);
     });
 
@@ -131,6 +137,8 @@ void main() {
         ),
       );
       expect(find.text('Up next'), findsOneWidget);
+      await tester.ensureVisible(find.text('Start Activity'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Start Activity'));
       expect(started, 1);
     });
@@ -230,5 +238,234 @@ void main() {
     expect(find.text('Feedback pending'), findsOneWidget);
     await tester.tap(find.text('See my work'));
     expect(seen, 1);
+  });
+
+  // Figma "Project Journey/mobile" (M-ME-01): Heading title, a counter with a big
+  // number, Label names, Caption sub labels. Product bug #43.
+  group('the Figma text styles', () {
+    final projects = [
+      _p('Paper Circuit', FeedbackStage.valid),
+      _p('Art from Waste', FeedbackStage.notSent),
+      _p('Project X', FeedbackStage.notSent),
+    ];
+    Future<void> pumpPath(WidgetTester tester) => _pump(
+      tester,
+      ProjectJourney(
+        projects: projects,
+        studentName: 'Aarav Kumar',
+        onOpen: (_) {},
+        onStart: () {},
+      ),
+    );
+    TextStyle style(WidgetTester t, String text) =>
+        t.widget<Text>(find.text(text)).style!;
+
+    testWidgets('the title is Heading: 18 / 600', (tester) async {
+      await pumpPath(tester);
+      final s = style(tester, 'My projects this year');
+      expect(
+        [s.fontSize, s.fontWeight, s.height],
+        [18, FontWeight.w600, 24 / 18],
+      );
+    });
+
+    testWidgets('the counter: a Heading number and a Caption rest, in a pill', (
+      tester,
+    ) async {
+      await pumpPath(tester);
+      final counter = find.byKey(const ValueKey('projects-counter'));
+      expect(tester.getSize(counter).height, 36);
+      final box =
+          tester.widget<Container>(counter).decoration! as BoxDecoration;
+      expect(box.color, const Color(0xFFE8E8FB));
+      final number = tester
+          .widget<Text>(find.descendant(of: counter, matching: find.text('1')))
+          .style!;
+      expect([number.fontSize, number.fontWeight], [18, FontWeight.w600]);
+      expect(number.color, const Color(0xFF3E3EA8));
+      final rest = style(tester, '/ 3 done');
+      expect([rest.fontSize, rest.fontWeight], [12, FontWeight.w400]);
+      expect(rest.color, const Color(0xFF3E3EA8));
+    });
+
+    testWidgets('names are Label 14 / 500, grey when locked', (tester) async {
+      await pumpPath(tester);
+      final current = style(tester, 'Art from Waste');
+      expect([current.fontSize, current.fontWeight], [14, FontWeight.w500]);
+      expect(current.color, const Color(0xFF1C1C21));
+      final locked = style(tester, 'Project 3');
+      expect([locked.fontSize, locked.fontWeight], [14, FontWeight.w500]);
+      expect(locked.color, const Color(0xFF6E6E7A));
+    });
+
+    testWidgets('sub labels are Caption 12; "Up next" is accent', (
+      tester,
+    ) async {
+      await pumpPath(tester);
+      final next = style(tester, 'Up next');
+      expect([next.fontSize, next.fontWeight], [12, FontWeight.w400]);
+      expect(next.color, const Color(0xFF3E3EA8));
+      final soon = style(tester, 'Unlocks soon');
+      expect([soon.fontSize, soon.fontWeight], [12, FontWeight.w400]);
+      expect(soon.color, const Color(0xFF6E6E7A));
+    });
+
+    testWidgets(
+      '"You are here" is Caption 12 and "Start Activity" is Label 14',
+      (tester) async {
+        await pumpPath(tester);
+        final tag = style(tester, 'You are here');
+        expect([tag.fontSize, tag.fontWeight], [12, FontWeight.w400]);
+        final start = style(tester, 'Start Activity');
+        expect([start.fontSize, start.fontWeight], [14, FontWeight.w500]);
+        expect(start.color, const Color(0xFF3E3EA8));
+      },
+    );
+  });
+
+  // Figma "Journey map" (M-ME-01): a grey 400 high box that scrolls, the path
+  // goes up with the finish trophy at the top, circles 80 (the current one 96
+  // with a 124 ring), a zigzag, no connector lines, a flag at the start.
+  group('the Figma journey map', () {
+    final projects = [
+      _p('Done One', FeedbackStage.valid),
+      _p('Done Two', FeedbackStage.valid),
+      _p('Art from Waste', FeedbackStage.notSent),
+      _p('Three', FeedbackStage.notSent),
+      _p('Four', FeedbackStage.notSent),
+      _p('Five', FeedbackStage.notSent),
+    ];
+    Future<void> pumpMap(WidgetTester tester) async {
+      await _pump(
+        tester,
+        ProjectJourney(
+          projects: projects,
+          studentName: 'Aarav Kumar',
+          onOpen: (_) {},
+          onStart: () {},
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Finder circle(String state) => find.byKey(ValueKey('node-circle-$state'));
+
+    testWidgets('a grey box, 400 high, radius 16, that clips and scrolls', (
+      tester,
+    ) async {
+      await pumpMap(tester);
+      final map = find.byKey(const ValueKey('journey-map'));
+      expect(tester.getSize(map).height, 400);
+      final box = tester.widget<Container>(map);
+      final d = box.decoration! as BoxDecoration;
+      expect(d.color, const Color(0xFFF7F7F8));
+      expect(d.borderRadius, BorderRadius.circular(16));
+      expect(box.clipBehavior, Clip.antiAlias);
+      expect(
+        find.descendant(of: map, matching: find.byType(SingleChildScrollView)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('circles: 80 for locked and done, 96 for the current', (
+      tester,
+    ) async {
+      await pumpMap(tester);
+      expect(tester.getSize(circle('locked').first), const Size(80, 80));
+      expect(tester.getSize(circle('done').first), const Size(80, 80));
+      expect(tester.getSize(circle('current')), const Size(96, 96));
+      expect(
+        tester.getSize(find.byKey(const ValueKey('node-ring'))),
+        const Size(124, 124),
+      );
+    });
+
+    testWidgets('colours and icons follow the Figma', (tester) async {
+      await pumpMap(tester);
+      Color fill(Finder f) =>
+          (tester.widget<Container>(f).decoration! as BoxDecoration).color!;
+      expect(fill(circle('locked').first), const Color(0xFFEEEEF1));
+      expect(fill(circle('done').first), const Color(0xFF5B5BD6));
+      expect(fill(circle('current')), const Color(0xFF5B5BD6));
+      expect(
+        fill(find.byKey(const ValueKey('node-ring'))),
+        const Color(0xFFE8E8FB),
+      );
+      AppIcon icon(Finder c) => tester.widget<AppIcon>(
+        find.descendant(of: c, matching: find.byType(AppIcon)),
+      );
+      expect(icon(circle('locked').first).asset, AppIcons.lock);
+      expect(icon(circle('locked').first).size, 30);
+      expect(icon(circle('done').first).asset, AppIcons.visualArts);
+      expect(icon(circle('current')).size, 36);
+    });
+
+    testWidgets('the path goes up: locked above the current, done below', (
+      tester,
+    ) async {
+      await pumpMap(tester);
+      final locked = tester.getTopLeft(circle('locked').first).dy;
+      final current = tester.getTopLeft(circle('current')).dy;
+      final done = tester.getTopLeft(circle('done').first).dy;
+      expect(locked, lessThan(current));
+      expect(current, lessThan(done));
+    });
+
+    testWidgets(
+      'a zigzag: the nodes are not in one column, and there are no connector lines',
+      (tester) async {
+        await pumpMap(tester);
+        final xs = {
+          for (final c in [
+            ...circle('locked').evaluate(),
+            ...circle('done').evaluate(),
+            ...circle('current').evaluate(),
+          ])
+            tester.getCenter(find.byWidget(c.widget)).dx.round(),
+        };
+        expect(xs.length, greaterThanOrEqualTo(3));
+        expect(find.byKey(const ValueKey('journey-connector')), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'the finish trophy is at the top, the start flag at the bottom',
+      (tester) async {
+        await pumpMap(tester);
+        final finish = find.byKey(const ValueKey('journey-finish'));
+        expect(tester.getSize(finish), const Size(64, 64));
+        expect(
+          (tester.widget<Container>(finish).decoration! as BoxDecoration).color,
+          Colors.white,
+        );
+        expect(
+          tester
+              .widget<AppIcon>(
+                find.descendant(of: finish, matching: find.byType(AppIcon)),
+              )
+              .asset,
+          AppIcons.trophy,
+        );
+        final top = tester.getTopLeft(finish).dy;
+        final first = tester.getTopLeft(circle('locked').first).dy;
+        expect(top, lessThan(first));
+        final flag = find.textContaining('🚩');
+        expect(flag, findsOneWidget);
+        expect(
+          tester.getTopLeft(flag).dy,
+          greaterThan(tester.getTopLeft(circle('done').last).dy),
+        );
+      },
+    );
+
+    testWidgets('the map starts scrolled so the current project is in view', (
+      tester,
+    ) async {
+      await pumpMap(tester);
+      final box = tester.getRect(find.byKey(const ValueKey('journey-map')));
+      final current = tester.getRect(circle('current'));
+      expect(current.top, greaterThanOrEqualTo(box.top));
+      expect(current.bottom, lessThanOrEqualTo(box.bottom));
+    });
   });
 }

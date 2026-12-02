@@ -440,11 +440,11 @@ abstract class AppLocalizations {
   /// **'My projects this year'**
   String get meProjectsTitle;
 
-  /// No description provided for @meProjectsDone.
+  /// No description provided for @meProjectsOfTotal.
   ///
   /// In en, this message translates to:
-  /// **'{done} / {total} done'**
-  String meProjectsDone(int done, int total);
+  /// **'/ {total} done'**
+  String meProjectsOfTotal(int total);
 
   /// No description provided for @meNoProjects.
   ///
@@ -1873,6 +1873,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are here'**
   String get meYouAreHere;
+
+  /// No description provided for @meJourneyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'🚩 Start'**
+  String get meJourneyStart;
 
   /// No description provided for @meUpNext.
   ///

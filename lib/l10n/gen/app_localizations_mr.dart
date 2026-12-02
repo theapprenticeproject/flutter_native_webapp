@@ -196,8 +196,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get meProjectsTitle => 'My projects this year';
 
   @override
-  String meProjectsDone(int done, int total) {
-    return '$done / $total done';
+  String meProjectsOfTotal(int total) {
+    return '/ $total done';
   }
 
   @override
@@ -1046,6 +1046,9 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get meYouAreHere => 'You are here';
+
+  @override
+  String get meJourneyStart => '🚩 Start';
 
   @override
   String get meUpNext => 'Up next';

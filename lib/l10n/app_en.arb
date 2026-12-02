@@ -80,12 +80,9 @@
   "meTotalPoints": "Total points earned",
   "mePointsHelp": "Earn points by doing TAP Activities every week!",
   "meProjectsTitle": "My projects this year",
-  "meProjectsDone": "{done} / {total} done",
-  "@meProjectsDone": {
+  "meProjectsOfTotal": "/ {total} done",
+  "@meProjectsOfTotal": {
     "placeholders": {
-      "done": {
-        "type": "int"
-      },
       "total": {
         "type": "int"
       }
@@ -660,6 +657,7 @@
   "meStartActivity": "Start Activity",
   "meProjectsHint": "Tap a project to see your work and feedback 👆",
   "meYouAreHere": "You are here",
+  "meJourneyStart": "🚩 Start",
   "meUpNext": "Up next",
   "meUnlocksSoon": "Unlocks soon",
   "meProjectN": "Project {n}",

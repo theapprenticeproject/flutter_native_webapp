@@ -116,7 +116,7 @@ void main() {
         ],
       );
       expect(find.text('My projects this year'), findsOneWidget);
-      expect(find.text('1 / 4 done'), findsOneWidget);
+      expect(find.text('/ 4 done'), findsOneWidget); // the counter's small part
       expect(find.text('Glowing LED Card'), findsOneWidget);
       expect(find.text('Feedback given'), findsOneWidget);
       expect(find.text('Paper Circuit'), findsOneWidget);
@@ -141,6 +141,8 @@ void main() {
       projects: [_p('Glowing LED Card', FeedbackStage.valid)],
       onOpen: (p) => opened = p,
     );
+    await tester.ensureVisible(find.text('Glowing LED Card'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Glowing LED Card'));
     expect(opened?.unitName, 'Glowing LED Card');
   });

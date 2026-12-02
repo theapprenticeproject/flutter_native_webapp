@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import '../../../core/theme/app_text.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/gallery/gallery_models.dart' show initialsOf;
 import '../../../domain/me/my_projects.dart';
 import '../../../domain/submission/feedback_state.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/app_icon.dart';
 import '../project_text.dart';
+
+/// Figma text-secondary and text-accent.
+const _secondary = Color(0xFF6E6E7A);
+const _accent = Color(0xFF3E3EA8);
 
 /// "My projects this year" as a path (design M-ME-01): the projects with valid
 /// feedback are done, the first one that is not is where the student is, and
@@ -49,33 +54,33 @@ class ProjectJourney extends StatelessWidget {
               Expanded(
                 child: Text(
                   context.l10n.meProjectsTitle,
-                  style: GoogleFonts.inter(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.headingText,
-                  ),
+                  style: AppText.heading(),
                 ),
               ),
+              // Figma "Count": a big number and "/ 6 done", in a 36 high pill.
               if (projects.isNotEmpty)
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
+                  key: const ValueKey('projects-counter'),
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFE8E8FB),
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  child: Text(
-                    context.l10n.meProjectsDone(
-                      doneCount(projects),
-                      projects.length,
-                    ),
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppTheme.buttonColor,
-                    ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        '${doneCount(projects)}',
+                        style: AppText.heading(color: _accent),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        context.l10n.meProjectsOfTotal(projects.length),
+                        style: AppText.caption(color: _accent),
+                      ),
+                    ],
                   ),
                 ),
             ],
@@ -84,29 +89,20 @@ class ProjectJourney extends StatelessWidget {
           if (projects.isEmpty)
             Text(
               context.l10n.meNoProjects,
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                color: AppTheme.subheadingColor,
-              ),
+              style: AppText.caption(color: _secondary),
             )
           else ...[
             Text(
               context.l10n.meProjectsHint,
-              style: GoogleFonts.inter(
-                fontSize: 12,
-                color: AppTheme.subheadingColor,
-              ),
+              style: AppText.caption(color: _secondary),
             ),
-            const SizedBox(height: 18),
-            for (var i = 0; i < nodes.length; i++) ...[
-              _Node(
-                node: nodes[i],
-                studentName: studentName,
-                onOpen: onOpen,
-                onStart: onStart,
-              ),
-              if (i < nodes.length - 1) const _Connector(),
-            ],
+            const SizedBox(height: 16),
+            _JourneyMap(
+              nodes: nodes,
+              studentName: studentName,
+              onOpen: onOpen,
+              onStart: onStart,
+            ),
           ],
         ],
       ),
@@ -114,17 +110,152 @@ class ProjectJourney extends StatelessWidget {
   }
 }
 
-class _Connector extends StatelessWidget {
-  const _Connector();
+/// The Figma "Journey map" (M-ME-01): a grey box, 400 high, that scrolls. The
+/// path goes up: the finish trophy at the top, then the locked projects, the
+/// current one, the done ones, and the start flag at the bottom. The nodes zigzag
+/// and have no lines between them. It starts scrolled to the current project.
+///
+/// shortcut: every open node has the visual arts icon (the Figma has one for each
+/// subject), because a project has no subject in our data. The Figma texts
+/// "2026-27 complete" and "Start of 2026-27" need the school year, which we do not
+/// have, so the trophy has no caption and the flag says only "Start".
+class _JourneyMap extends StatefulWidget {
+  const _JourneyMap({
+    required this.nodes,
+    required this.studentName,
+    required this.onOpen,
+    required this.onStart,
+  });
+
+  final List<PathNode> nodes;
+  final String studentName;
+  final void Function(MyProject) onOpen;
+  final VoidCallback onStart;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Container(width: 3, height: 26, color: const Color(0xFFD9D9EE)),
+  State<_JourneyMap> createState() => _JourneyMapState();
+}
+
+class _JourneyMapState extends State<_JourneyMap> {
+  final _scroll = ScrollController();
+  final _currentKey = GlobalKey();
+
+  /// How far each node is from the middle of the map, top to bottom, from the
+  /// Figma path. It repeats for a longer year.
+  static const _offsets = [85.0, 103.0, 38.0, -19.0, -42.0, -2.0];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final context = _currentKey.currentContext;
+      if (context == null || !_scroll.hasClients) return;
+      Scrollable.ensureVisible(context, alignment: 0.5);
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Top to bottom: the last project first.
+    final ordered = widget.nodes.reversed.toList();
+    return Container(
+      key: const ValueKey('journey-map'),
+      height: 400,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF7F7F8),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: SingleChildScrollView(
+        controller: _scroll,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Keep a node inside the box when it is narrower than the Figma 309.
+            double at(double dx, double width) {
+              final room = box.maxWidth / 2 - width / 2 - 8;
+              return dx.clamp(-room, room).toDouble();
+            }
+
+            return Column(
+              children: [
+                const SizedBox(height: 16),
+                _Row(
+                  dx: at(33, 64),
+                  child: Container(
+                    key: const ValueKey('journey-finish'),
+                    width: 64,
+                    height: 64,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const AppIcon(
+                      AppIcons.trophy,
+                      size: 28,
+                      color: Color(0xFF6E6E7A),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 32),
+                for (var i = 0; i < ordered.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 28),
+                    child: _Row(
+                      dx: at(_offsets[i % _offsets.length], 96),
+                      child: _Node(
+                        key: ordered[i].state == PathState.current
+                            ? _currentKey
+                            : null,
+                        node: ordered[i],
+                        studentName: widget.studentName,
+                        onOpen: widget.onOpen,
+                        onStart: widget.onStart,
+                      ),
+                    ),
+                  ),
+                Text(
+                  context.l10n.meJourneyStart,
+                  style: AppText.caption(color: _secondary),
+                ),
+                const SizedBox(height: 16),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// A row as wide as the map, with its child [dx] from the middle. The row has
+/// the whole width so a tap on the shifted child still reaches it: Flutter checks
+/// a tap against a widget's own box before it applies the shift.
+class _Row extends StatelessWidget {
+  const _Row({required this.dx, required this.child});
+
+  final double dx;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Transform.translate(
+      offset: Offset(dx, 0),
+      child: Center(child: child),
+    ),
   );
 }
 
 class _Node extends StatelessWidget {
   const _Node({
+    super.key,
     required this.node,
     required this.studentName,
     required this.onOpen,
@@ -144,25 +275,22 @@ class _Node extends StatelessWidget {
     final current = node.state == PathState.current;
     final upNext = current && p.stage == FeedbackStage.notSent;
 
+    // Figma: 80 for locked and done (icon 30), 96 for the current (icon 36) with
+    // a 124 ring behind it.
+    final size = current ? 96.0 : 80.0;
     final circle = Container(
-      width: current ? 76 : 58,
-      height: current ? 76 : 58,
+      key: ValueKey('node-circle-${node.state.name}'),
+      width: size,
+      height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: locked ? const Color(0xFFE3E3EC) : AppTheme.buttonColor,
-        border: current
-            ? Border.all(color: const Color(0xFFC9C9F2), width: 6)
-            : null,
+        color: locked ? const Color(0xFFEEEEF1) : AppTheme.buttonColor,
       ),
-      child: Icon(
-        locked
-            ? Icons.lock_outline_rounded
-            : node.state == PathState.done
-            ? Icons.check_rounded
-            : Icons.palette_outlined,
-        size: current ? 32 : 26,
-        color: locked ? AppTheme.imagePlaceholder : Colors.white,
+      child: AppIcon(
+        locked ? AppIcons.lock : AppIcons.visualArts,
+        size: current ? 36 : 30,
+        color: locked ? _secondary : Colors.white,
       ),
     );
 
@@ -172,79 +300,111 @@ class _Node extends StatelessWidget {
         Text(
           locked ? l.meProjectN(node.number) : p.unitName,
           textAlign: TextAlign.center,
-          style: GoogleFonts.inter(
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-            color: locked ? AppTheme.subheadingColor : AppTheme.textColor,
-          ),
+          style: AppText.label(color: locked ? _secondary : AppTheme.textColor),
         ),
-        const SizedBox(height: 2),
-        Text(
-          locked
-              ? l.meUnlocksSoon
-              : upNext
-              ? l.meUpNext
-              : p.labelOf(l),
-          style: GoogleFonts.inter(
-            fontSize: 11,
-            color: current ? AppTheme.buttonColor : AppTheme.subheadingColor,
+        if (locked || upNext || current || node.state == PathState.done)
+          Text(
+            locked
+                ? l.meUnlocksSoon
+                : upNext
+                ? l.meUpNext
+                : p.labelOf(l),
+            style: AppText.caption(color: current ? _accent : _secondary),
           ),
-        ),
       ],
     );
 
     return InkWell(
       onTap: locked ? null : (upNext ? onStart : () => onOpen(p)),
       borderRadius: BorderRadius.circular(16),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(
-          children: [
-            if (upNext)
-              Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppTheme.buttonColor, width: 1.5),
-                ),
-                child: Text(
-                  l.meStartActivity,
-                  style: GoogleFonts.inter(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppTheme.buttonColor,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (upNext) ...[const _StartBubble(), const SizedBox(height: 4)],
+          if (current)
+            // The ring, and "You are here" to its left.
+            SizedBox(
+              width: 124,
+              height: 124,
+              child: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    key: const ValueKey('node-ring'),
+                    width: 124,
+                    height: 124,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFE8E8FB),
+                      shape: BoxShape.circle,
+                    ),
                   ),
-                ),
-              ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (current)
-                  SizedBox(
-                    width: 84,
+                  circle,
+                  Positioned(
+                    right: 124 + 28,
+                    top: 17,
                     child: _YouAreHere(studentName: studentName),
-                  )
-                else
-                  const SizedBox(width: 84),
-                circle,
-                const SizedBox(width: 84),
-              ],
-            ),
-            const SizedBox(height: 8),
-            label,
-          ],
-        ),
+                  ),
+                ],
+              ),
+            )
+          else
+            circle,
+          const SizedBox(height: 12),
+          label,
+        ],
       ),
     );
   }
 }
 
-/// "You are here" with the student's initials, left of the current project.
+/// The "Start Activity" bubble above the current project: a white box with a
+/// purple border and a pointer down to the node (Figma "Start bubble").
+class _StartBubble extends StatelessWidget {
+  const _StartBubble();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 140,
+        height: 48,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppTheme.buttonColor, width: 1.5),
+        ),
+        child: Text(
+          context.l10n.meStartActivity,
+          style: AppText.label(color: _accent),
+        ),
+      ),
+      CustomPaint(size: const Size(18, 8), painter: _PointerPainter()),
+    ],
+  );
+}
+
+class _PointerPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, 0)
+        ..lineTo(size.width, 0)
+        ..lineTo(size.width / 2, size.height)
+        ..close(),
+      Paint()..color = AppTheme.buttonColor,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// "You are here" with the student's initials, left of the current project (Figma
+/// "You are here": a 92 x 24 tag and a 56 avatar).
 class _YouAreHere extends StatelessWidget {
   const _YouAreHere({required this.studentName});
 
@@ -255,24 +415,22 @@ class _YouAreHere extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        width: 92,
+        height: 24,
+        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: AppTheme.buttonColor,
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(
           context.l10n.meYouAreHere,
-          style: GoogleFonts.inter(
-            fontSize: 9,
-            fontWeight: FontWeight.w700,
-            color: Colors.white,
-          ),
+          style: AppText.caption(color: Colors.white),
         ),
       ),
-      const SizedBox(height: 4),
+      const SizedBox(height: 6),
       Container(
-        width: 36,
-        height: 36,
+        width: 56,
+        height: 56,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: const Color(0xFFE8E8FB),
@@ -281,11 +439,7 @@ class _YouAreHere extends StatelessWidget {
         ),
         child: Text(
           initialsOf(studentName),
-          style: GoogleFonts.inter(
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-            color: AppTheme.buttonColor,
-          ),
+          style: AppText.heading(color: _accent),
         ),
       ),
     ],
