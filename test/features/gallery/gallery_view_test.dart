@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/domain/gallery/gallery_models.dart';
 import 'package:tapapp/features/gallery/presentation/gallery_view.dart';
+import 'package:tapapp/shared/widgets/app_icon.dart';
 
 /// R-6, R-59, R-85: the Gallery shows the student's own work, and a grid of
 /// other students' valid work with initials only, a "Load more" button and a
@@ -307,6 +308,165 @@ void main() {
       expect(
         find.text('Share your work to show it to TAP students.'),
         findsOneWidget,
+      );
+    });
+  });
+
+  // Figma M-GA-01 and M-GA-02 (mobile): Heading titles, a 36 high "You've
+  // shared" chip, the own-work card radius 20, tiles 178 high with radius 20,
+  // 16 between them, 24 between the sections, a 56 high "Load more". Product
+  // bug #56 (text) and the Gallery page design.
+  group('the Figma Gallery page', () {
+    final works = [
+      _item('a', 'PS'),
+      _item('b', 'RM'),
+      _item('c', 'AK'),
+      _item('d', 'KT'),
+    ];
+    Future<void> pumpPage(WidgetTester tester, {bool shared = true}) => _pump(
+      tester,
+      shared: shared,
+      ownName: 'Aarav Kumar',
+      grade: '4',
+      items: works,
+      hasMore: true,
+      shareBonus: 25,
+    );
+    TextStyle style(WidgetTester t, String text) =>
+        t.widget<Text>(find.text(text)).style!;
+
+    testWidgets('the titles are Heading 18 / 600, the sub line Caption 12', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      for (final title in ['Your submission', 'From TAP students like you']) {
+        final st = style(tester, title);
+        expect(
+          [st.fontSize, st.fontWeight],
+          [18, FontWeight.w600],
+          reason: title,
+        );
+      }
+      final sub = style(
+        tester,
+        'Class 4 · same activity · shared from schools across TAP',
+      );
+      expect([sub.fontSize, sub.fontWeight], [12, FontWeight.w400]);
+      expect(sub.color, const Color(0xFF6E6E7A));
+    });
+
+    testWidgets('the top: an accent eyebrow and a Heading activity name', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      final eyebrow = style(tester, "THIS WEEK'S ACTIVITY");
+      expect([eyebrow.fontSize, eyebrow.fontWeight], [12, FontWeight.w400]);
+      expect(eyebrow.color, const Color(0xFF3E3EA8));
+      final name = style(tester, 'Build a Glowing LED Card');
+      expect([name.fontSize, name.fontWeight], [18, FontWeight.w600]);
+    });
+
+    testWidgets(
+      'the "You\'ve shared" chip: 36 high, green, with the Figma icon',
+      (tester) async {
+        await pumpPage(tester);
+        final chip = find.byKey(const ValueKey('shared-chip'));
+        expect(tester.getSize(chip).height, 36);
+        final d = tester.widget<Container>(chip).decoration! as BoxDecoration;
+        expect(d.color, const Color(0xFFE4F5EA));
+        final label = style(tester, "You've shared");
+        expect([label.fontSize, label.fontWeight], [14, FontWeight.w500]);
+        expect(label.color, const Color(0xFF1F7A49));
+        expect(
+          tester
+              .widgetList<AppIcon>(
+                find.descendant(of: chip, matching: find.byType(AppIcon)),
+              )
+              .single
+              .asset,
+          AppIcons.successSolid,
+        );
+      },
+    );
+
+    testWidgets('the own work card: light purple, purple border, radius 20', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      final card = find.byKey(const ValueKey('own-work-card'));
+      final d = tester.widget<Container>(card).decoration! as BoxDecoration;
+      expect(d.color, const Color(0xFFE8E8FB));
+      expect(d.borderRadius, BorderRadius.circular(20));
+      expect((d.border! as Border).top.color, const Color(0xFF5B5BD6));
+      final image = find.byKey(const ValueKey('own-work-image'));
+      expect(tester.getSize(image).height, 200);
+      final name = style(tester, 'Aarav Kumar (You)');
+      expect([name.fontSize, name.fontWeight], [14, FontWeight.w500]);
+    });
+
+    testWidgets('the tiles: 178 high, radius 20, 16 apart, picture 120', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      final tiles = [
+        for (final id in ['a', 'b', 'c'])
+          tester.getRect(find.byKey(ValueKey('work-card-$id'))),
+      ];
+      expect(tiles.every((r) => r.height == 178), isTrue);
+      expect(tiles[1].left - tiles[0].right, 16); // across
+      expect(tiles[2].top - tiles[0].bottom, 16); // down
+      final d =
+          tester
+                  .widget<Container>(
+                    find
+                        .descendant(
+                          of: find.byKey(const ValueKey('work-card-a')),
+                          matching: find.byType(Container),
+                        )
+                        .first,
+                  )
+                  .decoration!
+              as BoxDecoration;
+      expect(d.borderRadius, BorderRadius.circular(20));
+      expect(
+        tester.getSize(find.byKey(const ValueKey('tile-image-a'))).height,
+        120,
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('initials-circle')).first),
+        const Size(32, 32),
+      );
+    });
+
+    testWidgets('the sections are 24 apart', (tester) async {
+      await pumpPage(tester);
+      final own = tester.getRect(find.byKey(const ValueKey('own-work-card')));
+      final next = tester.getRect(find.text('From TAP students like you'));
+      expect(next.top - own.bottom, 24);
+    });
+
+    testWidgets('"Load more" is 56 high', (tester) async {
+      await pumpPage(tester);
+      expect(tester.getSize(find.byType(FilledButton)).height, 56);
+    });
+
+    testWidgets('not shared yet: Label title, Caption sentence, a 56 button', (
+      tester,
+    ) async {
+      await pumpPage(tester, shared: false);
+      final title = style(tester, "Your work isn't here yet");
+      expect([title.fontSize, title.fontWeight], [14, FontWeight.w500]);
+      final sentence = style(
+        tester,
+        'Share it to earn +25 points and show it to TAP students.',
+      );
+      expect([sentence.fontSize, sentence.fontWeight], [12, FontWeight.w400]);
+      expect(tester.getSize(find.byType(ElevatedButton)).height, 56);
+      expect(
+        tester
+            .widgetList<AppIcon>(find.byType(AppIcon))
+            .any((i) => i.asset == AppIcons.info),
+        isTrue,
       );
     });
   });

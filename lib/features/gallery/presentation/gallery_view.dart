@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import '../../../core/theme/app_text.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/gallery/gallery_models.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/app_header.dart';
+import '../../../shared/widgets/app_icon.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../../../shared/widgets/app_tonal_button.dart';
 import '../../../shared/widgets/dashed_upload_box.dart';
@@ -15,6 +16,10 @@ import '../../../shared/widgets/dashed_upload_box.dart';
 /// viewer. It takes plain data so it is easy to test. There is no time-left
 /// pill in v1 (R-72), and the "+25" pill of the design waits for the points
 /// of the activity.
+/// Figma text-secondary and text-accent.
+const _secondary = Color(0xFF6E6E7A);
+const _accent = Color(0xFF3E3EA8);
+
 class GalleryView extends StatelessWidget {
   const GalleryView({
     required this.activityTitle,
@@ -76,7 +81,7 @@ class GalleryView extends StatelessWidget {
                   if (shared) const _SharedChip(),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               _OwnWork(
                 url: ownWorkUrl,
                 shared: shared,
@@ -84,19 +89,16 @@ class GalleryView extends StatelessWidget {
                 shareBonus: shareBonus,
                 onShare: onShare,
               ),
-              const SizedBox(height: 26),
+              const SizedBox(height: 24),
               _Title(context.l10n.galleryFromStudents),
               if (grade.isNotEmpty) ...[
                 const SizedBox(height: 2),
                 Text(
                   context.l10n.galleryFromStudentsSub(grade),
-                  style: GoogleFonts.inter(
-                    fontSize: 11,
-                    color: AppTheme.subheadingColor,
-                  ),
+                  style: AppText.caption(color: _secondary),
                 ),
               ],
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               ..._grid(context),
             ],
           ),
@@ -135,15 +137,15 @@ class GalleryView extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
-          childAspectRatio: 0.88,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+          mainAxisExtent: 178,
         ),
         itemCount: items.length,
         itemBuilder: (context, i) =>
             _Tile(item: items[i], onTap: () => onOpen(i)),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: 16),
       if (moreFailed) ...[
         _Message(context.l10n.galleryLoadMoreFailed),
         const SizedBox(height: 8),
@@ -154,6 +156,7 @@ class GalleryView extends StatelessWidget {
         AppTonalButton(
           label: context.l10n.galleryLoadMore,
           onPressed: onLoadMore,
+          height: 56,
         ),
     ];
   }
@@ -182,22 +185,10 @@ class _Top extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               context.l10n.galleryThisActivity,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: AppTheme.buttonColor,
-                letterSpacing: 0.5,
-              ),
+              style: AppText.caption(color: _accent),
             ),
-            const SizedBox(height: 4),
-            Text(
-              activityTitle!,
-              style: GoogleFonts.inter(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.textColor,
-              ),
-            ),
+            const SizedBox(height: 2),
+            Text(activityTitle!, style: AppText.heading()),
           ],
         ],
       ),
@@ -210,42 +201,34 @@ class _Title extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Text(
-    text,
-    style: GoogleFonts.inter(
-      fontSize: 16,
-      fontWeight: FontWeight.w600,
-      color: AppTheme.headingText,
-    ),
-  );
+  Widget build(BuildContext context) => Text(text, style: AppText.heading());
 }
 
+/// Figma "Shared Confirmation": a 36 high green pill with the success icon.
 class _SharedChip extends StatelessWidget {
   const _SharedChip();
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    key: const ValueKey('shared-chip'),
+    height: 36,
+    padding: const EdgeInsets.symmetric(horizontal: 12),
     decoration: BoxDecoration(
-      color: const Color(0xFFE7F7EE),
+      color: const Color(0xFFE4F5EA),
       borderRadius: BorderRadius.circular(999),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(
-          Icons.check_circle_rounded,
-          size: 14,
+        const AppIcon(
+          AppIcons.successSolid,
+          size: 20,
           color: AppTheme.successGreen,
         ),
-        const SizedBox(width: 5),
+        const SizedBox(width: 6),
         Text(
           context.l10n.galleryYouShared,
-          style: GoogleFonts.inter(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: AppTheme.successGreen,
-          ),
+          style: AppText.label(color: const Color(0xFF1F7A49)),
         ),
       ],
     ),
@@ -264,37 +247,29 @@ class _Message extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       border: Border.all(color: AppTheme.borderColor),
     ),
-    child: Text(
-      text,
-      style: GoogleFonts.inter(fontSize: 13, color: AppTheme.subheadingColor),
-    ),
+    child: Text(text, style: AppText.body(color: _secondary)),
   );
 }
 
-/// The small round badge with the initials of a student.
+/// The round badge with the initials of a student (Figma "Avatar/mobile", 32).
 class InitialsCircle extends StatelessWidget {
-  const InitialsCircle(this.initials, {super.key});
+  const InitialsCircle(
+    this.initials, {
+    this.color = const Color(0xFFE8E8FB),
+    super.key,
+  });
 
   final String initials;
+  final Color color;
 
   @override
   Widget build(BuildContext context) => Container(
     key: const ValueKey('initials-circle'),
-    width: 28,
-    height: 28,
+    width: 32,
+    height: 32,
     alignment: Alignment.center,
-    decoration: const BoxDecoration(
-      color: Color(0xFFE8E8FB),
-      shape: BoxShape.circle,
-    ),
-    child: Text(
-      initials,
-      style: GoogleFonts.inter(
-        fontSize: 10,
-        fontWeight: FontWeight.w700,
-        color: AppTheme.buttonColor,
-      ),
-    ),
+    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    child: Text(initials, style: AppText.body(color: _accent)),
   );
 }
 
@@ -321,84 +296,70 @@ class _OwnWork extends StatelessWidget {
         key: const ValueKey('own-work-empty'),
         child: Column(
           children: [
-            const Icon(
-              Icons.info_outline_rounded,
-              size: 24,
-              color: AppTheme.headingText,
-            ),
+            const AppIcon(AppIcons.info, size: 24),
             const SizedBox(height: 8),
-            Text(
-              context.l10n.galleryNotHere,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: AppTheme.headingText,
-              ),
-            ),
+            Text(context.l10n.galleryNotHere, style: AppText.label()),
             const SizedBox(height: 4),
             Text(
               shareBonus > 0
                   ? context.l10n.galleryNotHerePoints(shareBonus)
                   : context.l10n.galleryNotHereBody,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                color: AppTheme.subheadingColor,
-              ),
+              style: AppText.caption(color: _secondary),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             AppPrimaryButton(
               label: context.l10n.galleryShareWork,
               onPressed: onShare,
+              tall: true,
             ),
           ],
         ),
       );
     }
     final who = (name ?? '').trim();
+    // Figma "Gallery Card/mobile": light purple with a purple border, radius 20,
+    // padding 8, a 200 high picture (radius 14) and the student row.
     return Container(
+      key: const ValueKey('own-work-card'),
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFEFFD),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.buttonColor, width: 1.5),
+        color: const Color(0xFFE8E8FB),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppTheme.buttonColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: 160,
+            key: const ValueKey('own-work-image'),
+            height: 200,
             width: double.infinity,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: const Color(0xFFE3E3EE),
-              borderRadius: BorderRadius.circular(10),
+              color: const Color(0xFFEEEEF1),
+              borderRadius: BorderRadius.circular(14),
             ),
             child: url != null
                 ? Image.network(
                     url!,
                     webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) =>
-                        const Icon(Icons.image_outlined, size: 40),
+                    errorBuilder: (_, _, _) => const _ImagePlaceholder(),
                   )
-                : const Icon(Icons.image_outlined, size: 40),
+                : const _ImagePlaceholder(),
           ),
           if (who.isNotEmpty) ...[
             const SizedBox(height: 8),
             Row(
               children: [
-                InitialsCircle(initialsOf(who)),
+                InitialsCircle(initialsOf(who), color: Colors.white),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     context.l10n.galleryYouSuffix(who),
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.buttonColor,
-                    ),
+                    style: AppText.label(),
                   ),
                 ),
               ],
@@ -410,6 +371,18 @@ class _OwnWork extends StatelessWidget {
   }
 }
 
+/// The picture box before the picture is there (Figma: the image icon).
+class _ImagePlaceholder extends StatelessWidget {
+  const _ImagePlaceholder();
+
+  @override
+  Widget build(BuildContext context) => const Center(
+    child: AppIcon(AppIcons.image, size: 24, color: Color(0xFF9A9AA6)),
+  );
+}
+
+/// Figma "Submission" tile: 178 high, radius 20, a 1 px border, padding 8, a 120
+/// high picture (radius 14) and a 32 avatar.
 class _Tile extends StatelessWidget {
   const _Tile({required this.item, required this.onTap});
 
@@ -426,41 +399,41 @@ class _Tile extends StatelessWidget {
       child: InkWell(
         key: ValueKey('work-card-${item.submissionId}'),
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(20),
         child: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(color: AppTheme.borderColor),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: ColoredBox(
-                      color: const Color(0xFFEDEDF3),
-                      child: item.isVideo
-                          ? const Center(
-                              child: Icon(
-                                Icons.play_circle_fill_rounded,
-                                size: 44,
-                                color: AppTheme.buttonColor,
-                              ),
-                            )
-                          : Image.network(
-                              item.url,
-                              webHtmlElementStrategy:
-                                  WebHtmlElementStrategy.fallback,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) =>
-                                  const Icon(Icons.image_outlined, size: 36),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: SizedBox(
+                  key: ValueKey('tile-image-${item.submissionId}'),
+                  width: double.infinity,
+                  height: 120,
+                  child: ColoredBox(
+                    color: const Color(0xFFEEEEF1),
+                    child: item.isVideo
+                        ? const Center(
+                            child: Icon(
+                              Icons.play_circle_fill_rounded,
+                              size: 44,
+                              color: AppTheme.buttonColor,
                             ),
-                    ),
+                          )
+                        : Image.network(
+                            item.url,
+                            webHtmlElementStrategy:
+                                WebHtmlElementStrategy.fallback,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) =>
+                                const _ImagePlaceholder(),
+                          ),
                   ),
                 ),
               ),

@@ -17,6 +17,8 @@ class AppIcons {
   static const profile = 'assets/icons/profile.svg';
   static const profileSolid = 'assets/icons/profile-solid.svg';
   static const arrowLeft = 'assets/icons/arrow-left.svg';
+  static const info = 'assets/icons/info.svg';
+  static const image = 'assets/icons/image.svg';
   static const lock = 'assets/icons/lock.svg';
   static const visualArts = 'assets/icons/visual-arts.svg';
   static const trophy = 'assets/icons/trophy.svg';
@@ -38,6 +40,8 @@ class AppIcons {
     profile,
     profileSolid,
     arrowLeft,
+    info,
+    image,
     lock,
     visualArts,
     trophy,
