@@ -1052,9 +1052,9 @@ class ClassChatController extends ChangeNotifier {
     );
   }
 
-  /// Watch was tapped: the video comes in the chat. No other page opens.
+  /// Watch was tapped: the video comes under the start card, in the same chat.
   void openVideo() {
-    _messages.clear();
+    if (_messages.any((m) => m.stepId == 'AF-004')) return; // a second tap
     final step = _flow.step('AF-004');
     if (step != null) _emitVideoStep(step);
     notifyListeners();

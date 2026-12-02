@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/models/activity_step.dart';
+import 'package:tapapp/l10n/gen/app_localizations.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/activity_step_bar.dart';
 
 /// QA bugs 8, 12 and 16: the design shows a step bar under the header on every
@@ -139,5 +140,46 @@ void main() {
       'lib/features/classroom/presentation/class_screen.dart',
     ).readAsStringSync();
     expect(text.contains('ActivityStepBar('), isTrue);
+  });
+
+  group('tapping a step (product bugs #34 and #58)', () {
+    Future<List<ActivityStep>> tapAll(
+      WidgetTester tester,
+      ActivityStepBarState state,
+    ) async {
+      final tapped = <ActivityStep>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ActivityStepBar(state: state, onStepTap: tapped.add),
+          ),
+        ),
+      );
+      for (final step in ActivityStep.values) {
+        for (final kind in ['done', 'current', 'todo']) {
+          final f = find.byKey(ValueKey('step-${step.name}-$kind'));
+          if (f.evaluate().isNotEmpty) await tester.tap(f);
+        }
+      }
+      return tapped;
+    }
+
+    testWidgets('a finished step and the current step can be tapped', (
+      tester,
+    ) async {
+      final tapped = await tapAll(tester, _bar(video: true, work: true));
+      expect(tapped, [
+        ActivityStep.watch,
+        ActivityStep.make,
+        ActivityStep.quiz, // the current one
+      ]);
+    });
+
+    testWidgets('a step that is not reached yet does nothing', (tester) async {
+      final tapped = await tapAll(tester, _bar());
+      expect(tapped, [ActivityStep.watch]); // only the current one
+    });
   });
 }

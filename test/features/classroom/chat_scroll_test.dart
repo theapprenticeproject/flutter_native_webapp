@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tapapp/features/classroom/models/activity_step.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/chat_scroll.dart';
 
-/// Product bug #46: a new step starts right under the stepper (the old messages
-/// scroll out above), and new bubbles come in with a small animation.
+/// Product bug #46: new bubbles come in with a small animation. Bug #34 and #58:
+/// the step bar takes the student back to the start of a step.
 void main() {
-  group('where the chat scrolls to', () {
-    test('no new step: to the bottom', () {
-      expect(chatScrollTarget(max: 900, stepTop: null), 900);
+  group('where each step starts in the thread', () {
+    test('the first message of a step is its start, and it stays', () {
+      final starts = StepStarts()
+        ..note(ActivityStep.watch, 'a')
+        ..note(ActivityStep.watch, 'b') // a later message of the same step
+        ..note(ActivityStep.make, 'c');
+      expect(starts.startOf(ActivityStep.watch), 'a');
+      expect(starts.startOf(ActivityStep.make), 'c');
+      expect(starts.startOf(ActivityStep.quiz), isNull);
     });
 
-    test('a short step: the bottom, the step cannot reach the top yet', () {
-      expect(chatScrollTarget(max: 400, stepTop: 650), 400);
-    });
-
-    test('a long step: stop where its first message is under the stepper', () {
-      expect(chatScrollTarget(max: 900, stepTop: 600), 600);
-    });
-
-    test('never above the top', () {
-      expect(chatScrollTarget(max: 900, stepTop: -20), 0);
+    test('a restarted thread forgets the starts', () {
+      final starts = StepStarts()..note(ActivityStep.watch, 'a');
+      starts.clear();
+      expect(starts.startOf(ActivityStep.watch), isNull);
     });
   });
 

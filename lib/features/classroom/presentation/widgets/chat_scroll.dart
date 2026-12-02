@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 
-/// Where the chat scrolls to when a message comes in. Normally the bottom. When
-/// a new step started, it stops at [stepTop] (the offset that puts the step's
-/// first message right under the stepper), so the old messages scroll away above
-/// it. A short step cannot reach that: it ends at the bottom ([max]).
-double chatScrollTarget({required double max, required double? stepTop}) {
-  if (stepTop == null) return max;
-  return stepTop.clamp(0, max).toDouble();
+import '../../models/activity_step.dart';
+
+/// The first message of each step of the activity, so the step bar can take the
+/// student back to it (product bugs #34 and #58). The first message noted for a
+/// step stays its start.
+class StepStarts {
+  final Map<ActivityStep, String> _ids = {};
+
+  void note(ActivityStep step, String messageId) =>
+      _ids.putIfAbsent(step, () => messageId);
+
+  String? startOf(ActivityStep step) => _ids[step];
+
+  /// The thread was restarted: the old messages are gone.
+  void clear() => _ids.clear();
 }
 
 /// A bubble that fades and slides in, so the chat feels like a conversation.

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -23,7 +22,6 @@ import 'widgets/activity_step_bar.dart';
 import 'widgets/chat_scroll.dart';
 import 'widgets/class_chat_row.dart';
 import 'widgets/class_loading_skeleton.dart';
-import 'widgets/class_message_content.dart';
 import 'widgets/class_reveal_widgets.dart';
 import '../../../domain/learning_progress/picture_pieces.dart';
 import '../../../domain/progress/app_config_provider.dart';
@@ -123,11 +121,11 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
   final ScrollController _scrollController = ScrollController();
   int _lastMessageCount = 0;
 
-  /// Product bug #46: when the step bar moves on, the first message of the new
-  /// step stops right under it, and the old messages scroll away above.
+  /// Where each step starts in the thread: tapping a step in the step bar goes
+  /// back to it (product bugs #34 and #58).
   ActivityStep? _lastStep;
   bool _stepJustChanged = false;
-  String? _stepStartId;
+  final StepStarts _starts = StepStarts();
   final Map<String, GlobalKey> _rowKeys = {};
 
   /// Messages that were already on screen: they do not play the entrance again
@@ -139,6 +137,8 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
     super.initState();
     widget.controller.addListener(_onControllerChanged);
     _lastStep = widget.controller.stepBar.current;
+    final first = widget.controller.messages.firstOrNull;
+    if (_lastStep != null && first != null) _starts.note(_lastStep!, first.id);
     _seen.addAll(widget.controller.messages.map((m) => m.id));
   }
 
@@ -188,42 +188,67 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
     if (messages.length != _lastMessageCount) {
       final before = _lastMessageCount;
       _lastMessageCount = messages.length;
-      if (messages.length < before) _stepStartId = null; // the thread restarted
-      if (_stepJustChanged && messages.length > before) {
-        _stepStartId = messages[before].id;
-        _stepJustChanged = false;
+      if (messages.length < before) _starts.clear(); // the thread restarted
+      if (step != null && messages.isNotEmpty) {
+        // The first message after the step changed starts the new step.
+        final start = _stepJustChanged && messages.length > before
+            ? messages[before]
+            : messages.first;
+        _starts.note(step, start.id);
       }
-      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToTarget());
+      if (messages.length > before) _stepJustChanged = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
       // A picture decodes and a card grows a little after the message appears.
       // Scroll again, so the last card does not stay under the 2/4 badge (QA 14).
       for (final ms in const [250, 700]) {
         Future<void>.delayed(Duration(milliseconds: ms), () {
-          if (mounted) _scrollToTarget();
+          if (mounted) _scrollToBottom();
         });
       }
     }
   }
 
-  /// The offset that puts the first message of the current step right under the
-  /// step bar, or null when it is not on screen (then the chat goes to the bottom).
-  double? _stepTop() {
-    final box = _rowKeys[_stepStartId]?.currentContext?.findRenderObject();
-    if (box == null) return null;
-    final viewport = RenderAbstractViewport.maybeOf(box);
-    final offset = viewport?.getOffsetToReveal(box, 0).offset;
-    // A small gap, like the top padding of the list.
-    return offset == null ? null : offset - 16;
-  }
-
-  void _scrollToTarget() {
+  void _scrollToBottom() {
     if (!_scrollController.hasClients) return;
     _scrollController.animateTo(
-      chatScrollTarget(
-        max: _scrollController.position.maxScrollExtent,
-        stepTop: _stepTop(),
-      ),
+      _scrollController.position.maxScrollExtent,
       duration: const Duration(milliseconds: 320),
       curve: Curves.easeOut,
+    );
+  }
+
+  /// The student tapped a step in the step bar: back to where it started.
+  void _goToStep(ActivityStep step) {
+    final id = _starts.startOf(step);
+    final context = id == null ? null : _rowKeys[id]?.currentContext;
+    // Not in this thread (for example after a reopen): nothing to go back to.
+    if (context == null) return;
+    Scrollable.ensureVisible(
+      context,
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOut,
+    );
+  }
+
+  Widget _row(ClassChatMessage message) {
+    final animate = !_seen.contains(message.id);
+    // Seen only after the entrance is over, so a rebuild in between does not
+    // cut it short.
+    if (animate) {
+      Future<void>.delayed(
+        const Duration(milliseconds: 400),
+        () => _seen.add(message.id),
+      );
+    }
+    return KeyedSubtree(
+      key: _rowKeys.putIfAbsent(message.id, GlobalKey.new),
+      child: ChatAppear(
+        animate: animate,
+        child: ClassChatBubbleRow(
+          message: message,
+          controller: widget.controller,
+        ),
+      ),
     );
   }
 
@@ -234,12 +259,6 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
       builder: (context, _) {
         final showChoiceReveal =
             widget.controller.outcome == ClassSessionOutcome.choice;
-        final isVideoStartCheckpoint =
-            widget.controller.messages.length == 1 &&
-            widget.controller.messages.first.contentType ==
-                ClassChatContentType.checkpoint &&
-            widget.controller.messages.first.data['action'] == 'video';
-
         final activityPoints = ref
             .watch(appConfigProvider)
             .valueOrNull
@@ -251,25 +270,21 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
           children: [
             Column(
               children: [
-                // Design M-C01: the start screen has the activity name and no
-                // points. Design M-C03: the later screens have the points and
-                // the step bar, and no name.
                 AppHeader(
-                  title: isVideoStartCheckpoint
-                      ? widget.controller.unitName
-                      : '',
+                  title: '',
                   // The pill shows what THIS activity can earn (design M-C03),
                   // from the server's point rules. Without them, the total.
                   pointsAreActivity: activityPoints != null,
                   points:
                       activityPoints ?? widget.controller.displayedTotalPoints,
                   showBack: true,
-                  showPoints: !isVideoStartCheckpoint,
                   onBack: () => context.go(AppRoutes.home),
                   onAskTap: () => openAskTapFor(context, widget.controller),
                 ),
-                if (!isVideoStartCheckpoint)
-                  ActivityStepBar(state: widget.controller.stepBar),
+                ActivityStepBar(
+                  state: widget.controller.stepBar,
+                  onStepTap: _goToStep,
+                ),
                 Expanded(
                   child: Container(
                     color: AppTheme.appBackground,
@@ -277,20 +292,9 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
                       builder: (context, constraints) {
                         final showRail = constraints.maxWidth >= 640;
 
-                        if (isVideoStartCheckpoint) {
-                          return Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 1060),
-                              child: ClassCheckpointCard(
-                                message: widget.controller.messages.first,
-                                controller: widget.controller,
-                                fillAvailableHeight: true,
-                              ),
-                            ),
-                          );
-                        }
-
-                        final chatColumn = ListView.builder(
+                        // A scroll view with every row built (the thread is short),
+                        // so the step bar can always find where a step starts.
+                        final chatColumn = SingleChildScrollView(
                           controller: _scrollController,
                           padding: const EdgeInsets.fromLTRB(
                             14,
@@ -298,40 +302,19 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
                             14,
                             PictureBadge.clearance,
                           ),
-                          itemCount:
-                              widget.controller.messages.length +
-                              (showChoiceReveal ? 1 : 0),
-                          itemBuilder: (context, index) {
-                            if (index < widget.controller.messages.length) {
-                              final message = widget.controller.messages[index];
-                              final animate = !_seen.contains(message.id);
-                              // Seen only after the entrance is over, so a rebuild
-                              // in between does not cut it short.
-                              if (animate) {
-                                Future<void>.delayed(
-                                  const Duration(milliseconds: 400),
-                                  () => _seen.add(message.id),
-                                );
-                              }
-                              return KeyedSubtree(
-                                key: _rowKeys.putIfAbsent(
-                                  message.id,
-                                  GlobalKey.new,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (final message in widget.controller.messages)
+                                _row(message),
+                              if (showChoiceReveal)
+                                ClassNextActivityInlineCard(
+                                  controller: widget.controller,
+                                  onStartNextActivity:
+                                      widget.onStartNextActivity,
                                 ),
-                                child: ChatAppear(
-                                  animate: animate,
-                                  child: ClassChatBubbleRow(
-                                    message: message,
-                                    controller: widget.controller,
-                                  ),
-                                ),
-                              );
-                            }
-                            return ClassNextActivityInlineCard(
-                              controller: widget.controller,
-                              onStartNextActivity: widget.onStartNextActivity,
-                            );
-                          },
+                            ],
+                          ),
                         );
 
                         if (!showRail) {

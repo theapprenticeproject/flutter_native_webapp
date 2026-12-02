@@ -8,9 +8,13 @@ import '../../models/activity_step.dart';
 /// M-C03, M-C05 and M-C21). A done step has a check, the current one is filled,
 /// the others are grey.
 class ActivityStepBar extends StatelessWidget {
-  const ActivityStepBar({super.key, required this.state});
+  const ActivityStepBar({super.key, required this.state, this.onStepTap});
 
   final ActivityStepBarState state;
+
+  /// A finished step and the current step can be tapped (the chat goes back to
+  /// it). A step not reached yet does nothing.
+  final ValueChanged<ActivityStep>? onStepTap;
 
   static const _purple = Color(0xFF5B5BD6);
   static const _grey = Color(0xFFD0D0DA);
@@ -58,8 +62,23 @@ class ActivityStepBar extends StatelessWidget {
     final done = state.done.contains(step);
     final current = state.current == step;
     final kind = done ? 'done' : (current ? 'current' : 'todo');
-    return Column(
+    final tap = onStepTap;
+    return GestureDetector(
       key: ValueKey('step-${step.name}-$kind'),
+      behavior: HitTestBehavior.opaque,
+      onTap: tap != null && (done || current) ? () => tap(step) : null,
+      child: _nodeBody(context, step, number, done: done, current: current),
+    );
+  }
+
+  Widget _nodeBody(
+    BuildContext context,
+    ActivityStep step,
+    int number, {
+    required bool done,
+    required bool current,
+  }) {
+    return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(

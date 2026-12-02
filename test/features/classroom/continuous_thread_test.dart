@@ -18,16 +18,23 @@ void main() {
   bool hasButton() => h.thread.any(
     (m) =>
         m.stepId != 'VIDEO-CHECKPOINT' &&
+        m.stepId != 'VIDEO-START' &&
         m.contentType == ClassChatContentType.checkpoint &&
         ((m.data['buttonLabel'] as String?) ?? '').isNotEmpty,
   );
 
   test(
-    'the class opens at the start screen; Watch puts the video in the chat',
+    'the start card is part of the thread; Watch adds the video below it',
     () {
       expect(h.thread.single.data['action'], 'video');
       h.controller.continueCheckpoint('video');
-      expect(h.has('AF-004'), isTrue, reason: 'the video is not in the thread');
+      h.controller.continueCheckpoint('video'); // a second tap does nothing
+      expect(
+        h.thread.first.stepId,
+        'VIDEO-START',
+        reason: 'the start card went',
+      );
+      expect(h.thread.where((m) => m.stepId == 'AF-004'), hasLength(1));
     },
   );
 

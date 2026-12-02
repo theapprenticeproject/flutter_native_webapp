@@ -8,6 +8,7 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import 'class_video_prompt.dart';
 import 'youtube_progress.dart';
+import 'youtube_thumbnail.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../models/class_chat_message_model.dart';
 import '../../providers/class_chat_controller.dart';
@@ -113,7 +114,7 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
                 child: youtubeId.isEmpty
                     ? const _EmptyVideoPlaceholder()
                     : !_started
-                    ? _VideoCover(onTap: _start)
+                    ? _VideoCover(youtubeId: youtubeId, onTap: _start)
                     : kIsWeb
                     ? _WebYoutubePlayer(
                         youtubeId: youtubeId,
@@ -153,12 +154,12 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
   }
 }
 
-/// The video before the first tap: a play button on a plain cover. A tap marks
-/// the video as watched and starts it. shortcut: a plain cover, swap in the
-/// poster the product team sends (feedback 6).
+/// The video before the first tap: YouTube's own picture with a play button. A
+/// tap starts the video. If the picture does not load, a plain box.
 class _VideoCover extends StatelessWidget {
-  const _VideoCover({required this.onTap});
+  const _VideoCover({required this.youtubeId, required this.onTap});
 
+  final String youtubeId;
   final VoidCallback onTap;
 
   @override
@@ -166,7 +167,32 @@ class _VideoCover extends StatelessWidget {
     return GestureDetector(
       key: const Key('video-cover'),
       onTap: onTap,
-      child: const _EmptyVideoPlaceholder(),
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.network(
+              youtubeThumbnailUrl(youtubeId),
+              key: const Key('video-thumb'),
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) =>
+                  const ColoredBox(color: AppTheme.classroomMessageSurface),
+            ),
+            const Center(
+              child: CircleAvatar(
+                radius: 28,
+                backgroundColor: Colors.white,
+                child: Icon(
+                  Icons.play_arrow_rounded,
+                  size: 40,
+                  color: AppTheme.buttonColor,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

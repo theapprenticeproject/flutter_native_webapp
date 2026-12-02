@@ -27,6 +27,8 @@ void main() {
         ),
       ),
     );
+    // The cover shows the video's own picture from YouTube.
+    expect(find.byKey(const Key('video-thumb')), findsOneWidget);
     expect(find.byType(ElevatedButton), findsNothing);
     expect(find.textContaining('I watched'), findsNothing);
 
