@@ -157,7 +157,7 @@ void main() {
     );
 
     expect(find.textContaining('Not Asha?'), findsOneWidget);
-    await tester.tap(find.text('Switch Profile'));
+    await tester.tap(find.text('Switch profile'));
     expect(switched, 1);
 
     await tester.tap(find.byTooltip('Settings'));

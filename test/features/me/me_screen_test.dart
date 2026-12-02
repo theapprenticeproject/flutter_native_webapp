@@ -77,11 +77,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Switch Profile'));
+    await tester.tap(find.text('Switch profile')); // the bar's button (Figma)
     await tester.pumpAndSettle();
     expect(find.text('Manu'), findsOneWidget);
 
-    await tester.tap(find.text('Select'));
+    await tester.tap(find.text('Switch')); // the other student's chip
     await tester.pumpAndSettle();
 
     expect(repo.switched, ['S2']);

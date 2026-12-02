@@ -158,6 +158,9 @@
     }
   },
   "profileSwitch": "Switch Profile",
+  "profileSwitchButton": "Switch profile",
+  "profileSheetSwitch": "Switch",
+  "profileSheetSelected": "Selected",
   "profilePickPrompt": "Hi Champ, please select who I will talk to",
   "profilesNone": "No student profiles found for this account.",
   "profilesLoadFailed": "Could not load profiles. Please try again.",

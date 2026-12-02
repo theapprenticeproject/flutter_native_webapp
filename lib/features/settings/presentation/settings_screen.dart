@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_routes.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../domain/profile/active_profile_model.dart';
 import '../../../domain/learner/learner_state_model.dart';
 import '../../../domain/auth/auth_provider.dart';
@@ -203,13 +202,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _showSwitchProfile() async {
     if (!mounted || _disposed) return;
-    showDialog<void>(
-      context: context,
-      barrierColor: AppTheme.subtleShadow.withValues(alpha: 0.48),
-      builder: (context) => SwitchProfileDialog(
-        activeLearnerId: _activeProfile?.learnerId,
-        onProfileSelected: _switchToProfile,
-      ),
+    showSwitchProfileSheet(
+      context,
+      activeLearnerId: _activeProfile?.learnerId,
+      onProfileSelected: _switchToProfile,
     );
   }
 

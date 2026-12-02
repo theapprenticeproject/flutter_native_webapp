@@ -1,0 +1,173 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tapapp/domain/auth/auth_provider.dart';
+import 'package:tapapp/domain/auth/redeemed_student.dart';
+import 'package:tapapp/shared/widgets/app_icon.dart';
+import 'package:tapapp/shared/widgets/profile_switcher.dart';
+
+/// R-34: the student switches profile without signing in again. The list is the
+/// students saved at login. It needs no phone number and makes no request.
+RedeemedStudent _s(String id, String name, String grade) =>
+    RedeemedStudent(studentId: id, name: name, grade: grade);
+
+Future<List<RedeemedStudent>> _pump(
+  WidgetTester tester, {
+  required List<RedeemedStudent> roster,
+  String? active,
+}) async {
+  final picked = <RedeemedStudent>[];
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [linkRosterProvider.overrideWith((ref) async => roster)],
+      child: MaterialApp(
+        home: Scaffold(
+          body: SwitchProfileSheet(
+            activeLearnerId: active,
+            onProfileSelected: (s) async => picked.add(s),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return picked;
+}
+
+void main() {
+  testWidgets('lists the students from login and marks the active one', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      roster: [_s('S1', 'Durva', '5'), _s('S2', 'Manu', '8')],
+      active: 'S1',
+    );
+    expect(find.text('Durva'), findsOneWidget);
+    expect(find.text('Manu'), findsOneWidget);
+    expect(find.text('Selected'), findsOneWidget);
+    expect(find.text('Switch'), findsOneWidget);
+    expect(find.textContaining('phone'), findsNothing);
+  });
+
+  testWidgets('choosing a student passes that student on', (tester) async {
+    final picked = await _pump(
+      tester,
+      roster: [_s('S1', 'Durva', '5'), _s('S2', 'Manu', '8')],
+      active: 'S1',
+    );
+    await tester.tap(find.text('Switch'));
+    await tester.pumpAndSettle();
+    expect(picked.single.studentId, 'S2');
+  });
+
+  testWidgets('an empty list says so in plain words', (tester) async {
+    await _pump(tester, roster: const []);
+    expect(find.textContaining('No student profiles'), findsOneWidget);
+  });
+
+  // Figma "Switch Profile Sheet/mobile" and "Sibling Switch Row/mobile v2"
+  // (M-ME-05). Product bug #42.
+  group('the Figma sheet', () {
+    Future<void> pump(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      await _pump(
+        tester,
+        roster: [_s('S1', 'Aarav Kumar', '4'), _s('S2', 'Ajay Kumar', '8')],
+        active: 'S1',
+      );
+    }
+
+    testWidgets('a grabber, a Title, the prompt and a round close button', (
+      tester,
+    ) async {
+      await pump(tester);
+      final grabber = tester.getSize(
+        find.byKey(const ValueKey('sheet-grabber')),
+      );
+      expect([grabber.width, grabber.height], [40, 4]);
+      final title = tester.widget<Text>(find.text('Switch Profile')).style!;
+      expect([title.fontSize, title.fontWeight], [24, FontWeight.w700]);
+      final prompt = tester
+          .widget<Text>(find.text('Hi Champ, please select who I will talk to'))
+          .style!;
+      expect([prompt.fontSize, prompt.fontWeight], [12, FontWeight.w400]);
+      expect(prompt.color, const Color(0xFF6E6E7A));
+      final close = find.byKey(const ValueKey('sheet-close'));
+      expect(tester.getSize(close), const Size(44, 44));
+      expect(
+        tester
+            .widgetList<AppIcon>(
+              find.descendant(of: close, matching: find.byType(AppIcon)),
+            )
+            .single
+            .asset,
+        AppIcons.close,
+      );
+    });
+
+    testWidgets('the selected row is light purple, the other is white', (
+      tester,
+    ) async {
+      await pump(tester);
+      BoxDecoration row(String name) {
+        final box = find.ancestor(
+          of: find.text(name),
+          matching: find.byKey(const ValueKey('profile-row')),
+        );
+        return tester.widget<Container>(box).decoration! as BoxDecoration;
+      }
+
+      expect(row('Aarav Kumar').color, const Color(0xFFE8E8FB));
+      expect(row('Ajay Kumar').color, Colors.white);
+      expect(row('Aarav Kumar').borderRadius, BorderRadius.circular(12));
+    });
+
+    testWidgets(
+      'name is Label Large; the class line is Body in the accent colour',
+      (tester) async {
+        await pump(tester);
+        final name = tester.widget<Text>(find.text('Aarav Kumar')).style!;
+        expect([name.fontSize, name.fontWeight], [16, FontWeight.w500]);
+        final selected = tester.widget<Text>(find.text('Class 4')).style!;
+        expect([selected.fontSize, selected.fontWeight], [14, FontWeight.w400]);
+        expect(selected.color, const Color(0xFF3E3EA8));
+        final other = tester.widget<Text>(find.text('Class 8')).style!;
+        expect(other.color, const Color(0xFF6E6E7A));
+      },
+    );
+
+    testWidgets('avatar 40, rows 12 apart, chips with the Figma check', (
+      tester,
+    ) async {
+      await pump(tester);
+      expect(
+        tester.getSize(find.byKey(const ValueKey('profile-avatar')).first),
+        const Size(40, 40),
+      );
+      final rows = find.byKey(const ValueKey('profile-row'));
+      final a = tester.getRect(rows.at(0));
+      final b = tester.getRect(rows.at(1));
+      expect(b.top - a.bottom, 12);
+      expect(a.left, 16);
+      expect(a.width, 343);
+      expect(
+        tester
+            .widgetList<AppIcon>(find.byType(AppIcon))
+            .any((i) => i.asset == AppIcons.check),
+        isTrue,
+      );
+    });
+
+    test('the sheet uses no Material icons', () {
+      final text = File(
+        'lib/shared/widgets/profile_switcher.dart',
+      ).readAsStringSync();
+      expect(RegExp(r'(?<![A-Za-z])Icons\.').hasMatch(text), isFalse);
+    });
+  });
+}

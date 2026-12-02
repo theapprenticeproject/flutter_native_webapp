@@ -662,6 +662,24 @@ abstract class AppLocalizations {
   /// **'Switch Profile'**
   String get profileSwitch;
 
+  /// No description provided for @profileSwitchButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch profile'**
+  String get profileSwitchButton;
+
+  /// No description provided for @profileSheetSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get profileSheetSwitch;
+
+  /// No description provided for @profileSheetSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get profileSheetSelected;
+
   /// No description provided for @profilePickPrompt.
   ///
   /// In en, this message translates to:

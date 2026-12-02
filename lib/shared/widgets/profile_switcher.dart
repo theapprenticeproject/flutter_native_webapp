@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import '../../core/theme/app_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/auth/auth_provider.dart';
 import '../../domain/auth/redeemed_student.dart';
-import 'app_primary_button.dart';
+import '../../l10n/l10n.dart';
+import 'app_icon.dart';
 
+/// Figma "Switch Profile Bar/mobile" (M-ME-01): 72 high, "Not Aarav? Switch to
+/// your profile" (Body 14) and a 48 high purple "Switch profile" button.
 class SwitchProfileBar extends StatelessWidget {
   const SwitchProfileBar({
     required this.studentName,
@@ -20,70 +22,67 @@ class SwitchProfileBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.sizeOf(context).width;
-
     return ColoredBox(
       color: AppTheme.profileBar,
-      child: SizedBox(
-        width: screenWidth,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final availableWidth = constraints.hasBoundedWidth
-                  ? constraints.maxWidth
-                  : screenWidth;
-              // Design M-ME-01: the text and the button sit in one row, also at 375.
-              final compact = availableWidth < 320;
-
-              final text = Text(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        child: Row(
+          // The text may wrap, so the row never overflows on a phone.
+          children: [
+            Expanded(
+              child: Text(
                 context.l10n.profileNotYou(studentName),
-                textAlign: compact ? TextAlign.center : TextAlign.left,
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: AppTheme.textColor,
+                style: AppText.body(),
+              ),
+            ),
+            const SizedBox(width: 12),
+            FilledButton(
+              onPressed: onSwitchDialog,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppTheme.buttonColor,
+                foregroundColor: Colors.white,
+                minimumSize: const Size(0, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
-              );
-
-              final button = _SwitchProfileButton(
-                label: context.l10n.profileSwitch,
-                onPressed: onSwitchDialog,
-              );
-
-              if (compact) {
-                return SizedBox(
-                  width: availableWidth,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [text, const SizedBox(height: 10), button],
-                  ),
-                );
-              }
-
-              return SizedBox(
-                width: availableWidth,
-                child: Row(
-                  // The text may wrap, so the row never overflows on a phone.
-                  children: [
-                    Expanded(child: text),
-                    const SizedBox(width: 12),
-                    button,
-                  ],
-                ),
-              );
-            },
-          ),
+              ),
+              child: Text(
+                context.l10n.profileSwitchButton,
+                style: AppText.labelLarge(color: Colors.white),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
+/// Opens the Figma "Switch Profile Sheet/mobile" (M-ME-05) from the bottom, over
+/// a dark scrim.
+Future<void> showSwitchProfileSheet(
+  BuildContext context, {
+  required String? activeLearnerId,
+  required Future<void> Function(RedeemedStudent) onProfileSelected,
+}) => showModalBottomSheet<void>(
+  context: context,
+  backgroundColor: Colors.white,
+  barrierColor: const Color(0x801C1C21), // Figma scrim: #1C1C21 at 50%
+  showDragHandle: false,
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+  ),
+  builder: (_) => SwitchProfileSheet(
+    activeLearnerId: activeLearnerId,
+    onProfileSelected: onProfileSelected,
+  ),
+);
+
 /// Lists the students saved at login (R-34). It needs no phone number and makes
 /// no request: switching only changes the saved token.
-class SwitchProfileDialog extends ConsumerStatefulWidget {
-  const SwitchProfileDialog({
+class SwitchProfileSheet extends ConsumerStatefulWidget {
+  const SwitchProfileSheet({
     required this.activeLearnerId,
     required this.onProfileSelected,
     super.key,
@@ -93,11 +92,10 @@ class SwitchProfileDialog extends ConsumerStatefulWidget {
   final Future<void> Function(RedeemedStudent) onProfileSelected;
 
   @override
-  ConsumerState<SwitchProfileDialog> createState() =>
-      _SwitchProfileDialogState();
+  ConsumerState<SwitchProfileSheet> createState() => _SwitchProfileSheetState();
 }
 
-class _SwitchProfileDialogState extends ConsumerState<SwitchProfileDialog> {
+class _SwitchProfileSheetState extends ConsumerState<SwitchProfileSheet> {
   String? _switchingLearnerId;
 
   Future<void> _handleTap(RedeemedStudent profile) async {
@@ -110,59 +108,81 @@ class _SwitchProfileDialogState extends ConsumerState<SwitchProfileDialog> {
   Widget build(BuildContext context) {
     final profilesAsync = ref.watch(linkRosterProvider);
 
-    return Dialog(
-      insetPadding: const EdgeInsets.all(24),
-      backgroundColor: AppTheme.cardBackground,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 430),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(28, 22, 28, 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Container(
+                  key: const ValueKey('sheet-grabber'),
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFC3C3CC),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Text(
-                      context.l10n.profileSwitch,
-                      style: GoogleFonts.inter(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w500,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.l10n.profileSwitch,
+                          style: AppText.title(),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          context.l10n.profilePickPrompt,
+                          style: AppText.caption(
+                            color: const Color(0xFF6E6E7A),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded),
-                    style: IconButton.styleFrom(
-                      backgroundColor: AppTheme.fieldBackground,
+                  InkWell(
+                    key: const ValueKey('sheet-close'),
+                    onTap: () => Navigator.of(context).pop(),
+                    customBorder: const CircleBorder(),
+                    child: Container(
+                      width: 44,
+                      height: 44,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFEEEEF1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const AppIcon(AppIcons.close),
                     ),
                   ),
                 ],
               ),
-              Text(
-                context.l10n.profilePickPrompt,
-                style: GoogleFonts.inter(fontSize: 12),
-              ),
-              const SizedBox(height: 18),
-              profilesAsync.when(
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+              child: profilesAsync.when(
                 data: (profiles) {
                   if (profiles.isEmpty) {
                     return Text(
                       context.l10n.profilesNone,
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: AppTheme.subheadingColor,
-                      ),
+                      style: AppText.caption(color: const Color(0xFF6E6E7A)),
                     );
                   }
                   return Column(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
                       for (var i = 0; i < profiles.length; i++) ...[
-                        _ProfileOption(
+                        _ProfileRow(
                           profile: profiles[i],
                           selected:
                               profiles[i].studentId == widget.activeLearnerId,
@@ -183,37 +203,22 @@ class _SwitchProfileDialogState extends ConsumerState<SwitchProfileDialog> {
                 ),
                 error: (err, stack) => Text(
                   context.l10n.profilesLoadFailed,
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    color: AppTheme.dangerText,
-                  ),
+                  style: AppText.caption(color: AppTheme.dangerText),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _SwitchProfileButton extends StatelessWidget {
-  const _SwitchProfileButton({required this.label, required this.onPressed});
-
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 132,
-      child: AppPrimaryButton(label: label, onPressed: onPressed),
-    );
-  }
-}
-
-class _ProfileOption extends StatelessWidget {
-  const _ProfileOption({
+/// Figma "Sibling Switch Row/mobile v2": radius 12, padding 12, gap 12, a 40
+/// avatar, the name (Label Large), the class (Body), and a chip. The selected
+/// row is light purple with the dark purple class line.
+class _ProfileRow extends StatelessWidget {
+  const _ProfileRow({
     required this.profile,
     required this.selected,
     required this.loading,
@@ -225,87 +230,97 @@ class _ProfileOption extends StatelessWidget {
   final bool loading;
   final VoidCallback? onTap;
 
+  static const _accent = Color(0xFF3E3EA8);
+  static const _secondary = Color(0xFF6E6E7A);
+
   @override
   Widget build(BuildContext context) {
     final meta = profile.grade.isEmpty
         ? ''
-        : context.l10n.profileGrade(profile.grade);
+        : context.l10n.meClass(profile.grade);
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
-        padding: const EdgeInsets.all(10),
+        key: const ValueKey('profile-row'),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: selected ? AppTheme.softLavender : AppTheme.cardBackground,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppTheme.borderColor),
+          color: selected ? const Color(0xFFE8E8FB) : Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: selected ? null : Border.all(color: AppTheme.borderColor),
         ),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 18,
-              backgroundColor: AppTheme.softLavender,
+            Container(
+              key: const ValueKey('profile-avatar'),
+              width: 40,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: selected ? Colors.white : const Color(0xFFE8E8FB),
+                shape: BoxShape.circle,
+              ),
               child: Text(
                 _initials(profile.name),
-                style: GoogleFonts.inter(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.buttonColor,
-                ),
+                style: AppText.body(color: _accent),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
-                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     profile.name.isEmpty
                         ? context.l10n.profileStudent
                         : profile.name,
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: AppText.labelLarge(),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    meta,
-                    style: GoogleFonts.inter(
-                      fontSize: 10,
-                      color: AppTheme.subheadingColor,
+                  if (meta.isNotEmpty)
+                    Text(
+                      meta,
+                      style: AppText.body(
+                        color: selected ? _accent : _secondary,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
+            const SizedBox(width: 12),
             if (loading)
               const SizedBox(
-                width: 16,
-                height: 16,
+                width: 20,
+                height: 20,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
             else
               Container(
-                height: 28,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                alignment: Alignment.center,
+                height: 34,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
-                  color: AppTheme.cardBackground,
+                  color: selected ? const Color(0xFFE8E8FB) : Colors.white,
                   borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: AppTheme.borderColor),
+                  border: selected
+                      ? null
+                      : Border.all(color: AppTheme.borderColor),
                 ),
-                child: Text(
-                  selected
-                      ? context.l10n.profileSelected
-                      : context.l10n.profileSelect,
-                  style: GoogleFonts.inter(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: selected ? AppTheme.buttonColor : AppTheme.textColor,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      selected
+                          ? context.l10n.profileSheetSelected
+                          : context.l10n.profileSheetSwitch,
+                      style: AppText.label(
+                        color: selected ? _accent : AppTheme.textColor,
+                      ),
+                    ),
+                    if (selected) ...[
+                      const SizedBox(width: 4),
+                      const AppIcon(AppIcons.check, size: 16, color: _accent),
+                    ],
+                  ],
                 ),
               ),
           ],

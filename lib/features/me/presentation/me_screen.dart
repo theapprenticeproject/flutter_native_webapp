@@ -50,13 +50,10 @@ class MeScreen extends ConsumerWidget {
   }
 
   void _showSwitchDialog(BuildContext context, WidgetRef ref, String? active) {
-    showDialog<void>(
-      context: context,
-      barrierColor: AppTheme.subtleShadow.withValues(alpha: 0.48),
-      builder: (_) => SwitchProfileDialog(
-        activeLearnerId: active,
-        onProfileSelected: (s) => _switchTo(context, ref, s),
-      ),
+    showSwitchProfileSheet(
+      context,
+      activeLearnerId: active,
+      onProfileSelected: (s) => _switchTo(context, ref, s),
     );
   }
 
