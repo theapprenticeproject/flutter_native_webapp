@@ -57,11 +57,12 @@ class PictureBadge extends StatelessWidget {
                   decoration: const BoxDecoration(
                     color: Colors.white,
                     shape: BoxShape.circle,
+                    // Figma Picture FAB: #1C1C21 at 16%, offset 0 / 4, blur 16.
                     boxShadow: [
                       BoxShadow(
-                        color: Color(0x33000000),
-                        blurRadius: 8,
-                        offset: Offset(0, 2),
+                        color: Color(0x291C1C21),
+                        blurRadius: 16,
+                        offset: Offset(0, 4),
                       ),
                     ],
                   ),

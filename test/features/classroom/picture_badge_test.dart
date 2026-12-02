@@ -79,4 +79,22 @@ void main() {
       closeTo(36, 6),
     ); // the text width differs a little by font
   });
+
+  // Product bug #45: the Figma shadow of the Picture FAB.
+  testWidgets('the badge has the Figma shadow: #1C1C21 16%, 0 / 4, blur 16', (
+    tester,
+  ) async {
+    await _pump(tester, 2);
+    final shadows = tester
+        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+        .map((d) => d.decoration)
+        .whereType<BoxDecoration>()
+        .expand((d) => d.boxShadow ?? const <BoxShadow>[])
+        .toList();
+    expect(shadows, hasLength(1));
+    expect(shadows.single.color, const Color(0x291C1C21));
+    expect(shadows.single.offset, const Offset(0, 4));
+    expect(shadows.single.blurRadius, 16);
+    expect(shadows.single.spreadRadius, 0);
+  });
 }
