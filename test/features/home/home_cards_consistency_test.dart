@@ -31,7 +31,6 @@ Future<void> _pump(WidgetTester tester, Widget card) async {
     ),
   );
   await tester.pump();
-  tester.takeException(); // the test font is wider than Inter
 }
 
 void main() {

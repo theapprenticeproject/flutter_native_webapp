@@ -24,9 +24,6 @@ void main() {
       ),
     );
     await tester.pump();
-    // The test font is wider than Inter, so the points chip may report a small
-    // layout overflow here. This test is about the words, not the layout.
-    tester.takeException();
 
     expect(find.text('Send my project'), findsOneWidget);
     await tester.tap(find.text('Send my project'));

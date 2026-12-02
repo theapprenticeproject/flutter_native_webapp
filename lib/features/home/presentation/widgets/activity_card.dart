@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/theme/app_text.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
 import 'card_deck_wrapper.dart';
 
@@ -35,93 +36,55 @@ class ActivityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Figma "Activity card": padding 16 and gap 16. The card is as high as its
+    // content, with no empty space above the button.
     return CardDeckWrapper(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // The same height for every card (a card with an explanation is a
-          // little taller). If a long text does not fit, the part between the
-          // thumbnail and the button scrolls: the button never leaves the card.
-          final height =
-              (constraints.maxWidth * 0.98).clamp(440.0, 510.0).toDouble() +
-              (body == null ? 0.0 : 110.0);
-          final mediaHeight = (constraints.maxWidth * 0.36)
-              .clamp(150.0, 182.0)
-              .toDouble();
-          final side = (constraints.maxWidth * 0.05).clamp(18.0, 22.0);
-          final top = (constraints.maxWidth * 0.07).clamp(28.0, 34.0);
-
-          return SizedBox(
-            height: height,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.fromLTRB(side, top, side, 18),
-                  child: Container(
-                    key: const ValueKey('activity-thumb'),
-                    height: mediaHeight,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEEEEF1),
-                      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              key: const ValueKey('activity-thumb'),
+              height: 176,
+              decoration: BoxDecoration(
+                color: const Color(0xFFEEEEF1),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: thumbnailUrl == null || thumbnailUrl!.isEmpty
+                  ? const _Placeholder()
+                  : Image.network(
+                      thumbnailUrl!,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => const _Placeholder(),
                     ),
-                    clipBehavior: Clip.antiAlias,
-                    child: thumbnailUrl == null || thumbnailUrl!.isEmpty
-                        ? const _Placeholder()
-                        : Image.network(
-                            thumbnailUrl!,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => const _Placeholder(),
-                          ),
-                  ),
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.symmetric(horizontal: side),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: GoogleFonts.inter(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF1C1C21),
-                            height: 1.02,
-                            letterSpacing: 0,
-                          ),
-                        ),
-                        if (chip != null) ...[
-                          const SizedBox(height: 12),
-                          chip!,
-                        ],
-                        if (body != null) ...[
-                          const SizedBox(height: 14),
-                          Text(
-                            body!,
-                            style: GoogleFonts.inter(
-                              fontSize: 15,
-                              height: 1.4,
-                              color: const Color(0xFF3A3A45),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(side, 16, side, top),
-                  child: AppPrimaryButton(
-                    label: buttonLabel,
-                    onPressed: onPressed,
-                    tall: true,
-                  ),
-                ),
-              ],
             ),
-          );
-        },
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppText.title()),
+                  if (chip != null) ...[const SizedBox(height: 12), chip!],
+                  if (body != null) ...[
+                    const SizedBox(height: 12),
+                    Text(body!, style: AppText.bodyLarge()),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            AppPrimaryButton(
+              label: buttonLabel,
+              onPressed: onPressed,
+              tall: true,
+            ),
+          ],
+        ),
       ),
     );
   }
