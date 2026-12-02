@@ -1,5 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'confetti_burst.dart';
+import '../../../../shared/widgets/app_header.dart' show ActivityPointsCoin;
+import '../../../../core/theme/app_text.dart';
 import '../../../../l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -1030,76 +1033,68 @@ class ClassSubmissionRewardCard extends StatelessWidget {
     final name = firstName(message.data['studentName'] as String? ?? '');
     final points = (message.data['points'] as num?)?.toInt() ?? 0;
 
+    // Figma "KEEP Celebration" (M-C19): full width, confetti over the picture,
+    // the picture 157 high, a Title, the points chip and a message.
     return Container(
-      width: 300,
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE7E7EF)),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppTheme.borderColor),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: Stack(
         children: [
-          Image.asset(
-            'assets/class-screen/Skill Passport 1.png',
-            height: 200,
-            fit: BoxFit.contain,
+          const Positioned(
+            left: -18,
+            right: -18,
+            top: -18,
+            height: 143,
+            child: ConfettiBurst(),
           ),
-          const SizedBox(height: 8),
-          Text(
-            context.l10n.classCongratsName(name),
-            textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.textColor,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFDEBD2),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 20,
-                  height: 20,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFE8A33A),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.star_rounded,
-                    size: 13,
-                    color: Colors.white,
-                  ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                'assets/class-screen/Skill Passport 1.png',
+                height: 157,
+                fit: BoxFit.contain,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                context.l10n.classCongratsName(name),
+                textAlign: TextAlign.center,
+                style: AppText.title(),
+              ),
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
                 ),
-                const SizedBox(width: 8),
-                Text(
-                  context.l10n.classPointsPill(points),
-                  style: GoogleFonts.inter(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF9A5B00),
-                  ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFCEFD6), // Figma bg-warn-soft
+                  borderRadius: BorderRadius.circular(999),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            context.l10n.classGreatJob,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              height: 1.35,
-              color: AppTheme.subheadingColor,
-            ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const ActivityPointsCoin(size: 18),
+                    const SizedBox(width: 6),
+                    Text(
+                      context.l10n.classPointsPill(points),
+                      style: AppText.labelLarge(color: const Color(0xFF9A5B00)),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                context.l10n.classGreatJob,
+                textAlign: TextAlign.center,
+                style: AppText.bodyLarge(color: const Color(0xFF6E6E7A)),
+              ),
+            ],
           ),
         ],
       ),

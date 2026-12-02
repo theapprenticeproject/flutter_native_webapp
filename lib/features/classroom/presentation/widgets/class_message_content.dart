@@ -14,6 +14,7 @@ import 'class_submitted_preview.dart';
 import 'class_video_reward_card.dart';
 import 'class_video_card.dart';
 import '../../../../core/theme/app_text.dart';
+import '../../../../shared/widgets/app_icon.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
 import '../../../../shared/widgets/app_tonal_button.dart';
 import '../../../../shared/text/first_name.dart';
@@ -275,10 +276,23 @@ class ClassTextBubble extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: const Color(0xFFE2F5E9),
+          color: const Color(0xFFE4F5EA), // Figma bubble-user
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Text(text, style: style),
+        // The double tick of a sent message sits at the bottom right (M-C19).
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Flexible(child: Text(text, style: style)),
+            const SizedBox(width: 8),
+            const AppIcon(
+              AppIcons.checkDouble,
+              size: 16,
+              color: Color(0xFFC3C3CC), // Figma border-strong
+            ),
+          ],
+        ),
       );
     }
 

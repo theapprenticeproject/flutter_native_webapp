@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_message_content.dart';
+import 'package:tapapp/shared/widgets/app_icon.dart';
 
 /// Figma "Message Bubble/mobile": Body Large (16, regular, line 24), radius 20,
 /// padding 12 / 16, at most 300 wide. QA: bot 14 and student 15 in the same
@@ -65,5 +66,27 @@ void main() {
   testWidgets('a long TAP Buddy message is at most 300 wide', (tester) async {
     await pump(tester, isUser: false, text: 'word ' * 80);
     expect(tester.getSize(bubbleBox).width, 300);
+  });
+
+  testWidgets('the student\'s bubble is #E4F5EA with a grey double tick', (
+    tester,
+  ) async {
+    await pump(tester, isUser: true);
+    final box = tester.widget<Container>(bubbleBox);
+    expect((box.decoration! as BoxDecoration).color, const Color(0xFFE4F5EA));
+    final tick = tester.widget<AppIcon>(
+      find.descendant(
+        of: find.byType(ClassTextBubble),
+        matching: find.byType(AppIcon),
+      ),
+    );
+    expect(tick.asset, AppIcons.checkDouble);
+    expect(tick.color, const Color(0xFFC3C3CC)); // Figma border-strong
+    expect(tick.size, 16);
+  });
+
+  testWidgets('TAP Buddy\'s bubble has no tick', (tester) async {
+    await pump(tester, isUser: false);
+    expect(find.byType(AppIcon), findsNothing);
   });
 }
