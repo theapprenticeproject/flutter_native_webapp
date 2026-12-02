@@ -6,8 +6,9 @@ import 'package:tapapp/features/classroom/models/submission_answer_model.dart';
 
 import 'support/chat_harness.dart';
 
-/// Product feedback (2026-12): video, work and quiz are ONE conversation. No
-/// Continue buttons between them, and the thread is never cleared.
+/// Product feedback (2026-12): video, work and quiz are ONE conversation, and
+/// the thread is never cleared between them. The only Continue is the one after
+/// the video reward (design M-C05).
 void main() {
   late ChatHarness h;
   setUp(() async => h = await ChatHarness.start());
@@ -15,37 +16,59 @@ void main() {
 
   bool hasButton() => h.thread.any(
     (m) =>
+        m.stepId != 'VIDEO-CHECKPOINT' &&
         m.contentType == ClassChatContentType.checkpoint &&
         ((m.data['buttonLabel'] as String?) ?? '').isNotEmpty,
   );
 
   test(
-    'after the video the work step follows by itself, thread kept',
+    'the class opens at the start screen; Watch puts the video in the chat',
+    () {
+      expect(h.thread.single.data['action'], 'video');
+      h.controller.continueCheckpoint('video');
+      expect(h.has('AF-004'), isTrue, reason: 'the video is not in the thread');
+    },
+  );
+
+  test('watching adds no "I watched" bubble', () async {
+    h.controller.openVideo();
+    await h.controller.markVideoWatched();
+    expect(h.thread.where((m) => m.sender == ClassChatSender.user), isEmpty);
+  });
+
+  test(
+    'after the video: the reward with Continue, the work step after it',
     () async {
       h.controller.openVideo();
       await h.controller.markVideoWatched();
       expect(h.recorder.calls, ['video']);
+      expect(h.thread.last.stepId, 'VIDEO-CHECKPOINT');
+      expect(h.thread.last.data['buttonLabel'], 'Continue'); // design M-C05
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      expect(h.has('AF-007'), isFalse, reason: 'went on without a tap');
+
+      h.controller.continueCheckpoint('video_reward');
+      h.controller.continueCheckpoint(
+        'video_reward',
+      ); // a second tap does nothing
       await h.until(() => h.has('AF-007'));
+      expect(h.thread.where((m) => m.stepId == 'AF-007'), hasLength(1));
       expect(h.has('AF-004'), isTrue, reason: 'the thread was cleared');
-      expect(h.has('VIDEO-CHECKPOINT'), isTrue);
     },
   );
 
-  test(
-    'a failed video save stops the flow and shows the retry bubble',
-    () async {
-      h.recorder.failVideo = true;
-      h.controller.openVideo();
-      await h.controller.markVideoWatched();
-      await Future<void>.delayed(const Duration(milliseconds: 3000));
-      expect(h.has('ERROR'), isTrue);
-      expect(h.has('AF-007'), isFalse, reason: 'went on without a saved video');
-    },
-  );
+  test('a failed video save shows the retry bubble and no reward', () async {
+    h.recorder.failVideo = true;
+    h.controller.openVideo();
+    await h.controller.markVideoWatched();
+    expect(h.has('ERROR'), isTrue);
+    expect(h.has('VIDEO-CHECKPOINT'), isFalse);
+  });
 
   test('work, then quiz, then the end: no button, no clearing', () async {
     h.controller.openVideo();
     await h.controller.markVideoWatched();
+    h.controller.continueCheckpoint('video_reward');
     await h.until(() => h.has('AF-007'));
     await h.controller.submitAssignmentAnswer(
       SubmissionAnswer.image('p.jpg', bytes: Uint8List.fromList([1, 2, 3])),

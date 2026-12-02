@@ -441,22 +441,18 @@ class ClassChatController extends ChangeNotifier {
     _showVideoReward();
   }
 
-  /// The points picture after the video. The work step follows by itself, in
-  /// the same thread (product feedback 2026-12: no Continue between steps).
+  /// The points picture after the video, with Continue (design M-C05). Continue
+  /// shows the work step in the same thread.
   void _showVideoReward() {
     final reward = _videoReward();
     _pushCheckpoint(
       stepId: 'VIDEO-CHECKPOINT',
       image: reward.image,
       text: reward.text,
-      buttonLabel: '',
+      buttonLabel: l.buttonContinue,
       action: 'video_reward',
     );
     _videoRewardOpen = true;
-    _scheduleAutoAdvance(stepPause.inMilliseconds, () {
-      _videoRewardOpen = false;
-      _runStep('AF-006');
-    });
   }
 
   void _emitAssignmentStep(FlowStepModel step) {
@@ -1107,6 +1103,11 @@ class ClassChatController extends ChangeNotifier {
     switch (action) {
       case 'video':
         openVideo();
+        return;
+      case 'video_reward':
+        if (!_videoRewardOpen) return; // a second tap
+        _videoRewardOpen = false;
+        _runStep('AF-006');
         return;
       case 'submission':
         _messages.clear();

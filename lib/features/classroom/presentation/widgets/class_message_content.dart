@@ -189,7 +189,12 @@ class ClassCheckpointCard extends StatelessWidget {
     }
 
     if (action == 'video_reward' && image != null) {
-      return ClassVideoRewardCard(image: image, text: message.text ?? '');
+      return ClassVideoRewardCard(
+        image: image,
+        text: message.text ?? '',
+        buttonLabel: buttonLabel,
+        onContinue: () => controller.continueCheckpoint(action),
+      );
     }
 
     return Container(
