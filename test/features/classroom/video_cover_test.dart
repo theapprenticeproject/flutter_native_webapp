@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tapapp/features/classroom/presentation/widgets/class_video_card.dart';
+import 'package:tapapp/l10n/gen/app_localizations.dart';
+
+import 'support/chat_harness.dart';
+
+/// Product feedback (2026-12): like in WhatsApp, a tap on the video itself marks
+/// it as watched. There is no "I watched" button.
+void main() {
+  testWidgets('a tap on the video cover marks it watched; no button', (
+    tester,
+  ) async {
+    late ChatHarness h;
+    await tester.runAsync(() async => h = await ChatHarness.start());
+    final video = h.thread.firstWhere((m) => m.stepId == 'AF-004');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ClassVideoCard(message: video, controller: h.controller),
+          ),
+        ),
+      ),
+    );
+    expect(find.byType(ElevatedButton), findsNothing);
+    expect(find.textContaining('I watched'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('video-cover')));
+    await tester.runAsync(
+      () => h.until(() => h.recorder.calls.contains('video')),
+    );
+    expect(h.controller.videoWatched, isTrue);
+
+    // Replacing the tree drops the card without building it again: a rebuild
+    // would start the real player (a webview).
+    await tester.pumpWidget(const SizedBox());
+    // Only the controller: closing the Hive boxes inside a widget test hangs.
+    h.controller.dispose();
+  });
+}

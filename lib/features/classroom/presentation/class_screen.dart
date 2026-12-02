@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_routes.dart';
 import 'ask_tap_launcher.dart';
 import '../../../core/theme/app_theme.dart';
-import '../models/class_chat_message_model.dart';
 import '../providers/class_chat_controller.dart';
 import '../providers/class_chat_provider.dart';
 import '../../../domain/learning_progress/class_session_bootstrap_provider.dart';
@@ -20,18 +19,13 @@ import '../../../shared/widgets/load_error_view.dart';
 import 'widgets/activity_step_bar.dart';
 import 'widgets/class_chat_row.dart';
 import 'widgets/class_loading_skeleton.dart';
-import 'widgets/class_message_content.dart';
 import 'widgets/class_reveal_widgets.dart';
 import '../../../domain/learning_progress/picture_pieces.dart';
-import '../../../domain/learning_progress/watch_navigation.dart';
 import '../../../domain/progress/app_config_provider.dart';
 import 'widgets/picture_badge.dart';
 
 class ClassScreen extends ConsumerStatefulWidget {
-  const ClassScreen({super.key, this.videoOpen = false});
-
-  /// The address says the video is open (`/classroom?step=video`).
-  final bool videoOpen;
+  const ClassScreen({super.key});
 
   @override
   ConsumerState<ClassScreen> createState() => _ClassScreenState();
@@ -97,7 +91,6 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
         data: (controller) => _ClassChatView(
           controller: controller,
           onStartNextActivity: _startNextActivity,
-          videoOpen: widget.videoOpen,
         ),
       ),
     );
@@ -112,12 +105,10 @@ class _ClassChatView extends ConsumerStatefulWidget {
   const _ClassChatView({
     required this.controller,
     required this.onStartNextActivity,
-    required this.videoOpen,
   });
 
   final ClassChatController controller;
   final VoidCallback onStartNextActivity;
-  final bool videoOpen;
 
   @override
   ConsumerState<_ClassChatView> createState() => _ClassChatViewState();
@@ -126,43 +117,16 @@ class _ClassChatView extends ConsumerStatefulWidget {
 class _ClassChatViewState extends ConsumerState<_ClassChatView> {
   final ScrollController _scrollController = ScrollController();
   int _lastMessageCount = 0;
-  bool _videoUrlCleared = false;
 
   @override
   void initState() {
     super.initState();
     widget.controller.addListener(_onControllerChanged);
-    // A new page load at the video address (a reload, a pasted link) starts at
-    // the Watch start screen, so the address goes back to match.
-    if (widget.videoOpen) _clearVideoUrl();
-  }
-
-  /// Replaces `/classroom?step=video` by `/classroom` in the history, so Back
-  /// leaves the activity instead of stepping to a screen that no longer exists.
-  void _clearVideoUrl() {
-    if (_videoUrlCleared) return;
-    _videoUrlCleared = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.replace(AppRoutes.classroom);
-    });
   }
 
   @override
   void didUpdateWidget(covariant _ClassChatView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    switch (watchNavFor(
-      wasOpen: oldWidget.videoOpen,
-      isOpen: widget.videoOpen,
-      watched: widget.controller.videoWatched,
-    )) {
-      case WatchNav.open:
-        _videoUrlCleared = false;
-        widget.controller.openVideo();
-      case WatchNav.backToStart:
-        widget.controller.backToStart();
-      case WatchNav.none:
-        break;
-    }
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller.removeListener(_onControllerChanged);
       widget.controller.addListener(_onControllerChanged);
@@ -184,9 +148,6 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
   );
 
   void _onControllerChanged() {
-    // The student tapped "I watched it": the video step is saved and cannot be
-    // undone, so the video address is replaced. Back then leaves the activity.
-    if (widget.videoOpen && widget.controller.videoWatched) _clearVideoUrl();
     final narrow = MediaQuery.sizeOf(context).width < 640;
     final due = widget.controller.takeRevealSheetDue();
     if (shouldShowRevealSheet(due: due, narrow: narrow)) {
@@ -229,12 +190,6 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
       builder: (context, _) {
         final showChoiceReveal =
             widget.controller.outcome == ClassSessionOutcome.choice;
-        final isVideoStartCheckpoint =
-            widget.controller.messages.length == 1 &&
-            widget.controller.messages.first.contentType ==
-                ClassChatContentType.checkpoint &&
-            widget.controller.messages.first.data['action'] == 'video';
-
         final activityPoints = ref
             .watch(appConfigProvider)
             .valueOrNull
@@ -246,44 +201,24 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
           children: [
             Column(
               children: [
-                // Design M-C01: the start screen has the activity name and no
-                // points. Design M-C03: the later screens have the points and
-                // the step bar, and no name.
                 AppHeader(
-                  title: isVideoStartCheckpoint
-                      ? widget.controller.unitName
-                      : '',
+                  title: '',
                   // The pill shows what THIS activity can earn (design M-C03),
                   // from the server's point rules. Without them, the total.
                   pointsAreActivity: activityPoints != null,
                   points:
                       activityPoints ?? widget.controller.displayedTotalPoints,
                   showBack: true,
-                  showPoints: !isVideoStartCheckpoint,
                   onBack: () => context.go(AppRoutes.home),
                   onAskTap: () => openAskTapFor(context, widget.controller),
                 ),
-                if (!isVideoStartCheckpoint)
-                  ActivityStepBar(state: widget.controller.stepBar),
+                ActivityStepBar(state: widget.controller.stepBar),
                 Expanded(
                   child: Container(
                     color: AppTheme.appBackground,
                     child: LayoutBuilder(
                       builder: (context, constraints) {
                         final showRail = constraints.maxWidth >= 640;
-
-                        if (isVideoStartCheckpoint) {
-                          return Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 1060),
-                              child: ClassCheckpointCard(
-                                message: widget.controller.messages.first,
-                                controller: widget.controller,
-                                fillAvailableHeight: true,
-                              ),
-                            ),
-                          );
-                        }
 
                         final chatColumn = ListView.builder(
                           controller: _scrollController,

@@ -157,10 +157,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.classroom,
-        pageBuilder: (context, state) => AppRoutes.page(
-          state,
-          ClassScreen(videoOpen: state.uri.queryParameters['step'] == 'video'),
-        ),
+        pageBuilder: (context, state) =>
+            AppRoutes.page(state, const ClassScreen()),
       ),
       GoRoute(
         path: AppRoutes.gallery,

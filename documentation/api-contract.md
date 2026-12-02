@@ -64,7 +64,7 @@ Calls we do **not** make in v1:
 | Step | What the app does | Call |
 |---|---|---|
 | Open | Show the unit named in `current_learning_unit`. | none (it comes from login or `sync`) |
-| Watch | The student taps "I watched it". The app marks the video. | `submit_video_watched` (+10) |
+| Watch | The student taps the video (like WhatsApp; no button). The app marks the video. | `submit_video_watched` (+10) |
 | Make | The student takes a photo. | `request_upload`, then the upload to `upload_url`, then `submit_artwork` (+25 for attempt 1) |
 | Quiz | The student answers on the phone. At the end the app sends the answers once. | `submit_quiz` (+1 for each correct answer) |
 | Results | The app waits for the feedback, then shows it. | `submission.list` or `get` until `result_status` is not `Pending` |

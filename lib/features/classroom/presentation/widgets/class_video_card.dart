@@ -1,4 +1,3 @@
-import '../../../../shared/widgets/app_primary_button.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../../../l10n/l10n.dart';
@@ -33,14 +32,17 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
   YoutubePlayerController? _ytController;
   String? _initializedForYoutubeId;
 
+  /// The student tapped the video: like in WhatsApp, that marks it as watched.
+  late bool _started = widget.message.data['watched'] == true;
+
+  void _start() {
+    setState(() => _started = true);
+    widget.controller.markVideoWatched();
+  }
+
   @override
   void initState() {
     super.initState();
-    if (kIsWeb) return;
-    final youtubeId = widget.message.data['youtubeId'] as String? ?? '';
-    if (youtubeId.isNotEmpty) {
-      _ensureController(youtubeId);
-    }
   }
 
   @override
@@ -66,9 +68,7 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
 
   @override
   Widget build(BuildContext context) {
-    final watched = widget.message.data['watched'] == true;
     final title = widget.message.data['title'] as String? ?? '';
-    final points = widget.message.data['points'] as int? ?? 0;
     final youtubeId = widget.message.data['youtubeId'] as String? ?? '';
 
     return Column(
@@ -91,11 +91,13 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
                 borderRadius: BorderRadius.circular(12),
                 child: youtubeId.isEmpty
                     ? const _EmptyVideoPlaceholder()
+                    : !_started
+                    ? _VideoCover(onTap: _start)
                     : kIsWeb
                     ? _WebYoutubePlayer(youtubeId: youtubeId)
                     : AspectRatio(
                         aspectRatio: 16 / 9,
-                        child: _ytController == null
+                        child: _nativePlayer(youtubeId) == null
                             ? Container(color: AppTheme.classroomMessageSurface)
                             : YoutubePlayer(
                                 key: ValueKey('yt_$youtubeId'),
@@ -117,20 +119,30 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        // The Figma button is 343 wide: it does not grow on a wide window.
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 343),
-            child: AppPrimaryButton(
-              label: watched
-                  ? context.l10n.classWatched
-                  : context.l10n.classIWatched(points),
-              onPressed: watched ? null : widget.controller.markVideoWatched,
-            ),
-          ),
-        ),
       ],
+    );
+  }
+
+  YoutubePlayerController? _nativePlayer(String youtubeId) {
+    _ensureController(youtubeId);
+    return _ytController;
+  }
+}
+
+/// The video before the first tap: a play button on a plain cover. A tap marks
+/// the video as watched and starts it. shortcut: a plain cover, swap in the
+/// poster the product team sends (feedback 6).
+class _VideoCover extends StatelessWidget {
+  const _VideoCover({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      key: const Key('video-cover'),
+      onTap: onTap,
+      child: const _EmptyVideoPlaceholder(),
     );
   }
 }

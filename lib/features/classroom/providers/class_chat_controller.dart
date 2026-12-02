@@ -429,16 +429,6 @@ class ClassChatController extends ChangeNotifier {
       );
     }
 
-    _push(
-      ClassChatMessage(
-        id: _newId(),
-        stepId: 'AF-004',
-        sender: ClassChatSender.user,
-        contentType: ClassChatContentType.text,
-        text: l.chatWatchedEcho,
-      ),
-    );
-
     final saved = await _saveVideoProgress();
     if (_disposed) return;
     if (!saved) {
@@ -1060,14 +1050,12 @@ class ClassChatController extends ChangeNotifier {
     );
   }
 
+  /// The class opens as one thread: TAP Buddy's hello, then the video (product
+  /// feedback 2026-12). There is no start screen and no video page.
   void _showVideoStartCheckpoint() {
-    _pushCheckpoint(
-      stepId: 'VIDEO-START',
-      image: null,
-      text: l.chatTodayPlay(_currentUnit.name),
-      buttonLabel: l.chatWatchButton,
-      action: 'video',
-    );
+    _say(l.chatTodayPlay(_currentUnit.name));
+    final step = _flow.step('AF-004');
+    if (step != null) _emitVideoStep(step);
   }
 
   void _pushCheckpoint({
@@ -1101,32 +1089,11 @@ class ClassChatController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The video is open: the student tapped Watch (the address is now
-  /// `/classroom?step=video`).
-  void openVideo() {
-    _messages.clear();
-    final step = _flow.step('AF-004');
-    if (step != null) _emitVideoStep(step);
-    notifyListeners();
-  }
-
-  /// Back from the video, before it was marked as watched: the Watch start
-  /// screen again. Nothing was saved, so nothing is undone.
-  void backToStart() {
-    if (_videoWatchedThisUnit) return;
-    _messages.clear();
-    _awaitingInput = false;
-    _showVideoStartCheckpoint();
-  }
-
-  /// "I watched it" was tapped.
+  /// The student tapped the video.
   bool get videoWatched => _videoWatchedThisUnit;
 
   void continueCheckpoint(String action) {
     switch (action) {
-      case 'video':
-        openVideo();
-        return;
       case 'submission':
         _messages.clear();
         _runStep('AF-006');
