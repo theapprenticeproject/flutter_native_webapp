@@ -617,19 +617,24 @@ class ClassChatController extends ChangeNotifier {
   }
 
   /// A bubble from TAP Buddy. [warning] makes it pink (design M-C25).
-  void _say(String text, {bool warning = false}) => _push(
+  void _say(String text, {bool warning = false, bool status = false}) => _push(
     ClassChatMessage(
       id: _newId(),
       stepId: 'SAY',
       sender: ClassChatSender.bot,
       contentType: ClassChatContentType.text,
       text: text,
-      data: {if (warning) 'warning': true},
+      data: {if (warning) 'warning': true, if (status) 'status': true},
     ),
   );
 
+  /// The messages about where the work stands (waiting, slow, not valid) are
+  /// replaced when the state changes. The rest of the thread stays: this is one
+  /// conversation, not a new screen (product feedback 2026-12).
+  void _dropStatus() => _messages.removeWhere((m) => m.data['status'] == true);
+
   /// "I'm looking at your work, please wait" (R-68), or "taking longer than
-  /// expected" after 24 hours. The student can leave, check again, or wait: the
+  /// expected" after 24 hours. The student can leave or wait: the
   /// app checks by itself every 30 seconds while this is open.
   void _showWaitingForFeedback() {
     final stage = _feedback ?? FeedbackStage.waiting;
@@ -638,14 +643,15 @@ class ClassChatController extends ChangeNotifier {
       _showNotValid();
       return;
     }
-    _messages.clear();
-    // Design M-C29: TAP Buddy says it is still checking, then the way out.
+    _dropStatus();
+    // Design M-C29: TAP Buddy says it is still checking, then the way out. The
+    // app checks by itself, so there is no "Check again" button (product #53).
     if (stage == FeedbackStage.slow) {
-      _say(l.chatSlowFeedback);
+      _say(l.chatSlowFeedback, status: true);
     } else {
-      _say(l.chatWaitingHi(firstName(studentName)));
-      _say(l.chatWaitingStill);
-      _say(l.chatWaitingKeep);
+      _say(l.chatWaitingHi(firstName(studentName)), status: true);
+      _say(l.chatWaitingStill, status: true);
+      _say(l.chatWaitingKeep, status: true);
     }
     _pushCheckpoint(
       stepId: 'WAITING',
@@ -653,9 +659,7 @@ class ClassChatController extends ChangeNotifier {
       text: '',
       buttonLabel: l.chatBackHome,
       action: 'not_today',
-      secondaryLabel: l.homeCheckAgain,
-      secondaryAction: 'check_feedback',
-      extra: {'bare': true},
+      extra: {'bare': true, 'status': true},
     );
     _startFeedbackPolling();
   }
@@ -697,7 +701,7 @@ class ClassChatController extends ChangeNotifier {
   Future<void> _showResults() async {
     if (_latestSubmission == null) await _refreshFeedback();
     if (_disposed) return;
-    _messages.clear();
+    _dropStatus();
     final name = firstName(studentName);
     // Design M-C24 and M-C26: three bubbles, then "Yes Yes Yes".
     _say(l.chatResultsHi(name));
@@ -778,7 +782,7 @@ class ClassChatController extends ChangeNotifier {
   /// The work is not valid. The student is told why (the Worker's feedback) and
   /// can send again, as often as needed: there is no limit on attempts.
   void _showNotValid() {
-    _messages.clear();
+    _dropStatus();
     // Design M-C25: the reason, a pro tip, then the upload box.
     _say(
       notValidText(
@@ -787,8 +791,9 @@ class ClassChatController extends ChangeNotifier {
         name: firstName(studentName),
       ),
       warning: true,
+      status: true,
     );
-    _say(l.chatProTip, warning: true);
+    _say(l.chatProTip, warning: true, status: true);
     _pushCheckpoint(
       stepId: 'NOT-VALID',
       image: null,
@@ -796,17 +801,16 @@ class ClassChatController extends ChangeNotifier {
       buttonLabel: l.classAddMyWork,
       action: 'send_again',
       secondaryAction: 'not_today',
-      extra: {'resend': true},
+      extra: {'resend': true, 'status': true},
     );
   }
 
   /// "Send again": a new upload, with a new slot and a new key.
   void _sendAgain() {
     final assignmentId = _currentAssignment?.assignmentId ?? '';
-    if (assignmentId.isEmpty) return;
+    if (assignmentId.isEmpty || _resending) return; // a second tap
     _workSubmitter.startNewAttempt(assignmentId);
     _resending = true;
-    _messages.clear();
     _runStep('AF-006');
   }
 
@@ -1110,9 +1114,6 @@ class ClassChatController extends ChangeNotifier {
         return;
       case 'not_today':
         _leaveForLater();
-        return;
-      case 'check_feedback':
-        unawaited(_recheckFeedback());
         return;
       case 'results_points':
         unawaited(_revealPoints());
@@ -1482,8 +1483,6 @@ class ClassChatController extends ChangeNotifier {
       );
 
       _learnerState = submittedState;
-
-      _messages.clear();
 
       _outcome = await _completionOutcome();
       _onProgressSaved?.call();

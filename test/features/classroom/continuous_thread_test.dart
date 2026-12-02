@@ -97,6 +97,33 @@ void main() {
   });
 
   test(
+    'after the quiz, the waiting messages come in the same thread',
+    () async {
+      h.controller.openVideo();
+      await h.controller.markVideoWatched();
+      h.controller.continueCheckpoint('video_reward');
+      await h.until(() => h.has('AF-007'));
+      await h.controller.submitAssignmentAnswer(
+        SubmissionAnswer.image('p.jpg', bytes: Uint8List.fromList([1, 2, 3])),
+      );
+      for (var i = 0; i < 2; i++) {
+        await h.until(() => h.controller.isAwaitingInput);
+        h.controller.submitQuizAnswer('1');
+        await h.until(
+          () =>
+              h.thread.where((m) => m.stepId == 'AF-QUIZ-FEEDBACK').length > i,
+        );
+      }
+      await h.until(() => h.has('WAITING'));
+      expect(h.has('AF-004'), isTrue, reason: 'the thread was cleared');
+      expect(h.has('AF-QUIZ-QUESTION'), isTrue, reason: 'the quiz is gone');
+      final waiting = h.thread.firstWhere((m) => m.stepId == 'WAITING');
+      expect(waiting.data['secondaryLabel'], isNull, reason: '"Check again"');
+      expect(waiting.data['buttonLabel'], 'Back to Home');
+    },
+  );
+
+  test(
     'work postponed, quiz done: the ask to send comes in the same thread',
     () async {
       h.controller.openVideo();
@@ -143,10 +170,16 @@ void resubmitTests() {
   test('not valid: Add my work, then a new photo is sent', () async {
     expect(h.has('NOT-VALID'), isTrue);
     h.controller.continueCheckpoint('send_again');
+    h.controller.continueCheckpoint('send_again'); // a second tap does nothing
     await h.until(() => h.has('AF-007') && h.controller.isAwaitingInput);
     await h.controller.submitAssignmentAnswer(
       SubmissionAnswer.image('p.jpg', bytes: Uint8List.fromList([9, 9])),
     );
     await h.until(() => h.has('WAITING'));
+    expect(h.has('NOT-VALID'), isFalse, reason: 'the old card stays');
+    expect(
+      h.thread.where((m) => m.stepId == 'AF-007' && m.sender.name == 'bot'),
+      hasLength(1),
+    );
   });
 }
