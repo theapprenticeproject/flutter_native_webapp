@@ -24,17 +24,14 @@ void main() {
   );
 
   test(
-    'the start card is part of the thread; Watch adds the video below it',
+    'Watch replaces the start page with the video chat (design M-C01, M-C03)',
     () {
       expect(h.thread.single.data['action'], 'video');
       h.controller.continueCheckpoint('video');
       h.controller.continueCheckpoint('video'); // a second tap does nothing
-      expect(
-        h.thread.first.stepId,
-        'VIDEO-START',
-        reason: 'the start card went',
-      );
+      expect(h.has('VIDEO-START'), isFalse, reason: 'the start page stays');
       expect(h.thread.where((m) => m.stepId == 'AF-004'), hasLength(1));
+      expect(h.thread.first.stepId, 'AF-004');
     },
   );
 

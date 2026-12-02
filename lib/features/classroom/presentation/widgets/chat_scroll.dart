@@ -15,6 +15,28 @@ class StepStarts {
 
   /// The thread was restarted: the old messages are gone.
   void clear() => _ids.clear();
+
+  String? _firstId;
+  int _count = 0;
+
+  /// Call after every change of the thread with the ids of its messages. A step
+  /// starts at the first message after [stepChanged]. A thread whose first
+  /// message changed was replaced (Watch swaps the start page for the video, one
+  /// message for one), so the old starts are dropped. Returns true when the
+  /// thread changed.
+  bool sync(List<String> ids, ActivityStep? step, {required bool stepChanged}) {
+    final first = ids.isEmpty ? null : ids.first;
+    final replaced = first != _firstId;
+    if (replaced) _ids.clear();
+    final before = replaced ? 0 : _count;
+    final changed = replaced || ids.length != _count;
+    _firstId = first;
+    _count = ids.length;
+    if (changed && step != null && ids.isNotEmpty) {
+      note(step, stepChanged && ids.length > before ? ids[before] : ids.first);
+    }
+    return changed;
+  }
 }
 
 /// A bubble that fades and slides in, so the chat feels like a conversation.

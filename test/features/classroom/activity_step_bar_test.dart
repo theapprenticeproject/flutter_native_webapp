@@ -135,6 +135,28 @@ void main() {
     });
   });
 
+  test(
+    'the start page (design M-C01) has no step bar and no picture badge',
+    () {
+      final text = File(
+        'lib/features/classroom/presentation/class_screen.dart',
+      ).readAsStringSync();
+      expect(text, contains('isVideoStartCheckpoint'));
+      expect(
+        RegExp(
+          r'if \(!isVideoStartCheckpoint\)\s*ActivityStepBar\(',
+        ).hasMatch(text),
+        isTrue,
+        reason: 'the step bar shows on the start page',
+      );
+      expect(
+        RegExp(r'if \(!isVideoStartCheckpoint\)\s*Positioned\(').hasMatch(text),
+        isTrue,
+        reason: 'the picture badge shows on the start page',
+      );
+    },
+  );
+
   test('the activity screen shows the bar under the header', () {
     final text = File(
       'lib/features/classroom/presentation/class_screen.dart',

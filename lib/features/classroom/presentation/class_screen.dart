@@ -21,6 +21,7 @@ import '../../../shared/widgets/load_error_view.dart';
 import 'widgets/activity_step_bar.dart';
 import 'widgets/chat_scroll.dart';
 import 'widgets/class_chat_row.dart';
+import 'widgets/class_message_content.dart';
 import 'widgets/class_loading_skeleton.dart';
 import 'widgets/class_reveal_widgets.dart';
 import '../../../domain/learning_progress/picture_pieces.dart';
@@ -137,8 +138,12 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
     super.initState();
     widget.controller.addListener(_onControllerChanged);
     _lastStep = widget.controller.stepBar.current;
-    final first = widget.controller.messages.firstOrNull;
-    if (_lastStep != null && first != null) _starts.note(_lastStep!, first.id);
+    _starts.sync(
+      [for (final m in widget.controller.messages) m.id],
+      _lastStep,
+      stepChanged: false,
+    );
+    _lastMessageCount = widget.controller.messages.length;
     _seen.addAll(widget.controller.messages.map((m) => m.id));
   }
 
@@ -185,18 +190,14 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
       _stepJustChanged = true;
     }
     final messages = widget.controller.messages;
-    if (messages.length != _lastMessageCount) {
-      final before = _lastMessageCount;
+    final changed = _starts.sync(
+      [for (final m in messages) m.id],
+      step,
+      stepChanged: _stepJustChanged,
+    );
+    if (changed) {
+      if (messages.length > _lastMessageCount) _stepJustChanged = false;
       _lastMessageCount = messages.length;
-      if (messages.length < before) _starts.clear(); // the thread restarted
-      if (step != null && messages.isNotEmpty) {
-        // The first message after the step changed starts the new step.
-        final start = _stepJustChanged && messages.length > before
-            ? messages[before]
-            : messages.first;
-        _starts.note(step, start.id);
-      }
-      if (messages.length > before) _stepJustChanged = false;
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
       // A picture decodes and a card grows a little after the message appears.
       // Scroll again, so the last card does not stay under the 2/4 badge (QA 14).
@@ -259,6 +260,15 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
       builder: (context, _) {
         final showChoiceReveal =
             widget.controller.outcome == ClassSessionOutcome.choice;
+        // Design M-C01: the start page has the activity name and no points, no
+        // step bar and no picture badge. Design M-C03: the later screens have the
+        // points and the step bar, and no name.
+        final isVideoStartCheckpoint =
+            widget.controller.messages.length == 1 &&
+            widget.controller.messages.first.contentType ==
+                ClassChatContentType.checkpoint &&
+            widget.controller.messages.first.data['action'] == 'video';
+
         final activityPoints = ref
             .watch(appConfigProvider)
             .valueOrNull
@@ -271,26 +281,43 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
             Column(
               children: [
                 AppHeader(
-                  title: '',
+                  title: isVideoStartCheckpoint
+                      ? widget.controller.unitName
+                      : '',
                   // The pill shows what THIS activity can earn (design M-C03),
                   // from the server's point rules. Without them, the total.
                   pointsAreActivity: activityPoints != null,
                   points:
                       activityPoints ?? widget.controller.displayedTotalPoints,
                   showBack: true,
+                  showPoints: !isVideoStartCheckpoint,
                   onBack: () => context.go(AppRoutes.home),
                   onAskTap: () => openAskTapFor(context, widget.controller),
                 ),
-                ActivityStepBar(
-                  state: widget.controller.stepBar,
-                  onStepTap: _goToStep,
-                ),
+                if (!isVideoStartCheckpoint)
+                  ActivityStepBar(
+                    state: widget.controller.stepBar,
+                    onStepTap: _goToStep,
+                  ),
                 Expanded(
                   child: Container(
                     color: AppTheme.appBackground,
                     child: LayoutBuilder(
                       builder: (context, constraints) {
                         final showRail = constraints.maxWidth >= 640;
+
+                        if (isVideoStartCheckpoint) {
+                          return Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 1060),
+                              child: ClassCheckpointCard(
+                                message: widget.controller.messages.first,
+                                controller: widget.controller,
+                                fillAvailableHeight: true,
+                              ),
+                            ),
+                          );
+                        }
 
                         // A scroll view with every row built (the thread is short),
                         // so the step bar can always find where a step starts.
@@ -387,15 +414,16 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
                   ),
               ],
             ),
-            Positioned(
-              right: PictureBadge.margin,
-              bottom: PictureBadge.margin,
-              child: PictureBadge(
-                pieces: widget.controller.unlockedPictureCount,
-                unitIndex: widget.controller.unitIndex,
-                onTap: _openPicture,
+            if (!isVideoStartCheckpoint)
+              Positioned(
+                right: PictureBadge.margin,
+                bottom: PictureBadge.margin,
+                child: PictureBadge(
+                  pieces: widget.controller.unlockedPictureCount,
+                  unitIndex: widget.controller.unitIndex,
+                  onTap: _openPicture,
+                ),
               ),
-            ),
           ],
         );
       },

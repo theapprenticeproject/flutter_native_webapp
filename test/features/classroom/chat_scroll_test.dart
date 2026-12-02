@@ -17,6 +17,23 @@ void main() {
       expect(starts.startOf(ActivityStep.quiz), isNull);
     });
 
+    test('sync: a step starts at the first message after it changed', () {
+      final starts = StepStarts();
+      starts.sync(['a'], ActivityStep.watch, stepChanged: false);
+      starts.sync(['a', 'b'], ActivityStep.watch, stepChanged: false);
+      starts.sync(['a', 'b', 'c'], ActivityStep.make, stepChanged: true);
+      expect(starts.startOf(ActivityStep.watch), 'a');
+      expect(starts.startOf(ActivityStep.make), 'c');
+    });
+
+    test('sync: a thread replaced by one of the same length is a new thread', () {
+      // Watch tapped: the start card is replaced by the video, one message each.
+      final starts = StepStarts();
+      starts.sync(['start-card'], ActivityStep.watch, stepChanged: false);
+      starts.sync(['video'], ActivityStep.watch, stepChanged: false);
+      expect(starts.startOf(ActivityStep.watch), 'video');
+    });
+
     test('a restarted thread forgets the starts', () {
       final starts = StepStarts()..note(ActivityStep.watch, 'a');
       starts.clear();

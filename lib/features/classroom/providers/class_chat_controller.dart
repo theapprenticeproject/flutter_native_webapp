@@ -1045,7 +1045,8 @@ class ClassChatController extends ChangeNotifier {
     );
   }
 
-  /// Design M-C01: the start screen (activity name, TAP Buddy, Watch).
+  /// Design M-C01: the start page (activity name, TAP Buddy, Watch). It is its
+  /// own page, with no step bar and no picture badge.
   void _showVideoStartCheckpoint() {
     _pushCheckpoint(
       stepId: 'VIDEO-START',
@@ -1056,9 +1057,11 @@ class ClassChatController extends ChangeNotifier {
     );
   }
 
-  /// Watch was tapped: the video comes under the start card, in the same chat.
+  /// Watch was tapped: the start page (design M-C01) gives way to the video chat
+  /// (design M-C03).
   void openVideo() {
     if (_messages.any((m) => m.stepId == 'AF-004')) return; // a second tap
+    _messages.clear();
     final step = _flow.step('AF-004');
     if (step != null) _emitVideoStep(step);
     notifyListeners();
