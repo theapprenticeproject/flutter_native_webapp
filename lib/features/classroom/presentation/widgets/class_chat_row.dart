@@ -5,13 +5,6 @@ import '../../models/class_chat_message_model.dart';
 import '../../providers/class_chat_controller.dart';
 import 'class_message_content.dart';
 
-/// TAP Buddy's small avatar goes beside a bubble. A card that is a form (the
-/// upload card, a quiz question) has none: the avatar sat at its bottom left,
-/// under the buttons.
-bool showsBotAvatar(ClassChatMessage message) =>
-    message.contentType != ClassChatContentType.submission &&
-    message.contentType != ClassChatContentType.quizQuestion;
-
 class ClassChatBubbleRow extends StatelessWidget {
   const ClassChatBubbleRow({
     super.key,
@@ -59,8 +52,6 @@ class ClassChatBubbleRow extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
-            const _ClassAvatar(isUser: true),
           ],
         ),
       );
@@ -71,12 +62,8 @@ class ClassChatBubbleRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          if (showsBotAvatar(message)) ...[
-            const _ClassAvatar(isUser: false),
-            const SizedBox(width: 8),
-          ] else
-            // Keep the card in line with the bubbles above it.
-            const SizedBox(width: 38),
+          // No avatar: the design has none (M-C19). The bubbles and the cards
+          // start at the same left edge.
           Expanded(
             child: ClassMessageContent(
               message: message,
@@ -85,50 +72,6 @@ class ClassChatBubbleRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ClassAvatar extends StatelessWidget {
-  const _ClassAvatar({required this.isUser});
-
-  final bool isUser;
-
-  @override
-  Widget build(BuildContext context) {
-    if (isUser) {
-      return Container(
-        width: 30,
-        height: 30,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          shape: BoxShape.circle,
-          border: Border.all(color: AppTheme.borderColor),
-        ),
-        child: const Icon(
-          Icons.person_rounded,
-          size: 16,
-          color: AppTheme.buttonColor,
-        ),
-      );
-    }
-
-    return CircleAvatar(
-      radius: 15,
-      backgroundColor: AppTheme.classroomMessageSurface,
-      child: ClipOval(
-        child: Image.asset(
-          'assets/onboarding/TAP-bot.png',
-          fit: BoxFit.cover,
-          width: 30,
-          height: 30,
-          errorBuilder: (context, error, stackTrace) => const Icon(
-            Icons.smart_toy_rounded,
-            size: 16,
-            color: Colors.white,
-          ),
-        ),
       ),
     );
   }
