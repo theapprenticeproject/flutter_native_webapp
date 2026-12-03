@@ -18,7 +18,7 @@ void main() {
       text.contains('SCREENSHOT') || words.contains('SCREENSHOT'),
       isFalse,
     );
-    expect(words.contains('📷 PHOTO'), isTrue);
+    expect(words.contains('"📸 Photo"'), isTrue); // Figma M-S-01 chip
   });
 
   test('the photo and video card shows no made-up friends work', () {
@@ -26,5 +26,21 @@ void main() {
     for (final emoji in ['🐱', '🌈']) {
       expect(text.contains(emoji), isFalse, reason: emoji);
     }
+  });
+
+  test('wrong file text and kind chip follow Figma M-S-05', () {
+    expect(
+      words.contains('Oh no champ! 😞 This is not a photo. Try another one 🙂'),
+      isTrue,
+    );
+    expect(
+      words.contains('Oh no champ! 😞 This is not a video. Try another one 🙂'),
+      isTrue,
+    );
+    expect(
+      RegExp(r'class _SubmissionChip[\s\S]*AppText\.label\(').hasMatch(text),
+      isTrue,
+      reason: 'the chip text is Label 14/500',
+    );
   });
 }

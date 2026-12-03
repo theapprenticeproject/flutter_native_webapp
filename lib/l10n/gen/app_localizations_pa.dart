@@ -519,25 +519,25 @@ class AppLocalizationsPa extends AppLocalizations {
   String get classSeeFriends => 'See what friends made 👀';
 
   @override
-  String get classKindEmoji => '👉 EMOJI';
+  String get classKindEmoji => '👉 Emoji';
 
   @override
-  String get classKindText => '💬 TEXT';
+  String get classKindText => '💬 Text';
 
   @override
-  String get classKindAudio => '🎤 AUDIO';
+  String get classKindAudio => '🎤 Audio';
 
   @override
-  String get classKindTextAudio => '💬 TEXT / 🎤 AUDIO';
+  String get classKindTextAudio => '💬 Text / 🎤 Audio';
 
   @override
-  String get classKindPhoto => '📷 PHOTO';
+  String get classKindPhoto => '📸 Photo';
 
   @override
-  String get classKindVideo => '🎥 VIDEO';
+  String get classKindVideo => '🎥 Video';
 
   @override
-  String get classKindPhotoVideo => '📷 PHOTO / 🎥 VIDEO';
+  String get classKindPhotoVideo => '📸 Photo / 🎥 Video';
 
   @override
   String get classHowToSubmit => 'How to submit';
@@ -890,11 +890,11 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get classNotAPhoto =>
-      'Oh no champ! 😮 This is not a photo. Try another one 😊';
+      'Oh no champ! 😞 This is not a photo. Try another one 🙂';
 
   @override
   String get classNotAVideo =>
-      'Oh no champ! 😮 This is not a video. Try another one 😊';
+      'Oh no champ! 😞 This is not a video. Try another one 🙂';
 
   @override
   String get classNeedHelp => 'Need help? 🙋';

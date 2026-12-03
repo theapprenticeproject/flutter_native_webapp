@@ -1025,43 +1025,43 @@ abstract class AppLocalizations {
   /// No description provided for @classKindEmoji.
   ///
   /// In en, this message translates to:
-  /// **'👉 EMOJI'**
+  /// **'👉 Emoji'**
   String get classKindEmoji;
 
   /// No description provided for @classKindText.
   ///
   /// In en, this message translates to:
-  /// **'💬 TEXT'**
+  /// **'💬 Text'**
   String get classKindText;
 
   /// No description provided for @classKindAudio.
   ///
   /// In en, this message translates to:
-  /// **'🎤 AUDIO'**
+  /// **'🎤 Audio'**
   String get classKindAudio;
 
   /// No description provided for @classKindTextAudio.
   ///
   /// In en, this message translates to:
-  /// **'💬 TEXT / 🎤 AUDIO'**
+  /// **'💬 Text / 🎤 Audio'**
   String get classKindTextAudio;
 
   /// No description provided for @classKindPhoto.
   ///
   /// In en, this message translates to:
-  /// **'📷 PHOTO'**
+  /// **'📸 Photo'**
   String get classKindPhoto;
 
   /// No description provided for @classKindVideo.
   ///
   /// In en, this message translates to:
-  /// **'🎥 VIDEO'**
+  /// **'🎥 Video'**
   String get classKindVideo;
 
   /// No description provided for @classKindPhotoVideo.
   ///
   /// In en, this message translates to:
-  /// **'📷 PHOTO / 🎥 VIDEO'**
+  /// **'📸 Photo / 🎥 Video'**
   String get classKindPhotoVideo;
 
   /// No description provided for @classHowToSubmit.
@@ -1619,13 +1619,13 @@ abstract class AppLocalizations {
   /// No description provided for @classNotAPhoto.
   ///
   /// In en, this message translates to:
-  /// **'Oh no champ! 😮 This is not a photo. Try another one 😊'**
+  /// **'Oh no champ! 😞 This is not a photo. Try another one 🙂'**
   String get classNotAPhoto;
 
   /// No description provided for @classNotAVideo.
   ///
   /// In en, this message translates to:
-  /// **'Oh no champ! 😮 This is not a video. Try another one 😊'**
+  /// **'Oh no champ! 😞 This is not a video. Try another one 🙂'**
   String get classNotAVideo;
 
   /// No description provided for @classNeedHelp.
