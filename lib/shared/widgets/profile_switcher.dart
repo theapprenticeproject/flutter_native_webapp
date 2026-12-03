@@ -5,6 +5,8 @@ import '../../core/theme/app_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/auth/auth_provider.dart';
 import '../../domain/auth/redeemed_student.dart';
+import '../../domain/program_content/program_content_provider.dart';
+import '../text/subject_label.dart';
 import '../../l10n/l10n.dart';
 import 'app_icon.dart';
 import 'app_primary_button.dart';
@@ -118,6 +120,7 @@ class _SwitchProfileSheetState extends ConsumerState<SwitchProfileSheet> {
   @override
   Widget build(BuildContext context) {
     final profilesAsync = ref.watch(linkRosterProvider);
+    final verticals = ref.watch(courseVerticalByIdProvider).valueOrNull ?? {};
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -195,6 +198,10 @@ class _SwitchProfileSheetState extends ConsumerState<SwitchProfileSheet> {
                       for (var i = 0; i < profiles.length; i++) ...[
                         _ProfileRow(
                           profile: profiles[i],
+                          subject: subjectLabel(
+                            context.l10n,
+                            verticals[profiles[i].courseId],
+                          ),
                           selected:
                               profiles[i].studentId ==
                               (_pickedId ?? widget.activeLearnerId),
@@ -240,16 +247,23 @@ class _SwitchProfileSheetState extends ConsumerState<SwitchProfileSheet> {
 class _ProfileRow extends StatelessWidget {
   const _ProfileRow({
     required this.profile,
+    required this.subject,
     required this.selected,
     required this.onTap,
   });
 
   final RedeemedStudent profile;
+
+  /// The category of the student's course ("Science"), or null.
+  final String? subject;
   final bool selected;
   final VoidCallback? onTap;
 
   static const _accent = Color(0xFF3E3EA8);
   static const _secondary = Color(0xFF6E6E7A);
+
+  TextStyle get _metaStyle =>
+      AppText.body(color: selected ? _accent : _secondary);
 
   @override
   Widget build(BuildContext context) {
@@ -295,12 +309,24 @@ class _ProfileRow extends StatelessWidget {
                         : profile.name,
                     style: AppText.labelLarge(),
                   ),
-                  if (meta.isNotEmpty)
-                    Text(
-                      meta,
-                      style: AppText.body(
-                        color: selected ? _accent : _secondary,
-                      ),
+                  // Figma: "Class 4 • Science". A long subject wraps to a new line.
+                  if (meta.isNotEmpty || subject != null)
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 4,
+                      children: [
+                        if (meta.isNotEmpty) Text(meta, style: _metaStyle),
+                        if (meta.isNotEmpty && subject != null)
+                          Container(
+                            width: 6,
+                            height: 6,
+                            decoration: BoxDecoration(
+                              color: selected ? _accent : _secondary,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        if (subject != null) Text(subject!, style: _metaStyle),
+                      ],
                     ),
                 ],
               ),

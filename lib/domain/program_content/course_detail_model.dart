@@ -1,3 +1,5 @@
+import 'course_vertical.dart';
+
 class CourseQuizQuestionModel {
   const CourseQuizQuestionModel({
     required this.question,
@@ -272,7 +274,7 @@ class CourseDetailModel {
         id: json['id'] as String? ?? '',
         name: json['nm'] as String? ?? '',
         level: json['lvl'] as String? ?? '',
-        vertical: json['vrt'] as String? ?? '',
+        vertical: normalizeVertical(json['vrt'] as String? ?? ''),
         kitLess: json['kit_less'] as bool? ?? false,
         description: json['desc'] as String? ?? '',
         units: CourseUnitModel.listFromJson(json['units']),

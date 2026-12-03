@@ -13,21 +13,31 @@ import '../project_text.dart';
 const _secondary = Color(0xFF6E6E7A);
 const _accent = Color(0xFF3E3EA8);
 
+/// The school year of [now] as "2026–27". shortcut: the Indian school year runs
+/// April to March. Use the year the backend sends when it sends one.
+String schoolYearLabel(DateTime now) {
+  final start = now.month >= 4 ? now.year : now.year - 1;
+  return '$start–${((start + 1) % 100).toString().padLeft(2, '0')}';
+}
+
 /// "My projects this year" as a path (design M-ME-01): the projects with valid
 /// feedback are done, the first one that is not is where the student is, and
 /// the rest are locked. Tapping a done or current project opens it.
 ///
 /// shortcut: every node has the same icon, because no project has art yet. The
-/// "Halfway there! ... 2026-27" line of the design is left out: no data says
-/// which school year it is.
+/// year in "Halfway there! ... 2026–27" comes from the date ([schoolYearLabel]).
 class ProjectJourney extends StatelessWidget {
   const ProjectJourney({
     required this.projects,
     required this.studentName,
     required this.onOpen,
     required this.onStart,
+    this.now,
     super.key,
   });
+
+  /// For tests. Defaults to today.
+  final DateTime? now;
 
   final List<MyProject> projects;
   final String studentName;
@@ -35,6 +45,21 @@ class ProjectJourney extends StatelessWidget {
 
   /// "Start Activity": the student goes to Home, where the activity waits.
   final VoidCallback onStart;
+
+  /// Figma M-ME-02 (nothing done yet) and M-ME-01 (half done or more). The
+  /// number left is the circles not done. Other counts have no copy yet.
+  String? _line(BuildContext context) {
+    final done = doneCount(projects);
+    final total = projects.length;
+    if (done == 0) return context.l10n.meJourneyStarts;
+    if (done * 2 >= total && done < total) {
+      return context.l10n.meHalfway(
+        total - done,
+        schoolYearLabel(now ?? DateTime.now()),
+      );
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +117,10 @@ class ProjectJourney extends StatelessWidget {
               style: AppText.caption(color: _secondary),
             )
           else ...[
+            if (_line(context) case final line?) ...[
+              Text(line, style: AppText.caption(color: _secondary)),
+              const SizedBox(height: 4),
+            ],
             Text(
               context.l10n.meProjectsHint,
               style: AppText.caption(color: _secondary),

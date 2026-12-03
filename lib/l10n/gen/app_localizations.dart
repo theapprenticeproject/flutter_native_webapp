@@ -674,6 +674,30 @@ abstract class AppLocalizations {
   /// **'Select'**
   String get profileSheetSwitch;
 
+  /// No description provided for @subjectScience.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get subjectScience;
+
+  /// No description provided for @subjectArts.
+  ///
+  /// In en, this message translates to:
+  /// **'Art'**
+  String get subjectArts;
+
+  /// No description provided for @subjectCoding.
+  ///
+  /// In en, this message translates to:
+  /// **'Coding'**
+  String get subjectCoding;
+
+  /// No description provided for @subjectFinLit.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Literacy'**
+  String get subjectFinLit;
+
   /// No description provided for @profileSheetSelected.
   ///
   /// In en, this message translates to:
@@ -1982,13 +2006,13 @@ abstract class AppLocalizations {
   /// **'Update & continue'**
   String get editUpdate;
 
-  /// NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Needs the school year from the server)
+  /// Design M-ME-01 and M-ME-02, Me. The projects left come from the journey; the year from the date
   ///
   /// In en, this message translates to:
   /// **'Halfway there! Finish {n} more to complete {year} 🎉'**
   String meHalfway(int n, String year);
 
-  /// NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Check the exact words in the Figma frame)
+  /// Design M-ME-01 and M-ME-02, Me. The projects left come from the journey; the year from the date
   ///
   /// In en, this message translates to:
   /// **'Your journey starts here! Finish a project to unlock the next one 🚀'**

@@ -157,6 +157,10 @@
   "profileSwitch": "Switch Profile",
   "profileSwitchButton": "Switch profile",
   "profileSheetSwitch": "Select",
+  "subjectScience": "Science",
+  "subjectArts": "Art",
+  "subjectCoding": "Coding",
+  "subjectFinLit": "Financial Literacy",
   "profileSheetSelected": "Selected",
   "profilePickPrompt": "Hi Champ, please select who I will talk to",
   "profilesNone": "No student profiles found for this account.",
@@ -760,7 +764,7 @@
   },
   "meHalfway": "Halfway there! Finish {n} more to complete {year} 🎉",
   "@meHalfway": {
-    "description": "NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Needs the school year from the server)",
+    "description": "Design M-ME-01 and M-ME-02, Me. The projects left come from the journey; the year from the date",
     "placeholders": {
       "n": {
         "type": "int"
@@ -772,7 +776,7 @@
   },
   "meJourneyStarts": "Your journey starts here! Finish a project to unlock the next one 🚀",
   "@meJourneyStarts": {
-    "description": "NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Check the exact words in the Figma frame)"
+    "description": "Design M-ME-01 and M-ME-02, Me. The projects left come from the journey; the year from the date"
   },
   "mePointsAfterFeedback": "Points after feedback",
   "@mePointsAfterFeedback": {

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/domain/auth/auth_provider.dart';
 import 'package:tapapp/domain/auth/redeemed_student.dart';
+import 'package:tapapp/domain/program_content/program_content_provider.dart';
 import 'package:tapapp/shared/widgets/app_icon.dart';
 import 'package:tapapp/shared/widgets/profile_switcher.dart';
 
@@ -21,7 +22,10 @@ Future<List<RedeemedStudent>> _pump(
   final picked = <RedeemedStudent>[];
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [linkRosterProvider.overrideWith((ref) async => roster)],
+      overrides: [
+        linkRosterProvider.overrideWith((ref) async => roster),
+        courseVerticalByIdProvider.overrideWith((ref) async => {}),
+      ],
       child: MaterialApp(
         home: Scaffold(
           body: SwitchProfileSheet(
@@ -80,6 +84,7 @@ void main() {
           linkRosterProvider.overrideWith(
             (ref) async => [_s('S1', 'Durva', '5'), _s('S2', 'Manu', '8')],
           ),
+          courseVerticalByIdProvider.overrideWith((ref) async => {}),
         ],
         child: MaterialApp(
           home: Builder(
@@ -232,5 +237,52 @@ void main() {
       ).readAsStringSync();
       expect(RegExp(r'(?<![A-Za-z])Icons\.').hasMatch(text), isFalse);
     });
+  });
+
+  // Figma M-ME-05: "Class 4 • Science" (the category of the student's course).
+  testWidgets('a row shows the class and the subject of the course', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          linkRosterProvider.overrideWith(
+            (ref) async => const [
+              RedeemedStudent(
+                studentId: 'S1',
+                name: 'Aarav Kumar',
+                grade: '4',
+                courseId: 'C1',
+              ),
+              RedeemedStudent(
+                studentId: 'S2',
+                name: 'Ajay Kumar',
+                grade: '8',
+                courseId: 'C2',
+              ),
+            ],
+          ),
+          courseVerticalByIdProvider.overrideWith(
+            (ref) async => {'C1': 'science-lab', 'C2': 'financial-literacy'},
+          ),
+        ],
+        child: MaterialApp(
+          home: Scaffold(
+            body: SwitchProfileSheet(
+              activeLearnerId: 'S1',
+              onProfileSelected: (_) async {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Science'), findsOneWidget);
+    expect(find.text('Financial Literacy'), findsOneWidget);
+    expect(find.text('Class 4'), findsOneWidget);
+    final subject = tester.widget<Text>(find.text('Science')).style!;
+    expect(subject.color, const Color(0xFF3E3EA8)); // selected row: accent
+    final other = tester.widget<Text>(find.text('Financial Literacy')).style!;
+    expect(other.color, const Color(0xFF6E6E7A));
   });
 }

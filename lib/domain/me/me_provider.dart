@@ -29,7 +29,8 @@ class MeData {
   final String grade;
   final String? school;
 
-  /// The course the student is on (the "subject" of the profile card).
+  /// The category (`vrt`, as `science-lab`) of the course of the current
+  /// activity. The screen turns it into a word (`subjectLabel`).
   final String? subject;
   final int points;
   final LevelProgress? level;
@@ -60,10 +61,17 @@ final meDataProvider = FutureProvider.autoDispose<MeData>((ref) async {
   }
 
   List<CourseUnitModel> units = const [];
+  String? subject;
   final course = state.enrollment?.course;
   if (course != null) {
-    units = (await ref.watch(courseDetailDataProvider(course).future)).units;
+    final detail = await ref.watch(courseDetailDataProvider(course).future);
+    units = detail.units;
+    // The category of the course of the current activity, so Me matches Home.
+    subject = detail.vertical;
   }
+  subject ??= (await ref.watch(
+    courseVerticalByIdProvider.future,
+  ))[student?.courseId];
 
   final tracker = await ref.watch(feedbackTrackerProvider.future);
   List<SubmissionInfo>? submissions;
@@ -77,9 +85,7 @@ final meDataProvider = FutureProvider.autoDispose<MeData>((ref) async {
     studentName: state.profile?.studentName ?? profile.studentName ?? 'Champ',
     grade: student?.grade ?? profile.grade ?? '',
     school: student?.schoolName,
-    subject: (await ref.watch(
-      courseNameByIdProvider.future,
-    ))[student?.courseId],
+    subject: subject,
     points: points,
     level: levelProgress(points, tiers),
     projects: buildProjects(

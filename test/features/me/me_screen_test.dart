@@ -6,6 +6,7 @@ import 'package:tapapp/core/router/app_routes.dart';
 import 'package:tapapp/domain/auth/auth_provider.dart';
 import 'package:tapapp/domain/auth/magic_link_repository.dart';
 import 'package:tapapp/domain/auth/redeemed_student.dart';
+import 'package:tapapp/domain/program_content/program_content_provider.dart';
 import 'package:tapapp/domain/me/me_provider.dart';
 import 'package:tapapp/domain/profile/active_profile_model.dart';
 import 'package:tapapp/domain/profile/profile_provider.dart';
@@ -71,6 +72,7 @@ void main() {
             ],
           ),
           magicLinkRepositoryProvider.overrideWith((ref) async => repo),
+          courseVerticalByIdProvider.overrideWith((ref) async => {}),
         ],
         child: MaterialApp.router(routerConfig: router),
       ),

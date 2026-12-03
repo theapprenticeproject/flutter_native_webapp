@@ -31,7 +31,7 @@ Future<void> _pump(
   List<MyProject> projects = const [],
   LevelProgress? level = _level,
   int points = 120,
-  String? subject = 'Science Lab',
+  String? subject = 'science-lab',
   VoidCallback? onStart,
   VoidCallback? onSwitch,
   VoidCallback? onSettings,
@@ -247,7 +247,7 @@ void main() {
       await _pump(tester);
       expect(find.text('A'), findsWidgets);
       expect(find.textContaining('Class 5'), findsOneWidget);
-      expect(find.textContaining('Science Lab'), findsOneWidget);
+      expect(find.text('Science'), findsOneWidget); // science-lab, friendly
       expect(find.text('My level'), findsOneWidget);
     });
 

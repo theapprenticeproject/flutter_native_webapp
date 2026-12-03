@@ -1,3 +1,5 @@
+import 'course_vertical.dart';
+
 class CourseIndexEntryModel {
   const CourseIndexEntryModel({
     required this.id,
@@ -20,7 +22,7 @@ class CourseIndexEntryModel {
         id: json['id'] as String? ?? '',
         name: json['nm'] as String? ?? '',
         level: json['lvl'] as String? ?? '',
-        vertical: json['vrt'] as String? ?? '',
+        vertical: normalizeVertical(json['vrt'] as String? ?? ''),
         kitLess: json['kit_less'] as bool? ?? false,
         unitsCount: (json['units_count'] as num?)?.toInt() ?? 0,
       );

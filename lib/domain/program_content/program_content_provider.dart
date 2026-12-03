@@ -38,3 +38,12 @@ final courseNameByIdProvider = FutureProvider<Map<String, String>>((ref) async {
   final courses = await repository.fetchCourseIndex();
   return {for (final c in courses) c.id: c.name.trim()};
 });
+
+/// The category (`vrt`, as `science-lab`) of each course, by course id.
+final courseVerticalByIdProvider = FutureProvider<Map<String, String>>((
+  ref,
+) async {
+  final repository = await ref.watch(programContentRepositoryProvider.future);
+  final courses = await repository.fetchCourseIndex();
+  return {for (final c in courses) c.id: c.vertical};
+});

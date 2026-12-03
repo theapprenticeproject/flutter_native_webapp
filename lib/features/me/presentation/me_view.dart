@@ -7,6 +7,7 @@ import '../../../domain/gallery/gallery_models.dart' show initialsOf;
 import '../../../domain/me/level.dart';
 import '../../../domain/me/my_projects.dart';
 import '../../../shared/text/first_name.dart';
+import '../../../shared/text/subject_label.dart';
 import '../../../shared/widgets/app_header.dart'
     show PointsCoin, PostOnboardingBrand;
 import '../../../core/theme/app_text.dart';
@@ -43,7 +44,7 @@ class MeView extends StatelessWidget {
   final String grade;
   final String? school;
 
-  /// The course, for example "Science Lab".
+  /// The category of the course, for example `science-lab`.
   final String? subject;
   final int points;
 
@@ -264,8 +265,8 @@ class _ProfileCard extends StatelessWidget {
             children: [
               if (grade.isNotEmpty)
                 _Fact(AppIcons.book, context.l10n.meClass(grade)),
-              if (subject != null && subject!.isNotEmpty)
-                _Fact(AppIcons.science, subject!),
+              if (subjectLabel(context.l10n, subject) case final word?)
+                _Fact(AppIcons.science, word),
             ],
           ),
           if (school != null && school!.isNotEmpty) ...[

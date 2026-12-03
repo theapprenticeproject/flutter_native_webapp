@@ -330,6 +330,18 @@ class AppLocalizationsKn extends AppLocalizations {
   String get profileSheetSwitch => 'Select';
 
   @override
+  String get subjectScience => 'Science';
+
+  @override
+  String get subjectArts => 'Art';
+
+  @override
+  String get subjectCoding => 'Coding';
+
+  @override
+  String get subjectFinLit => 'Financial Literacy';
+
+  @override
   String get profileSheetSelected => 'Selected';
 
   @override
