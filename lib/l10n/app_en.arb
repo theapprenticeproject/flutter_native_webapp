@@ -395,9 +395,9 @@
   "chatAlreadySent": "You already sent this work. Let's go on! 💪",
   "chatSendWorkFailed": "We could not send your work. Please check your connection and retry.",
   "chatSaveSubmissionFailed": "We could not save your completed submission. Please check your connection and retry.",
-  "chatProTip": "Pro tip: Take the photo in good light and show your full work 📸✨\n\nI’m excited to see what you made😅\nYou can do this! ⭐💪",
+  "chatProTip": "Pro tip: Take the photo in good light and show your full work 📸✨\n\nI’m excited to see what you made🤩\nYou can do this! ⭐💪",
   "chatQuizComplete": "Quiz complete!",
-  "chatStartQuiz": "Let’s start the {unit} quiz🚀🚀🚀",
+  "chatStartQuiz": "Let’s start the {unit} Quiz🚀🚀🚀",
   "@chatStartQuiz": {
     "placeholders": {
       "unit": {
@@ -518,7 +518,7 @@
   "classNotAPhoto": "Oh no champ! 😞 This is not a photo. Try another one 🙂",
   "classNotAVideo": "Oh no champ! 😞 This is not a video. Try another one 🙂",
   "classNeedHelp": "Need help? 🙋",
-  "chatResultsHi": "Hi {name} 👏😊\nI looked at the work you sent me!\nHere is what I think 👀",
+  "chatResultsHi": "Hi {name} 👋🤩,\nI looked at the work you sent me!\nHere is what I think 👀",
   "@chatResultsHi": {
     "placeholders": {
       "name": {
@@ -534,7 +534,7 @@
       }
     }
   },
-  "chatWaitingHi": "Hey {name}! 🎉\nThanks for sending me your work.",
+  "chatWaitingHi": "Hey {name}! 🥳🎉\nThanks for sending me your work.",
   "@chatWaitingHi": {
     "placeholders": {
       "name": {
@@ -542,8 +542,8 @@
       }
     }
   },
-  "chatWaitingStill": "I'm still checking it and will share my thoughts with you real soon! 🙂",
-  "chatWaitingKeep": "Keep doing the activities, share your submissions to keep winning 🏆📈\n\nI will meet you again ✌️\n\nByeeee 👋👋",
+  "chatWaitingStill": "I am still checking it and will share my thoughts with you real soon! 🌟",
+  "chatWaitingKeep": "Keep doing the activities, share your submissions to keep winning 🥳💎!\n\nI will meet you again ✌️\n\nByeeee 👋👋",
   "classActivityPoints": "Activity Points",
   "classYourPoints": "Your points",
   "classOfflineTitle": "Hey {name}\nI am not able to talk to you",
@@ -571,7 +571,7 @@
   "askTapBusy": "I need a short rest 😅 Please ask me again in a little while.",
   "askTapFailed": "I could not answer right now. Please try again.",
   "askTapBack": "Back to my activity",
-  "chatQuizEnd": "You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🤩 and earned {points} points🪩 in total!😍\n\nAmazing champ!😎",
+  "chatQuizEnd": "You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🥳 and earned {points} points 🪙 in total!😱💃\n\nAmazing champ!🙂",
   "@chatQuizEnd": {
     "placeholders": {
       "name": {

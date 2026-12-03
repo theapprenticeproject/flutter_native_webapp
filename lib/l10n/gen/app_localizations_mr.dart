@@ -704,14 +704,14 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get chatProTip =>
-      'Pro tip: Take the photo in good light and show your full work 📸✨\n\nI’m excited to see what you made😅\nYou can do this! ⭐💪';
+      'Pro tip: Take the photo in good light and show your full work 📸✨\n\nI’m excited to see what you made🤩\nYou can do this! ⭐💪';
 
   @override
   String get chatQuizComplete => 'Quiz complete!';
 
   @override
   String chatStartQuiz(String unit) {
-    return 'Let’s start the $unit quiz🚀🚀🚀';
+    return 'Let’s start the $unit Quiz🚀🚀🚀';
   }
 
   @override
@@ -870,7 +870,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String chatResultsHi(String name) {
-    return 'Hi $name 👏😊\nI looked at the work you sent me!\nHere is what I think 👀';
+    return 'Hi $name 👋🤩,\nI looked at the work you sent me!\nHere is what I think 👀';
   }
 
   @override
@@ -880,16 +880,16 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String chatWaitingHi(String name) {
-    return 'Hey $name! 🎉\nThanks for sending me your work.';
+    return 'Hey $name! 🥳🎉\nThanks for sending me your work.';
   }
 
   @override
   String get chatWaitingStill =>
-      'I\'m still checking it and will share my thoughts with you real soon! 🙂';
+      'I am still checking it and will share my thoughts with you real soon! 🌟';
 
   @override
   String get chatWaitingKeep =>
-      'Keep doing the activities, share your submissions to keep winning 🏆📈\n\nI will meet you again ✌️\n\nByeeee 👋👋';
+      'Keep doing the activities, share your submissions to keep winning 🥳💎!\n\nI will meet you again ✌️\n\nByeeee 👋👋';
 
   @override
   String get classActivityPoints => 'Activity Points';
@@ -938,7 +938,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String chatQuizEnd(String name, int correct, int total, int points) {
-    return 'You are very smart $name!🤩\nYou answered $correct/$total questions correctly🤩 and earned $points points🪩 in total!😍\n\nAmazing champ!😎';
+    return 'You are very smart $name!🤩\nYou answered $correct/$total questions correctly🥳 and earned $points points 🪙 in total!😱💃\n\nAmazing champ!🙂';
   }
 
   @override

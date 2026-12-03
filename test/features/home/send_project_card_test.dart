@@ -47,6 +47,8 @@ void main() {
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
       if (f.path.contains('/onboarding/')) continue; // removed with onboarding
+      // Chat words live in the ARB: the Figma waiting message (M-C29) has a 💎.
+      if (f.path.contains('/l10n/')) continue;
       final text = f.readAsStringSync();
       if (text.contains('💎') ||
           RegExp(r"'\d+\s*days?\s*\d*\s*hrs").hasMatch(text)) {

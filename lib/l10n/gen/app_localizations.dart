@@ -1319,7 +1319,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatProTip.
   ///
   /// In en, this message translates to:
-  /// **'Pro tip: Take the photo in good light and show your full work 📸✨\n\nI’m excited to see what you made😅\nYou can do this! ⭐💪'**
+  /// **'Pro tip: Take the photo in good light and show your full work 📸✨\n\nI’m excited to see what you made🤩\nYou can do this! ⭐💪'**
   String get chatProTip;
 
   /// No description provided for @chatQuizComplete.
@@ -1331,7 +1331,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatStartQuiz.
   ///
   /// In en, this message translates to:
-  /// **'Let’s start the {unit} quiz🚀🚀🚀'**
+  /// **'Let’s start the {unit} Quiz🚀🚀🚀'**
   String chatStartQuiz(String unit);
 
   /// No description provided for @chatQuizButton.
@@ -1577,7 +1577,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatResultsHi.
   ///
   /// In en, this message translates to:
-  /// **'Hi {name} 👏😊\nI looked at the work you sent me!\nHere is what I think 👀'**
+  /// **'Hi {name} 👋🤩,\nI looked at the work you sent me!\nHere is what I think 👀'**
   String chatResultsHi(String name);
 
   /// No description provided for @chatResultsAsk.
@@ -1589,19 +1589,19 @@ abstract class AppLocalizations {
   /// No description provided for @chatWaitingHi.
   ///
   /// In en, this message translates to:
-  /// **'Hey {name}! 🎉\nThanks for sending me your work.'**
+  /// **'Hey {name}! 🥳🎉\nThanks for sending me your work.'**
   String chatWaitingHi(String name);
 
   /// No description provided for @chatWaitingStill.
   ///
   /// In en, this message translates to:
-  /// **'I\'m still checking it and will share my thoughts with you real soon! 🙂'**
+  /// **'I am still checking it and will share my thoughts with you real soon! 🌟'**
   String get chatWaitingStill;
 
   /// No description provided for @chatWaitingKeep.
   ///
   /// In en, this message translates to:
-  /// **'Keep doing the activities, share your submissions to keep winning 🏆📈\n\nI will meet you again ✌️\n\nByeeee 👋👋'**
+  /// **'Keep doing the activities, share your submissions to keep winning 🥳💎!\n\nI will meet you again ✌️\n\nByeeee 👋👋'**
   String get chatWaitingKeep;
 
   /// No description provided for @classActivityPoints.
@@ -1685,7 +1685,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatQuizEnd.
   ///
   /// In en, this message translates to:
-  /// **'You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🤩 and earned {points} points🪩 in total!😍\n\nAmazing champ!😎'**
+  /// **'You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🥳 and earned {points} points 🪙 in total!😱💃\n\nAmazing champ!🙂'**
   String chatQuizEnd(String name, int correct, int total, int points);
 
   /// No description provided for @galleryNotHere.

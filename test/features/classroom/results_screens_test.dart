@@ -95,7 +95,7 @@ void main() {
     );
     final pink = colorOf(tester);
     await _pump(tester, const ClassTextBubble(text: 'x', isUser: false));
-    expect(pink, const Color(0xFFFBE4E4));
+    expect(pink, const Color(0xFFFAE6E6));
     expect(colorOf(tester), isNot(pink));
   });
 

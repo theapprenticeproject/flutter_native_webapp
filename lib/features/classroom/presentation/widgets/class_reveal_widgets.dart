@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_text.dart';
 import '../../../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -607,11 +609,7 @@ Future<void> showRevealSheet(
                   ? context.l10n.classPictureFullBody
                   : context.l10n.classPicturePartBody,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                height: 1.4,
-                color: AppTheme.subheadingColor,
-              ),
+              style: AppText.bodyLarge(color: AppTheme.subheadingColor),
             ),
           ],
         ),

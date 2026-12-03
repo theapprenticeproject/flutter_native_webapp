@@ -29,8 +29,8 @@ void main() {
     expect(
       _en.chatQuizEnd('Aarav', 4, 5, 5),
       'You are very smart Aarav!🤩\n'
-      'You answered 4/5 questions correctly🤩 and earned 5 points🪩 in total!😍\n\n'
-      'Amazing champ!😎',
+      'You answered 4/5 questions correctly🥳 and earned 5 points 🪙 in total!😱💃\n\n'
+      'Amazing champ!🙂',
     );
   });
 }

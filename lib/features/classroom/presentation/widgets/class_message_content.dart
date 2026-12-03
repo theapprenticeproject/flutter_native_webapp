@@ -304,7 +304,7 @@ class ClassTextBubble extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: isWarning
-                ? const Color(0xFFFBE4E4)
+                ? const Color(0xFFFAE6E6) // Figma M-C25
                 : AppTheme.classroomMessageSurface,
             borderRadius: BorderRadius.circular(20),
           ),

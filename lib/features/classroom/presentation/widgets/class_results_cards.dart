@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_text.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/l10n.dart';
@@ -22,46 +21,42 @@ class ClassOfflineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Figma M-C23: art circle 280, title Heading, hint Body, Retry 56.
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 24),
+      padding: const EdgeInsets.symmetric(vertical: 16),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: 190,
-            height: 190,
-            decoration: const BoxDecoration(
-              color: Color(0xFFE8E8FB),
-              shape: BoxShape.circle,
-            ),
-            padding: const EdgeInsets.all(18),
-            child: Image.asset(
-              'assets/class-screen/offline-buddy.png',
-              fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            context.l10n.classOfflineTitle(name),
-            textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              height: 1.3,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.textColor,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            context.l10n.classOfflineHint,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
-              fontSize: 12,
-              color: AppTheme.subheadingColor,
+          Center(
+            child: Container(
+              key: const ValueKey('offline-art'),
+              width: 280,
+              height: 280,
+              decoration: const BoxDecoration(
+                color: Color(0xFFE8E8FB),
+                shape: BoxShape.circle,
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              child: Image.asset(
+                'assets/class-screen/offline-buddy.png',
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
             ),
           ),
           const SizedBox(height: 16),
-          AppPrimaryButton(label: context.l10n.buttonRetry, onPressed: onRetry),
+          Text(context.l10n.classOfflineTitle(name), style: AppText.heading()),
+          const SizedBox(height: 16),
+          Text(
+            context.l10n.classOfflineHint,
+            style: AppText.body(color: AppTheme.subheadingColor),
+          ),
+          const SizedBox(height: 16),
+          AppPrimaryButton(
+            label: context.l10n.buttonRetry,
+            onPressed: onRetry,
+            tall: true,
+          ),
         ],
       ),
     );
