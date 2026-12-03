@@ -101,13 +101,6 @@ FriendlyError _describeApiError(ApiException e, AppLocalizations l) {
         buttonText: l.buttonTryAgain,
         action: ErrorAction.retry,
       );
-    case 'CONFLICT':
-      return FriendlyError(
-        title: l.errorLimitTitle,
-        message: l.errorLimitMessage,
-        buttonText: l.buttonTryAgain,
-        action: ErrorAction.retry,
-      );
     default:
       return describeError(StateError(e.code), l);
   }

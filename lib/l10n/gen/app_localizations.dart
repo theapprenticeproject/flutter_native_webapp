@@ -248,29 +248,11 @@ abstract class AppLocalizations {
   /// **'This phone number is not signed up for TAP yet. Please ask your teacher.'**
   String get errorNotFoundMessage;
 
-  /// No description provided for @errorLimitTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'That is all for now'**
-  String get errorLimitTitle;
-
-  /// No description provided for @errorLimitMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'You have reached the limit for this activity.'**
-  String get errorLimitMessage;
-
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
   /// **'Home'**
   String get homeTitle;
-
-  /// No description provided for @homeCourseLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Core {course} 1'**
-  String homeCourseLabel(String course);
 
   /// No description provided for @homeCourseNotReady.
   ///
@@ -338,12 +320,6 @@ abstract class AppLocalizations {
   /// **'Start Quiz'**
   String get homeStartQuiz;
 
-  /// No description provided for @homeWeeklyLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly limit reached'**
-  String get homeWeeklyLimit;
-
   /// No description provided for @homeStartActivity.
   ///
   /// In en, this message translates to:
@@ -403,12 +379,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send my project'**
   String get homeSendProject;
-
-  /// No description provided for @meTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Me'**
-  String get meTitle;
 
   /// No description provided for @meSubtitle.
   ///
@@ -529,18 +499,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the activity from Home to send it again.'**
   String get projectNotValidHint;
-
-  /// No description provided for @galleryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Gallery'**
-  String get galleryTitle;
-
-  /// No description provided for @gallerySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'See what others made'**
-  String get gallerySubtitle;
 
   /// No description provided for @galleryThisActivity.
   ///
@@ -728,12 +686,6 @@ abstract class AppLocalizations {
   /// **'Could not load that profile. Please try again.'**
   String get profileLoadFailed;
 
-  /// No description provided for @profileGrade.
-  ///
-  /// In en, this message translates to:
-  /// **'Grade {grade}'**
-  String profileGrade(String grade);
-
   /// No description provided for @profileStudent.
   ///
   /// In en, this message translates to:
@@ -889,12 +841,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verified'**
   String get settingsVerified;
-
-  /// No description provided for @buttonCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get buttonCancel;
 
   /// No description provided for @classFileReadFailed.
   ///
@@ -1220,24 +1166,6 @@ abstract class AppLocalizations {
   /// **'Watch: {title}'**
   String classWatchTitle(String title);
 
-  /// No description provided for @classWatched.
-  ///
-  /// In en, this message translates to:
-  /// **'Watched'**
-  String get classWatched;
-
-  /// No description provided for @classIWatched.
-  ///
-  /// In en, this message translates to:
-  /// **'I watched it • +{points} points'**
-  String classIWatched(int points);
-
-  /// No description provided for @classSomethingWrong.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong.'**
-  String get classSomethingWrong;
-
   /// No description provided for @classTapBuddy.
   ///
   /// In en, this message translates to:
@@ -1297,18 +1225,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Great quiz! 🎉 Ready to send your work now?'**
   String get chatReadyShare;
-
-  /// No description provided for @chatYesLetsGo.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes, let\'s go'**
-  String get chatYesLetsGo;
-
-  /// No description provided for @chatNotToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Not today'**
-  String get chatNotToday;
 
   /// No description provided for @chatFileTooBig.
   ///
@@ -1399,12 +1315,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong saving your progress.'**
   String get chatSaveGeneric;
-
-  /// No description provided for @chatWatchedEcho.
-  ///
-  /// In en, this message translates to:
-  /// **'I watched it'**
-  String get chatWatchedEcho;
 
   /// No description provided for @chatLaterEcho.
   ///

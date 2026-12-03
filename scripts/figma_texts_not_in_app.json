@@ -1,0 +1,569 @@
+{
+ "source": "Figma 'App Design_Jan'27 Release' (Desktop, Mobile and R1.1 sections), read on 2026-12-03. Texts the app does not have yet. Replace this file when the product team sends the full list of Figma texts.",
+ "texts": [
+  {
+   "key": "submitTextPrompt",
+   "where": "Text and voice submission (Make step)",
+   "en": "Write one line about what you made ✍️",
+   "note": "Figma M-S-10, M-S-11, M-V-01 to M-V-03. Our app has no text or voice submission yet. Figma's chips say \"🔤 Text\" and \"🎤 Voice\"; our app says \"💬 Text\" and \"🎤 Audio\"."
+  },
+  {
+   "key": "submitKindText",
+   "where": "Text and voice submission (Make step)",
+   "en": "🔤 Text",
+   "note": "Figma M-S-10, M-S-11, M-V-01 to M-V-03. Our app has no text or voice submission yet. Figma's chips say \"🔤 Text\" and \"🎤 Voice\"; our app says \"💬 Text\" and \"🎤 Audio\"."
+  },
+  {
+   "key": "submitKindVoice",
+   "where": "Text and voice submission (Make step)",
+   "en": "🎤 Voice",
+   "note": "Figma M-S-10, M-S-11, M-V-01 to M-V-03. Our app has no text or voice submission yet. Figma's chips say \"🔤 Text\" and \"🎤 Voice\"; our app says \"💬 Text\" and \"🎤 Audio\"."
+  },
+  {
+   "key": "submitVoicePrompt",
+   "where": "Text and voice submission (Make step)",
+   "en": "Tell me about what you made 🎤",
+   "note": "Figma M-S-10, M-S-11, M-V-01 to M-V-03. Our app has no text or voice submission yet. Figma's chips say \"🔤 Text\" and \"🎤 Voice\"; our app says \"💬 Text\" and \"🎤 Audio\"."
+  },
+  {
+   "key": "submitRecordButton",
+   "where": "Text and voice submission (Make step)",
+   "en": "Record my voice 🎤",
+   "note": "Figma M-S-10, M-S-11, M-V-01 to M-V-03. Our app has no text or voice submission yet. Figma's chips say \"🔤 Text\" and \"🎤 Voice\"; our app says \"💬 Text\" and \"🎤 Audio\"."
+  },
+  {
+   "key": "submitRecording",
+   "where": "Text and voice submission (Make step)",
+   "en": "Recording… {time}",
+   "note": "Figma M-S-10, M-S-11, M-V-01 to M-V-03. Our app has no text or voice submission yet. Figma's chips say \"🔤 Text\" and \"🎤 Voice\"; our app says \"💬 Text\" and \"🎤 Audio\"."
+  },
+  {
+   "key": "submitRecordAgain",
+   "where": "Text and voice submission (Make step)",
+   "en": "Record again",
+   "note": "Figma M-S-10, M-S-11, M-V-01 to M-V-03. Our app has no text or voice submission yet. Figma's chips say \"🔤 Text\" and \"🎤 Voice\"; our app says \"💬 Text\" and \"🎤 Audio\"."
+  },
+  {
+   "key": "submitMyVoiceNote",
+   "where": "Text and voice submission (Make step)",
+   "en": "My voice note 🎤",
+   "note": "Figma M-S-10, M-S-11, M-V-01 to M-V-03. Our app has no text or voice submission yet. Figma's chips say \"🔤 Text\" and \"🎤 Voice\"; our app says \"💬 Text\" and \"🎤 Audio\"."
+  },
+  {
+   "key": "askTapIntro",
+   "where": "Ask TAP (prepared questions)",
+   "en": "Either type or click the button related for your help",
+   "note": "Figma M-D-01 to M-D-03. Our Ask TAP has a text box only. The Hinglish line is in Figma as it is."
+  },
+  {
+   "key": "askTapPromptPhoto",
+   "where": "Ask TAP (prepared questions)",
+   "en": "How do I take a photo of my work?",
+   "note": "Figma M-D-01 to M-D-03. Our Ask TAP has a text box only. The Hinglish line is in Figma as it is."
+  },
+  {
+   "key": "askTapPromptSend",
+   "where": "Ask TAP (prepared questions)",
+   "en": "How do I send a photo from my phone?",
+   "note": "Figma M-D-01 to M-D-03. Our Ask TAP has a text box only. The Hinglish line is in Figma as it is."
+  },
+  {
+   "key": "askTapPromptLook",
+   "where": "Ask TAP (prepared questions)",
+   "en": "What should my work look like?",
+   "note": "Figma M-D-01 to M-D-03. Our Ask TAP has a text box only. The Hinglish line is in Figma as it is."
+  },
+  {
+   "key": "askTapPromptHinglish",
+   "where": "Ask TAP (prepared questions)",
+   "en": "Photo kaise bhejte hain?",
+   "note": "Figma M-D-01 to M-D-03. Our Ask TAP has a text box only. The Hinglish line is in Figma as it is."
+  },
+  {
+   "key": "askTapAnswerPhoto",
+   "where": "Ask TAP (prepared questions)",
+   "en": "Easy! Tap Add my work and choose your photo 📸 Make sure your full work is in the photo.",
+   "note": "Figma M-D-01 to M-D-03. Our Ask TAP has a text box only. The Hinglish line is in Figma as it is."
+  },
+  {
+   "key": "puzzleOpen1Make",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "1 piece open! 🎉\nMake: send your work to open piece 2.",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "puzzleOpen1Quiz",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "1 piece open! 🎉\nQuiz: answer the questions to open piece 2.",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "puzzleHalfMake",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "Halfway there! 2 pieces open\nMake: send your work to open piece 3.",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "puzzleHalfQuiz",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "Halfway there! 2 pieces open\nQuiz: answer the questions to open piece 3.",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "puzzleLast",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "Just 1 piece left!\nResults: see your points to open it.",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "puzzleHalfShort",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "2 of 4 uncovered — halfway!",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "puzzleAlmost",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "3 of 4 uncovered — almost there!",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "puzzleSecretCharacter",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "Finish each step to uncover the secret character!",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "puzzleUnlocked",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "Congratulations !!!🥳 You have unlocked {character}! You did a great job champion! I am so proud of you 👏",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "welcomeBackWaiting",
+   "where": "Puzzle / secret picture (Activity)",
+   "en": "Welcome back, {name}! 👋 Your work is still waiting. Send it to open the next picture piece 🧩",
+   "note": "Figma Desktop frames of F4 Class. Our app shows other texts for the picture ('{n} of 4 pieces opened')."
+  },
+  {
+   "key": "eventStartsIn",
+   "where": "Event (Builder Festival)",
+   "en": "Starts in {n} days",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventEndsIn",
+   "where": "Event (Builder Festival)",
+   "en": "Ends in {n} days",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventJoin",
+   "where": "Event (Builder Festival)",
+   "en": "Join",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventPendingSubmission",
+   "where": "Event (Builder Festival)",
+   "en": "Pending: Submission",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventTimeLeft",
+   "where": "Event (Builder Festival)",
+   "en": "{days} days {hours} hrs left",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventBanner",
+   "where": "Event (Builder Festival)",
+   "en": "The Builder Festival is coming, {name}! Make something that saves water at home or school.",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventWatch",
+   "where": "Event (Builder Festival)",
+   "en": "Watch: What is the Builder Festival?",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventTakePart",
+   "where": "Event (Builder Festival)",
+   "en": "I want to take part",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventPickUp",
+   "where": "Event (Builder Festival)",
+   "en": "Your submission is waiting. Pick up where you left off.",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventStudents",
+   "where": "Event (Builder Festival)",
+   "en": "{n} students across India are taking part",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "eventReminder",
+   "where": "Event (Builder Festival)",
+   "en": "Great choice! I’ll remind you on Saturday morning. The festival starts in 3 days — see you then!",
+   "note": "Figma F3 Event info, desktop and mobile. Events are not in our app yet. Event name and description come from the content, not from here."
+  },
+  {
+   "key": "galleryTryMaking",
+   "where": "Gallery and projects",
+   "en": "Want to try making similar work?",
+   "note": "Figma F5 Gallery and F6 Me (desktop)."
+  },
+  {
+   "key": "gallerySendSubmission",
+   "where": "Gallery and projects",
+   "en": "Send Submission",
+   "note": "Figma F5 Gallery and F6 Me (desktop)."
+  },
+  {
+   "key": "projectReadMore",
+   "where": "Gallery and projects",
+   "en": "Read more",
+   "note": "Figma F5 Gallery and F6 Me (desktop)."
+  },
+  {
+   "key": "projectMySubmissions",
+   "where": "Gallery and projects",
+   "en": "My submissions",
+   "note": "Figma F5 Gallery and F6 Me (desktop)."
+  },
+  {
+   "key": "galleryYourSharedWork",
+   "where": "Gallery and projects",
+   "en": "Your shared work will show up here",
+   "note": "Figma F5 Gallery and F6 Me (desktop)."
+  },
+  {
+   "key": "signinNamaste",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Namaste! I'm TAP Buddy",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinChooseLanguage",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Choose your language to start",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinStart",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Start",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinTeacher",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Teacher? Sign in",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinClassCodeTitle",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Type your class code",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinClassCodeHint",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Your teacher has it. It has 5 numbers.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinNext",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Next",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinForgotCode",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Forgot the code?",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinIsYourClass",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Is this your class?",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinCheckClass",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Check the class and teacher.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinYesMyClass",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Yes, that's my class",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinClassCodeLabel",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Class code {code}",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinFindName",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Find your name",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinSelectName",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Then select your name.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinFirstName",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Your first name",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinTypeTwo",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Type at least 2 letters",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinIsYou",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Is this you?",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinTapYes",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Tap yes to start.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinYesMe",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Yes, that's me",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinStillThere",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Are you still there?",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinSignOutSoon",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "We'll sign you out soon so the next student can use this computer. Your work is saved.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinSigningOutIn",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Signing out in",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinStillHere",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "I'm still here",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinImDone",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "I'm done",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinAllSaved",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "All saved. Well done!",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinSignedOut",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "You're signed out. Next student, tap Start.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinNextStudent",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Next student: Start",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinCodeNotFound",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "We couldn't find that code. Check with your teacher.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinShortBreak",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Let's take a short break",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinTooManyComputer",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Too many tries on this computer.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinTryAgainIn",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Try again in",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinTryAgainInTime",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Try again in {time}",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinNotSureCode",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Not sure of the code? Ask your teacher.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinNoOneCalled",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "No one called “{name}” in {class}.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinDidYouMean",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Did you mean one of these?",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinThisIsMe",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "This is me",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinNewToClass",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Not you? New to this class?",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinJoinNew",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Join {class} as a new student →",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinWrongTitle",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Hey Champ\nsomething went wrong",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinWrongBody",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "It’s not you. Wait a moment, then click below to try again.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinJoinClass",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Hi! Let’s join your class",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinTypeCodeShared",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Type the class code your teacher shared.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinFilledFromLink",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Filled in from your link",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinAreYouName",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Are you {name}?",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinTooManyPhone",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Too many tries on this phone. Try again in {time}. Not sure of the code? Ask your teacher.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinNoInternetTitle",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Hey Champ, I can’t reach the internet",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinNoInternetBody",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Check the phone’s data or Wi-Fi, then try again. Your code is still here.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinPhoneWrongTitle",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Hey Champ, something went wrong",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinPhoneWrongBody",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "It’s not you. Wait a moment, then try again. Your code is saved.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinFindInList",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Find your name in the list, or type it.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinNotOnList",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Not on the list? I’m new here",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinWhoLearning",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Who’s learning today?",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinChildrenOnPhone",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "{n} children use TAP Buddy on this phone.",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  },
+  {
+   "key": "signinRollNo",
+   "where": "Sign-in and onboarding (R1.1, school lab and class code)",
+   "en": "Roll no. {n}",
+   "note": "Figma section \"R1.1 · Sign-in & onboarding · Jan'27\". Later release: the app signs in with the WhatsApp link today. Sample names, schools and numbers are written as {placeholders}."
+  }
+ ]
+}

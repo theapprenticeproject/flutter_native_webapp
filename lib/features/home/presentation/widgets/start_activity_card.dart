@@ -10,7 +10,7 @@ class StartActivityCard extends StatelessWidget {
   final String courseDisplay;
   final String unitName;
   final String thumbnailUrl;
-  final VoidCallback? onStart;
+  final VoidCallback onStart;
 
   /// The points of the activity, when the server tells them. Without them the
   /// card shows no chip (the number is not made up).
@@ -36,9 +36,7 @@ class StartActivityCard extends StatelessWidget {
               leading: const ActivityPointsCoin(size: 16),
               text: context.l10n.homePointsPill(points!),
             ),
-      buttonLabel: onStart == null
-          ? context.l10n.homeWeeklyLimit
-          : context.l10n.homeStartActivity,
+      buttonLabel: context.l10n.homeStartActivity,
       onPressed: onStart,
     );
   }

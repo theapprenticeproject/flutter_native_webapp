@@ -65,7 +65,7 @@ void main() {
       ApiException('STUDENT_NOT_FOUND', 'x', status: 404),
       ErrorAction.retry,
     ),
-    'limit reached (CONFLICT)': (
+    'a stray CONFLICT (there are no limits any more)': (
       ApiException('CONFLICT', 'x', status: 409),
       ErrorAction.retry,
     ),
@@ -199,6 +199,16 @@ void main() {
     await tester.pump();
     expect(find.byType(ElevatedButton), findsNothing);
     expect(find.textContaining('teacher'), findsWidgets);
+  });
+
+  // There is no cap on attempts or activities any more (contract section 5), and
+  // every call that can answer CONFLICT handles it first. A CONFLICT that still
+  // gets here is an unexpected error: the generic one, never "you reached the limit".
+  test('a stray CONFLICT shows the generic error, not a limit text', () {
+    final f = describeError(ApiException('CONFLICT', 'x', status: 409), _en);
+    final generic = describeError(StateError('x'), _en);
+    expect([f.title, f.message], [generic.title, generic.message]);
+    expect('${f.title} ${f.message}'.toLowerCase(), isNot(contains('limit')));
   });
 }
 

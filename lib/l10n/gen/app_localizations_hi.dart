@@ -88,19 +88,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'This phone number is not signed up for TAP yet. Please ask your teacher.';
 
   @override
-  String get errorLimitTitle => 'That is all for now';
-
-  @override
-  String get errorLimitMessage =>
-      'You have reached the limit for this activity.';
-
-  @override
   String get homeTitle => 'Home';
-
-  @override
-  String homeCourseLabel(String course) {
-    return 'Core $course 1';
-  }
 
   @override
   String get homeCourseNotReady =>
@@ -140,9 +128,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeStartQuiz => 'Start Quiz';
 
   @override
-  String get homeWeeklyLimit => 'Weekly limit reached';
-
-  @override
   String get homeStartActivity => 'Start Activity';
 
   @override
@@ -174,9 +159,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeSendProject => 'Send my project';
-
-  @override
-  String get meTitle => 'Me';
 
   @override
   String get meSubtitle => 'Here is how you are doing this year';
@@ -246,12 +228,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get projectNotValidHint =>
       'Open the activity from Home to send it again.';
-
-  @override
-  String get galleryTitle => 'Gallery';
-
-  @override
-  String get gallerySubtitle => 'See what others made';
 
   @override
   String get galleryThisActivity => 'THIS WEEK\'S ACTIVITY';
@@ -358,11 +334,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'Could not load that profile. Please try again.';
 
   @override
-  String profileGrade(String grade) {
-    return 'Grade $grade';
-  }
-
-  @override
   String get profileStudent => 'Student';
 
   @override
@@ -443,9 +414,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsVerified => 'Verified';
-
-  @override
-  String get buttonCancel => 'Cancel';
 
   @override
   String get classFileReadFailed =>
@@ -643,17 +611,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get classWatched => 'Watched';
-
-  @override
-  String classIWatched(int points) {
-    return 'I watched it • +$points points';
-  }
-
-  @override
-  String get classSomethingWrong => 'Something went wrong.';
-
-  @override
   String get classTapBuddy => 'TAP Buddy';
 
   @override
@@ -689,12 +646,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatReadyShare => 'Great quiz! 🎉 Ready to send your work now?';
-
-  @override
-  String get chatYesLetsGo => 'Yes, let\'s go';
-
-  @override
-  String get chatNotToday => 'Not today';
 
   @override
   String get chatFileTooBig =>
@@ -751,9 +702,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatSaveGeneric => 'Something went wrong saving your progress.';
-
-  @override
-  String get chatWatchedEcho => 'I watched it';
 
   @override
   String get chatLaterEcho => 'I\'ll do it later 🕒';
