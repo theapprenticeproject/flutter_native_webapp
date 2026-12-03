@@ -37,8 +37,9 @@ Future<void> _pump(
   VoidCallback? onSettings,
   VoidCallback? onEdit,
   void Function(MyProject)? onOpen,
+  Size size = const Size(420, 2400),
 }) async {
-  tester.view.physicalSize = const Size(420, 2400);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   await tester.pumpWidget(
@@ -367,5 +368,25 @@ void main() {
     await tester.tap(button);
     expect(tapped, 1);
     expect(find.text('Edit profile'), findsOneWidget);
+  });
+
+  // The journey map scrolls to the current project. That must not scroll the
+  // whole Me page: Me opens at the top.
+  testWidgets('Me opens at the top, not at the journey', (tester) async {
+    await _pump(
+      tester,
+      size: const Size(375, 700),
+      projects: [
+        _p('A', FeedbackStage.valid),
+        _p('B', FeedbackStage.valid),
+        _p('C', FeedbackStage.notSent),
+        _p('D', FeedbackStage.notSent),
+        _p('E', FeedbackStage.notSent),
+        _p('F', FeedbackStage.notSent),
+      ],
+    );
+    await tester.pumpAndSettle();
+    final page = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    expect(page.position.pixels, 0);
   });
 }

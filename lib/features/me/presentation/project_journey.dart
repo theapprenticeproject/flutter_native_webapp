@@ -150,7 +150,12 @@ class _JourneyMapState extends State<_JourneyMap> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final context = _currentKey.currentContext;
       if (context == null || !_scroll.hasClients) return;
-      Scrollable.ensureVisible(context, alignment: 0.5);
+      // Only the map scrolls. `Scrollable.ensureVisible` would also scroll the
+      // whole Me page down to the map.
+      _scroll.position.ensureVisible(
+        context.findRenderObject()!,
+        alignment: 0.5,
+      );
     });
   }
 

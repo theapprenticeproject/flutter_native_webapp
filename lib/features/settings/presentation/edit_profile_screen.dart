@@ -15,6 +15,26 @@ import '../services/profile_settings_actions.dart';
 /// Figma "Edit Profile Form/mobile" (M-ME-03), opened by "Edit profile" on Me.
 // shortcut: there is no profile API yet (R-74), so "Update & continue" saves
 // nothing and only goes back to Me. Save the fields here when the API comes.
+/// The profile's language code (`en`) as its name (`English`). An unknown value
+/// is shown as it is.
+String languageName(String code) =>
+    const {
+      'en': 'English',
+      'hi': 'Hindi',
+      'kn': 'Kannada',
+      'mr': 'Marathi',
+      'pa': 'Punjabi',
+    }[code.trim().toLowerCase()] ??
+    code;
+
+/// Figma "98XXXXXX21": only the first and last 2 digits show. With no number, or
+/// too few digits, nothing shows.
+String maskPhone(String phone) {
+  final d = phone.replaceAll(RegExp(r'\D'), '');
+  if (d.length < 5) return '•' * (d.length < 4 ? 10 : d.length);
+  return '${d.substring(0, 2)}${'X' * (d.length - 4)}${d.substring(d.length - 2)}';
+}
+
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -24,6 +44,7 @@ class EditProfileScreen extends ConsumerStatefulWidget {
 
 class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   final _form = ProfileFormController();
+  String _phone = '';
 
   @override
   void initState() {
@@ -35,12 +56,13 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     try {
       final s = await const ProfileSettingsActions().load(ref);
       if (!mounted) return;
-      setState(
-        () => _form.sync(
+      setState(() {
+        _form.sync(
           activeProfile: s.activeProfile,
           learnerState: s.learnerState,
-        ),
-      );
+        );
+        _phone = s.activeProfile?.phone ?? '';
+      });
     } catch (e) {
       // The form stays empty: the student can still go back.
       debugPrint('Failed to load profile for Edit profile: $e');
@@ -58,6 +80,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     firstName: _form.firstName,
     lastName: _form.lastName,
     language: _form.languageValue,
+    phone: _phone,
     onBack: () => context.go(AppRoutes.me),
     onDone: () => context.go(AppRoutes.me),
   );
@@ -70,12 +93,14 @@ class EditProfileForm extends StatefulWidget {
     required this.language,
     required this.onBack,
     required this.onDone,
+    this.phone = '',
     super.key,
   });
 
   final TextEditingController firstName;
   final TextEditingController lastName;
   final String language;
+  final String phone;
   final VoidCallback onBack;
   final VoidCallback onDone;
 
@@ -123,7 +148,7 @@ class _EditProfileFormState extends State<EditProfileForm> {
                 const SizedBox(height: 16),
                 _field(l.settingsLastName, widget.lastName),
                 const SizedBox(height: 16),
-                _dropdown(l.settingsLanguage, widget.language),
+                _dropdown(l.settingsLanguage, languageName(widget.language)),
                 const SizedBox(height: 16),
                 _siblingQuestion(),
                 const SizedBox(height: 16),
@@ -292,7 +317,7 @@ class _EditProfileFormState extends State<EditProfileForm> {
     ),
   );
 
-  // The phone number is not in the app data, so it stays hidden.
+  // The Worker sends no phone number yet, so it stays hidden until it does.
   Widget _phone() => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -304,7 +329,7 @@ class _EditProfileFormState extends State<EditProfileForm> {
         alignment: Alignment.centerLeft,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: _box,
-        child: Text('••••••••••', style: AppText.body()),
+        child: Text(maskPhone(widget.phone), style: AppText.body()),
       ),
       const SizedBox(height: 4),
       Text(

@@ -9,6 +9,8 @@ Future<void> _pump(
   WidgetTester tester, {
   VoidCallback? onBack,
   VoidCallback? onDone,
+  String language = 'Hindi',
+  String phone = '',
 }) async {
   tester.view.physicalSize = const Size(375, 812);
   tester.view.devicePixelRatio = 1;
@@ -20,7 +22,8 @@ Future<void> _pump(
       home: EditProfileForm(
         firstName: TextEditingController(text: 'Aarav'),
         lastName: TextEditingController(text: 'Kumar'),
-        language: 'Hindi',
+        language: language,
+        phone: phone,
         onBack: onBack ?? () {},
         onDone: onDone ?? () {},
       ),
@@ -87,5 +90,35 @@ void main() {
     await tester.tap(find.text('Yes'));
     await tester.pump();
     expect(find.byKey(const ValueKey('sibling-Yes-on')), findsOneWidget);
+  });
+
+  testWidgets('the language shows its name, not the code (en -> English)', (
+    tester,
+  ) async {
+    await _pump(tester, language: 'en');
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('en'), findsNothing);
+  });
+
+  test('language names', () {
+    expect(languageName('hi'), 'Hindi');
+    expect(languageName('kn'), 'Kannada');
+    expect(languageName('mr'), 'Marathi');
+    expect(languageName('pa'), 'Punjabi');
+    expect(languageName('EN'), 'English');
+    expect(languageName('Hindi'), 'Hindi'); // unknown: shown as it is
+  });
+
+  test('the phone number shows only the first and last 2 digits (Figma)', () {
+    expect(maskPhone('9876543221'), '98XXXXXX21');
+    expect(maskPhone('+91 98765 43221'), '91XXXXXXXX21'); // digits only
+    expect(maskPhone(''), '••••••••••'); // the Worker sends none: stay hidden
+    expect(maskPhone('1234'), '••••'); // too short to show any digit
+  });
+
+  testWidgets('a phone number is shown masked', (tester) async {
+    await _pump(tester, phone: '9876543221');
+    expect(find.text('98XXXXXX21'), findsOneWidget);
+    expect(find.text('9876543221'), findsNothing);
   });
 }
