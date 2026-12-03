@@ -69,6 +69,27 @@ void main() {
     expect(find.text(BuildInfo.label), findsOneWidget);
   });
 
+  // In the browser, quick taps inside a SelectionArea select words (a double
+  // tap) and can win over the logo's own tap. The logo reads raw pointer events.
+  testWidgets('5 quick taps work inside a SelectionArea too', (tester) async {
+    await pumpBrand(tester, selectable: true);
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.text('TAP'));
+      await tester.pump(const Duration(milliseconds: 60));
+    }
+    await tester.pumpAndSettle();
+    expect(find.text(BuildInfo.label), findsOneWidget);
+  });
+
+  testWidgets('a held press (no move) opens it', (tester) async {
+    await pumpBrand(tester, selectable: true);
+    final g = await tester.startGesture(tester.getCenter(find.text('TAP')));
+    await tester.pump(const Duration(milliseconds: 900));
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(find.text(BuildInfo.label), findsOneWidget);
+  });
+
   testWidgets('the logos in every header have it (Home, Gallery, Me)', (
     tester,
   ) async {

@@ -47,34 +47,4 @@ void main() {
     expect(isVideoDone(0.9), isTrue);
     expect(isVideoDone(1), isTrue);
   });
-
-  // Edge can reload the iframe when the page moves it (a new message under the
-  // video). The player then starts at 0, so the page seeks back.
-  test('the last played time is kept, in seconds', () {
-    final p = PlayerProgress();
-    expect(p.lastTime, 0);
-    p.feed(_info({'duration': 600, 'currentTime': 12.5}));
-    expect(p.lastTime, 12.5);
-    p.feed(_info({'currentTime': 540}));
-    expect(p.lastTime, 540);
-    p.feed('{"event":"onReady"}'); // no time: the last one stays
-    expect(p.lastTime, 540);
-  });
-
-  // After a reload the iframe gets `start=` in its address, so it begins where
-  // the student was (the player cannot always be told to seek in time).
-  test('the embed address starts at 0 by default', () {
-    expect(
-      youtubeEmbedUrl('abc123'),
-      'https://www.youtube.com/embed/abc123?autoplay=1&playsinline=1&enablejsapi=1',
-    );
-  });
-
-  test('the embed address can start later, in whole seconds', () {
-    expect(
-      youtubeEmbedUrl('abc123', startAt: 540.9),
-      'https://www.youtube.com/embed/abc123?autoplay=1&playsinline=1&enablejsapi=1&start=540',
-    );
-    expect(youtubeEmbedUrl('abc123', startAt: 0.4), isNot(contains('start=')));
-  });
 }

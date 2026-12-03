@@ -50,10 +50,12 @@ class ChatAppear extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!animate) return Opacity(opacity: 1, child: child);
+    // The same widgets whether it animates or not: when [animate] turns false
+    // (after the entrance) the child must stay the same, or it is built again.
+    // The video card was, and its player started again from 0.
     return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 280),
+      tween: Tween(begin: animate ? 0 : 1, end: 1),
+      duration: animate ? const Duration(milliseconds: 280) : Duration.zero,
       curve: Curves.easeOut,
       builder: (context, t, child) => Opacity(
         opacity: t,
