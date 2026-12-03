@@ -53,4 +53,22 @@ void main() {
     await _pump(tester, {'isCorrect': true, 'correctOptionText': 'Paris'});
     expect(find.textContaining('points'), findsNothing);
   });
+
+  // Figma M-C21 "Quiz Toast": fill #E4F5EA, radius 20, padding 24, emoji 24,
+  // title Heading 18/600. No points line (R-41).
+  testWidgets('a right answer looks like the Figma toast', (tester) async {
+    await _pump(tester, {'isCorrect': true, 'correctOptionText': 'Paris'});
+    final box = tester.widget<Container>(
+      find.byKey(const ValueKey('quiz-feedback-box')),
+    );
+    final deco = box.decoration! as BoxDecoration;
+    expect(deco.color, const Color(0xFFE4F5EA));
+    expect(deco.borderRadius, BorderRadius.circular(20));
+    expect(box.padding, const EdgeInsets.all(24));
+    final emoji = tester.widget<Text>(find.text('🎉')).style!;
+    expect([emoji.fontSize, emoji.fontWeight], [24, FontWeight.w700]);
+    final title = tester.widget<Text>(find.text('Correct Answer!')).style!;
+    expect([title.fontSize, title.fontWeight], [18, FontWeight.w600]);
+    expect(title.color, const Color(0xFF1C1C21));
+  });
 }

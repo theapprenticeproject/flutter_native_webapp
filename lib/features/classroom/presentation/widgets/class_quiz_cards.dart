@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_text.dart';
 import '../../../../l10n/l10n.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -144,11 +146,13 @@ class ClassQuizFeedbackCard extends StatelessWidget {
     final correctOptionText = message.data['correctOptionText'] as String?;
     final earnedPoints = message.data['earnedPoints'] as int?;
 
+    // Right answer: the Figma "Quiz Toast" (M-C21), kept in the chat.
     return Container(
-      padding: const EdgeInsets.all(14),
+      key: const ValueKey('quiz-feedback-box'),
+      padding: EdgeInsets.all(isCorrect ? 24 : 14),
       decoration: BoxDecoration(
-        color: isCorrect ? const Color(0xFFE7F7EE) : const Color(0xFFFFF1E9),
-        borderRadius: BorderRadius.circular(16),
+        color: isCorrect ? const Color(0xFFE4F5EA) : const Color(0xFFFCEFD6),
+        borderRadius: BorderRadius.circular(isCorrect ? 20 : 16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,24 +160,29 @@ class ClassQuizFeedbackCard extends StatelessWidget {
           Row(
             children: [
               if (isCorrect)
-                const Text('🎉', style: TextStyle(fontSize: 18))
+                const Text(
+                  '🎉',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+                )
               else
                 const Icon(
                   Icons.info_rounded,
                   size: 18,
                   color: Color(0xFFE29A22),
                 ),
-              const SizedBox(width: 6),
+              SizedBox(width: isCorrect ? 8 : 6),
               Text(
                 isCorrect
                     ? (earnedPoints != null
                           ? context.l10n.classCorrectPoints(earnedPoints)
                           : context.l10n.classCorrect)
                     : context.l10n.classNotQuite,
-                style: GoogleFonts.inter(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: isCorrect
+                    ? AppText.heading(color: const Color(0xFF1C1C21))
+                    : GoogleFonts.inter(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                      ),
               ),
             ],
           ),
