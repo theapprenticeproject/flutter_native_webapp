@@ -53,11 +53,12 @@ class _ClassQuizQuestionCardState extends State<ClassQuizQuestionCard> {
       children: [
         Container(
           key: const ValueKey('quiz-question'),
-          padding: const EdgeInsets.all(16),
+          // Figma "Quiz Answer Option/mobile": padding 12, a 2 px border, radius 20.
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: _border),
+            border: Border.all(color: _border, width: 2),
           ),
           child: Text(
             context.l10n.classQuizQuestion(questionIndex + 1, question),
@@ -92,22 +93,19 @@ class _ClassQuizQuestionCardState extends State<ClassQuizQuestionCard> {
     final selected = _selectedKey == key;
     var fill = Colors.white;
     var border = _border;
-    var width = 1.0;
+    const width = 2.0; // Figma: 2 px in every state
     var color = AppTheme.textColor;
     if (_confirmed) {
       if (key == answerKey) {
         fill = _right;
         border = _rightBorder;
-        width = 1.5;
       } else if (selected) {
         fill = _wrong;
         border = _wrongBorder;
-        width = 1.5;
       }
     } else if (selected) {
       fill = _selected;
       border = _selectedBorder;
-      width = 1.5;
       color = const Color(0xFF3E3EA8);
     }
     return InkWell(
@@ -115,20 +113,17 @@ class _ClassQuizQuestionCardState extends State<ClassQuizQuestionCard> {
       onTap: (widget.awaiting && !_confirmed)
           ? () => setState(() => _selectedKey = key)
           : null,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(20),
       child: Container(
         constraints: const BoxConstraints(minHeight: 52),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.all(12),
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: fill,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(color: border, width: width),
         ),
-        child: Text(
-          text,
-          style: GoogleFonts.inter(fontSize: 16, height: 1.5, color: color),
-        ),
+        child: Text(text, style: AppText.bodyLarge(color: color)),
       ),
     );
   }
@@ -146,69 +141,79 @@ class ClassQuizFeedbackCard extends StatelessWidget {
     final correctOptionText = message.data['correctOptionText'] as String?;
     final earnedPoints = message.data['earnedPoints'] as int?;
 
-    // Right answer: the Figma "Quiz Toast" (M-C21), kept in the chat.
-    return Container(
-      key: const ValueKey('quiz-feedback-box'),
-      padding: EdgeInsets.all(isCorrect ? 24 : 14),
-      decoration: BoxDecoration(
-        color: isCorrect ? const Color(0xFFE4F5EA) : const Color(0xFFFCEFD6),
-        borderRadius: BorderRadius.circular(isCorrect ? 20 : 16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              if (isCorrect)
-                const Text(
-                  '🎉',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
-                )
-              else
-                const Icon(
-                  Icons.info_rounded,
-                  size: 18,
-                  color: Color(0xFFE29A22),
+    // Right answer: the Figma "Quiz Toast" (M-C21), 300 wide, kept in the chat.
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        key: const ValueKey('quiz-feedback-box'),
+        width: isCorrect ? 300 : null,
+        padding: EdgeInsets.all(isCorrect ? 24 : 14),
+        decoration: BoxDecoration(
+          color: isCorrect ? const Color(0xFFE4F5EA) : const Color(0xFFFCEFD6),
+          borderRadius: BorderRadius.circular(isCorrect ? 20 : 16),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                if (isCorrect)
+                  const Text(
+                    '🎉',
+                    style: TextStyle(
+                      fontSize: 24,
+                      height: 32 / 24,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  )
+                else
+                  const Icon(
+                    Icons.info_rounded,
+                    size: 18,
+                    color: Color(0xFFE29A22),
+                  ),
+                SizedBox(width: isCorrect ? 8 : 6),
+                Text(
+                  isCorrect
+                      ? (earnedPoints != null
+                            ? context.l10n.classCorrectPoints(earnedPoints)
+                            : context.l10n.classCorrect)
+                      : context.l10n.classNotQuite,
+                  style: isCorrect
+                      ? AppText.heading(color: const Color(0xFF1C1C21))
+                      : GoogleFonts.inter(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
                 ),
-              SizedBox(width: isCorrect ? 8 : 6),
+              ],
+            ),
+            // A right answer does not say it again: the green row shows it.
+            if (!isCorrect && correctOptionText != null) ...[
+              const SizedBox(height: 8),
               Text(
-                isCorrect
-                    ? (earnedPoints != null
-                          ? context.l10n.classCorrectPoints(earnedPoints)
-                          : context.l10n.classCorrect)
-                    : context.l10n.classNotQuite,
-                style: isCorrect
-                    ? AppText.heading(color: const Color(0xFF1C1C21))
-                    : GoogleFonts.inter(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w500,
-                      ),
+                context.l10n.classCorrectAnswerIs(correctOptionText),
+                style: GoogleFonts.inter(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFF4A4A55),
+                ),
               ),
             ],
-          ),
-          if (correctOptionText != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              context.l10n.classCorrectAnswerIs(correctOptionText),
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF4A4A55),
+            if (explanation != null && explanation.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                explanation,
+                style: GoogleFonts.inter(
+                  fontSize: 13,
+                  height: 1.4,
+                  color: const Color(0xFF4A4A55),
+                ),
               ),
-            ),
+            ],
           ],
-          if (explanation != null && explanation.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              explanation,
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                height: 1.4,
-                color: const Color(0xFF4A4A55),
-              ),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }

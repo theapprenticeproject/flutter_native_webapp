@@ -122,4 +122,42 @@ void main() {
     final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
     expect(button.onPressed, isNull);
   });
+
+  // Figma "Quiz Answer Option/mobile": radius 20, a 2 px border, padding 12,
+  // label Body Large 16/400. The question is the same card with a 18/600 label.
+  testWidgets('answers: radius 20, 2 px border, 52 high, 16/400', (
+    tester,
+  ) async {
+    await _pump(tester);
+    for (final key in ['1', '2', '3']) {
+      final d = _decoration(tester, key);
+      expect(d.borderRadius, BorderRadius.circular(20), reason: key);
+      expect((d.border! as Border).top.width, 2, reason: key);
+    }
+    final option = tester.getRect(find.byKey(const ValueKey('quiz-option-1')));
+    expect(option.height, 52);
+    final label = tester.widget<Text>(find.text('A story')).style!;
+    expect([label.fontSize, label.fontWeight], [16, FontWeight.w400]);
+    // The border stays 2 px when an answer is chosen, right or wrong.
+    await tester.tap(find.text('A story'));
+    await tester.pump();
+    await tester.tap(find.text('Confirm'));
+    await tester.pump();
+    expect(((_decoration(tester, '2')).border! as Border).top.width, 2);
+    expect(((_decoration(tester, '1')).border! as Border).top.width, 2);
+  });
+
+  testWidgets('the question card: 2 px grey border, radius 20, padding 12', (
+    tester,
+  ) async {
+    await _pump(tester);
+    final box = tester.widget<Container>(
+      find.byKey(const ValueKey('quiz-question')),
+    );
+    final d = box.decoration! as BoxDecoration;
+    expect(d.borderRadius, BorderRadius.circular(20));
+    expect((d.border! as Border).top.width, 2);
+    expect((d.border! as Border).top.color, const Color(0xFFDEDEE3));
+    expect(box.padding, const EdgeInsets.all(12));
+  });
 }

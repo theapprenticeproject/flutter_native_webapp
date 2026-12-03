@@ -24,13 +24,16 @@ Future<void> _pump(WidgetTester tester, Map<String, dynamic> data) =>
     );
 
 void main() {
-  testWidgets('a right answer shows the correct answer too', (tester) async {
+  testWidgets('a right answer is a short toast, with no repeated answer', (
+    tester,
+  ) async {
     await _pump(tester, {'isCorrect': true, 'correctOptionText': 'Paris'});
     // Design M-C21: a party emoji and "Correct Answer!" (the points of each
     // answer are not known: the quiz is sent once, at the end).
     expect(find.text('Correct Answer!'), findsOneWidget);
     expect(find.text('🎉'), findsOneWidget);
-    expect(find.text('Correct answer: Paris'), findsOneWidget);
+    // The green answer row already shows which one is right: not said twice.
+    expect(find.text('Correct answer: Paris'), findsNothing);
   });
 
   testWidgets(
@@ -70,5 +73,25 @@ void main() {
     final title = tester.widget<Text>(find.text('Correct Answer!')).style!;
     expect([title.fontSize, title.fontWeight], [18, FontWeight.w600]);
     expect(title.color, const Color(0xFF1C1C21));
+  });
+
+  // Figma "Quiz Toast": 300 x 80 (24 padding + the 32 high emoji line).
+  testWidgets('a right answer is the 300 x 80 toast of the design', (
+    tester,
+  ) async {
+    await _pump(tester, {'isCorrect': true, 'correctOptionText': 'Paris'});
+    final size = tester.getSize(
+      find.byKey(const ValueKey('quiz-feedback-box')),
+    );
+    expect([size.width, size.height], [300, 80]);
+  });
+
+  testWidgets('an explanation, when there is one, still shows', (tester) async {
+    await _pump(tester, {
+      'isCorrect': true,
+      'correctOptionText': 'Paris',
+      'explanation': 'Paris is the capital.',
+    });
+    expect(find.text('Paris is the capital.'), findsOneWidget);
   });
 }
