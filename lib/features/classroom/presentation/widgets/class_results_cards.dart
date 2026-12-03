@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_text.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/app_theme.dart';
@@ -94,10 +96,7 @@ class ClassResendCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 context.l10n.classPhotoNeeded,
-                style: GoogleFonts.inter(
-                  fontSize: 12,
-                  color: AppTheme.subheadingColor,
-                ),
+                style: AppText.body(color: AppTheme.subheadingColor),
               ),
             ],
           ),
@@ -105,6 +104,7 @@ class ClassResendCard extends StatelessWidget {
         const SizedBox(height: 12),
         AppTonalButton(
           label: context.l10n.classDoLater,
+          height: 56,
           trailing: Icons.arrow_forward_rounded,
           onPressed: onLater,
         ),
@@ -154,16 +154,7 @@ class ClassYouWonCard extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppTheme.textColor,
-                      ),
-                    ),
-                  ),
+                  Expanded(child: Text(label, style: AppText.labelLarge())),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
@@ -174,13 +165,7 @@ class ClassYouWonCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(color: AppTheme.borderColor),
                     ),
-                    child: Text(
-                      '$points',
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    child: Text('$points', style: AppText.labelLarge()),
                   ),
                 ],
               ),
@@ -188,7 +173,7 @@ class ClassYouWonCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        AppPrimaryButton(label: buttonLabel, onPressed: onContinue),
+        AppPrimaryButton(label: buttonLabel, onPressed: onContinue, tall: true),
       ],
     );
   }

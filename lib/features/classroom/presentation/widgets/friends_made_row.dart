@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+
+import '../../../../core/theme/app_text.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../l10n/l10n.dart';
@@ -25,10 +26,7 @@ class FriendsMadeRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Text(
               context.l10n.classSeeFriends,
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                color: AppTheme.subheadingColor,
-              ),
+              style: AppText.caption(color: AppTheme.subheadingColor),
             ),
           ),
         ),

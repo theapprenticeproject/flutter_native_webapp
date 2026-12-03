@@ -335,12 +335,7 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
           const SizedBox(height: 14),
           Text(
             guidedText?.isNotEmpty == true ? guidedText! : unguidedText,
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              height: 1.35,
-              fontWeight: FontWeight.w600,
-              color: AppTheme.textColor,
-            ),
+            style: AppText.heading(),
           ),
           if (unguidedText.isNotEmpty && guidedText?.isNotEmpty == true) ...[
             const SizedBox(height: 6),
@@ -640,10 +635,7 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
                     : allowVideo
                     ? context.l10n.classPhotoOrVideoNeeded
                     : context.l10n.classPhotoNeeded,
-                style: GoogleFonts.inter(
-                  fontSize: 12,
-                  color: AppTheme.subheadingColor,
-                ),
+                style: AppText.body(color: AppTheme.subheadingColor),
               ),
             ],
           ),
@@ -663,6 +655,7 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
             width: double.infinity,
             child: AppTonalButton(
               label: context.l10n.classDoLater,
+              height: 56,
               trailing: Icons.arrow_forward_rounded,
               onPressed: () {
                 widget.controller.postponeSubmission();
