@@ -117,10 +117,31 @@ class LearnerStateRepository {
       _workerActivity = sync.lastActivityType;
       _workerCompleted = sync.changed ? sync.completedActivities : null;
       final points = sync.points;
-      if (points != null) await applyServerPoints(learnerId, points);
+      if (points != null) {
+        await _forgetIfAccountWasReset(learnerId, points);
+        await applyServerPoints(learnerId, points);
+      }
     } catch (_) {
       // Keep what we have.
     }
+  }
+
+  /// The Worker's points only go up (R-75). A total lower than the saved one
+  /// means the account was reset on the server (a tester, or the product team).
+  /// Then the phone forgets what it saved for this student (the course, the steps,
+  /// the feedback states) and starts again from the login data. Other students on
+  /// the phone are not touched. Only a real answer with points gets here: an
+  /// error, a timeout or `changed: false` never wipes anything.
+  Future<void> _forgetIfAccountWasReset(
+    String learnerId,
+    int workerPoints,
+  ) async {
+    final saved = (await readCached(learnerId))?.xp ?? 0;
+    if (workerPoints >= saved) return;
+    await _localCache.invalidateLearner(learnerId);
+    await _localCache.deletePrefix(CacheKeys.feedbackPrefix(learnerId));
+    await _localCache.delete(CacheKeys.homeCelebration(learnerId));
+    await _seed(learnerId);
   }
 
   /// The unit the Worker named in the latest successful `sync`. It is used once,

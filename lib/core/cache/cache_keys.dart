@@ -25,6 +25,9 @@ class CacheKeys {
   static String feedback(String learnerId, String assignmentId) =>
       _k('feedback:$learnerId:$assignmentId');
 
+  /// Every saved feedback state of one student.
+  static String feedbackPrefix(String learnerId) => _k('feedback:$learnerId:');
+
   /// The students on the phone, saved when the magic link is opened.
   static String linkRoster() => _k('link_roster');
 
