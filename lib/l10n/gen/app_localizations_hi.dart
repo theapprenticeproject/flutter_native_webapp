@@ -327,7 +327,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileSwitchButton => 'Switch profile';
 
   @override
-  String get profileSheetSwitch => 'Switch';
+  String get profileSheetSwitch => 'Select';
 
   @override
   String get profileSheetSelected => 'Selected';

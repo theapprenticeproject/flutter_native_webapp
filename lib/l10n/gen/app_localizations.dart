@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileSheetSwitch.
   ///
   /// In en, this message translates to:
-  /// **'Switch'**
+  /// **'Select'**
   String get profileSheetSwitch;
 
   /// No description provided for @profileSheetSelected.

@@ -48,19 +48,66 @@ void main() {
     expect(find.text('Durva'), findsOneWidget);
     expect(find.text('Manu'), findsOneWidget);
     expect(find.text('Selected'), findsOneWidget);
-    expect(find.text('Switch'), findsOneWidget);
+    expect(find.text('Select'), findsOneWidget); // Figma M-ME-05
     expect(find.textContaining('phone'), findsNothing);
   });
 
-  testWidgets('choosing a student passes that student on', (tester) async {
+  testWidgets('Select only marks the row; Continue passes the student on', (
+    tester,
+  ) async {
     final picked = await _pump(
       tester,
       roster: [_s('S1', 'Durva', '5'), _s('S2', 'Manu', '8')],
       active: 'S1',
     );
-    await tester.tap(find.text('Switch'));
+    await tester.tap(find.text('Select'));
+    await tester.pumpAndSettle();
+    expect(picked, isEmpty); // nothing happens before Continue
+    expect(find.text('Selected'), findsOneWidget);
+    expect(find.text('Select'), findsOneWidget); // Durva is now the other row
+    await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(picked.single.studentId, 'S2');
+  });
+
+  testWidgets('Continue with the same student closes the sheet, no switch', (
+    tester,
+  ) async {
+    final picked = <RedeemedStudent>[];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          linkRosterProvider.overrideWith(
+            (ref) async => [_s('S1', 'Durva', '5'), _s('S2', 'Manu', '8')],
+          ),
+        ],
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => Scaffold(
+                      body: SwitchProfileSheet(
+                        activeLearnerId: 'S1',
+                        onProfileSelected: (s) async => picked.add(s),
+                      ),
+                    ),
+                  ),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Continue'), findsNothing); // closed
+    expect(picked, isEmpty);
   });
 
   testWidgets('an empty list says so in plain words', (tester) async {
@@ -161,6 +208,22 @@ void main() {
             .any((i) => i.asset == AppIcons.check),
         isTrue,
       );
+    });
+
+    testWidgets('Continue is a 343 x 56 primary button, 32 under the rows', (
+      tester,
+    ) async {
+      await pump(tester);
+      final button = find.ancestor(
+        of: find.text('Continue'),
+        matching: find.byType(ElevatedButton),
+      );
+      final size = tester.getSize(button);
+      expect([size.width, size.height], [343, 56]);
+      final last = tester.getRect(
+        find.byKey(const ValueKey('profile-row')).at(1),
+      );
+      expect(tester.getTopLeft(button).dy - last.bottom, 32);
     });
 
     test('the sheet uses no Material icons', () {

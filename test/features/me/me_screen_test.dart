@@ -81,7 +81,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Manu'), findsOneWidget);
 
-    await tester.tap(find.text('Switch')); // the other student's chip
+    await tester.tap(find.text('Select')); // the other student's chip
+    await tester.pumpAndSettle();
+    expect(repo.switched, isEmpty); // only marked: Continue switches
+    await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
     expect(repo.switched, ['S2']);

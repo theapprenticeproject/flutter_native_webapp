@@ -7,6 +7,7 @@ import '../../domain/auth/auth_provider.dart';
 import '../../domain/auth/redeemed_student.dart';
 import '../../l10n/l10n.dart';
 import 'app_icon.dart';
+import 'app_primary_button.dart';
 
 /// Figma "Switch Profile Bar/mobile" (M-ME-01): 72 high, "Not Aarav? Switch to
 /// your profile" (Body 14) and a 48 high purple "Switch profile" button.
@@ -96,12 +97,22 @@ class SwitchProfileSheet extends ConsumerStatefulWidget {
 }
 
 class _SwitchProfileSheetState extends ConsumerState<SwitchProfileSheet> {
-  String? _switchingLearnerId;
+  /// The row the student has marked. Nothing changes until Continue (Figma
+  /// M-ME-05). It starts as the active student.
+  String? _pickedId;
+  bool _switching = false;
 
-  Future<void> _handleTap(RedeemedStudent profile) async {
-    setState(() => _switchingLearnerId = profile.studentId);
+  Future<void> _continue(List<RedeemedStudent> profiles) async {
+    final id = _pickedId ?? widget.activeLearnerId;
+    if (id == null || id == widget.activeLearnerId) {
+      Navigator.of(context).pop();
+      return;
+    }
+    final profile = profiles.where((p) => p.studentId == id).firstOrNull;
+    if (profile == null) return;
+    setState(() => _switching = true);
     await widget.onProfileSelected(profile);
-    if (mounted) setState(() => _switchingLearnerId = null);
+    if (mounted) setState(() => _switching = false);
   }
 
   @override
@@ -170,7 +181,7 @@ class _SwitchProfileSheetState extends ConsumerState<SwitchProfileSheet> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
               child: profilesAsync.when(
                 data: (profiles) {
                   if (profiles.isEmpty) {
@@ -185,15 +196,24 @@ class _SwitchProfileSheetState extends ConsumerState<SwitchProfileSheet> {
                         _ProfileRow(
                           profile: profiles[i],
                           selected:
-                              profiles[i].studentId == widget.activeLearnerId,
-                          loading: _switchingLearnerId == profiles[i].studentId,
-                          onTap: _switchingLearnerId == null
-                              ? () => _handleTap(profiles[i])
-                              : null,
+                              profiles[i].studentId ==
+                              (_pickedId ?? widget.activeLearnerId),
+                          onTap: _switching
+                              ? null
+                              : () => setState(
+                                  () => _pickedId = profiles[i].studentId,
+                                ),
                         ),
-                        if (i != profiles.length - 1)
-                          const SizedBox(height: 12),
+                        const SizedBox(height: 12),
                       ],
+                      // Figma: 32 between the last row and Continue.
+                      const SizedBox(height: 20),
+                      AppPrimaryButton(
+                        label: context.l10n.buttonContinue,
+                        tall: true,
+                        loading: _switching,
+                        onPressed: () => _continue(profiles),
+                      ),
                     ],
                   );
                 },
@@ -221,13 +241,11 @@ class _ProfileRow extends StatelessWidget {
   const _ProfileRow({
     required this.profile,
     required this.selected,
-    required this.loading,
     required this.onTap,
   });
 
   final RedeemedStudent profile;
   final bool selected;
-  final bool loading;
   final VoidCallback? onTap;
 
   static const _accent = Color(0xFF3E3EA8);
@@ -288,41 +306,34 @@ class _ProfileRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            if (loading)
-              const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            else
-              Container(
-                height: 34,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: selected ? const Color(0xFFE8E8FB) : Colors.white,
-                  borderRadius: BorderRadius.circular(999),
-                  border: selected
-                      ? null
-                      : Border.all(color: AppTheme.borderColor),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      selected
-                          ? context.l10n.profileSheetSelected
-                          : context.l10n.profileSheetSwitch,
-                      style: AppText.label(
-                        color: selected ? _accent : AppTheme.textColor,
-                      ),
-                    ),
-                    if (selected) ...[
-                      const SizedBox(width: 4),
-                      const AppIcon(AppIcons.check, size: 16, color: _accent),
-                    ],
-                  ],
-                ),
+            Container(
+              height: 34,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: selected ? const Color(0xFFE8E8FB) : Colors.white,
+                borderRadius: BorderRadius.circular(999),
+                border: selected
+                    ? null
+                    : Border.all(color: AppTheme.borderColor),
               ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    selected
+                        ? context.l10n.profileSheetSelected
+                        : context.l10n.profileSheetSwitch,
+                    style: AppText.label(
+                      color: selected ? _accent : AppTheme.textColor,
+                    ),
+                  ),
+                  if (selected) ...[
+                    const SizedBox(width: 4),
+                    const AppIcon(AppIcons.check, size: 16, color: _accent),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
       ),
