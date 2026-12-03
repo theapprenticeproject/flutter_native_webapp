@@ -24,7 +24,7 @@ class OpenLinkScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Long-press the icon to see which build this is.
+                  // Long-press or tap the icon 5 times to see which build this is.
                   const BuildInfoToggle(
                     child: Icon(
                       Icons.chat_bubble_outline_rounded,

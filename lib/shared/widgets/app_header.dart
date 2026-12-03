@@ -5,6 +5,7 @@ import '../../l10n/l10n.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/app_theme.dart';
+import 'build_info_toggle.dart';
 import 'app_icon.dart';
 import 'app_tonal_button.dart';
 
@@ -256,21 +257,24 @@ class PostOnboardingBrand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Image.asset('assets/logos/gov-logo.png', height: 42),
-        Padding(
-          padding: const EdgeInsets.only(left: 6, right: 7),
-          child: Container(
-            key: const ValueKey('logo-divider'),
-            width: 1,
-            height: 14,
-            color: AppTheme.borderColor,
+    // Long-press or 5 taps shows the build (see [BuildInfoToggle]).
+    return BuildInfoToggle(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset('assets/logos/gov-logo.png', height: 42),
+          Padding(
+            padding: const EdgeInsets.only(left: 6, right: 7),
+            child: Container(
+              key: const ValueKey('logo-divider'),
+              width: 1,
+              height: 14,
+              color: AppTheme.borderColor,
+            ),
           ),
-        ),
-        Image.asset('assets/logos/tap-otherLogo.png', height: 42),
-      ],
+          Image.asset('assets/logos/tap-otherLogo.png', height: 42),
+        ],
+      ),
     );
   }
 }

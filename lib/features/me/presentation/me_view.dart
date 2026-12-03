@@ -14,7 +14,6 @@ import '../../../core/theme/app_text.dart';
 import '../../../shared/widgets/app_icon.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../../../shared/widgets/app_tonal_button.dart';
-import '../../../shared/widgets/build_info_toggle.dart';
 import 'project_journey.dart';
 import '../../../shared/widgets/profile_switcher.dart';
 
@@ -147,7 +146,7 @@ class _Top extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Long-press the logos to see which build this is.
-          const BuildInfoToggle(child: PostOnboardingBrand()),
+          const PostOnboardingBrand(),
           const SizedBox(height: 16),
           Row(
             children: [

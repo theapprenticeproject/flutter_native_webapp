@@ -9,45 +9,74 @@ import 'package:tapapp/shared/widgets/app_header.dart' show PostOnboardingBrand;
 import 'package:tapapp/shared/widgets/build_info_toggle.dart';
 
 /// Before a deploy, the tester must read which commit, which Flutter and which
-/// Worker a build uses. The line was shown on the old login screen, which is
-/// gone. It must stay reachable: long-press the logo.
+/// Worker a build uses. Long-press the logo, or tap it 5 times (a long press does
+/// not always work in the WhatsApp browser). The line opens in a dialog.
 void main() {
-  testWidgets('a long press shows the build line, another hides it', (
-    tester,
-  ) async {
+  Future<void> pumpBrand(WidgetTester tester, {bool selectable = false}) async {
+    const brand = Center(child: BuildInfoToggle(child: Text('TAP')));
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
         home: Scaffold(
-          body: Center(child: BuildInfoToggle(child: Text('TAP'))),
+          body: selectable ? const SelectionArea(child: brand) : brand,
         ),
       ),
     );
+  }
+
+  testWidgets('a long press opens the build line in a dialog', (tester) async {
+    await pumpBrand(tester);
     expect(find.textContaining('Build '), findsNothing);
 
     await tester.longPress(find.text('TAP'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text(BuildInfo.label), findsOneWidget);
     expect(find.textContaining('API '), findsOneWidget);
 
-    await tester.longPress(find.text('TAP'));
-    await tester.pump();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Build '), findsNothing);
+  });
+
+  testWidgets('5 quick taps open it too (WhatsApp has no long press)', (
+    tester,
+  ) async {
+    await pumpBrand(tester);
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.text('TAP'));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.textContaining('Build '), findsNothing); // 4 are not enough
+    await tester.tap(find.text('TAP'));
+    await tester.pumpAndSettle();
+    expect(find.text(BuildInfo.label), findsOneWidget);
+  });
+
+  testWidgets('slow taps do not count', (tester) async {
+    await pumpBrand(tester);
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.text('TAP'));
+      await tester.pump(const Duration(seconds: 2));
+    }
     expect(find.textContaining('Build '), findsNothing);
   });
 
   // Every screen is inside a SelectionArea (text can be copied). A long press
   // on text starts a selection there, so the logo must keep its own long press.
   testWidgets('it still works inside a SelectionArea', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: SelectionArea(
-            child: Center(child: BuildInfoToggle(child: Text('TAP'))),
-          ),
-        ),
-      ),
-    );
+    await pumpBrand(tester, selectable: true);
     await tester.longPress(find.text('TAP'));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.text(BuildInfo.label), findsOneWidget);
+  });
+
+  testWidgets('the logos in every header have it (Home, Gallery, Me)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: PostOnboardingBrand())),
+    );
+    await tester.longPress(find.byType(PostOnboardingBrand));
+    await tester.pumpAndSettle();
     expect(find.text(BuildInfo.label), findsOneWidget);
   });
 
@@ -57,7 +86,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: OpenLinkScreen()));
     await tester.pump();
     await tester.longPress(find.byIcon(Icons.chat_bubble_outline_rounded));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text(BuildInfo.label), findsOneWidget);
   });
 
@@ -87,7 +116,7 @@ void main() {
     await tester.pump();
     // The logos at the top of Me (the grey "TAP" mark is gone, product bug #40).
     await tester.longPress(find.byType(PostOnboardingBrand));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text(BuildInfo.label), findsOneWidget);
   });
 
