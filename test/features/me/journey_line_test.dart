@@ -31,7 +31,6 @@ Future<void> _pump(WidgetTester tester, int done, int total) async {
             studentName: 'Aarav',
             onOpen: (_) {},
             onStart: () {},
-            now: DateTime(2026, 12, 3),
           ),
         ),
       ),
@@ -41,11 +40,8 @@ Future<void> _pump(WidgetTester tester, int done, int total) async {
 }
 
 void main() {
-  test('the school year runs April to March', () {
-    expect(schoolYearLabel(DateTime(2026, 12, 3)), '2026–27');
-    expect(schoolYearLabel(DateTime(2027, 2, 1)), '2026–27');
-    expect(schoolYearLabel(DateTime(2027, 4, 1)), '2027–28');
-    expect(schoolYearLabel(DateTime(2099, 12, 1)), '2099–00');
+  test('the school year is fixed for v1', () {
+    expect(schoolYear, '2026–27');
   });
 
   testWidgets('half done: "Halfway there!" with the projects left', (

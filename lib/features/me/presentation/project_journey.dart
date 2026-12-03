@@ -13,19 +13,17 @@ import '../project_text.dart';
 const _secondary = Color(0xFF6E6E7A);
 const _accent = Color(0xFF3E3EA8);
 
-/// The school year of [now] as "2026–27". shortcut: the Indian school year runs
-/// April to March. Use the year the backend sends when it sends one.
-String schoolYearLabel(DateTime now) {
-  final start = now.month >= 4 ? now.year : now.year - 1;
-  return '$start–${((start + 1) % 100).toString().padLeft(2, '0')}';
-}
+/// The school year in "Halfway there! ... 2026–27". shortcut: fixed for v1 (the
+/// product team's decision). Change it, or read it from the backend, for the next
+/// school year.
+const schoolYear = '2026–27';
 
 /// "My projects this year" as a path (design M-ME-01): the projects with valid
 /// feedback are done, the first one that is not is where the student is, and
 /// the rest are locked. Tapping a done or current project opens it.
 ///
 /// shortcut: every node has the same icon, because no project has art yet. The
-/// year in "Halfway there! ... 2026–27" comes from the date ([schoolYearLabel]).
+/// year in "Halfway there! ... 2026–27" is [schoolYear].
 class ProjectJourney extends StatelessWidget {
   const ProjectJourney({
     required this.projects,
@@ -33,15 +31,11 @@ class ProjectJourney extends StatelessWidget {
     required this.onOpen,
     required this.onStart,
     this.subject,
-    this.now,
     super.key,
   });
 
   /// The category of the course (`science-lab`): it picks the icon of the circles.
   final String? subject;
-
-  /// For tests. Defaults to today.
-  final DateTime? now;
 
   final List<MyProject> projects;
   final String studentName;
@@ -57,10 +51,7 @@ class ProjectJourney extends StatelessWidget {
     final total = projects.length;
     if (done == 0) return context.l10n.meJourneyStarts;
     if (done * 2 >= total && done < total) {
-      return context.l10n.meHalfway(
-        total - done,
-        schoolYearLabel(now ?? DateTime.now()),
-      );
+      return context.l10n.meHalfway(total - done, schoolYear);
     }
     return null;
   }
