@@ -69,11 +69,8 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
-    expect(find.text('Welcome'), findsOneWidget);
-    expect(
-      find.text('Hi Champ, please select who I will talk to'),
-      findsOneWidget,
-    );
+    expect(find.text('Hi Champ! I am TAP Buddy'), findsOneWidget);
+    expect(find.text('Who is learning with me today?'), findsOneWidget);
     expect(find.byType(Image), findsWidgets);
     expect(find.text('Hear again'), findsNothing);
     expect(find.text("Who's learning today?"), findsNothing);
@@ -161,7 +158,7 @@ void main() {
       tester,
     ) async {
       await pumpWithRouter(tester);
-      expect(find.text('Continue'), findsNothing);
+      expect(find.textContaining('Continue'), findsNothing);
       expect(find.text('Selected ✓'), findsNothing);
     });
 
@@ -173,7 +170,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Selected ✓'), findsOneWidget);
       expect(find.text('Select'), findsOneWidget, reason: 'the other row');
-      expect(find.text('Continue'), findsOneWidget);
+      expect(find.textContaining('Continue as '), findsOneWidget);
       expect(picked, isEmpty);
       expect(find.text('HOME'), findsNothing);
     });
@@ -205,7 +202,7 @@ void main() {
       final picked = await pumpWithRouter(tester);
       await tester.tap(find.text('Select').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
+      await tester.tap(find.textContaining('Continue as '));
       await tester.pumpAndSettle();
       expect(picked, ['S2']);
       expect(find.text('HOME'), findsOneWidget);

@@ -40,16 +40,14 @@ Future<void> _pump(WidgetTester tester, int done, int total) async {
 }
 
 void main() {
-  test('the school year is fixed for v1', () {
-    expect(schoolYear, '2026–27');
-  });
-
   testWidgets('half done: "Halfway there!" with the projects left', (
     tester,
   ) async {
     await _pump(tester, 3, 6);
     expect(
-      find.text('Halfway there! Finish 3 more to complete 2026–27 🎉'),
+      find.text(
+        'Halfway there! Finish 3 more projects to complete TAP activities 💪',
+      ),
       findsOneWidget,
     );
   });

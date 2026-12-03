@@ -8,7 +8,7 @@ import 'package:tapapp/features/me/presentation/me_view.dart';
 import 'package:tapapp/shared/widgets/app_header.dart' show PostOnboardingBrand;
 import 'package:tapapp/shared/widgets/app_icon.dart';
 
-/// R-7: Me has the profile, the level, the points, "My projects this year", the
+/// R-7: Me has the profile, the level, the points, "Projects this year", the
 /// skill chips (placeholders, R-95), settings and switch profile.
 const _level = LevelProgress(
   id: 'bronze',
@@ -81,7 +81,7 @@ void main() {
 
   testWidgets('shows the level, its progress and the points', (tester) async {
     await _pump(tester);
-    // In the profile card ("My level") and in the level card.
+    // In the profile card ("Level") and in the level card.
     expect(find.text('Bronze Buddy'), findsNWidgets(2));
     expect(find.text('120 / 400 points'), findsOneWidget);
     expect(find.textContaining('Silver Buddy'), findsWidgets);
@@ -102,7 +102,7 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
-    expect(find.text("I'm getting better at"), findsOneWidget);
+    expect(find.text("You're getting better at"), findsOneWidget);
     expect(find.textContaining('Making new things'), findsOneWidget);
     expect(find.textContaining('Being on time'), findsOneWidget);
   });
@@ -119,7 +119,7 @@ void main() {
           _p('Solar Car', FeedbackStage.notSent),
         ],
       );
-      expect(find.text('My projects this year'), findsOneWidget);
+      expect(find.text('Projects this year'), findsOneWidget);
       expect(find.text('/ 4 done'), findsOneWidget); // the counter's small part
       expect(find.text('Glowing LED Card'), findsOneWidget);
       expect(find.text('Feedback given'), findsOneWidget);
@@ -133,7 +133,7 @@ void main() {
 
   testWidgets('without projects: a friendly empty state', (tester) async {
     await _pump(tester);
-    expect(find.text('My projects this year'), findsOneWidget);
+    expect(find.text('Projects this year'), findsOneWidget);
     expect(find.textContaining('No projects yet'), findsOneWidget);
     expect(find.textContaining('done'), findsNothing);
   });
@@ -209,8 +209,8 @@ void main() {
   group('the design', () {
     testWidgets('the welcome line and the settings button', (tester) async {
       await _pump(tester);
-      expect(find.text('Welcome Asha 👋'), findsOneWidget);
-      expect(find.text('Here is how you are doing this year'), findsOneWidget);
+      expect(find.text('Welcome, Asha 👋'), findsOneWidget);
+      expect(find.text("Here's how you're doing this year"), findsOneWidget);
       expect(find.byTooltip('Settings'), findsOneWidget);
     });
 
@@ -249,7 +249,7 @@ void main() {
       expect(find.text('A'), findsWidgets);
       expect(find.textContaining('Class 5'), findsOneWidget);
       expect(find.text('Science'), findsOneWidget); // science-lab, friendly
-      expect(find.text('My level'), findsOneWidget);
+      expect(find.text('Level'), findsOneWidget);
     });
 
     testWidgets('the level card: points left and Start Activity', (
@@ -259,7 +259,7 @@ void main() {
       await _pump(tester, onStart: () => started++);
       expect(find.text('Your level'), findsOneWidget);
       expect(
-        find.text('280 more points to reach Silver Buddy'),
+        find.text('You need 280 more points for Silver Buddy'),
         findsOneWidget,
       );
       await tester.tap(find.text('Start Activity'));
@@ -273,7 +273,7 @@ void main() {
       expect(find.text('Total points earned'), findsOneWidget);
       expect(find.text('What are points?'), findsOneWidget);
       expect(
-        find.text('Earn points by doing TAP Activities every week!'),
+        find.text('Earn points by completing TAP Activities every week!'),
         findsOneWidget,
       );
     });
@@ -302,13 +302,13 @@ void main() {
     ) async {
       await _pump(tester);
       expectStyle(
-        style(tester, find.textContaining('Welcome Asha')),
+        style(tester, find.textContaining('Welcome, Asha')),
         24,
         700,
         32,
       );
       expectStyle(
-        style(tester, find.text('Here is how you are doing this year')),
+        style(tester, find.text("Here's how you're doing this year")),
         14,
         400,
         20,
@@ -323,7 +323,7 @@ void main() {
       expectStyle(style(tester, find.text('Bronze Buddy').last), 18, 600, 24);
       expectStyle(style(tester, find.text('120 / 400 points')), 14, 500, 18);
       expectStyle(
-        style(tester, find.textContaining('more points to reach')),
+        style(tester, find.textContaining('more points for')),
         12,
         400,
         16,

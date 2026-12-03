@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_submission_card.dart';
 
 /// QA bug 10: in Submission Help the chips and the close X shared one row, so on
-/// a narrow phone the second chip ("PHOTO / VIDEO") ran past the edge and the X
+/// a narrow phone the second chip ("Photo / Video") ran past the edge and the X
 /// was pushed out; and the content did not scroll, so on a short screen the
 /// Continue button could be cut off.
 Future<void> _open(
@@ -24,7 +24,7 @@ Future<void> _open(
         child: const Scaffold(
           body: Center(
             child: SubmissionHelpDialog(
-              kindLabel: '📷 PHOTO / 🎥 VIDEO',
+              kindLabel: '📸 Photo / 🎥 Video',
               text:
                   'Share a clear screenshot or video of your activity showing a '
                   'lizard in a desert background, with the coding blocks clearly '
@@ -47,8 +47,8 @@ void main() {
     expect(tester.takeException(), isNull);
     final dialog = tester.getRect(find.byType(SubmissionHelpDialog));
     for (final text in [
-      find.textContaining("TODAY'S ACTIVITY"),
-      find.textContaining('PHOTO / '),
+      find.textContaining("Today’s activity"),
+      find.textContaining('Photo / '),
       find.text('How to submit'),
       find.byIcon(Icons.close_rounded),
     ]) {

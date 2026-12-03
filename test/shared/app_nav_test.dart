@@ -27,9 +27,11 @@ Future<GoRouter> _pump(WidgetTester tester, {String start = '/home'}) async {
 }
 
 void main() {
-  testWidgets('the bar has exactly Home, Gallery and Me', (tester) async {
+  testWidgets('the bar has exactly Home, Gallery and Profile (the Me page)', (
+    tester,
+  ) async {
     await _pump(tester);
-    for (final label in ['Home', 'Gallery', 'Me']) {
+    for (final label in ['Home', 'Gallery', 'Profile']) {
       expect(
         find.widgetWithText(InkWell, label),
         findsOneWidget,
@@ -38,7 +40,6 @@ void main() {
     }
     expect(find.widgetWithText(InkWell, 'Class'), findsNothing);
     expect(find.widgetWithText(InkWell, 'Passport'), findsNothing);
-    expect(find.widgetWithText(InkWell, 'Profile'), findsNothing);
     expect(find.byType(InkWell), findsNWidgets(3));
   });
 
@@ -49,7 +50,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Gallery PAGE'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(InkWell, 'Me'));
+    await tester.tap(find.widgetWithText(InkWell, 'Profile'));
     await tester.pumpAndSettle();
     expect(find.text('Me PAGE'), findsOneWidget);
 
@@ -71,7 +72,7 @@ void main() {
 
   testWidgets('Me stays the active tab on the Settings page', (tester) async {
     await _pump(tester, start: AppRoutes.profile);
-    final me = tester.widget<Text>(find.text('Me'));
+    final me = tester.widget<Text>(find.text('Profile'));
     expect(me.style?.color, Colors.white);
   });
 
@@ -81,7 +82,7 @@ void main() {
     await _pump(tester, start: AppRoutes.profile);
     expect(find.text('Settings PAGE'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(InkWell, 'Me'));
+    await tester.tap(find.widgetWithText(InkWell, 'Profile'));
     await tester.pumpAndSettle();
 
     expect(find.text('Me PAGE'), findsOneWidget);
@@ -111,7 +112,7 @@ void main() {
       await _pump(tester);
       expect(icon(tester, 'Home'), AppIcons.homeSolid);
       expect(icon(tester, 'Gallery'), AppIcons.skillPassport);
-      expect(icon(tester, 'Me'), AppIcons.profile);
+      expect(icon(tester, 'Profile'), AppIcons.profile);
 
       await tester.tap(find.widgetWithText(InkWell, 'Gallery'));
       await tester.pumpAndSettle();

@@ -30,11 +30,11 @@ void main() {
 
   test('wrong file text and kind chip follow Figma M-S-05', () {
     expect(
-      words.contains('Oh no champ! 😞 This is not a photo. Try another one 🙂'),
+      words.contains('Oh no champ! 😞 This is not a photo. Try another one 🫰'),
       isTrue,
     );
     expect(
-      words.contains('Oh no champ! 😞 This is not a video. Try another one 🙂'),
+      words.contains('Oh no champ! 😞 This is not a video. Try another one 🫰'),
       isTrue,
     );
     expect(

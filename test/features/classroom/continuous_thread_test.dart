@@ -48,7 +48,10 @@ void main() {
       await h.controller.markVideoWatched();
       expect(h.recorder.calls, ['video']);
       expect(h.thread.last.stepId, 'VIDEO-CHECKPOINT');
-      expect(h.thread.last.data['buttonLabel'], 'Continue'); // design M-C05
+      expect(
+        h.thread.last.data['buttonLabel'],
+        'Submit Work',
+      ); // M-C05, copy 2026-12
       await Future<void>.delayed(const Duration(milliseconds: 300));
       expect(h.has('AF-007'), isFalse, reason: 'went on without a tap');
 

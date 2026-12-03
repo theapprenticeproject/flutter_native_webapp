@@ -26,7 +26,7 @@ void main() {
       ),
     );
     expect(find.text('Check your work before sending'), findsOneWidget);
-    expect(find.text('Photo · right kind for this activity'), findsOneWidget);
+    expect(find.text('Photo added'), findsOneWidget);
     await tester.tap(find.text('Send to TAP Buddy'));
     await tester.tap(find.text('Change file'));
     expect([sent, changed], [1, 1]);
@@ -123,9 +123,7 @@ void main() {
       expect(tester.getSize(tag).height, 32);
       final d = tester.widget<Container>(tag).decoration! as BoxDecoration;
       expect(d.color, const Color(0xFFE4F5EA));
-      final t = tester
-          .widget<Text>(find.text('Photo · right kind for this activity'))
-          .style!;
+      final t = tester.widget<Text>(find.text('Photo added')).style!;
       expect([t.fontSize, t.fontWeight], [14, FontWeight.w500]);
       expect(t.color, const Color(0xFF1F7A49));
     });

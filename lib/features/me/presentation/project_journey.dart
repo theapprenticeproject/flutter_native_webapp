@@ -13,17 +13,10 @@ import '../project_text.dart';
 const _secondary = Color(0xFF6E6E7A);
 const _accent = Color(0xFF3E3EA8);
 
-/// The school year in "Halfway there! ... 2026–27". shortcut: fixed for v1 (the
-/// product team's decision). Change it, or read it from the backend, for the next
-/// school year.
-const schoolYear = '2026–27';
-
 /// "My projects this year" as a path (design M-ME-01): the projects with valid
 /// feedback are done, the first one that is not is where the student is, and
 /// the rest are locked. Tapping a done or current project opens it.
 ///
-/// shortcut: every node has the same icon, because no project has art yet. The
-/// year in "Halfway there! ... 2026–27" is [schoolYear].
 class ProjectJourney extends StatelessWidget {
   const ProjectJourney({
     required this.projects,
@@ -51,7 +44,7 @@ class ProjectJourney extends StatelessWidget {
     final total = projects.length;
     if (done == 0) return context.l10n.meJourneyStarts;
     if (done * 2 >= total && done < total) {
-      return context.l10n.meHalfway(total - done, schoolYear);
+      return context.l10n.meHalfway(total - done);
     }
     return null;
   }

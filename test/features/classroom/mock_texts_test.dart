@@ -12,7 +12,7 @@ void main() {
   test('start (M-C01)', () {
     expect(
       _en.chatTodayPlay('ScratchJr'),
-      "Today we're going to play with ScratchJr!\n"
+      'Today we will build with ScratchJr!\n'
       'Watch a short video, then make your own project.',
     );
   });
@@ -20,17 +20,15 @@ void main() {
   test('watch (M-C03)', () {
     expect(
       _en.classWatchVideo,
-      'Watch the video by clicking on the link below📹 and earn *10 points*🪩\n\n'
-      'Click here 👇👇👇',
+      'Watch the video 📹 below to earn 10 points 🪙👇👇👇',
     );
   });
 
   test('quiz end (M-C22)', () {
     expect(
       _en.chatQuizEnd('Aarav', 4, 5, 5),
-      'You are very smart Aarav!🤩\n'
-      'You answered 4/5 questions correctly🥳 and earned 5 points 🪙 in total!😱💃\n\n'
-      'Amazing champ!🙂',
+      'Great job, Aarav! 🤩 You got 4 out of 5 right and earned 5 points 🪙. '
+      'Keep going, champ! 💃💃💃',
     );
   });
 }

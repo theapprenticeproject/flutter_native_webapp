@@ -63,11 +63,11 @@ void main() {
           onStart: () {},
         ),
       );
-      expect(find.text('My projects this year'), findsOneWidget);
+      expect(find.text('Projects this year'), findsOneWidget);
       expect(find.text('1'), findsWidgets); // the counter: the number ...
       expect(find.text('/ 4 done'), findsOneWidget); // ... and the rest
       expect(
-        find.text('Tap a project to see your work and feedback 👆'),
+        find.text('Tap a project to see your work and feedback 👇'),
         findsOneWidget,
       );
       expect(find.text('Paper Circuit'), findsOneWidget); // done
@@ -262,7 +262,7 @@ void main() {
 
     testWidgets('the title is Heading: 18 / 600', (tester) async {
       await pumpPath(tester);
-      final s = style(tester, 'My projects this year');
+      final s = style(tester, 'Projects this year');
       expect(
         [s.fontSize, s.fontWeight, s.height],
         [18, FontWeight.w600, 24 / 18],

@@ -19,10 +19,9 @@ void main() {
     expect(t('chatStartQuiz'), 'Let’s start the {unit} Quiz🚀🚀🚀'); // M-C20
     expect(
       t('chatQuizEnd'),
-      'You are very smart {name}!🤩\nYou answered {correct}/{total} questions '
-      'correctly🥳 and earned {points} points 🪙 in total!😱💃\n\n'
-      'Amazing champ!🙂',
-    ); // M-C22
+      'Great job, {name}! 🤩 You got {correct} out of {total} right and earned '
+      '{points} points 🪙. Keep going, champ! 💃💃💃',
+    ); // M-C22 (the product team's copy, 2026-12)
     expect(
       t('chatResultsHi'),
       'Hi {name} 👋🤩,\nI looked at the work you sent me!\n'
@@ -30,7 +29,7 @@ void main() {
     ); // M-C24
     expect(
       t('chatProTip'),
-      contains('I’m excited to see what you made🤩'),
+      contains('I can\'t wait to see what you made! 🤩'),
     ); // M-C25
     expect(
       t('chatWaitingHi'),
@@ -42,8 +41,8 @@ void main() {
     );
     expect(
       t('chatWaitingKeep'),
-      'Keep doing the activities, share your submissions to keep winning 🥳💎!'
-      '\n\nI will meet you again ✌️\n\nByeeee 👋👋',
+      'Keep completing the activities and share your work to win more! 💎 \n'
+      'I will meet you again ✌️ \nByeeee 👋👋',
     ); // M-C29
   });
 
@@ -63,35 +62,38 @@ void main() {
     expect((c.decoration! as BoxDecoration).color, const Color(0xFFFAE6E6));
   });
 
-  testWidgets('connection error (M-C23): art 280, Heading, Body, Retry 56', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(375, 812);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    await tester.pumpWidget(
-      wrap(ClassOfflineCard(name: 'Aarav', onRetry: () {})),
-    );
-    expect(
-      tester.getSize(find.byKey(const ValueKey('offline-art'))),
-      const Size(280, 280),
-    );
-    final title = tester
-        .widget<Text>(find.textContaining('I am not able to talk'))
-        .style!;
-    expect([title.fontSize, title.fontWeight], [18, FontWeight.w600]);
-    final hint = tester.widget<Text>(find.textContaining('offline')).style!;
-    expect([hint.fontSize, hint.fontWeight], [14, FontWeight.w400]);
-    expect(
-      tester
-          .getSize(
-            find.ancestor(
-              of: find.text('Retry'),
-              matching: find.byType(ElevatedButton),
-            ),
-          )
-          .height,
-      56,
-    );
-  });
+  testWidgets(
+    'connection error (M-C23): art 280, Heading, Body, Try Again 56',
+    (tester) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(
+        wrap(ClassOfflineCard(name: 'Aarav', onRetry: () {})),
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('offline-art'))),
+        const Size(280, 280),
+      );
+      final title = tester
+          .widget<Text>(find.textContaining('not working right now'))
+          .style!;
+      expect([title.fontSize, title.fontWeight], [18, FontWeight.w600]);
+      final hint = tester
+          .widget<Text>(find.textContaining('internet is off'))
+          .style!;
+      expect([hint.fontSize, hint.fontWeight], [14, FontWeight.w400]);
+      expect(
+        tester
+            .getSize(
+              find.ancestor(
+                of: find.text('Try Again'),
+                matching: find.byType(ElevatedButton),
+              ),
+            )
+            .height,
+        56,
+      );
+    },
+  );
 }

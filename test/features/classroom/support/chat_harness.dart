@@ -172,6 +172,7 @@ class ChatHarness {
   static Future<ChatHarness> start({
     int questions = 2,
     bool notValid = false,
+    int? sendPoints,
   }) async {
     final h = ChatHarness();
     FlutterSecureStorage.setMockInitialValues({});
@@ -224,6 +225,7 @@ class ChatHarness {
       feedbackTracker: FakeTracker(),
       initialFeedback: notValid ? FeedbackStage.notValid : null,
       stepPause: const Duration(milliseconds: 50),
+      sendPoints: sendPoints,
     );
     return h;
   }

@@ -51,6 +51,7 @@ class ClassChatController extends ChangeNotifier {
     FeedbackStage? initialFeedback,
     VoidCallback? onProgressSaved,
     this.stepPause = const Duration(milliseconds: 800),
+    int? sendPoints,
   }) : _flow = flow,
        _unit = unit,
        _nextUnit = nextUnit,
@@ -61,6 +62,7 @@ class ClassChatController extends ChangeNotifier {
        _feedback = initialFeedback,
        _learnerState = initialLearnerState,
        _startingPoints = initialLearnerState.xp ?? 0,
+       _sendPoints = sendPoints,
        _onProgressSaved = onProgressSaved {
     _begin();
   }
@@ -68,6 +70,10 @@ class ClassChatController extends ChangeNotifier {
   /// The wait before the chat goes on by itself to the next step. Short: the
   /// student can scroll back to read.
   final Duration stepPause;
+
+  /// The points a first send of the work earns, from the Worker's rules. Null
+  /// when they are not known.
+  final int? _sendPoints;
 
   final String learnerId;
   final String phone;
@@ -318,6 +324,7 @@ class ClassChatController extends ChangeNotifier {
         : (hour < 17 ? 'afternoon' : 'evening');
     return template
         .replaceAll('{{name}}', studentName)
+        .replaceAll('{{first_name}}', firstName(studentName))
         .replaceAll('{{part_of_day}}', partOfDay)
         .replaceAll('{{unit_name}}', unit.name)
         .replaceAll('{{course_display}}', courseDisplay)
@@ -449,7 +456,7 @@ class ClassChatController extends ChangeNotifier {
       stepId: 'VIDEO-CHECKPOINT',
       image: reward.image,
       text: reward.text,
-      buttonLabel: l.buttonContinue,
+      buttonLabel: l.chatSubmitWork, // the product team's copy (2026-12)
       action: 'video_reward',
     );
     _videoRewardOpen = true;
@@ -818,7 +825,18 @@ class ClassChatController extends ChangeNotifier {
   /// bubble and the work step come in the same thread; its "I'll do it later"
   /// is the way out (Home).
   void _askToShareWork() {
-    _say(l.chatReadyShare);
+    // The product team's copy: what the student has earned and what the work adds.
+    // The 25 is the Worker's rule (R-41); without it the line says "more points".
+    final more = _sendPoints;
+    _say(
+      more != null && more > 0
+          ? l.chatReadyShare(
+              firstName(studentName),
+              _learnerState.xp ?? 0,
+              more,
+            )
+          : l.chatReadyShareNoPoints(firstName(studentName)),
+    );
     _submissionPostponed = false;
     _runStep('AF-006');
   }

@@ -15,13 +15,13 @@ TextStyle _style(WidgetTester t, String text) =>
     t.widget<Text>(find.text(text)).style!;
 
 void main() {
-  testWidgets('resend card: "1 photo needed" Body 14/400, later button 56', (
+  testWidgets('resend card: "Upload a photo" Body 14/400, later button 56', (
     tester,
   ) async {
     await tester.pumpWidget(
       _wrap(ClassResendCard(onAdd: () {}, onLater: () {})),
     );
-    final s = _style(tester, '1 photo needed');
+    final s = _style(tester, 'Upload a photo (JPG or PNG)');
     expect([s.fontSize, s.fontWeight], [14, FontWeight.w400]);
     final later = find.ancestor(
       of: find.text("I'll do it later"),
@@ -30,9 +30,9 @@ void main() {
     expect(tester.getSize(later).height, 56);
   });
 
-  testWidgets('"See what friends made" is Caption 12/400', (tester) async {
+  testWidgets('"See what your friends made" is Caption 12/400', (tester) async {
     await tester.pumpWidget(_wrap(FriendsMadeRow(onTap: () {})));
-    final s = _style(tester, 'See what friends made 👀');
+    final s = _style(tester, 'See what your friends made 👀');
     expect([s.fontSize, s.fontWeight], [12, FontWeight.w400]);
   });
 

@@ -135,7 +135,7 @@ void main() {
 
     testWidgets('4 pieces: "You opened the full picture!"', (tester) async {
       await openSheet(tester, 4);
-      expect(find.text("Today's picture"), findsOneWidget);
+      expect(find.text("Today’s puzzle"), findsOneWidget);
       expect(find.text('You opened the full picture! 🥳'), findsOneWidget);
       expect(
         find.text('You finished all 4 steps. Great job, champ!'),
@@ -159,7 +159,7 @@ void main() {
       await openSheet(tester, 4);
       await tester.tap(find.byIcon(Icons.close_rounded));
       await tester.pumpAndSettle();
-      expect(find.text("Today's picture"), findsNothing);
+      expect(find.text("Today’s puzzle"), findsNothing);
     });
   });
 

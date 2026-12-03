@@ -10,6 +10,7 @@ import '../../../domain/learning_progress/class_session_bootstrap_provider.dart'
 import '../../../domain/learning_progress/home_dashboard_provider.dart';
 import '../../../domain/profile/student_language_provider.dart';
 import '../../../domain/learner/learner_state_provider.dart';
+import '../../../domain/progress/app_config_provider.dart';
 import '../../../domain/progress/progress_provider.dart';
 import '../../../domain/progress/step_recorder.dart';
 import '../../../domain/submission/feedback_provider.dart';
@@ -64,6 +65,11 @@ final classChatControllerProvider = FutureProvider.autoDispose
           ref.read(progressRepositoryProvider),
           studentId: bootstrap.learnerId,
         ),
+        sendPoints: ref
+            .watch(appConfigProvider)
+            .valueOrNull
+            ?.rules
+            .submissionFirstAttempt,
         onProgressSaved: () {
           if (!providerIsActive) return;
           ref.invalidate(learnerStateDataProvider(bootstrap.learnerId));

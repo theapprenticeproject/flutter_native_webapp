@@ -258,7 +258,7 @@ void main() {
     ) async {
       await _pump(tester, grade: '4');
       expect(
-        find.text('Class 4 · same activity · shared from schools across TAP'),
+        find.text('Class 4 · Shared from schools across TAP'),
         findsOneWidget,
       );
     });
@@ -347,10 +347,7 @@ void main() {
           reason: title,
         );
       }
-      final sub = style(
-        tester,
-        'Class 4 · same activity · shared from schools across TAP',
-      );
+      final sub = style(tester, 'Class 4 · Shared from schools across TAP');
       expect([sub.fontSize, sub.fontWeight], [12, FontWeight.w400]);
       expect(sub.color, const Color(0xFF6E6E7A));
     });

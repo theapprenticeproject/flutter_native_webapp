@@ -7,7 +7,7 @@
   "openLinkBody": "Go to the WhatsApp message from TAP and tap the link in it. You will come back here and be ready to learn.",
   "navHome": "Home",
   "navGallery": "Gallery",
-  "navMe": "Me",
+  "navMe": "Profile",
   "linkOpening": "Opening your link...",
   "linkNotWorkingTitle": "This link is not working",
   "linkNotWorkingMessage": "Please ask for a new link on WhatsApp.",
@@ -68,7 +68,7 @@
   "homeToDoSend": "To do: Send project",
   "homeSendProject": "Send my project",
   "meTitle": "Me",
-  "meSubtitle": "Here is how you are doing this year",
+  "meSubtitle": "Here's how you're doing this year",
   "meClass": "Class {grade}",
   "@meClass": {
     "placeholders": {
@@ -78,8 +78,8 @@
     }
   },
   "meTotalPoints": "Total points earned",
-  "mePointsHelp": "Earn points by doing TAP Activities every week!",
-  "meProjectsTitle": "My projects this year",
+  "mePointsHelp": "Earn points by completing TAP Activities every week!",
+  "meProjectsTitle": "Projects this year",
   "meProjectsOfTotal": "/ {total} done",
   "@meProjectsOfTotal": {
     "placeholders": {
@@ -155,6 +155,16 @@
     }
   },
   "profileSwitch": "Switch Profile",
+  "profileSwitchPrompt": "Hi Champ, please select who I will talk to",
+  "profileContinueAs": "Continue as {name}",
+  "@profileContinueAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSubmitWork": "Submit Work",
   "profileSwitchButton": "Switch profile",
   "profileSheetSwitch": "Select",
   "subjectScience": "Science",
@@ -162,7 +172,7 @@
   "subjectCoding": "Coding",
   "subjectFinLit": "Financial Literacy",
   "profileSheetSelected": "Selected",
-  "profilePickPrompt": "Hi Champ, please select who I will talk to",
+  "profilePickPrompt": "Who is learning with me today?",
   "profilesNone": "No student profiles found for this account.",
   "profilesLoadFailed": "Could not load profiles. Please try again.",
   "profileLoadFailed": "Could not load that profile. Please try again.",
@@ -185,9 +195,9 @@
   "errorPageTitle": "Something went wrong",
   "errorPageMessage": "We had trouble loading this page. Please check your internet connection and try again.",
   "errorPageButton": "Try Again",
-  "errorPageDesktopTitle": "Hey Champ\nI am not able to talk to you",
-  "errorPageDesktopMessage": "Looks like you're offline. Click below to try again.",
-  "errorPageDesktopButton": "Retry",
+  "errorPageDesktopTitle": "Hi Champ!\nThe app is not working right now.",
+  "errorPageDesktopMessage": "Looks like your internet is off. Tap the button below to try again.",
+  "errorPageDesktopButton": "Try Again",
   "headerHi": "Hi {name} 👋",
   "@headerHi": {
     "placeholders": {
@@ -197,7 +207,7 @@
     }
   },
   "loadingDefault": "Loading...",
-  "buttonRetry": "Retry",
+  "buttonRetry": "Try Again",
   "settingsPersonal": "Personal Details",
   "settingsFirstName": "First name",
   "settingsLastName": "Last name",
@@ -210,7 +220,7 @@
   "buttonCancel": "Cancel",
   "classFileReadFailed": "Couldn't read that file. Please try again.",
   "classFileAccessFailed": "Couldn't access that. Please try again.",
-  "classTodaysActivity": "TODAY'S ACTIVITY 🏎️🏎️",
+  "classTodaysActivity": "Today’s activity 📣 📣 📣",
   "classStep": "STEP {n}/{total}",
   "@classStep": {
     "placeholders": {
@@ -238,8 +248,8 @@
   "classSent": "Sent",
   "classDoLater": "I'll do it later",
   "classFriendsSent": "Friends sent 👀",
-  "classFriendsSaid": "Friends said 👀",
-  "classSeeFriends": "See what friends made 👀",
+  "classFriendsSaid": "See what your friends wrote 👀",
+  "classSeeFriends": "See what your friends made 👀",
   "classKindEmoji": "👉 Emoji",
   "classKindText": "💬 Text",
   "classKindAudio": "🎤 Audio",
@@ -293,7 +303,7 @@
   "classYoullEarn": "YOU'LL EARN",
   "classDidWell": "You did really well! 🎉",
   "classFinishedForNow": "You've finished your activities for now. Come back soon for the next one!",
-  "classTodaysPicture": "Today's picture",
+  "classTodaysPicture": "Today’s puzzle",
   "classPictureUnlocked": "Congratulations !!🎉 You have unlocked today's picture",
   "classPictureLocked": "Finish each step to open today's secret picture! ✨",
   "classPictureSemantics": "Today's picture, {n} of 4 pieces",
@@ -346,7 +356,7 @@
       }
     }
   },
-  "classWatchVideo": "Watch the video by clicking on the link below📹 and earn *10 points*🪩\n\nClick here 👇👇👇",
+  "classWatchVideo": "Watch the video 📹 below to earn 10 points 🪙👇👇👇",
   "classWatchTitle": "Watch: {title}",
   "@classWatchTitle": {
     "placeholders": {
@@ -367,7 +377,7 @@
   "classSomethingWrong": "Something went wrong.",
   "classTapBuddy": "TAP Buddy",
   "chatSaveVideoFailed": "We could not save that you watched the video. Please check your connection and retry.",
-  "chatVideoReward": "Wow! That’s amazing 🤩  {name}, you just earned {points} points🪩 for watching the video 🥳🥳🥳\n\nNow it’s time to do the activity submission 🌟",
+  "chatVideoReward": "Wow! That’s amazing {name} 🤩, you just earned {points} points🪙 for watching the video 🥳🥳🥳\n\nNow it’s time to make your project 🌟",
   "@chatVideoReward": {
     "placeholders": {
       "name": {
@@ -391,7 +401,29 @@
       }
     }
   },
-  "chatReadyShare": "Great quiz! 🎉 Ready to send your work now?",
+  "chatReadyShare": "{name}! You have earned {points} points already, complete your submission to earn {more} more points🪙!\nHurry Up ⏰⏰⏰",
+  "@chatReadyShare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
+  "chatReadyShareNoPoints": "{name}! Complete your submission to earn more points🪙!\nHurry Up ⏰⏰⏰",
+  "@chatReadyShareNoPoints": {
+    "description": "When the Worker's points rules are not known yet",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "chatYesLetsGo": "Yes, let's go",
   "chatNotToday": "Not today",
   "chatFileTooBig": "That file is too big 😅\nPlease choose a smaller photo or a shorter video.",
@@ -399,7 +431,7 @@
   "chatAlreadySent": "You already sent this work. Let's go on! 💪",
   "chatSendWorkFailed": "We could not send your work. Please check your connection and retry.",
   "chatSaveSubmissionFailed": "We could not save your completed submission. Please check your connection and retry.",
-  "chatProTip": "Pro tip: Take the photo in good light and show your full work 📸✨\n\nI’m excited to see what you made🤩\nYou can do this! ⭐💪",
+  "chatProTip": "Pro tip: Take the photo in good lighting and make sure your whole work is in it 📸. \n\nI can't wait to see what you made! 🤩 You can do this! 💪",
   "chatQuizComplete": "Quiz complete!",
   "chatStartQuiz": "Let’s start the {unit} Quiz🚀🚀🚀",
   "@chatStartQuiz": {
@@ -410,7 +442,7 @@
     }
   },
   "chatQuizButton": "Quiz",
-  "chatTodayPlay": "Today we're going to play with {unit}!\nWatch a short video, then make your own project.",
+  "chatTodayPlay": "Today we will build with {unit}!\nWatch a short video, then make your own project.",
   "@chatTodayPlay": {
     "placeholders": {
       "unit": {
@@ -418,7 +450,7 @@
       }
     }
   },
-  "chatWatchButton": "Watch",
+  "chatWatchButton": "Watch Video",
   "chatSaveQuizFailed": "We could not save your quiz result. Please check your connection and retry.",
   "chatSaveSubmissionStill": "Still could not save your submission progress. Please check your connection and retry.",
   "chatSaveVideoStill": "We still could not save the video checkpoint. Please check your connection and retry.",
@@ -456,7 +488,7 @@
       }
     }
   },
-  "profileWelcome": "Welcome",
+  "profileWelcome": "Hi Champ! I am TAP Buddy",
   "profileClass": "Class {grade}",
   "@profileClass": {
     "placeholders": {
@@ -502,11 +534,11 @@
       }
     }
   },
-  "classAddMyWork": "Add my work 📷",
+  "classAddMyWork": "Add your work 📷",
   "classCheckBeforeSending": "Check your work before sending",
   "classSendToBuddy": "Send to TAP Buddy",
   "classChangeFile": "Change file",
-  "classRightPhoto": "Photo · right kind for this activity",
+  "classRightPhoto": "Photo added",
   "classRightVideo": "Video · right kind for this activity",
   "classSendingPercent": "Sending… {percent}%",
   "@classSendingPercent": {
@@ -516,11 +548,11 @@
       }
     }
   },
-  "classPhotoNeeded": "1 photo needed",
+  "classPhotoNeeded": "Upload a photo (JPG or PNG)",
   "classVideoNeeded": "1 video needed",
   "classPhotoOrVideoNeeded": "1 photo or video needed",
-  "classNotAPhoto": "Oh no champ! 😞 This is not a photo. Try another one 🙂",
-  "classNotAVideo": "Oh no champ! 😞 This is not a video. Try another one 🙂",
+  "classNotAPhoto": "Oh no champ! 😞 This is not a photo. Try another one 🫰",
+  "classNotAVideo": "Oh no champ! 😞 This is not a video. Try another one 🫰",
   "classNeedHelp": "Need help? 🙋",
   "chatResultsHi": "Hi {name} 👋🤩,\nI looked at the work you sent me!\nHere is what I think 👀",
   "@chatResultsHi": {
@@ -530,7 +562,7 @@
       }
     }
   },
-  "chatResultsAsk": "Great job {name}!\nDo you want to know your total points collected so far?",
+  "chatResultsAsk": "Great job {name}!\nDo you want to know the total points you collected so far?",
   "@chatResultsAsk": {
     "placeholders": {
       "name": {
@@ -547,10 +579,10 @@
     }
   },
   "chatWaitingStill": "I am still checking it and will share my thoughts with you real soon! 🌟",
-  "chatWaitingKeep": "Keep doing the activities, share your submissions to keep winning 🥳💎!\n\nI will meet you again ✌️\n\nByeeee 👋👋",
+  "chatWaitingKeep": "Keep completing the activities and share your work to win more! 💎 \nI will meet you again ✌️ \nByeeee 👋👋",
   "classActivityPoints": "Activity Points",
   "classYourPoints": "Your points",
-  "classOfflineTitle": "Hey {name}\nI am not able to talk to you",
+  "classOfflineTitle": "Hi {name}!\nThe app is not working right now.",
   "@classOfflineTitle": {
     "placeholders": {
       "name": {
@@ -558,12 +590,12 @@
       }
     }
   },
-  "classOfflineHint": "Looks like you're offline. Click below to try again.",
+  "classOfflineHint": "Looks like your internet is off. Tap the button below to try again.",
   "headerAskTap": "Ask TAP",
   "askTapTitle": "TAP Buddy",
   "askTapSubtitle": "Your learning didi",
   "askTapToday": "Today",
-  "askTapHello": "Hey there {name}!\nHow may I help you?",
+  "askTapHello": "Hello {name}!\nHow may I help you?",
   "@askTapHello": {
     "placeholders": {
       "name": {
@@ -574,8 +606,8 @@
   "askTapHint": "Type here...",
   "askTapBusy": "I need a short rest 😅 Please ask me again in a little while.",
   "askTapFailed": "I could not answer right now. Please try again.",
-  "askTapBack": "Back to my activity",
-  "chatQuizEnd": "You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🥳 and earned {points} points 🪙 in total!😱💃\n\nAmazing champ!🙂",
+  "askTapBack": "Back to activity",
+  "chatQuizEnd": "Great job, {name}! 🤩 You got {correct} out of {total} right and earned {points} points 🪙. Keep going, champ! 💃💃💃",
   "@chatQuizEnd": {
     "placeholders": {
       "name": {
@@ -620,7 +652,7 @@
       }
     }
   },
-  "galleryFromStudentsSub": "Class {grade} · same activity · shared from schools across TAP",
+  "galleryFromStudentsSub": "Class {grade} · Shared from schools across TAP",
   "@galleryFromStudentsSub": {
     "placeholders": {
       "grade": {
@@ -628,7 +660,7 @@
       }
     }
   },
-  "meWelcome": "Welcome {name} 👋",
+  "meWelcome": "Welcome, {name} 👋",
   "@meWelcome": {
     "placeholders": {
       "name": {
@@ -637,9 +669,9 @@
     }
   },
   "meSubtitleNew": "Let's start your TAP journey",
-  "meMyLevel": "My level",
+  "meMyLevel": "Level",
   "meYourLevel": "Your level",
-  "meSkillsTitle": "I'm getting better at",
+  "meSkillsTitle": "You're getting better at",
   "meSkillsNone": "Skills you get good at will show up here",
   "meSkill1": "💡 Making new things",
   "meSkill2": "🧩 Solving tricky problems",
@@ -653,7 +685,7 @@
       }
     }
   },
-  "meMorePoints": "{n} more points to reach {name}",
+  "meMorePoints": "You need {n} more points for {name}",
   "@meMorePoints": {
     "placeholders": {
       "n": {
@@ -667,7 +699,7 @@
   "meFirstActivity": "Finish your first activity to start earning points",
   "mePointsHelpTitle": "What are points?",
   "meStartActivity": "Start Activity",
-  "meProjectsHint": "Tap a project to see your work and feedback 👆",
+  "meProjectsHint": "Tap a project to see your work and feedback 👇",
   "meYouAreHere": "You are here",
   "meJourneyStart": "🚩 Start",
   "meUpNext": "Up next",
@@ -762,15 +794,12 @@
   "@editUpdate": {
     "description": "Design M-ME-03, Edit profile. Screen only: nothing is saved yet)"
   },
-  "meHalfway": "Halfway there! Finish {n} more to complete {year} 🎉",
+  "meHalfway": "Halfway there! Finish {n} more projects to complete TAP activities 💪",
   "@meHalfway": {
     "description": "Design M-ME-01 and M-ME-02, Me. The projects left come from the journey; the year from the date",
     "placeholders": {
       "n": {
         "type": "int"
-      },
-      "year": {
-        "type": "String"
       }
     }
   },
@@ -842,22 +871,13 @@
   "@classHearAgain": {
     "description": "NOT IN THE APP YET (design M-C01 and M-D-03, Activity. Audio is later (R-17))"
   },
-  "classSpeaking": "Speaking",
+  "classSpeaking": "Speaking...",
   "@classSpeaking": {
     "description": "NOT IN THE APP YET (design M-C01 and M-D-03, Activity. Audio is later (R-17))"
   },
   "chatReadyAddWork": "Ready? Add your work here 👇",
   "@chatReadyAddWork": {
     "description": "NOT IN THE APP YET (design M-D-03, after \"Back to my activity\")"
-  },
-  "chatGreatQuizPoints": "Great quiz! 🎉 Ready to send your work now? You'll get +{points} points",
-  "@chatGreatQuizPoints": {
-    "description": "NOT IN THE APP YET (design M-S-08, after the quiz)",
-    "placeholders": {
-      "points": {
-        "type": "int"
-      }
-    }
   },
   "classChooseAction": "Choose an action",
   "classCameraOption": "Camera",

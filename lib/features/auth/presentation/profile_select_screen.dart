@@ -11,6 +11,7 @@ import '../../../domain/auth/auth_provider.dart';
 import '../../../domain/auth/redeemed_student.dart';
 import '../../../domain/profile/profile_provider.dart';
 import '../../../domain/program_content/program_content_provider.dart';
+import '../../../shared/text/first_name.dart';
 
 class ProfileSelectScreen extends ConsumerStatefulWidget {
   const ProfileSelectScreen({super.key});
@@ -185,7 +186,7 @@ class _ProfileSelectScreenState extends ConsumerState<ProfileSelectScreen> {
         if (picked != null) ...[
           const SizedBox(height: 8),
           AppPrimaryButton(
-            label: context.l10n.buttonContinue,
+            label: context.l10n.profileContinueAs(firstName(picked.name)),
             loading: _selectingStudentId != null,
             onPressed: () => _selectProfile(picked),
           ),

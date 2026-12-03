@@ -157,7 +157,7 @@ class _SwitchProfileSheetState extends ConsumerState<SwitchProfileSheet> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          context.l10n.profilePickPrompt,
+                          context.l10n.profileSwitchPrompt,
                           style: AppText.caption(
                             color: const Color(0xFF6E6E7A),
                           ),
