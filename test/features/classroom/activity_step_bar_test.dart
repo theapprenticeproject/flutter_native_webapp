@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/models/activity_step.dart';
 import 'package:tapapp/l10n/gen/app_localizations.dart';
+import 'package:tapapp/shared/widgets/app_icon.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/activity_step_bar.dart';
 
 /// QA bugs 8, 12 and 16: the design shows a step bar under the header on every
@@ -105,7 +106,12 @@ void main() {
       tester,
     ) async {
       await pump(tester, _bar(video: true, work: true));
-      expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
+      expect(
+        tester
+            .widgetList<AppIcon>(find.byType(AppIcon))
+            .where((i) => i.asset == AppIcons.check),
+        hasLength(2),
+      );
       expect(find.text('3'), findsOneWidget);
       expect(find.text('4'), findsOneWidget);
       expect(find.text('1'), findsNothing);
@@ -203,5 +209,121 @@ void main() {
       final tapped = await tapAll(tester, _bar());
       expect(tapped, [ActivityStep.watch]); // only the current one
     });
+  });
+
+  // Figma "Step tracker" (Class Header mobile v3). Product bug #38 (the text of
+  // the progress bar).
+  group('the Figma step tracker', () {
+    Future<void> pumpBar(
+      WidgetTester tester,
+      ActivityStepBarState state,
+    ) async {
+      tester.view.physicalSize = const Size(375, 600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: ActivityStepBar(state: state)),
+        ),
+      );
+    }
+
+    // Watch done, Make done, Quiz current, Results next.
+    ActivityStepBarState mixed() => _bar(video: true, work: true);
+    TextStyle style(WidgetTester t, String text) =>
+        t.widget<Text>(find.text(text)).style!;
+    Container dot(WidgetTester t, String key) => t.widget<Container>(
+      find
+          .descendant(
+            of: find.byKey(ValueKey(key)),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+
+    testWidgets(
+      'labels are Label 14 / 500: dark purple when current, else grey',
+      (tester) async {
+        await pumpBar(tester, mixed());
+        for (final l in ['Watch', 'Make', 'Quiz', 'Results']) {
+          final st = style(tester, l);
+          expect(
+            [st.fontSize, st.fontWeight],
+            [14, FontWeight.w500],
+            reason: l,
+          );
+        }
+        expect(style(tester, 'Quiz').color, const Color(0xFF3E3EA8)); // current
+        expect(style(tester, 'Watch').color, const Color(0xFF6E6E7A)); // done
+        expect(style(tester, 'Results').color, const Color(0xFF6E6E7A)); // next
+      },
+    );
+
+    testWidgets('the dots: current 32 with a 4 px ring, the others 24', (
+      tester,
+    ) async {
+      await pumpBar(tester, mixed());
+      expect(
+        tester.getSize(find.byKey(const ValueKey('step-quiz-current'))).height,
+        greaterThanOrEqualTo(32),
+      );
+      final current =
+          dot(tester, 'step-quiz-current').decoration! as BoxDecoration;
+      expect(current.color, const Color(0xFF5B5BD6));
+      expect((current.border! as Border).top.width, 4);
+      expect((current.border! as Border).top.color, const Color(0xFFE8E8FB));
+      final done = dot(tester, 'step-watch-done');
+      expect(
+        [done.constraints!.maxWidth, done.constraints!.maxHeight],
+        [24, 24],
+      );
+      final next = dot(tester, 'step-results-todo');
+      expect(
+        [next.constraints!.maxWidth, next.constraints!.maxHeight],
+        [24, 24],
+      );
+      final border = (next.decoration! as BoxDecoration).border! as Border;
+      expect(
+        [border.top.width, border.top.color],
+        [1.5, const Color(0xFFC3C3CC)],
+      );
+    });
+
+    testWidgets(
+      'numbers: Label 14 white when current, Caption 12 grey when next',
+      (tester) async {
+        await pumpBar(tester, mixed());
+        final current = style(tester, '3');
+        expect([current.fontSize, current.fontWeight], [14, FontWeight.w500]);
+        expect(current.color, Colors.white);
+        final next = style(tester, '4');
+        expect([next.fontSize, next.fontWeight], [12, FontWeight.w400]);
+        expect(next.color, const Color(0xFF6E6E7A));
+      },
+    );
+
+    testWidgets(
+      'the connectors are 2 high: purple after a done step, else grey',
+      (tester) async {
+        await pumpBar(tester, mixed());
+        final lines = tester
+            .widgetList<Container>(find.byKey(const ValueKey('step-connector')))
+            .toList();
+        expect(lines, hasLength(3));
+        Color color(Container c) =>
+            c.color ?? (c.decoration! as BoxDecoration).color!;
+        expect(lines.map(color).toList(), const [
+          Color(0xFF5B5BD6), // Watch done
+          Color(0xFF5B5BD6), // Make done
+          Color(0xFFDEDEE3), // Quiz is not done
+        ]);
+        expect(
+          tester
+              .getSize(find.byKey(const ValueKey('step-connector')).first)
+              .height,
+          2,
+        );
+      },
+    );
   });
 }
