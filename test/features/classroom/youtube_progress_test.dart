@@ -47,4 +47,24 @@ void main() {
     expect(isVideoDone(0.9), isTrue);
     expect(isVideoDone(1), isTrue);
   });
+
+  // Edge can reload the iframe when the page moves it (a new message under the
+  // video). The player then starts at 0, so the page seeks back.
+  test('the last played time is kept, in seconds', () {
+    final p = PlayerProgress();
+    expect(p.lastTime, 0);
+    p.feed(_info({'duration': 600, 'currentTime': 12.5}));
+    expect(p.lastTime, 12.5);
+    p.feed(_info({'currentTime': 540}));
+    expect(p.lastTime, 540);
+    p.feed('{"event":"onReady"}'); // no time: the last one stays
+    expect(p.lastTime, 540);
+  });
+
+  test('the seek command is the one the YouTube player knows', () {
+    expect(
+      youtubeSeekCommand(540.4),
+      '{"event":"command","func":"seekTo","args":[540.4,true]}',
+    );
+  });
 }

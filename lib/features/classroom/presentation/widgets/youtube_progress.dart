@@ -12,6 +12,9 @@ bool isVideoDone(double fraction) => fraction >= videoDoneFraction;
 class PlayerProgress {
   double? _length;
 
+  /// The last played time in seconds (0 before the first message).
+  double lastTime = 0;
+
   /// How much of the video was played (0 to 1) after this message. Null when the
   /// message has no time, or the length is not known yet.
   double? feed(Object? message) {
@@ -24,6 +27,7 @@ class PlayerProgress {
       if (length is num) _length = length > 0 ? length.toDouble() : null;
       final time = info['currentTime'];
       final total = _length;
+      if (time is num) lastTime = time.toDouble();
       if (time is! num || total == null) return null;
       return (time / total).clamp(0.0, 1.0);
     } on FormatException {
@@ -31,3 +35,7 @@ class PlayerProgress {
     }
   }
 }
+
+/// The message that moves the player to [seconds] (the iframe API's `seekTo`).
+String youtubeSeekCommand(double seconds) =>
+    '{"event":"command","func":"seekTo","args":[$seconds,true]}';

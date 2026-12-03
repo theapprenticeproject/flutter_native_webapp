@@ -32,6 +32,11 @@ class _YoutubeEmbedState extends State<_YoutubeEmbed> {
   StreamSubscription<web.MessageEvent>? _messages;
   final _progress = PlayerProgress();
 
+  /// Where to go back to when the iframe was reloaded (null when it was not).
+  double? _resumeAt;
+  JSObject? _frame;
+  int _loads = 0;
+
   @override
   void initState() {
     super.initState();
@@ -45,9 +50,16 @@ class _YoutubeEmbedState extends State<_YoutubeEmbed> {
           'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
       ..allowFullscreen = true;
     // Without this message the player sends no time.
+    _frame = iframe;
     iframe.addEventListener(
       'load',
       (web.Event _) {
+        // A second load means the browser reloaded the iframe (Edge does this
+        // when the page moves it). It would start again at 0: remember where
+        // the student was, and seek there when the player talks again.
+        if (++_loads > 1 && _progress.lastTime > 1) {
+          _resumeAt = _progress.lastTime;
+        }
         iframe.contentWindow?.postMessage(
           '{"event":"listening","id":1,"channel":"widget"}'.toJS,
           '*'.toJS,
@@ -59,9 +71,18 @@ class _YoutubeEmbedState extends State<_YoutubeEmbed> {
         .forTarget(web.window)
         .listen((event) {
           final data = event.data;
-          final fraction = _progress.feed(
-            data.isA<JSString>() ? (data as JSString).toDart : null,
-          );
+          final text = data.isA<JSString>() ? (data as JSString).toDart : null;
+          final before = _progress.lastTime;
+          final fraction = _progress.feed(text);
+          final resume = _resumeAt;
+          if (resume != null && _progress.lastTime != before) {
+            // The player is running again: go back, once.
+            _resumeAt = null;
+            (_frame as web.HTMLIFrameElement).contentWindow?.postMessage(
+              youtubeSeekCommand(resume).toJS,
+              '*'.toJS,
+            );
+          }
           if (fraction != null) widget.onProgress(fraction);
         });
   }
