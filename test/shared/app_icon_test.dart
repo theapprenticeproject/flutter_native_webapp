@@ -40,4 +40,13 @@ void main() {
       );
     }
   });
+
+  test('each subject category has its own Figma icon', () {
+    expect(AppIcons.forSubject('science-lab'), AppIcons.science);
+    expect(AppIcons.forSubject('arts'), AppIcons.visualArts);
+    expect(AppIcons.forSubject('coding'), AppIcons.coding);
+    expect(AppIcons.forSubject('financial-literacy'), AppIcons.finLit);
+    expect(AppIcons.forSubject(null), AppIcons.book); // not known: generic
+    expect(AppIcons.forSubject('xyz'), AppIcons.book);
+  });
 }

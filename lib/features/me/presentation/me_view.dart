@@ -102,6 +102,7 @@ class MeView extends StatelessWidget {
                     studentName: studentName,
                     onOpen: onOpenProject,
                     onStart: onStartActivity,
+                    subject: subject,
                   ),
                 ],
               ),
@@ -266,7 +267,7 @@ class _ProfileCard extends StatelessWidget {
               if (grade.isNotEmpty)
                 _Fact(AppIcons.book, context.l10n.meClass(grade)),
               if (subjectLabel(context.l10n, subject) case final word?)
-                _Fact(AppIcons.science, word),
+                _Fact(AppIcons.forSubject(subject), word),
             ],
           ),
           if (school != null && school!.isNotEmpty) ...[

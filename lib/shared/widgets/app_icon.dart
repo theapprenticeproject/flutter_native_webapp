@@ -31,6 +31,18 @@ class AppIcons {
   static const book = 'assets/icons/book.svg';
   static const school = 'assets/icons/school.svg';
   static const science = 'assets/icons/science.svg';
+  static const coding = 'assets/icons/coding.svg';
+  static const finLit = 'assets/icons/fin-lit.svg';
+
+  /// The icon of a course category (`vrt`, as `science-lab`). A generic book when
+  /// the category is not known.
+  static String forSubject(String? vertical) => switch (vertical) {
+    'science-lab' => science,
+    'arts' => visualArts,
+    'coding' => coding,
+    'financial-literacy' => finLit,
+    _ => book,
+  };
 
   static const all = [
     home,
@@ -54,6 +66,8 @@ class AppIcons {
     book,
     school,
     science,
+    coding,
+    finLit,
   ];
 }
 

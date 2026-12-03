@@ -32,9 +32,13 @@ class ProjectJourney extends StatelessWidget {
     required this.studentName,
     required this.onOpen,
     required this.onStart,
+    this.subject,
     this.now,
     super.key,
   });
+
+  /// The category of the course (`science-lab`): it picks the icon of the circles.
+  final String? subject;
 
   /// For tests. Defaults to today.
   final DateTime? now;
@@ -129,6 +133,7 @@ class ProjectJourney extends StatelessWidget {
             _JourneyMap(
               nodes: nodes,
               studentName: studentName,
+              subject: subject,
               onOpen: onOpen,
               onStart: onStart,
             ),
@@ -144,20 +149,21 @@ class ProjectJourney extends StatelessWidget {
 /// current one, the done ones, and the start flag at the bottom. The nodes zigzag
 /// and have no lines between them. It starts scrolled to the current project.
 ///
-/// shortcut: every open node has the visual arts icon (the Figma has one for each
-/// subject), because a project has no subject in our data. The Figma texts
+/// Every open node has the icon of the course's subject. The Figma texts
 /// "2026-27 complete" and "Start of 2026-27" need the school year, which we do not
 /// have, so the trophy has no caption and the flag says only "Start".
 class _JourneyMap extends StatefulWidget {
   const _JourneyMap({
     required this.nodes,
     required this.studentName,
+    required this.subject,
     required this.onOpen,
     required this.onStart,
   });
 
   final List<PathNode> nodes;
   final String studentName;
+  final String? subject;
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
 
@@ -249,6 +255,7 @@ class _JourneyMapState extends State<_JourneyMap> {
                             : null,
                         node: ordered[i],
                         studentName: widget.studentName,
+                        subject: widget.subject,
                         onOpen: widget.onOpen,
                         onStart: widget.onStart,
                       ),
@@ -292,12 +299,14 @@ class _Node extends StatelessWidget {
     super.key,
     required this.node,
     required this.studentName,
+    required this.subject,
     required this.onOpen,
     required this.onStart,
   });
 
   final PathNode node;
   final String studentName;
+  final String? subject;
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
 
@@ -322,7 +331,7 @@ class _Node extends StatelessWidget {
         color: locked ? const Color(0xFFEEEEF1) : AppTheme.buttonColor,
       ),
       child: AppIcon(
-        locked ? AppIcons.lock : AppIcons.visualArts,
+        locked ? AppIcons.lock : AppIcons.forSubject(subject),
         size: current ? 36 : 30,
         color: locked ? _secondary : Colors.white,
       ),

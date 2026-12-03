@@ -343,6 +343,7 @@ void main() {
           studentName: 'Aarav Kumar',
           onOpen: (_) {},
           onStart: () {},
+          subject: 'coding',
         ),
       );
       await tester.pumpAndSettle();
@@ -396,7 +397,7 @@ void main() {
       );
       expect(icon(circle('locked').first).asset, AppIcons.lock);
       expect(icon(circle('locked').first).size, 30);
-      expect(icon(circle('done').first).asset, AppIcons.visualArts);
+      expect(icon(circle('done').first).asset, AppIcons.coding); // subject
       expect(icon(circle('current')).size, 36);
     });
 

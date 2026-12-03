@@ -6,6 +6,7 @@ import 'package:tapapp/domain/me/my_projects.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/features/me/presentation/me_view.dart';
 import 'package:tapapp/shared/widgets/app_header.dart' show PostOnboardingBrand;
+import 'package:tapapp/shared/widgets/app_icon.dart';
 
 /// R-7: Me has the profile, the level, the points, "My projects this year", the
 /// skill chips (placeholders, R-95), settings and switch profile.
@@ -388,5 +389,14 @@ void main() {
     await tester.pumpAndSettle();
     final page = tester.state<ScrollableState>(find.byType(Scrollable).first);
     expect(page.position.pixels, 0);
+  });
+
+  testWidgets('the profile card shows the icon of the subject', (tester) async {
+    await _pump(tester, subject: 'financial-literacy');
+    expect(find.text('Financial Literacy'), findsOneWidget);
+    expect(
+      tester.widgetList<AppIcon>(find.byType(AppIcon)).map((i) => i.asset),
+      contains(AppIcons.finLit),
+    );
   });
 }
