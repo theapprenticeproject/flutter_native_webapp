@@ -2,33 +2,35 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// R-74: Edit profile is later. v1 shows the profile data and has no form to
-/// save it (the save needed a phone number the new login does not have).
+/// R-74 changed (2026-12-03): the Edit profile screen is built from the Figma
+/// design (M-ME-03) but there is no profile API, so it saves nothing. R-35 and
+/// R-73: Me still has no Sign out and no theme switch. About TAP is gone.
 void main() {
-  test('the Settings profile page has no Edit button', () {
-    final text = File(
-      'lib/features/settings/presentation/widgets/profile_details_view.dart',
-    ).readAsStringSync();
-    expect(text.contains("'Edit Info'"), isFalse);
+  String read(String path) => File(path).readAsStringSync();
+
+  test('the Edit profile screen sends nothing to the server', () {
+    final text = read(
+      'lib/features/settings/presentation/edit_profile_screen.dart',
+    );
+    expect(text.contains('toUpdates'), isFalse);
+    expect(text.contains('Dio'), isFalse);
+    expect(text.contains('http'), isFalse);
   });
 
-  test(
-    'Me has no Edit profile, Sign out or theme switch (R-74, R-35, R-73)',
-    () {
-      final text = File(
-        'lib/features/me/presentation/me_view.dart',
-      ).readAsStringSync();
-      // Whole words only: `AppTheme` is the colour set, not a theme switch.
-      for (final word in [
-        'Edit profile',
-        'Sign out',
-        'Log out',
-        'Dark mode',
-        'Light mode',
-      ]) {
-        expect(text.contains(word), isFalse, reason: word);
-      }
-      expect(RegExp(r'(?<![A-Za-z])Theme\b').hasMatch(text), isFalse);
-    },
-  );
+  test('Me has no Sign out or theme switch (R-35, R-73)', () {
+    final text = read('lib/features/me/presentation/me_view.dart');
+    for (final word in ['Sign out', 'Log out', 'Dark mode', 'Light mode']) {
+      expect(text.contains(word), isFalse, reason: word);
+    }
+    // Whole words only: `AppTheme` is the colour set, not a theme switch.
+    expect(RegExp(r'(?<![A-Za-z])Theme\b').hasMatch(text), isFalse);
+  });
+
+  test('the About TAP page is gone', () {
+    expect(File('assets/profile-screen/about_tap.json').existsSync(), isFalse);
+    expect(
+      File('lib/features/settings/services/about_tap_loader.dart').existsSync(),
+      isFalse,
+    );
+  });
 }

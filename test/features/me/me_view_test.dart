@@ -35,6 +35,7 @@ Future<void> _pump(
   VoidCallback? onStart,
   VoidCallback? onSwitch,
   VoidCallback? onSettings,
+  VoidCallback? onEdit,
   void Function(MyProject)? onOpen,
 }) async {
   tester.view.physicalSize = const Size(420, 2400);
@@ -54,6 +55,7 @@ Future<void> _pump(
           projects: projects,
           onSwitchProfile: onSwitch ?? () {},
           onSettings: onSettings ?? () {},
+          onEditProfile: onEdit ?? () {},
           onOpenProject: onOpen ?? (_) {},
         ),
       ),
@@ -166,17 +168,11 @@ void main() {
     expect(settings, 1);
   });
 
-  testWidgets('has no Edit profile, no Sign out and no theme switch in v1', (
+  testWidgets('has no Sign out and no theme switch on the page itself', (
     tester,
   ) async {
     await _pump(tester);
-    for (final word in [
-      'Edit profile',
-      'Sign out',
-      'Log out',
-      'Theme',
-      'Dark',
-    ]) {
+    for (final word in ['Sign out', 'Log out', 'Theme', 'Dark']) {
       expect(find.textContaining(word), findsNothing, reason: word);
     }
   });
@@ -359,5 +355,17 @@ void main() {
           );
       expect(cards.length, greaterThanOrEqualTo(3));
     });
+  });
+
+  testWidgets('the profile card has the Figma "Edit profile" button', (
+    tester,
+  ) async {
+    var tapped = 0;
+    await _pump(tester, onEdit: () => tapped++);
+    final button = find.byKey(const ValueKey('edit-profile-button'));
+    expect(tester.getSize(button).height, 56);
+    await tester.tap(button);
+    expect(tapped, 1);
+    expect(find.text('Edit profile'), findsOneWidget);
   });
 }

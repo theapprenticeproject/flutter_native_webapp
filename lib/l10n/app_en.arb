@@ -193,10 +193,7 @@
     }
   },
   "loadingDefault": "Loading...",
-  "settingsSectionLoadFailed": "Could not load this section.",
   "buttonRetry": "Retry",
-  "settingsProfileLoadFailed": "Could not load your profile. Please try again later.",
-  "settingsNoProfile": "No active profile found.",
   "settingsPersonal": "Personal Details",
   "settingsFirstName": "First name",
   "settingsLastName": "Last name",
@@ -206,14 +203,7 @@
   "settingsNo": "No",
   "settingsPhone": "Phone number",
   "settingsVerified": "Verified",
-  "settingsSchoolDetails": "School Details",
-  "settingsSchoolName": "School Name",
-  "settingsGrade": "Grade",
-  "settingsSubject": "Subject",
   "buttonCancel": "Cancel",
-  "settingsSaveChanges": "Save Changes",
-  "settingsTabProfile": "Profile",
-  "settingsTabAbout": "About TAP",
   "classFileReadFailed": "Couldn't read that file. Please try again.",
   "classFileAccessFailed": "Couldn't access that. Please try again.",
   "classTodaysActivity": "TODAY'S ACTIVITY 🏎️🏎️",
@@ -701,47 +691,47 @@
   "projectSendAgain": "Send again",
   "settingsSheetSubtitle": "Ask a grown-up before changing these",
   "@settingsSheetSubtitle": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings)"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet"
   },
   "settingsAppLanguage": "App language",
   "@settingsAppLanguage": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings)"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet"
   },
   "settingsLangOther": "Other",
   "@settingsLangOther": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings)"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet"
   },
   "settingsReadAloud": "Read messages aloud",
   "@settingsReadAloud": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. Audio is later (R-17))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "settingsReadAloudHint": "Buddy reads every message out loud",
   "@settingsReadAloudHint": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. Audio is later (R-17))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "settingsTheme": "Theme",
   "@settingsTheme": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. No theme switch in v1 (R-73))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "settingsThemeDefault": "Default",
   "@settingsThemeDefault": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. No theme switch in v1 (R-73))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "settingsThemeLight": "Light",
   "@settingsThemeLight": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. No theme switch in v1 (R-73))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "settingsThemeDark": "Dark",
   "@settingsThemeDark": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. No theme switch in v1 (R-73))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "settingsAccount": "Account Management",
   "@settingsAccount": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. Later (R-36))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "settingsAccountBody": "Hi {name}, If you need to take a break or want to permanently delete your account, you can manage these options here.",
   "@settingsAccountBody": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. Later (R-36))",
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)",
     "placeholders": {
       "name": {
         "type": "String"
@@ -750,23 +740,23 @@
   },
   "settingsDeactivate": "Deactivate Account",
   "@settingsDeactivate": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. Later (R-36))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "settingsDelete": "Delete Account",
   "@settingsDelete": {
-    "description": "NOT IN THE APP YET (design M-ME-04, Settings. Later (R-36))"
+    "description": "Design M-ME-04, Settings. Screen only: nothing is saved yet)"
   },
   "editProfile": "Edit profile",
   "@editProfile": {
-    "description": "NOT IN THE APP YET (design M-ME-03, Edit profile. Later (R-74))"
+    "description": "Design M-ME-03, Edit profile. Screen only: nothing is saved yet)"
   },
   "editProfileSubtitle": "Update your details",
   "@editProfileSubtitle": {
-    "description": "NOT IN THE APP YET (design M-ME-03, Edit profile. Later (R-74))"
+    "description": "Design M-ME-03, Edit profile. Screen only: nothing is saved yet)"
   },
   "editUpdate": "Update & continue",
   "@editUpdate": {
-    "description": "NOT IN THE APP YET (design M-ME-03, Edit profile. Later (R-74))"
+    "description": "Design M-ME-03, Edit profile. Screen only: nothing is saved yet)"
   },
   "meHalfway": "Halfway there! Finish {n} more to complete {year} 🎉",
   "@meHalfway": {

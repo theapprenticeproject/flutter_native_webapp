@@ -13,6 +13,7 @@ import '../../../domain/me/me_provider.dart';
 import '../../../domain/me/my_projects.dart';
 import '../../../domain/profile/profile_provider.dart';
 import '../../../shared/widgets/app_nav.dart';
+import '../../../shared/widgets/settings_sheet.dart';
 import '../../../shared/widgets/load_error_view.dart';
 import '../../../shared/widgets/loading_view.dart';
 import '../../../shared/widgets/profile_switcher.dart';
@@ -112,7 +113,9 @@ class MeScreen extends ConsumerWidget {
                     projects: data.projects,
                     onSwitchProfile: () =>
                         _showSwitchDialog(context, ref, activeId),
-                    onSettings: () => context.go(AppRoutes.profile),
+                    onSettings: () =>
+                        showSettingsSheet(context, name: data.studentName),
+                    onEditProfile: () => context.go(AppRoutes.profile),
                     onStartActivity: () => context.go(AppRoutes.home),
                     onOpenProject: (p) => _showProject(context, p),
                   ),

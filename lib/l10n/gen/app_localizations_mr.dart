@@ -403,17 +403,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get loadingDefault => 'Loading...';
 
   @override
-  String get settingsSectionLoadFailed => 'Could not load this section.';
-
-  @override
   String get buttonRetry => 'Retry';
-
-  @override
-  String get settingsProfileLoadFailed =>
-      'Could not load your profile. Please try again later.';
-
-  @override
-  String get settingsNoProfile => 'No active profile found.';
 
   @override
   String get settingsPersonal => 'Personal Details';
@@ -443,28 +433,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get settingsVerified => 'Verified';
 
   @override
-  String get settingsSchoolDetails => 'School Details';
-
-  @override
-  String get settingsSchoolName => 'School Name';
-
-  @override
-  String get settingsGrade => 'Grade';
-
-  @override
-  String get settingsSubject => 'Subject';
-
-  @override
   String get buttonCancel => 'Cancel';
-
-  @override
-  String get settingsSaveChanges => 'Save Changes';
-
-  @override
-  String get settingsTabProfile => 'Profile';
-
-  @override
-  String get settingsTabAbout => 'About TAP';
 
   @override
   String get classFileReadFailed =>

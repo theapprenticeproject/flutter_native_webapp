@@ -77,6 +77,7 @@ void main() {
             projects: const [],
             onSwitchProfile: () {},
             onSettings: () {},
+            onEditProfile: () {},
             onOpenProject: (_) {},
             onStartActivity: () {},
           ),

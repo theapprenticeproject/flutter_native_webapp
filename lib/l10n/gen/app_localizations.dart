@@ -806,29 +806,11 @@ abstract class AppLocalizations {
   /// **'Loading...'**
   String get loadingDefault;
 
-  /// No description provided for @settingsSectionLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load this section.'**
-  String get settingsSectionLoadFailed;
-
   /// No description provided for @buttonRetry.
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get buttonRetry;
-
-  /// No description provided for @settingsProfileLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load your profile. Please try again later.'**
-  String get settingsProfileLoadFailed;
-
-  /// No description provided for @settingsNoProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'No active profile found.'**
-  String get settingsNoProfile;
 
   /// No description provided for @settingsPersonal.
   ///
@@ -884,53 +866,11 @@ abstract class AppLocalizations {
   /// **'Verified'**
   String get settingsVerified;
 
-  /// No description provided for @settingsSchoolDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'School Details'**
-  String get settingsSchoolDetails;
-
-  /// No description provided for @settingsSchoolName.
-  ///
-  /// In en, this message translates to:
-  /// **'School Name'**
-  String get settingsSchoolName;
-
-  /// No description provided for @settingsGrade.
-  ///
-  /// In en, this message translates to:
-  /// **'Grade'**
-  String get settingsGrade;
-
-  /// No description provided for @settingsSubject.
-  ///
-  /// In en, this message translates to:
-  /// **'Subject'**
-  String get settingsSubject;
-
   /// No description provided for @buttonCancel.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get buttonCancel;
-
-  /// No description provided for @settingsSaveChanges.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Changes'**
-  String get settingsSaveChanges;
-
-  /// No description provided for @settingsTabProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get settingsTabProfile;
-
-  /// No description provided for @settingsTabAbout.
-  ///
-  /// In en, this message translates to:
-  /// **'About TAP'**
-  String get settingsTabAbout;
 
   /// No description provided for @classFileReadFailed.
   ///
@@ -1946,97 +1886,97 @@ abstract class AppLocalizations {
   /// **'Send again'**
   String get projectSendAgain;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings)
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet
   ///
   /// In en, this message translates to:
   /// **'Ask a grown-up before changing these'**
   String get settingsSheetSubtitle;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings)
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet
   ///
   /// In en, this message translates to:
   /// **'App language'**
   String get settingsAppLanguage;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings)
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet
   ///
   /// In en, this message translates to:
   /// **'Other'**
   String get settingsLangOther;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. Audio is later (R-17))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Read messages aloud'**
   String get settingsReadAloud;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. Audio is later (R-17))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Buddy reads every message out loud'**
   String get settingsReadAloudHint;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. No theme switch in v1 (R-73))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Theme'**
   String get settingsTheme;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. No theme switch in v1 (R-73))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Default'**
   String get settingsThemeDefault;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. No theme switch in v1 (R-73))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Light'**
   String get settingsThemeLight;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. No theme switch in v1 (R-73))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Dark'**
   String get settingsThemeDark;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. Later (R-36))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Account Management'**
   String get settingsAccount;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. Later (R-36))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Hi {name}, If you need to take a break or want to permanently delete your account, you can manage these options here.'**
   String settingsAccountBody(String name);
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. Later (R-36))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Deactivate Account'**
   String get settingsDeactivate;
 
-  /// NOT IN THE APP YET (design M-ME-04, Settings. Later (R-36))
+  /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Delete Account'**
   String get settingsDelete;
 
-  /// NOT IN THE APP YET (design M-ME-03, Edit profile. Later (R-74))
+  /// Design M-ME-03, Edit profile. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Edit profile'**
   String get editProfile;
 
-  /// NOT IN THE APP YET (design M-ME-03, Edit profile. Later (R-74))
+  /// Design M-ME-03, Edit profile. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Update your details'**
   String get editProfileSubtitle;
 
-  /// NOT IN THE APP YET (design M-ME-03, Edit profile. Later (R-74))
+  /// Design M-ME-03, Edit profile. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
   /// **'Update & continue'**

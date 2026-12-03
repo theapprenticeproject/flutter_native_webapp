@@ -12,6 +12,7 @@ import '../../../shared/widgets/app_header.dart'
 import '../../../core/theme/app_text.dart';
 import '../../../shared/widgets/app_icon.dart';
 import '../../../shared/widgets/app_primary_button.dart';
+import '../../../shared/widgets/app_tonal_button.dart';
 import '../../../shared/widgets/build_info_toggle.dart';
 import 'project_journey.dart';
 import '../../../shared/widgets/profile_switcher.dart';
@@ -19,8 +20,8 @@ import '../../../shared/widgets/profile_switcher.dart';
 /// The body of Me (R-7; design M-ME-01 and M-ME-02): the switch-profile strip,
 /// the welcome line with the settings button, profile, level, points, "My
 /// projects this year". It takes plain data so it is easy to test. v1 leaves
-/// out the profile form (R-74), signing out (R-35), the theme switch (R-73) and
-/// deactivate and delete account (R-36).
+/// out signing out (R-35). "Edit profile" and the settings button open screens
+/// that are only the design for now: nothing is saved (no profile API yet).
 class MeView extends StatelessWidget {
   const MeView({
     required this.studentName,
@@ -31,6 +32,7 @@ class MeView extends StatelessWidget {
     required this.projects,
     required this.onSwitchProfile,
     required this.onSettings,
+    required this.onEditProfile,
     required this.onOpenProject,
     required this.onStartActivity,
     this.subject,
@@ -50,6 +52,7 @@ class MeView extends StatelessWidget {
   final List<MyProject> projects;
   final VoidCallback onSwitchProfile;
   final VoidCallback onSettings;
+  final VoidCallback onEditProfile;
   final void Function(MyProject) onOpenProject;
   final VoidCallback onStartActivity;
 
@@ -80,6 +83,7 @@ class MeView extends StatelessWidget {
                     school: school,
                     level: level,
                     isNew: isNew,
+                    onEdit: onEditProfile,
                   ),
                   const SizedBox(height: 16),
                   if (level != null) ...[
@@ -190,8 +194,10 @@ class _ProfileCard extends StatelessWidget {
     required this.school,
     required this.level,
     required this.isNew,
+    required this.onEdit,
   });
 
+  final VoidCallback onEdit;
   final String name;
   final String grade;
   final String? subject;
@@ -266,6 +272,17 @@ class _ProfileCard extends StatelessWidget {
             const SizedBox(height: 4),
             _Fact(AppIcons.school, school!),
           ],
+          const SizedBox(height: 16),
+          // Figma "Edit profile" (M-ME-01): 56 high, tonal, radius 12.
+          SizedBox(
+            key: const ValueKey('edit-profile-button'),
+            width: double.infinity,
+            child: AppTonalButton(
+              label: context.l10n.editProfile,
+              height: 56,
+              onPressed: onEdit,
+            ),
+          ),
           if (level != null) ...[
             const SizedBox(height: 14),
             const Divider(height: 1, color: AppTheme.borderColor),

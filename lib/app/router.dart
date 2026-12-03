@@ -11,7 +11,7 @@ import '../features/home/presentation/home_screen.dart';
 import '../features/classroom/presentation/class_screen.dart';
 import '../features/gallery/presentation/gallery_screen.dart';
 import '../features/me/presentation/me_screen.dart';
-import '../features/settings/presentation/settings_screen.dart';
+import '../features/settings/presentation/edit_profile_screen.dart';
 import '../features/welcome/presentation/welcome_screen.dart';
 import '../domain/profile/profile_provider.dart';
 import '../core/router/app_routes.dart';
@@ -173,7 +173,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.profile,
         pageBuilder: (context, state) =>
-            AppRoutes.page(state, const SettingsScreen()),
+            AppRoutes.page(state, const EditProfileScreen()),
       ),
       GoRoute(
         path: AppRoutes.error,
