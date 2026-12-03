@@ -32,34 +32,41 @@ class _YoutubeEmbedState extends State<_YoutubeEmbed> {
   StreamSubscription<web.MessageEvent>? _messages;
   final _progress = PlayerProgress();
 
-  /// Where to go back to when the iframe was reloaded (null when it was not).
-  double? _resumeAt;
-  JSObject? _frame;
   int _loads = 0;
+
+  /// The next load is the one we asked for (a reload at the right second).
+  bool _resumeLoad = false;
 
   @override
   void initState() {
     super.initState();
     final iframe = web.HTMLIFrameElement()
-      ..src =
-          'https://www.youtube.com/embed/${widget.youtubeId}?autoplay=1&playsinline=1&enablejsapi=1'
+      ..src = youtubeEmbedUrl(widget.youtubeId)
       ..style.border = 'none'
       ..style.width = '100%'
       ..style.height = '100%'
       ..allow =
           'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
       ..allowFullscreen = true;
-    // Without this message the player sends no time.
-    _frame = iframe;
     iframe.addEventListener(
       'load',
       (web.Event _) {
-        // A second load means the browser reloaded the iframe (Edge does this
-        // when the page moves it). It would start again at 0: remember where
-        // the student was, and seek there when the player talks again.
-        if (++_loads > 1 && _progress.lastTime > 1) {
-          _resumeAt = _progress.lastTime;
+        // A second load means the browser reloaded the iframe (it does this when
+        // the page moves it, for example when a new message appears). The player
+        // would start again at 0, so load it again at the second it was at.
+        if (++_loads > 1) {
+          if (_resumeLoad) {
+            _resumeLoad = false;
+          } else if (_progress.lastTime >= 1) {
+            _resumeLoad = true;
+            iframe.src = youtubeEmbedUrl(
+              widget.youtubeId,
+              startAt: _progress.lastTime,
+            );
+            return;
+          }
         }
+        // Without this message the player sends no time.
         iframe.contentWindow?.postMessage(
           '{"event":"listening","id":1,"channel":"widget"}'.toJS,
           '*'.toJS,
@@ -71,18 +78,9 @@ class _YoutubeEmbedState extends State<_YoutubeEmbed> {
         .forTarget(web.window)
         .listen((event) {
           final data = event.data;
-          final text = data.isA<JSString>() ? (data as JSString).toDart : null;
-          final before = _progress.lastTime;
-          final fraction = _progress.feed(text);
-          final resume = _resumeAt;
-          if (resume != null && _progress.lastTime != before) {
-            // The player is running again: go back, once.
-            _resumeAt = null;
-            (_frame as web.HTMLIFrameElement).contentWindow?.postMessage(
-              youtubeSeekCommand(resume).toJS,
-              '*'.toJS,
-            );
-          }
+          final fraction = _progress.feed(
+            data.isA<JSString>() ? (data as JSString).toDart : null,
+          );
           if (fraction != null) widget.onProgress(fraction);
         });
   }

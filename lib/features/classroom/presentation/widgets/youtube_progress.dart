@@ -36,6 +36,8 @@ class PlayerProgress {
   }
 }
 
-/// The message that moves the player to [seconds] (the iframe API's `seekTo`).
-String youtubeSeekCommand(double seconds) =>
-    '{"event":"command","func":"seekTo","args":[$seconds,true]}';
+/// The address of the YouTube player. [startAt] (seconds) makes it begin there.
+String youtubeEmbedUrl(String youtubeId, {double startAt = 0}) =>
+    'https://www.youtube.com/embed/$youtubeId'
+    '?autoplay=1&playsinline=1&enablejsapi=1'
+    '${startAt >= 1 ? '&start=${startAt.floor()}' : ''}';

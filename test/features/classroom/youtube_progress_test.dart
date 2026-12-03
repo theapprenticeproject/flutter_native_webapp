@@ -61,10 +61,20 @@ void main() {
     expect(p.lastTime, 540);
   });
 
-  test('the seek command is the one the YouTube player knows', () {
+  // After a reload the iframe gets `start=` in its address, so it begins where
+  // the student was (the player cannot always be told to seek in time).
+  test('the embed address starts at 0 by default', () {
     expect(
-      youtubeSeekCommand(540.4),
-      '{"event":"command","func":"seekTo","args":[540.4,true]}',
+      youtubeEmbedUrl('abc123'),
+      'https://www.youtube.com/embed/abc123?autoplay=1&playsinline=1&enablejsapi=1',
     );
+  });
+
+  test('the embed address can start later, in whole seconds', () {
+    expect(
+      youtubeEmbedUrl('abc123', startAt: 540.9),
+      'https://www.youtube.com/embed/abc123?autoplay=1&playsinline=1&enablejsapi=1&start=540',
+    );
+    expect(youtubeEmbedUrl('abc123', startAt: 0.4), isNot(contains('start=')));
   });
 }

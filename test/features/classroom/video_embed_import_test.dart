@@ -22,6 +22,10 @@ void main() {
     final text = File(
       'lib/features/classroom/presentation/widgets/youtube_embed_web.dart',
     ).readAsStringSync();
-    expect(text.contains('https://www.youtube.com/embed/'), isTrue);
+    expect(text.contains('youtubeEmbedUrl(widget.youtubeId)'), isTrue);
+    final helper = File(
+      'lib/features/classroom/presentation/widgets/youtube_progress.dart',
+    ).readAsStringSync();
+    expect(helper.contains('https://www.youtube.com/embed/'), isTrue);
   });
 }
