@@ -78,6 +78,7 @@ void main() {
     await h.controller.submitAssignmentAnswer(
       SubmissionAnswer.image('p.jpg', bytes: Uint8List.fromList([1, 2, 3])),
     );
+    await h.startQuiz(); // the "Quiz" button of design M-C20
     await h.until(() => h.has('AF-QUIZ-QUESTION'));
     expect(h.has('AF-004'), isTrue, reason: 'the thread was cleared');
     expect(hasButton(), isFalse, reason: 'a Continue stands in the way');
@@ -103,6 +104,7 @@ void main() {
       await h.controller.submitAssignmentAnswer(
         SubmissionAnswer.image('p.jpg', bytes: Uint8List.fromList([1, 2, 3])),
       );
+      await h.startQuiz();
       for (var i = 0; i < 2; i++) {
         await h.until(() => h.controller.isAwaitingInput);
         h.controller.submitQuizAnswer('1');
@@ -128,6 +130,7 @@ void main() {
       h.controller.continueCheckpoint('video_reward');
       await h.until(() => h.has('AF-007'));
       h.controller.postponeSubmission(); // "I'll do it later"
+      await h.startQuiz();
       for (var i = 0; i < 2; i++) {
         await h.until(() => h.controller.isAwaitingInput);
         h.controller.submitQuizAnswer('1');

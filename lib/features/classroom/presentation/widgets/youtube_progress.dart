@@ -2,7 +2,7 @@ import 'dart:convert';
 
 /// The part of the video that must be played before it counts as watched.
 /// shortcut: a student can skip to the end; check the played time if that matters.
-const videoDoneFraction = 0.9;
+const videoDoneFraction = 0.99;
 
 bool isVideoDone(double fraction) => fraction >= videoDoneFraction;
 
@@ -10,6 +10,9 @@ bool isVideoDone(double fraction) => fraction >= videoDoneFraction;
 /// length of the video once, early, and then only the current time. So the length
 /// is kept between messages.
 class PlayerProgress {
+  /// YouTube's player state for "ended".
+  static const _ended = 0;
+
   double? _length;
 
   /// How much of the video was played (0 to 1) after this message. Null when the
@@ -19,6 +22,11 @@ class PlayerProgress {
     try {
       final data = jsonDecode(message);
       final info = data is Map ? data['info'] : null;
+      // The player says it ended: the whole video, whatever the last time was.
+      // `onStateChange` has the state as `info`, `infoDelivery` as `playerState`.
+      if (_ended == info || (info is Map && info['playerState'] == _ended)) {
+        return 1.0;
+      }
       if (info is! Map) return null;
       final length = info['duration'];
       if (length is num) _length = length > 0 ? length.toDouble() : null;

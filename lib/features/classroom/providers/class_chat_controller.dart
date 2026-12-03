@@ -1037,8 +1037,44 @@ class ClassChatController extends ChangeNotifier {
     unawaited(_saveQuizThenShowEnd());
   }
 
+  /// Design M-C20: "Let's start the ... Quiz", then a "Quiz" button. The student
+  /// taps it ([_startQuiz]) and the first question follows.
   void _showQuizStartCheckpoint() {
     _say(l.chatStartQuiz(_currentUnit.name));
+    _pushCheckpoint(
+      stepId: 'QUIZ-START',
+      image: null,
+      text: '',
+      buttonLabel: l.chatQuizButton,
+      action: 'quiz_start',
+    );
+    _quizStartOpen = true;
+  }
+
+  bool _quizStartOpen = false;
+
+  /// The "Quiz" tap: the button becomes the student's reply, the "Let's begin"
+  /// picture comes, then the first question (design M-C20).
+  void _startQuiz() {
+    if (!_quizStartOpen) return; // a second tap
+    _quizStartOpen = false;
+    _messages.removeWhere((m) => m.stepId == 'QUIZ-START');
+    _push(
+      ClassChatMessage(
+        id: _newId(),
+        stepId: 'QUIZ-START-ECHO',
+        sender: ClassChatSender.user,
+        contentType: ClassChatContentType.text,
+        text: l.chatQuizButton,
+      ),
+    );
+    _pushCheckpoint(
+      stepId: 'QUIZ-START-ART',
+      image: 'assets/class-screen/lets_begin.png',
+      text: '',
+      buttonLabel: '',
+      action: 'quiz_start_art',
+    );
     _scheduleAutoAdvance(
       stepPause.inMilliseconds,
       () => _runStep('AF-QUIZ-QUESTION'),
@@ -1117,6 +1153,9 @@ class ClassChatController extends ChangeNotifier {
         return;
       case 'not_today':
         _leaveForLater();
+        return;
+      case 'quiz_start':
+        _startQuiz();
         return;
       case 'results_points':
         unawaited(_revealPoints());

@@ -3,7 +3,7 @@ import 'package:tapapp/features/classroom/presentation/widgets/youtube_progress.
 
 /// The YouTube iframe posts JSON text to the page: the length once, early, and
 /// then the current time again and again. The class counts the video as watched
-/// when 90% of it was reached (product feedback 2026-12).
+/// when 99% of it was reached (product feedback 2026-12).
 String _info(Map<String, num> info) =>
     '{"event":"infoDelivery","info":${_json(info)}}';
 String _json(Map<String, num> m) =>
@@ -42,9 +42,34 @@ void main() {
     );
   });
 
-  test('watched from 90%', () {
-    expect(isVideoDone(0.89), isFalse);
-    expect(isVideoDone(0.9), isTrue);
+  test('watched from 99%', () {
+    expect(isVideoDone(0.98), isFalse);
+    expect(isVideoDone(0.99), isTrue);
     expect(isVideoDone(1), isTrue);
+  });
+
+  // The last time message before the end can say 98.6%. The player's own
+  // "ended" message (state 0) counts as the whole video.
+  test('the player saying it ended is the whole video', () {
+    final p = PlayerProgress();
+    expect(p.feed(_info({'duration': 600, 'currentTime': 591.5})), isNotNull);
+    expect(p.feed('{"event":"onStateChange","info":0}'), 1.0);
+    expect(
+      PlayerProgress().feed(
+        '{"event":"infoDelivery","info":{"playerState":0}}',
+      ),
+      1.0,
+    );
+  });
+
+  test('other player states give nothing', () {
+    expect(PlayerProgress().feed('{"event":"onStateChange","info":1}'), isNull);
+    expect(PlayerProgress().feed('{"event":"onStateChange","info":2}'), isNull);
+    expect(
+      PlayerProgress().feed(
+        '{"event":"infoDelivery","info":{"playerState":1}}',
+      ),
+      isNull,
+    );
   });
 }

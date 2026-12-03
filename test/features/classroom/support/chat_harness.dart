@@ -231,6 +231,12 @@ class ChatHarness {
   List<ClassChatMessage> get thread => controller.messages;
   bool has(String stepId) => thread.any((m) => m.stepId == stepId);
 
+  /// The student taps the "Quiz" button that starts the quiz (design M-C20).
+  Future<void> startQuiz() async {
+    await until(() => has('QUIZ-START'));
+    controller.continueCheckpoint('quiz_start');
+  }
+
   /// Waits (real time) until [test] is true. Auto-advance uses real timers.
   Future<void> until(bool Function() test, {int ms = 8000}) async {
     final end = DateTime.now().add(Duration(milliseconds: ms));
