@@ -117,7 +117,12 @@ class LearnerStateRepository {
       _workerActivity = sync.lastActivityType;
       _workerCompleted = sync.changed ? sync.completedActivities : null;
       final points = sync.points;
-      if (points != null) {
+      if (!sync.changed && sync.updatedAt == 0) {
+        // Nothing was ever recorded for this student (a reset account): what the
+        // phone saved cannot be true. A real student has an `updated_at` above 0.
+        await _forgetSavedData(learnerId);
+        await applyServerPoints(learnerId, 0);
+      } else if (points != null) {
         await _forgetIfAccountWasReset(learnerId, points);
         await applyServerPoints(learnerId, points);
       }
@@ -128,16 +133,20 @@ class LearnerStateRepository {
 
   /// The Worker's points only go up (R-75). A total lower than the saved one
   /// means the account was reset on the server (a tester, or the product team).
-  /// Then the phone forgets what it saved for this student (the course, the steps,
-  /// the feedback states) and starts again from the login data. Other students on
-  /// the phone are not touched. Only a real answer with points gets here: an
-  /// error, a timeout or `changed: false` never wipes anything.
+  /// Then the phone forgets what it saved for this student. Only a real answer with
+  /// points gets here: an error or a timeout never wipes anything.
   Future<void> _forgetIfAccountWasReset(
     String learnerId,
     int workerPoints,
   ) async {
     final saved = (await readCached(learnerId))?.xp ?? 0;
-    if (workerPoints >= saved) return;
+    if (workerPoints < saved) await _forgetSavedData(learnerId);
+  }
+
+  /// Forgets everything saved for one student (the course, the steps, the
+  /// feedback states, the achievements, the Home celebration) and starts again
+  /// from the login data. Other students on the phone are not touched.
+  Future<void> _forgetSavedData(String learnerId) async {
     await _localCache.invalidateLearner(learnerId);
     await _localCache.deletePrefix(CacheKeys.feedbackPrefix(learnerId));
     await _localCache.delete(CacheKeys.homeCelebration(learnerId));

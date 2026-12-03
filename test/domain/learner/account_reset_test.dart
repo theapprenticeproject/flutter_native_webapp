@@ -131,4 +131,50 @@ void main() {
     expect((await repo.readCached('S1'))!.xp, 100);
     expect(cache.getForeverRaw(CacheKeys.activityProgress('S1')), isNotNull);
   });
+
+  // The Worker's answer for a reset account (read from the dev Worker, 2026-12-03):
+  // {"changed": false, "updated_at": 0}. Nothing was ever recorded, so what the
+  // phone saved (steps, feedback, points) cannot be true. The points stay equal
+  // here (saved 0), so the "lower points" rule does not see it.
+  group('an empty account (updated_at 0)', () {
+    setUp(() async {
+      await cache.setForeverRaw(
+        CacheKeys.learnerState('S1'),
+        LearnerStateModel(
+          learnerId: 'S1',
+          xp: 0, // an older build already saved the Worker's 0 points
+          enrollment: EnrollmentModel(
+            course: 'Course-A',
+            videosCompleted: 3, // video and quiz done in unit 3
+            quizzesCompleted: 3,
+          ),
+        ).toJson(),
+      );
+    });
+
+    test('the saved steps and feedback are forgotten', () async {
+      final repo = repoFor((_) => sync({'changed': false, 'updated_at': 0}));
+      await repo.refreshPoints('S1');
+      final state = await repo.readCached('S1');
+      expect(state!.enrollment!.videosCompleted, 0);
+      expect(state.enrollment!.quizzesCompleted, 0);
+      expect(state.xp, 0);
+      expect(cache.getForeverRaw(CacheKeys.activityProgress('S1')), isNull);
+      expect(cache.getForeverRaw(CacheKeys.feedback('S1', 'AS-1')), isNull);
+      expect(cache.getForeverRaw(CacheKeys.feedback('S2', 'AS-1')), isNotNull);
+    });
+
+    test('changed: false with a real updated_at keeps everything', () async {
+      final repo = repoFor((_) => sync({'changed': false, 'updated_at': 5}));
+      await repo.refreshPoints('S1');
+      expect((await repo.readCached('S1'))!.enrollment!.videosCompleted, 3);
+      expect(cache.getForeverRaw(CacheKeys.feedback('S1', 'AS-1')), isNotNull);
+    });
+
+    test('an answer with no updated_at at all keeps everything', () async {
+      final repo = repoFor((_) => ok({'changed': false}));
+      await repo.refreshPoints('S1');
+      expect((await repo.readCached('S1'))!.enrollment!.videosCompleted, 3);
+    });
+  });
 }
