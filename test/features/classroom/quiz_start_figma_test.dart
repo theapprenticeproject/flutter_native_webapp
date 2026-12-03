@@ -52,6 +52,7 @@ void main() {
       expect(reply.text, 'Quiz');
       final art = h.thread.firstWhere((m) => m.stepId == 'QUIZ-START-ART');
       expect(art.data['image'], 'assets/class-screen/lets_begin.png');
+      expect(art.data['action'], 'quiz_begin_art'); // the picture-only bubble
       expect((art.data['buttonLabel'] as String?) ?? '', isEmpty);
       await h.until(() => h.has('AF-QUIZ-QUESTION'));
       final ids = h.thread.map((m) => m.stepId).toList();

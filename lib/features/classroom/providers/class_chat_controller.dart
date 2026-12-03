@@ -1073,7 +1073,7 @@ class ClassChatController extends ChangeNotifier {
       image: 'assets/class-screen/lets_begin.png',
       text: '',
       buttonLabel: '',
-      action: 'quiz_start_art',
+      action: 'quiz_begin_art',
     );
     _scheduleAutoAdvance(
       stepPause.inMilliseconds,

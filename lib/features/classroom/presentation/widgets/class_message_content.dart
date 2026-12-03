@@ -131,10 +131,15 @@ class ClassCheckpointCard extends StatelessWidget {
         ),
       );
     }
-    if (action == 'results_points') {
-      return AppTonalButton(
-        label: buttonLabel,
-        onPressed: () => controller.continueCheckpoint(action),
+    // Figma "Secondary Button/mobile-56": "Quiz" (M-C20), "Yes Yes Yes" (M-C26).
+    if (action == 'results_points' || action == 'quiz_start') {
+      return SizedBox(
+        width: double.infinity,
+        child: AppTonalButton(
+          label: buttonLabel,
+          height: 56,
+          onPressed: () => controller.continueCheckpoint(action),
+        ),
       );
     }
     if (action == 'results_done' && image != null) {
@@ -172,18 +177,26 @@ class ClassCheckpointCard extends StatelessWidget {
 
     if ((action == 'quiz_begin_art' || action == 'quiz_complete_art') &&
         image != null) {
+      // Figma "KEEP Lets begin" and "KEEP Wow champ": a grey bubble, 300 wide,
+      // radius 14, the picture 277 square at 12 from the left and 8 from the top.
       return Align(
         alignment: Alignment.centerLeft,
         child: Container(
-          constraints: const BoxConstraints(maxWidth: 300),
-          padding: const EdgeInsets.all(10),
+          key: const ValueKey('art-bubble'),
+          width: 300,
+          padding: const EdgeInsets.fromLTRB(12, 8, 11, 8),
           decoration: BoxDecoration(
             color: AppTheme.classroomMessageSurface,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image.asset(image, height: 260, fit: BoxFit.contain),
+            borderRadius: BorderRadius.circular(3),
+            child: Image.asset(
+              image,
+              width: 277,
+              height: 277,
+              fit: BoxFit.contain,
+            ),
           ),
         ),
       );
