@@ -15,18 +15,33 @@ String initialsOf(String name) {
       : first(list.first) + first(list.last);
 }
 
+/// "Priya Sharma" becomes "Priya S." (Figma, product tracker 11 and 13).
+String shortNameOf(String name) {
+  final w = name
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((x) => x.isNotEmpty)
+      .toList();
+  if (w.isEmpty) return '';
+  String head(String x) => String.fromCharCode(x.runes.first).toUpperCase();
+  final first = head(w.first) + String.fromCharCodes(w.first.runes.skip(1));
+  return w.length == 1 ? first : '$first ${head(w.last)}.';
+}
+
 /// One piece of other students' work in the Gallery. Only valid work comes here
-/// (R-59). It shows the initials, not the name.
+/// (R-59). It shows the initials in the avatar and the short name ("Priya S.").
 class GalleryItem {
   const GalleryItem({
     required this.submissionId,
     required this.initials,
     required this.isVideo,
     required this.url,
+    this.name = '',
   });
 
   final String submissionId;
   final String initials;
+  final String name;
   final bool isVideo;
 
   /// A short-lived signed link to the file in R2.
@@ -37,6 +52,7 @@ class GalleryItem {
         (json['submission_id'] ?? json['key'] ?? _idFromUrl(json['url']))
             as String,
     initials: initialsOf((json['display_name'] as String?) ?? ''),
+    name: shortNameOf((json['display_name'] as String?) ?? ''),
     isVideo: json['media_type'] == 'video',
     url: (json['url'] as String?) ?? '',
   );

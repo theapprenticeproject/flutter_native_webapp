@@ -69,7 +69,9 @@ Future<void> _pump(
 }
 
 void main() {
-  testWidgets('loads the grid with initials only', (tester) async {
+  testWidgets('loads the grid with initials and the short name', (
+    tester,
+  ) async {
     final worker = FakeWorkerAdapter(
       (_) => ok({
         'images': [_img('1', 'Durva Sibling'), _img('2', 'Manu Sibling')],
@@ -81,7 +83,8 @@ void main() {
     expect(find.text('Glowing LED Card'), findsOneWidget);
     expect(find.text('DS'), findsOneWidget);
     expect(find.text('MS'), findsOneWidget);
-    expect(find.textContaining('Durva'), findsNothing, reason: 'initials only');
+    expect(find.text('Durva S.'), findsOneWidget);
+    expect(find.textContaining('Sibling'), findsNothing, reason: 'no surname');
     expect(find.text('Load more'), findsNothing);
   });
 

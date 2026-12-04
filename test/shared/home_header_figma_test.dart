@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/shared/widgets/app_header.dart';
@@ -27,10 +29,26 @@ Future<void> _pump(WidgetTester tester, {String name = 'Shivansh'}) async {
 }
 
 void main() {
-  testWidgets('the logos are 42 high, with a 1 x 14 divider', (tester) async {
+  // Figma "Co-brand Lockup": the logos sit on grey tiles (#EEEEF1, radius 6.4):
+  // 60 x 42 and 69 x 42, a 1 x 14 divider between them (product bugs #2 and #12).
+  testWidgets('the logos sit on grey tiles with a 1 x 14 divider', (
+    tester,
+  ) async {
     await _pump(tester);
-    for (final img in tester.widgetList<Image>(find.byType(Image))) {
-      expect(img.height, 42);
+    Container tile(String key) =>
+        tester.widget<Container>(find.byKey(ValueKey(key)));
+    expect(
+      tester.getSize(find.byKey(const ValueKey('logo-tile-gov'))),
+      const Size(60, 42),
+    );
+    expect(
+      tester.getSize(find.byKey(const ValueKey('logo-tile-tap'))),
+      const Size(69, 42),
+    );
+    for (final k in ['logo-tile-gov', 'logo-tile-tap']) {
+      final d = tile(k).decoration! as BoxDecoration;
+      expect(d.color, const Color(0xFFEEEEF1), reason: k);
+      expect(d.borderRadius, BorderRadius.circular(6.4), reason: k);
     }
     final divider = tester.getSize(find.byKey(const ValueKey('logo-divider')));
     expect([divider.width, divider.height], [1, 14]);
@@ -66,5 +84,20 @@ void main() {
     await _pump(tester);
     final line = tester.getRect(find.byKey(const ValueKey('header-divider')));
     expect([line.left, line.width], [16, 343]);
+  });
+
+  // A logo with a white background would hide the grey tile (tracker 2/12).
+  testWidgets('both logo files are transparent in the corner', (tester) async {
+    for (final f in ['gov-logo', 'tap-otherLogo']) {
+      final bytes = File('assets/logos/$f.png').readAsBytesSync();
+      final img = await tester.runAsync(() async {
+        final codec = await ui.instantiateImageCodec(bytes);
+        return (await codec.getNextFrame()).image;
+      });
+      final px = (await tester.runAsync(
+        () => img!.toByteData(format: ui.ImageByteFormat.rawRgba),
+      ))!;
+      expect(px.getUint8(3), 0, reason: '$f corner alpha');
+    }
   });
 }

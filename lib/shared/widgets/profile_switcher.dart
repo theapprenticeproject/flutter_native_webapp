@@ -260,6 +260,7 @@ class _ProfileRow extends StatelessWidget {
   final VoidCallback? onTap;
 
   static const _accent = Color(0xFF3E3EA8);
+  static const _purple = Color(0xFF5B5BD6);
   static const _secondary = Color(0xFF6E6E7A);
 
   TextStyle get _metaStyle =>
@@ -280,7 +281,10 @@ class _ProfileRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? const Color(0xFFE8E8FB) : Colors.white,
           borderRadius: BorderRadius.circular(12),
-          border: selected ? null : Border.all(color: AppTheme.borderColor),
+          // Figma: 2 px purple outline when selected, 1 px grey otherwise.
+          border: selected
+              ? Border.all(color: _purple, width: 2)
+              : Border.all(color: AppTheme.borderColor),
         ),
         child: Row(
           children: [
@@ -338,9 +342,9 @@ class _ProfileRow extends StatelessWidget {
               decoration: BoxDecoration(
                 color: selected ? const Color(0xFFE8E8FB) : Colors.white,
                 borderRadius: BorderRadius.circular(999),
-                border: selected
-                    ? null
-                    : Border.all(color: AppTheme.borderColor),
+                border: Border.all(
+                  color: selected ? _purple : AppTheme.borderColor,
+                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,

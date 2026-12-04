@@ -37,6 +37,7 @@ Future<void> _pump(
   VoidCallback? onSwitch,
   VoidCallback? onSettings,
   VoidCallback? onEdit,
+  bool canSwitch = true,
   void Function(MyProject)? onOpen,
   Size size = const Size(420, 2400),
 }) async {
@@ -58,6 +59,7 @@ Future<void> _pump(
           onSwitchProfile: onSwitch ?? () {},
           onSettings: onSettings ?? () {},
           onEditProfile: onEdit ?? () {},
+          canSwitchProfile: canSwitch,
           onOpenProject: onOpen ?? (_) {},
         ),
       ),
@@ -399,4 +401,17 @@ void main() {
       contains(AppIcons.finLit),
     );
   });
+
+  // Product bug #10: "Not Shivansh? Switch to your profile" is only useful with 2 or
+  // more profiles on the phone. With one there is nobody to switch to.
+  testWidgets(
+    'the switch profile bar is shown only when there is someone to switch to',
+    (tester) async {
+      await _pump(tester, canSwitch: true);
+      expect(find.text('Switch profile'), findsOneWidget);
+      await _pump(tester, canSwitch: false);
+      expect(find.text('Switch profile'), findsNothing);
+      expect(find.textContaining('Not Asha'), findsNothing);
+    },
+  );
 }

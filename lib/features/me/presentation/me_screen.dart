@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_routes.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../domain/auth/auth_provider.dart';
 import '../../../domain/auth/redeemed_student.dart';
 import '../../../domain/learner/learner_state_provider.dart';
@@ -62,6 +61,8 @@ class MeScreen extends ConsumerWidget {
   void _showProject(BuildContext context, MyProject project) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled:
+          true, // as high as the window needs; the content scrolls
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -88,10 +89,11 @@ class MeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(meDataProvider);
     final activeId = ref.watch(activeProfileProvider).valueOrNull?.learnerId;
+    final profileCount = ref.watch(linkRosterProvider).valueOrNull?.length ?? 0;
 
     return AppNav(
       child: Scaffold(
-        backgroundColor: AppTheme.appBackground,
+        backgroundColor: Colors.white, // Figma M-ME-01 (product bug #3)
         body: async.when(
           loading: () => const LoadingView(),
           error: (err, _) => LoadErrorView(
@@ -116,6 +118,7 @@ class MeScreen extends ConsumerWidget {
                     onSettings: () =>
                         showSettingsSheet(context, name: data.studentName),
                     onEditProfile: () => context.go(AppRoutes.profile),
+                    canSwitchProfile: profileCount >= 2,
                     onStartActivity: () => context.go(AppRoutes.home),
                     onOpenProject: (p) => _showProject(context, p),
                   ),

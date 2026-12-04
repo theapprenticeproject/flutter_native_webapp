@@ -32,55 +32,70 @@ class ProjectSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    project.unitName,
-                    style: GoogleFonts.inter(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
+            // The content scrolls when the window is short; "See my work" below it
+            // always stays in view (product bug #7).
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            project.unitName,
+                            style: GoogleFonts.inter(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: context.l10n.galleryClose,
+                          onPressed: onClose,
+                          icon: const Icon(Icons.close_rounded),
+                          style: IconButton.styleFrom(
+                            backgroundColor: const Color(0xFFF0F0F4),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: context.l10n.galleryClose,
-                  onPressed: onClose,
-                  icon: const Icon(Icons.close_rounded),
-                  style: IconButton.styleFrom(
-                    backgroundColor: const Color(0xFFF0F0F4),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Container(
-              height: 150,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: const Color(0xFFEDEDF3),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: url == null
-                  ? const Icon(Icons.image_outlined, size: 36)
-                  : Image.network(
-                      url,
-                      webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      errorBuilder: (_, _, _) =>
-                          const Icon(Icons.image_outlined, size: 36),
+                    const SizedBox(height: 10),
+                    Container(
+                      height: 150,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEDEDF3),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: url == null
+                          ? const Icon(Icons.image_outlined, size: 36)
+                          : Image.network(
+                              url,
+                              webHtmlElementStrategy:
+                                  WebHtmlElementStrategy.fallback,
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                              errorBuilder: (_, _, _) =>
+                                  const Icon(Icons.image_outlined, size: 36),
+                            ),
                     ),
-            ),
-            const SizedBox(height: 12),
-            Align(alignment: Alignment.centerLeft, child: ProjectChip(project)),
-            const SizedBox(height: 10),
-            Text(
-              project.detailOf(context.l10n),
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                height: 1.4,
-                color: AppTheme.textColor,
+                    const SizedBox(height: 12),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: ProjectChip(project),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      project.detailOf(context.l10n),
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        height: 1.4,
+                        color: AppTheme.textColor,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 14),

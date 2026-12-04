@@ -27,7 +27,7 @@ class AppTheme {
   static const Color imagePlaceholder = Color(0xFFB9BBC8);
   static const Color subtleShadow = Color(0xFF000000);
 
-  static const Color borderColor = Color(0xFFE1E2EA);
+  static const Color borderColor = Color(0xFFDEDEE3); // Figma "border"
   static const Color dividerColor = Color(0xFFD9DAE4);
   static const Color mutedText = Color(0xFF777887);
   static const Color faintText = Color(0xFF8E8E9F);
@@ -55,6 +55,11 @@ class AppTheme {
         onSurface: textColor,
       ),
       textTheme: AppText.textTheme(),
+      // Figma: every bottom sheet is white. Material 3 tints it lavender otherwise.
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: buttonColor,

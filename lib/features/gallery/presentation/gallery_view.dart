@@ -12,7 +12,7 @@ import '../../../shared/widgets/dashed_upload_box.dart';
 
 /// The body of the Gallery tab (R-6; design M-GA-01 and M-GA-02): the logos and
 /// the current activity, the student's own work, and a grid of other students'
-/// valid work with initials only (R-59, R-85), "Load more" and a way into the
+/// valid work with the short name (R-59, tracker 11), "Load more" and a way into the
 /// viewer. It takes plain data so it is easy to test. There is no time-left
 /// pill in v1 (R-72), and the "+25" pill of the design waits for the points
 /// of the activity.
@@ -70,7 +70,7 @@ class GalleryView extends StatelessWidget {
     final grade = this.grade?.trim() ?? '';
     return Column(
       children: [
-        _Top(activityTitle: activityTitle),
+        _Top(activityTitle: activityTitle, points: shareBonus),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
@@ -164,9 +164,12 @@ class GalleryView extends StatelessWidget {
 
 /// The white top of the page: the logos, "THIS WEEK'S ACTIVITY" and its name.
 class _Top extends StatelessWidget {
-  const _Top({required this.activityTitle});
+  const _Top({required this.activityTitle, required this.points});
 
   final String? activityTitle;
+
+  /// The points of this activity; 0 hides the pill.
+  final int points;
 
   @override
   Widget build(BuildContext context) {
@@ -189,6 +192,15 @@ class _Top extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(activityTitle!, style: AppText.heading()),
+            // Figma M-GA-01: under the name, what this activity can give; no
+            // countdown in v1 (R-72).
+            if (points > 0) ...[
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: MetricPill(label: '+$points', activity: true),
+              ),
+            ],
           ],
         ],
       ),
@@ -269,7 +281,7 @@ class InitialsCircle extends StatelessWidget {
     height: 32,
     alignment: Alignment.center,
     decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-    child: Text(initials, style: AppText.body(color: _accent)),
+    child: Text(initials, style: AppText.caption(color: _accent)),
   );
 }
 
@@ -438,7 +450,25 @@ class _Tile extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Row(children: [InitialsCircle(item.initials)]),
+              Row(
+                children: [
+                  InitialsCircle(item.initials),
+                  if (item.name.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: Text(
+                          item.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.label(),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ],
           ),
         ),

@@ -32,6 +32,10 @@ class AppIcons {
   static const school = 'assets/icons/school.svg';
   static const science = 'assets/icons/science.svg';
   static const coding = 'assets/icons/coding.svg';
+
+  /// The golden points coin (Figma Style=Color). It has its own colours: show it
+  /// with `SvgPicture.asset`, not [AppIcon].
+  static const pointsCoin = 'assets/icons/points-coin.svg';
   static const finLit = 'assets/icons/fin-lit.svg';
 
   /// The icon of a course category (`vrt`, as `science-lab`). A generic book when
@@ -68,6 +72,7 @@ class AppIcons {
     science,
     coding,
     finLit,
+    pointsCoin,
   ];
 }
 

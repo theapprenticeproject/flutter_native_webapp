@@ -8,7 +8,6 @@ import 'package:tapapp/l10n/gen/app_localizations.dart';
 Future<void> _pump(
   WidgetTester tester, {
   VoidCallback? onBack,
-  VoidCallback? onDone,
   String language = 'Hindi',
   String phone = '',
 }) async {
@@ -25,7 +24,6 @@ Future<void> _pump(
         language: language,
         phone: phone,
         onBack: onBack ?? () {},
-        onDone: onDone ?? () {},
       ),
     ),
   );
@@ -73,13 +71,23 @@ void main() {
     );
   });
 
-  testWidgets('back and Update & continue both call back', (tester) async {
-    var back = 0, done = 0;
-    await _pump(tester, onBack: () => back++, onDone: () => done++);
+  // There is no profile API yet, so the CTA is off (product bugs #9 and #8). It
+  // turns on when a change can be saved.
+  testWidgets('Update & continue is disabled; back still works', (
+    tester,
+  ) async {
+    var back = 0;
+    await _pump(tester, onBack: () => back++);
     await tester.tap(find.byKey(const ValueKey('edit-back')));
+    expect(back, 1);
     await tester.ensureVisible(find.text('Update & continue'));
-    await tester.tap(find.text('Update & continue'));
-    expect([back, done], [1, 1]);
+    final button = tester.widget<ElevatedButton>(
+      find.ancestor(
+        of: find.text('Update & continue'),
+        matching: find.byType(ElevatedButton),
+      ),
+    );
+    expect(button.onPressed, isNull);
   });
 
   testWidgets('the sibling question can be answered (local only)', (

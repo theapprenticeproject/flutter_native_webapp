@@ -140,8 +140,10 @@ class _GalleryViewerState extends State<GalleryViewer> {
                       style: AppText.body(color: _accent),
                     ),
                   ),
-                  // shortcut: initials only, as the requirements say (R-85). The
-                  // Figma shows "Priya S." (first name and last initial).
+                  if (item.name.isNotEmpty) ...[
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(item.name, style: AppText.label())),
+                  ],
                 ],
               ),
             ),

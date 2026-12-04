@@ -39,6 +39,28 @@ void main() {
     ),
   );
 
+  group('short name (tracker 11/13)', () {
+    test('first name and the last initial', () {
+      expect(shortNameOf('Priya Sharma'), 'Priya S.');
+      expect(shortNameOf('  mary anne smith '), 'Mary S.');
+    });
+
+    test('one word stays; none is empty', () {
+      expect(shortNameOf('Asha'), 'Asha');
+      expect(shortNameOf(''), '');
+    });
+
+    test('the item keeps the name from display_name', () {
+      expect(
+        GalleryItem.fromJson({
+          'submission_id': 's',
+          'display_name': 'Priya Sharma',
+        }).name,
+        'Priya S.',
+      );
+    });
+  });
+
   group('initials only (R-85)', () {
     test('two words: the first letter of each', () {
       expect(initialsOf('Durva Sibling'), 'DS');

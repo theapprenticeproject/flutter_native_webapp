@@ -12,9 +12,6 @@ import '../../../shared/widgets/app_primary_button.dart';
 import '../controllers/profile_form_controller.dart';
 import '../services/profile_settings_actions.dart';
 
-/// Figma "Edit Profile Form/mobile" (M-ME-03), opened by "Edit profile" on Me.
-// shortcut: there is no profile API yet (R-74), so "Update & continue" saves
-// nothing and only goes back to Me. Save the fields here when the API comes.
 /// The profile's language code (`en`) as its name (`English`). An unknown value
 /// is shown as it is.
 String languageName(String code) =>
@@ -35,6 +32,10 @@ String maskPhone(String phone) {
   return '${d.substring(0, 2)}${'X' * (d.length - 4)}${d.substring(d.length - 2)}';
 }
 
+/// Figma "Edit Profile Form/mobile" (M-ME-03), opened by "Edit profile" on Me.
+// shortcut: there is no profile API yet (R-74), so "Update & continue" is
+// disabled (greyed out) and nothing is saved. Turn it on, only after a change, when
+// the API comes.
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -82,7 +83,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     language: _form.languageValue,
     phone: _phone,
     onBack: () => context.go(AppRoutes.me),
-    onDone: () => context.go(AppRoutes.me),
   );
 }
 
@@ -92,7 +92,6 @@ class EditProfileForm extends StatefulWidget {
     required this.lastName,
     required this.language,
     required this.onBack,
-    required this.onDone,
     this.phone = '',
     super.key,
   });
@@ -102,7 +101,6 @@ class EditProfileForm extends StatefulWidget {
   final String language;
   final String phone;
   final VoidCallback onBack;
-  final VoidCallback onDone;
 
   @override
   State<EditProfileForm> createState() => _EditProfileFormState();
@@ -157,7 +155,7 @@ class _EditProfileFormState extends State<EditProfileForm> {
                 AppPrimaryButton(
                   label: l.editUpdate,
                   tall: true,
-                  onPressed: widget.onDone,
+                  onPressed: null, // off until the profile API can save (R-74)
                 ),
               ],
             ),

@@ -240,6 +240,45 @@ void main() {
     expect(seen, 1);
   });
 
+  // Product bug #7: on a short window the "See my work" button went below the
+  // screen. The content scrolls and the button stays in view.
+  testWidgets('a tall sheet scrolls and See my work stays in view', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 560);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    var seen = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.bottomCenter,
+            // As in a modal sheet: it may be as high as the window, not more.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 400),
+              child: ProjectSheet(
+                project: _p(
+                  'A project with a long name that takes two lines of the sheet',
+                  FeedbackStage.notValid,
+                  feedback: 'This project needs another try. ' * 6,
+                ),
+                onSeeWork: () => seen++,
+                onClose: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull, reason: 'the sheet overflowed');
+    final button = tester.getRect(find.text('See my work'));
+    expect(button.bottom, lessThanOrEqualTo(560));
+    await tester.tap(find.text('See my work'));
+    expect(seen, 1);
+  });
+
   // Figma "Project Journey/mobile" (M-ME-01): Heading title, a counter with a big
   // number, Label names, Caption sub labels. Product bug #43.
   group('the Figma text styles', () {

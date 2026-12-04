@@ -182,6 +182,24 @@ void main() {
       );
     });
 
+    testWidgets('the viewer shows the short name beside the avatar', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        items: const [
+          GalleryItem(
+            submissionId: 'a',
+            initials: 'PS',
+            name: 'Priya S.',
+            isVideo: false,
+            url: 'https://r2.example/a.webp',
+          ),
+        ],
+      );
+      expect(find.text('Priya S.'), findsOneWidget);
+    });
+
     testWidgets('the student is a 40 avatar with accent initials', (
       tester,
     ) async {

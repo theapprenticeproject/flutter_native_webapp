@@ -199,9 +199,50 @@ void main() {
     });
   });
 
-  testWidgets('v1 has no time-left pill (R-72) and no student names', (
+  testWidgets('a tile shows the short name next to a 32 avatar', (
     tester,
   ) async {
+    await _pump(
+      tester,
+      items: [
+        const GalleryItem(
+          submissionId: 'n',
+          initials: 'PS',
+          name: 'Priya S.',
+          isVideo: false,
+          url: 'https://r2.example/n.webp',
+        ),
+      ],
+    );
+    expect(find.text('Priya S.'), findsOneWidget);
+    final circle = find.byKey(const ValueKey('initials-circle'));
+    final t = tester.widget<Text>(
+      find.descendant(of: circle, matching: find.text('PS')),
+    );
+    expect(t.style!.fontSize, 12);
+    expect(
+      tester.getTopLeft(find.text('Priya S.')).dx -
+          tester.getTopRight(circle).dx,
+      greaterThanOrEqualTo(8),
+    );
+  });
+
+  testWidgets('the header shows the activity points, no timer', (tester) async {
+    await _pump(tester, shareBonus: 25);
+    expect(find.text('+25'), findsOneWidget);
+    expect(find.byKey(const ValueKey('points-pill')), findsOneWidget);
+    // Figma M-GA-01: the pill is under the activity name.
+    expect(
+      tester.getTopLeft(find.byKey(const ValueKey('points-pill'))).dy,
+      greaterThan(
+        tester.getBottomLeft(find.text('Build a Glowing LED Card')).dy,
+      ),
+    );
+    await _pump(tester);
+    expect(find.byKey(const ValueKey('points-pill')), findsNothing);
+  });
+
+  testWidgets('v1 has no time-left pill (R-72)', (tester) async {
     await _pump(tester, items: [_item('1', 'DS')]);
     expect(find.textContaining('Ends in'), findsNothing);
     expect(find.textContaining('left'), findsNothing);

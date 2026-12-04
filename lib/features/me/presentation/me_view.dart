@@ -36,6 +36,7 @@ class MeView extends StatelessWidget {
     required this.onOpenProject,
     required this.onStartActivity,
     this.subject,
+    this.canSwitchProfile = true,
     super.key,
   });
 
@@ -53,6 +54,10 @@ class MeView extends StatelessWidget {
   final VoidCallback onSwitchProfile;
   final VoidCallback onSettings;
   final VoidCallback onEditProfile;
+
+  /// The "Not Aarav? Switch to your profile" bar only helps when another profile
+  /// is on the phone (product bug #10).
+  final bool canSwitchProfile;
   final void Function(MyProject) onOpenProject;
   final VoidCallback onStartActivity;
 
@@ -63,10 +68,11 @@ class MeView extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.zero,
       children: [
-        SwitchProfileBar(
-          studentName: firstName(studentName),
-          onSwitchDialog: onSwitchProfile,
-        ),
+        if (canSwitchProfile)
+          SwitchProfileBar(
+            studentName: firstName(studentName),
+            onSwitchDialog: onSwitchProfile,
+          ),
         _Top(name: studentName, isNew: isNew, onSettings: onSettings),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),

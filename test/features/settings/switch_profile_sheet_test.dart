@@ -179,6 +179,38 @@ void main() {
       expect(row('Aarav Kumar').borderRadius, BorderRadius.circular(12));
     });
 
+    // Figma "Sibling Switch Row/mobile v2": the selected row has a 2 px purple
+    // outline and its "Selected" chip a 1 px purple outline; the other row and chip
+    // have a 1 px grey outline (product bug #10).
+    testWidgets('the selected row and chip are outlined in purple', (
+      tester,
+    ) async {
+      await pump(tester);
+      Border border(Finder f) =>
+          ((tester.widget<Container>(f).decoration! as BoxDecoration).border!)
+              as Border;
+      final selectedRow = find.ancestor(
+        of: find.text('Aarav Kumar'),
+        matching: find.byKey(const ValueKey('profile-row')),
+      );
+      final otherRow = find.ancestor(
+        of: find.text('Ajay Kumar'),
+        matching: find.byKey(const ValueKey('profile-row')),
+      );
+      expect(border(selectedRow).top.width, 2);
+      expect(border(selectedRow).top.color, const Color(0xFF5B5BD6));
+      expect(border(otherRow).top.width, 1);
+      expect(border(otherRow).top.color, const Color(0xFFDEDEE3));
+      Border chip(String label) => border(
+        find
+            .ancestor(of: find.text(label), matching: find.byType(Container))
+            .first,
+      );
+      expect(chip('Selected').top.width, 1);
+      expect(chip('Selected').top.color, const Color(0xFF5B5BD6));
+      expect(chip('Select').top.color, const Color(0xFFDEDEE3));
+    });
+
     testWidgets(
       'name is Label Large; the class line is Body in the accent colour',
       (tester) async {
