@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/app_text.dart';
 import '../../../domain/me/my_projects.dart';
+import '../../../domain/submission/feedback_state.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/app_tonal_button.dart';
 import '../project_text.dart';
 import 'project_chip.dart';
-import 'project_points.dart';
 
 /// The bottom sheet of a project (design M-ME-01): its name, a picture of the
 /// work, how it stands, and "See my work".
@@ -16,14 +15,12 @@ class ProjectSheet extends StatelessWidget {
     required this.project,
     required this.onSeeWork,
     required this.onClose,
-    this.reviewPoints = 0,
     super.key,
   });
 
   final MyProject project;
   final VoidCallback onSeeWork;
   final VoidCallback onClose;
-  final int reviewPoints;
 
   @override
   Widget build(BuildContext context) {
@@ -45,13 +42,7 @@ class ProjectSheet extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            project.unitName,
-                            style: GoogleFonts.inter(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          child: Text(project.unitName, style: AppText.title()),
                         ),
                         IconButton(
                           tooltip: context.l10n.galleryClose,
@@ -65,10 +56,11 @@ class ProjectSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Container(
-                      height: 150,
+                      key: const ValueKey('project-photo'),
+                      height: 180, // Figma "Photo"
                       clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEDEDF3),
+                        color: const Color(0xFFEEEEF1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: url == null
@@ -89,18 +81,11 @@ class ProjectSheet extends StatelessWidget {
                       child: ProjectChip(project),
                     ),
                     const SizedBox(height: 10),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: ProjectPoints(project, reviewPoints: reviewPoints),
-                    ),
-                    const SizedBox(height: 10),
                     Text(
-                      project.detailOf(context.l10n),
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        height: 1.4,
-                        color: AppTheme.textColor,
-                      ),
+                      project.stage == FeedbackStage.waiting
+                          ? context.l10n.projectSheetWaiting
+                          : project.detailOf(context.l10n),
+                      style: AppText.bodyLarge(),
                     ),
                   ],
                 ),

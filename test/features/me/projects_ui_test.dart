@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/domain/me/my_projects.dart';
+import 'package:tapapp/domain/progress/progress_models.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/features/me/presentation/project_journey.dart';
 import 'package:tapapp/features/me/presentation/project_page.dart';
@@ -240,69 +241,298 @@ void main() {
     expect(seen, 1);
   });
 
-  // Tracker 18: the points of the project, in the sheet and on the page.
+  // Tracker 18 and the Figma M-ME-01: the points of the project are on the page
+  // (not in the sheet). Pending: a coin row under the date. Finished: "· +N
+  // points" on the date row.
   group('the points of a project', () {
-    Future<void> sheet(WidgetTester t, FeedbackStage st, {int review = 0}) =>
-        _pump(
+    Future<void> page(WidgetTester t, FeedbackStage st, {int review = 0}) =>
+        _pumpPage(
           t,
-          ProjectSheet(
-            project: _p('Get Ready', st),
-            reviewPoints: review,
-            onSeeWork: () {},
-            onClose: () {},
+          ProjectPage(
+            project: _p('Get Ready', st, at: DateTime(2026, 9, 5, 18, 10)),
+            rules: PointRules(reviewValid: review),
+            onSendAgain: () {},
           ),
         );
 
-    testWidgets('waiting: a coin and "Points after feedback"', (tester) async {
-      await sheet(tester, FeedbackStage.waiting);
-      expect(find.text('Points after feedback'), findsOneWidget);
+    testWidgets('waiting: a coin row under the date', (tester) async {
+      await page(tester, FeedbackStage.waiting);
       expect(find.byKey(const ValueKey('points-coin')), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Points after feedback')).dy,
+        greaterThan(tester.getTopLeft(find.textContaining('Shared 5 Sep')).dy),
+      );
     });
 
     testWidgets('slow feedback says the same', (tester) async {
-      await sheet(tester, FeedbackStage.slow);
+      await page(tester, FeedbackStage.slow);
       expect(find.text('Points after feedback'), findsOneWidget);
     });
 
-    testWidgets('valid: "+N points" from the Worker rule', (tester) async {
-      await sheet(tester, FeedbackStage.valid, review: 15);
-      expect(find.text('+15 points'), findsOneWidget);
-      expect(find.text('Points after feedback'), findsNothing);
-    });
-
-    testWidgets('valid but the rule is not known: no points line', (
+    testWidgets('valid: "+N points" on the date row, from the Worker rule', (
       tester,
     ) async {
-      await sheet(tester, FeedbackStage.valid);
-      expect(find.byKey(const ValueKey('points-coin')), findsNothing);
+      await page(tester, FeedbackStage.valid, review: 15);
+      expect(find.text('+15 points'), findsOneWidget);
+      expect(find.text('Points after feedback'), findsNothing);
+      expect(
+        tester.getTopLeft(find.text('+15 points')).dy,
+        tester.getTopLeft(find.textContaining('Shared 5 Sep')).dy,
+      );
+    });
+
+    testWidgets('valid but the rule is not known: no points', (tester) async {
+      await page(tester, FeedbackStage.valid);
+      expect(find.textContaining('points'), findsNothing);
     });
 
     testWidgets('not valid: +0 points', (tester) async {
-      await sheet(tester, FeedbackStage.notValid, review: 15);
+      await page(tester, FeedbackStage.notValid, review: 15);
       expect(find.text('+0 points'), findsOneWidget);
     });
 
-    testWidgets('not sent: no points line', (tester) async {
-      await sheet(tester, FeedbackStage.notSent, review: 15);
-      expect(find.byKey(const ValueKey('points-coin')), findsNothing);
+    testWidgets('the sheet has no points row (Figma)', (tester) async {
+      await _pump(
+        tester,
+        ProjectSheet(
+          project: _p('Get Ready', FeedbackStage.waiting),
+          onSeeWork: () {},
+          onClose: () {},
+        ),
+      );
+      expect(find.text('Points after feedback'), findsNothing);
+    });
+  });
+
+  // Figma M-ME-01: the picture is 343 x 180 (radius 12) in the sheet and
+  // 343 x 258 (radius 16) on the page; both on #EEEEF1.
+  group('the picture sizes', () {
+    BoxDecoration photoBox(WidgetTester t) =>
+        t
+                .widget<Container>(find.byKey(const ValueKey('project-photo')))
+                .decoration!
+            as BoxDecoration;
+
+    testWidgets('sheet: 180 high, radius 12', (tester) async {
+      await _pump(
+        tester,
+        ProjectSheet(
+          project: _p('Get Ready', FeedbackStage.waiting),
+          onSeeWork: () {},
+          onClose: () {},
+        ),
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('project-photo'))).height,
+        180,
+      );
+      expect(photoBox(tester).borderRadius, BorderRadius.circular(12));
+      expect(photoBox(tester).color, const Color(0xFFEEEEF1));
     });
 
-    testWidgets('the page shows it under the date', (tester) async {
+    testWidgets('page: 258 high, radius 16', (tester) async {
+      await _pumpPage(
+        tester,
+        ProjectPage(
+          project: _p('Get Ready', FeedbackStage.waiting),
+          onSendAgain: () {},
+        ),
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('project-photo'))).height,
+        258,
+      );
+      expect(photoBox(tester).borderRadius, BorderRadius.circular(16));
+    });
+  });
+
+  // Figma M-ME-01: the date row has an 18 clock (8 to the text), and a finished
+  // project has "· coin +N points" on it. Pending: the points row is 4 below the
+  // date and the picture is 16 below the last row.
+  group('the date row and the spacing', () {
+    Finder icon(String asset) =>
+        find.byWidgetPredicate((w) => w is AppIcon && w.asset == asset);
+
+    Future<void> page(WidgetTester t, FeedbackStage st, {int review = 0}) =>
+        _pumpPage(
+          t,
+          ProjectPage(
+            project: _p('Get Ready', st, at: DateTime(2026, 9, 12, 16, 30)),
+            rules: PointRules(reviewValid: review),
+            onSendAgain: () {},
+          ),
+        );
+
+    testWidgets('an 18 clock, 8 before the date', (tester) async {
+      await page(tester, FeedbackStage.waiting);
+      final clock = find.descendant(
+        of: find.byType(ProjectPage),
+        matching: icon(AppIcons.clock),
+      );
+      // The chip has a clock too: the date row's is the 18 one.
+      final sizes = [for (final w in tester.widgetList<AppIcon>(clock)) w.size];
+      expect(sizes, contains(18));
+      final r = tester.getRect(
+        find.byWidgetPredicate(
+          (w) => w is AppIcon && w.asset == AppIcons.clock && w.size == 18,
+        ),
+      );
+      final date = tester.getTopLeft(find.textContaining('Shared 12 Sep'));
+      expect(date.dx - r.right, 8);
+    });
+
+    testWidgets('pending: points row 4 below the date, picture 16 below', (
+      tester,
+    ) async {
+      await page(tester, FeedbackStage.waiting);
+      final date = tester.getRect(find.textContaining('Shared 12 Sep'));
+      final pts = tester.getRect(find.text('Points after feedback'));
+      expect(pts.top - date.bottom, 4);
+      final photo = tester.getRect(find.byKey(const ValueKey('project-photo')));
+      expect(photo.top - pts.bottom, 16);
+    });
+
+    testWidgets(
+      'finished: "· coin +N points" on the date row, picture 16 below',
+      (tester) async {
+        await page(tester, FeedbackStage.valid, review: 40);
+        expect(find.text('·'), findsOneWidget);
+        expect(find.byKey(const ValueKey('points-coin')), findsOneWidget);
+        final date = tester.getRect(find.textContaining('Shared 12 Sep'));
+        final photo = tester.getRect(
+          find.byKey(const ValueKey('project-photo')),
+        );
+        expect(photo.top - date.bottom, 16);
+      },
+    );
+
+    testWidgets('the chip uses the Figma clock, check and warning icons', (
+      tester,
+    ) async {
+      await page(tester, FeedbackStage.notValid);
+      expect(icon(AppIcons.warning), findsWidgets);
+      await page(tester, FeedbackStage.valid, review: 40);
+      expect(icon(AppIcons.check), findsWidgets);
+    });
+  });
+
+  // Figma M-ME-01 (wrong format): the caution box with the number of points.
+  group('the caution box of work that was not right', () {
+    Future<void> notRight(WidgetTester t, {int first = 0}) => _pumpPage(
+      t,
+      ProjectPage(
+        project: _p('Art', FeedbackStage.notValid),
+        rules: PointRules(submissionFirstAttempt: first),
+        onSendAgain: () {},
+      ),
+    );
+
+    testWidgets('says how many points the right work gets', (tester) async {
+      await notRight(tester, first: 25);
+      expect(
+        find.textContaining('You will get 25 points only if you submit'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the number is not known: the same words, no number', (
+      tester,
+    ) async {
+      await notRight(tester);
+      expect(
+        find.textContaining('You will get points only if'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('uses the Figma warning icon, 24', (tester) async {
+      await notRight(tester, first: 25);
+      final w = tester.widget<AppIcon>(
+        find.descendant(
+          of: find.byKey(const ValueKey('caution-box')),
+          matching: find.byType(AppIcon),
+        ),
+      );
+      expect([w.asset, w.size], [AppIcons.warning, 24]);
+    });
+
+    testWidgets('is a #FCEFD6 box, 1 px #9A5B00 line, radius 12, text 14', (
+      tester,
+    ) async {
+      await notRight(tester, first: 25);
+      final box =
+          tester
+                  .widget<Container>(find.byKey(const ValueKey('caution-box')))
+                  .decoration!
+              as BoxDecoration;
+      expect(box.color, const Color(0xFFFCEFD6));
+      expect(box.borderRadius, BorderRadius.circular(12));
+      expect(box.border, Border.all(color: const Color(0xFF9A5B00)));
+      final t = tester.widget<Text>(
+        find.textContaining('You will get 25 points'),
+      );
+      expect(
+        [t.style!.fontSize, t.style!.color],
+        [14, const Color(0xFF9A5B00)],
+      );
+    });
+  });
+
+  // Figma M-ME-01 (project tapped, see my work): the text sizes.
+  group('the Figma text sizes', () {
+    TextStyle styleOf(WidgetTester t, String text) =>
+        t.widget<Text>(find.text(text)).style!;
+
+    testWidgets('sheet: title 24 bold, chip 18 medium, text 16', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        ProjectSheet(
+          project: _p('Get Ready For ScratchJr', FeedbackStage.waiting),
+          onSeeWork: () {},
+          onClose: () {},
+        ),
+      );
+      final title = styleOf(tester, 'Get Ready For ScratchJr');
+      expect([title.fontSize, title.fontWeight], [24, FontWeight.w700]);
+      final chip = styleOf(tester, 'Feedback pending');
+      expect([chip.fontSize, chip.fontWeight], [18, FontWeight.w500]);
+      expect(
+        tester.getSize(find.byKey(const ValueKey('project-chip'))).height,
+        32,
+      );
+      const text = 'TAP Buddy is still checking your work. Check back soon!';
+      expect(styleOf(tester, text).fontSize, 16);
+    });
+
+    testWidgets('page: title 24, date 14, TAP Buddy thinks 18, text 14', (
+      tester,
+    ) async {
       await _pumpPage(
         tester,
         ProjectPage(
           project: _p(
             'Get Ready',
             FeedbackStage.waiting,
-            at: DateTime(2026, 9, 5, 18, 10),
+            at: DateTime(2026, 9, 12, 16, 30),
           ),
           onSendAgain: () {},
         ),
       );
-      expect(
-        tester.getTopLeft(find.text('Points after feedback')).dy,
-        greaterThan(tester.getTopLeft(find.textContaining('Shared 5 Sep')).dy),
+      expect(styleOf(tester, 'Get Ready').fontSize, 24);
+      final date = tester.widget<Text>(find.textContaining('Shared 12 Sep'));
+      expect(date.style!.fontSize, 14);
+      expect(date.style!.color, const Color(0xFF6E6E7A));
+      final points = styleOf(tester, 'Points after feedback');
+      expect([points.fontSize, points.color], [14, const Color(0xFF6E6E7A)]);
+      final thinks = styleOf(tester, 'TAP Buddy thinks');
+      expect([thinks.fontSize, thinks.fontWeight], [18, FontWeight.w600]);
+      final body = styleOf(
+        tester,
+        "I'm still looking at your work. I'll share what I think very soon!",
       );
+      expect(body.fontSize, 14);
     });
   });
 

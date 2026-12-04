@@ -1952,13 +1952,13 @@ abstract class AppLocalizations {
   /// **'Wrong submission'**
   String get projectWrongSubmission;
 
-  /// NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Project sheet, while the feedback is pending)
+  /// Design M-ME-01 and M-ME-02, Me. Project sheet, while the feedback is pending
   ///
   /// In en, this message translates to:
   /// **'TAP Buddy is still checking your work. Check back soon!'**
   String get projectSheetWaiting;
 
-  /// NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. The warning with the number of points)
+  /// Design M-ME-01 and M-ME-02, Me. The caution box of work that was not right, with the number of points
   ///
   /// In en, this message translates to:
   /// **'You will get {points} points only if you submit your work as photo/video📷\nI know you will do better next time 💪'**

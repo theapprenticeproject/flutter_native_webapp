@@ -26,6 +26,8 @@ class AppIcons {
   static const checkDouble = 'assets/icons/check-double.svg';
   static const arrowRight = 'assets/icons/arrow-right.svg';
   static const close = 'assets/icons/close.svg';
+  static const warning = 'assets/icons/warning.svg';
+  static const clock = 'assets/icons/clock.svg';
   static const settings = 'assets/icons/settings.svg';
   static const successSolid = 'assets/icons/success-solid.svg';
   static const book = 'assets/icons/book.svg';
@@ -65,6 +67,8 @@ class AppIcons {
     checkDouble,
     arrowRight,
     close,
+    warning,
+    clock,
     settings,
     successSolid,
     book,

@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/app_text.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/me/my_projects.dart';
+import '../../../domain/progress/progress_models.dart';
 import '../../../domain/submission/feedback_state.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/app_header.dart' show PointsCoin;
+import '../../../shared/widgets/app_icon.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../project_text.dart';
 import 'project_chip.dart';
 import 'project_points.dart';
+
+const _secondary = Color(0xFF6E6E7A);
 
 /// One project in full (design M-ME-01): its state, when it was sent, the work,
 /// and what TAP Buddy thinks. Work that was not right also gets a warning and a
@@ -18,13 +23,15 @@ class ProjectPage extends StatelessWidget {
   const ProjectPage({
     required this.project,
     required this.onSendAgain,
-    this.reviewPoints = 0,
+    this.rules = const PointRules(),
     super.key,
   });
 
   final MyProject project;
   final VoidCallback onSendAgain;
-  final int reviewPoints;
+
+  /// The server's point rules: the points of a valid work, and of a first try.
+  final PointRules rules;
 
   String? _sent(BuildContext context) {
     final at = project.createdAt;
@@ -41,8 +48,12 @@ class ProjectPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final sent = _sent(context);
+    final finished = finishedPointsText(l, project, rules.reviewValid);
     final url = project.viewUrl;
     final notRight = project.stage == FeedbackStage.notValid;
+    final pending =
+        project.stage == FeedbackStage.waiting ||
+        project.stage == FeedbackStage.slow;
     final thinks = switch (project.stage) {
       FeedbackStage.waiting => l.projectThinksWaiting,
       _ => project.detailOf(l),
@@ -65,48 +76,43 @@ class ProjectPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              project.unitName,
-              style: GoogleFonts.inter(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.textColor,
-              ),
-            ),
+            Text(project.unitName, style: AppText.title()),
             const SizedBox(height: 8),
             Align(alignment: Alignment.centerLeft, child: ProjectChip(project)),
-            if (sent != null) ...[
-              const SizedBox(height: 8),
+            const SizedBox(height: 8),
+            // Figma "Byline": a clock, the date, and for a finished project
+            // "· coin +N points"; a pending project has the points row below.
+            if (sent != null)
               Row(
                 children: [
-                  const Icon(
-                    Icons.schedule_rounded,
-                    size: 14,
-                    color: AppTheme.subheadingColor,
-                  ),
-                  const SizedBox(width: 6),
+                  const AppIcon(AppIcons.clock, size: 18, color: _secondary),
+                  const SizedBox(width: 8),
                   Text(
                     l.projectShared(sent),
-                    style: GoogleFonts.inter(
-                      fontSize: 11,
-                      color: AppTheme.subheadingColor,
-                    ),
+                    style: AppText.body(color: _secondary),
                   ),
+                  if (finished != null) ...[
+                    const SizedBox(width: 8),
+                    Text('·', style: AppText.body(color: _secondary)),
+                    const SizedBox(width: 8),
+                    const PointsCoin(size: 18),
+                    const SizedBox(width: 8),
+                    Text(finished, style: AppText.body(color: _secondary)),
+                  ],
                 ],
               ),
+            if (pending) ...[
+              SizedBox(height: sent != null ? 4 : 0),
+              ProjectPoints(project),
             ],
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: ProjectPoints(project, reviewPoints: reviewPoints),
-            ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Container(
-              height: 220,
+              key: const ValueKey('project-photo'),
+              height: 258, // Figma "Submission image"
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: const Color(0xFFEDEDF3),
-                borderRadius: BorderRadius.circular(14),
+                color: const Color(0xFFEEEEF1),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: url == null
                   ? const Icon(Icons.image_outlined, size: 40)
@@ -122,48 +128,40 @@ class ProjectPage extends StatelessWidget {
             const SizedBox(height: 16),
             const Divider(height: 1, color: AppTheme.borderColor),
             const SizedBox(height: 14),
-            Text(
-              l.projectThinks,
-              style: GoogleFonts.inter(
-                fontSize: 15,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            Text(l.projectThinks, style: AppText.heading()),
             const SizedBox(height: 6),
-            Text(
-              thinks,
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                height: 1.45,
-                color: AppTheme.textColor,
-              ),
-            ),
+            Text(thinks, style: AppText.body()),
             if (notRight) ...[
               const SizedBox(height: 14),
+              // Figma "Caution": the points only come with a photo or a video.
               Container(
-                padding: const EdgeInsets.all(12),
+                key: const ValueKey('caution-box'),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 16,
+                ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFDEBD2),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFFE9B565)),
+                  color: const Color(0xFFFCEFD6),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFF9A5B00)),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(
-                      Icons.warning_amber_rounded,
-                      size: 18,
-                      color: Color(0xFFB26A00),
+                    const AppIcon(
+                      AppIcons.warning,
+                      size: 24,
+                      color: Color(0xFF9A5B00),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        l.projectWarning,
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          height: 1.4,
-                          color: const Color(0xFF7A4A00),
-                        ),
+                        rules.submissionFirstAttempt > 0
+                            ? l.projectWarningPoints(
+                                rules.submissionFirstAttempt,
+                              )
+                            : l.projectWarning,
+                        style: AppText.body(color: const Color(0xFF9A5B00)),
                       ),
                     ),
                   ],

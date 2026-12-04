@@ -332,25 +332,28 @@ void main() {
 
     // Tracker (Dec 4): a student watched the video and sent the work, then Home
     // showed "Start Activity" while /progress/sync answered 429.
-    test('429 on sync: the video and the work done on the phone stay', () async {
-      syncFails = true;
-      syncFailStatus = 429;
-      await repo.applyLocalProgress(learnerId: 'S1', xp: 5, videoIndex: 1);
-      await repo.applyLocalProgress(
-        learnerId: 'S1',
-        xp: 5,
-        submissionIndex: 1,
-        submissionSentOnly: true,
-      );
-      await repo.refreshPoints('S1');
-      final state = await repo.alignToWorkerUnit('S1', _units);
-      expect(state.enrollment!.videosCompleted, 1);
-      expect(
-        cache.getForeverRaw(CacheKeys.activityProgress('S1')),
-        isNotNull,
-        reason: 'the saved steps are not deleted',
-      );
-    });
+    test(
+      '429 on sync: the video and the work done on the phone stay',
+      () async {
+        syncFails = true;
+        syncFailStatus = 429;
+        await repo.applyLocalProgress(learnerId: 'S1', xp: 5, videoIndex: 1);
+        await repo.applyLocalProgress(
+          learnerId: 'S1',
+          xp: 5,
+          submissionIndex: 1,
+          submissionSentOnly: true,
+        );
+        await repo.refreshPoints('S1');
+        final state = await repo.alignToWorkerUnit('S1', _units);
+        expect(state.enrollment!.videosCompleted, 1);
+        expect(
+          cache.getForeverRaw(CacheKeys.activityProgress('S1')),
+          isNotNull,
+          reason: 'the saved steps are not deleted',
+        );
+      },
+    );
 
     test(
       'an answer is used once: an old one never pulls the student back',
