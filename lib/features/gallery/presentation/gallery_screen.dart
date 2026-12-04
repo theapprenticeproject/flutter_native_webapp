@@ -22,6 +22,14 @@ class GalleryScreen extends ConsumerWidget {
     final notifier = ref.read(galleryProvider.notifier);
     final header = ref.watch(galleryHeaderProvider).valueOrNull;
     final shared = header?.shared ?? false;
+    // The most this activity can earn, as on Home and in class.
+    final activityPoints =
+        ref
+            .watch(appConfigProvider)
+            .valueOrNull
+            ?.rules
+            .activityPoints(quizQuestions: header?.quizQuestions ?? 0) ??
+        0;
     // The points for the first work of an activity, from the Worker's settings.
     final shareBonus =
         ref
@@ -55,6 +63,7 @@ class GalleryScreen extends ConsumerWidget {
                   loadingMore: gallery.loadingMore,
                   moreFailed: gallery.moreFailed,
                   shareBonus: shareBonus,
+                  activityPoints: activityPoints,
                   onShare: share,
                   onLoadMore: notifier.loadMore,
                   onRetry: notifier.load,

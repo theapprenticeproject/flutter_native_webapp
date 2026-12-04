@@ -28,6 +28,7 @@ Future<void> _pump(
   bool loadingMore = false,
   bool moreFailed = false,
   int shareBonus = 0,
+  int activityPoints = 0,
   VoidCallback? onShare,
   VoidCallback? onLoadMore,
   VoidCallback? onRetry,
@@ -52,6 +53,7 @@ Future<void> _pump(
           loadingMore: loadingMore,
           moreFailed: moreFailed,
           shareBonus: shareBonus,
+          activityPoints: activityPoints,
           onShare: onShare ?? () {},
           onLoadMore: onLoadMore ?? () {},
           onRetry: onRetry ?? () {},
@@ -227,9 +229,13 @@ void main() {
     );
   });
 
-  testWidgets('the header shows the activity points, no timer', (tester) async {
-    await _pump(tester, shareBonus: 25);
-    expect(find.text('+25'), findsOneWidget);
+  testWidgets('the header shows what the whole activity can earn', (
+    tester,
+  ) async {
+    // Not the 25 of the work alone: the video, work, review and quiz together.
+    await _pump(tester, shareBonus: 25, activityPoints: 50);
+    expect(find.text('+50'), findsOneWidget);
+    expect(find.text('+25'), findsNothing);
     expect(find.byKey(const ValueKey('points-pill')), findsOneWidget);
     // Figma M-GA-01: the pill is under the activity name.
     expect(

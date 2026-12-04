@@ -36,6 +36,7 @@ class GalleryView extends StatelessWidget {
     required this.onRetry,
     required this.onOpen,
     this.shareBonus = 0,
+    this.activityPoints = 0,
     this.ownName,
     this.grade,
     super.key,
@@ -65,12 +66,15 @@ class GalleryView extends StatelessWidget {
   /// The points the Worker gives for the first work of an activity. 0: not known.
   final int shareBonus;
 
+  /// What the whole activity can earn (video, work, review, quiz). 0: not known.
+  final int activityPoints;
+
   @override
   Widget build(BuildContext context) {
     final grade = this.grade?.trim() ?? '';
     return Column(
       children: [
-        _Top(activityTitle: activityTitle, points: shareBonus),
+        _Top(activityTitle: activityTitle, points: activityPoints),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),

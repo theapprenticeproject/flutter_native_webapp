@@ -18,6 +18,7 @@ class GalleryHeader {
     required this.ownWorkUrl,
     this.ownName,
     this.grade,
+    this.quizQuestions = 0,
   });
 
   final String? activityTitle;
@@ -31,6 +32,9 @@ class GalleryHeader {
   /// The student's own name and class, for the card of the student's work.
   final String? ownName;
   final String? grade;
+
+  /// How many quiz questions this activity has (for its total points).
+  final int quizQuestions;
 }
 
 final galleryHeaderProvider = FutureProvider.autoDispose<GalleryHeader>((
@@ -92,5 +96,6 @@ final galleryHeaderProvider = FutureProvider.autoDispose<GalleryHeader>((
     ownWorkUrl: latest?.viewUrl,
     ownName: profile.studentName,
     grade: profile.grade,
+    quizQuestions: unit.quiz?.questions.length ?? 0,
   );
 });
