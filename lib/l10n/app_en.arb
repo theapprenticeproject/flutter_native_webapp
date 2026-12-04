@@ -744,11 +744,11 @@
   },
   "mePointsAfterFeedback": "Points after feedback",
   "@mePointsAfterFeedback": {
-    "description": "NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Project page, while the feedback is pending)"
+    "description": "Design M-ME-01 and M-ME-02, Me. Project sheet and page, while the feedback is pending"
   },
   "meProjectPoints": "+{n} points",
   "@meProjectPoints": {
-    "description": "NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Project page. Needs the points of each project from the server)",
+    "description": "Design M-ME-01 and M-ME-02, Me. Project sheet and page: the points of the project",
     "placeholders": {
       "n": {
         "type": "int"

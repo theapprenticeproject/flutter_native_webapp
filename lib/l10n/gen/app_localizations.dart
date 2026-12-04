@@ -1928,13 +1928,13 @@ abstract class AppLocalizations {
   /// **'Your journey starts here! Finish a project to unlock the next one 🚀'**
   String get meJourneyStarts;
 
-  /// NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Project page, while the feedback is pending)
+  /// Design M-ME-01 and M-ME-02, Me. Project sheet and page, while the feedback is pending
   ///
   /// In en, this message translates to:
   /// **'Points after feedback'**
   String get mePointsAfterFeedback;
 
-  /// NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. Project page. Needs the points of each project from the server)
+  /// Design M-ME-01 and M-ME-02, Me. Project sheet and page: the points of the project
   ///
   /// In en, this message translates to:
   /// **'+{n} points'**

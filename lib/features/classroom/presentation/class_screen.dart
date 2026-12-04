@@ -290,6 +290,7 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
                   points:
                       activityPoints ?? widget.controller.displayedTotalPoints,
                   showBack: true,
+                  showDivider: isVideoStartCheckpoint, // else the step bar's
                   showPoints: !isVideoStartCheckpoint,
                   onBack: () => context.go(AppRoutes.home),
                   onAskTap: () => openAskTapFor(context, widget.controller),

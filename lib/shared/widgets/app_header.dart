@@ -28,6 +28,10 @@ class AppHeader extends StatelessWidget {
   /// activity coin), not the student's total (the ring coin).
   final bool pointsAreActivity;
 
+  /// The line under the back-button bar. Off when a step bar follows: it draws
+  /// its own line (Figma M-C03).
+  final bool showDivider;
+
   const AppHeader({
     super.key,
     required this.title,
@@ -41,6 +45,7 @@ class AppHeader extends StatelessWidget {
     this.badge,
     this.onAskTap,
     this.pointsAreActivity = false,
+    this.showDivider = true,
   });
 
   @override
@@ -54,9 +59,11 @@ class AppHeader extends StatelessWidget {
       return Container(
         height: 69,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: Colors.white,
-          border: Border(bottom: BorderSide(color: AppTheme.borderColor)),
+          border: showDivider
+              ? const Border(bottom: BorderSide(color: AppTheme.borderColor))
+              : null,
         ),
         child: Row(
           children: [
@@ -188,21 +195,21 @@ class AppHeader extends StatelessWidget {
           }
 
           if (compact) {
-            // Figma M-F2-01: the greeting, the pill and Ask TAP are one row. A
-            // long name wraps to two lines instead of pushing the buttons down.
+            // The name has its own row, the pill and Ask TAP are below it (product
+            // tracker 14). A long name no longer wraps next to the buttons.
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 topRow,
                 const SizedBox(height: 18),
+                greeting,
+                const SizedBox(height: 12),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(child: greeting),
-                    const SizedBox(width: 8),
                     MetricPill(label: context.l10n.headerPoints(points)),
                     if (onAskTap != null) ...[
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       AskTapButton(onPressed: onAskTap!),
                     ],
                   ],

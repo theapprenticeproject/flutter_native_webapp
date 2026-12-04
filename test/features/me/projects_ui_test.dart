@@ -240,6 +240,72 @@ void main() {
     expect(seen, 1);
   });
 
+  // Tracker 18: the points of the project, in the sheet and on the page.
+  group('the points of a project', () {
+    Future<void> sheet(WidgetTester t, FeedbackStage st, {int review = 0}) =>
+        _pump(
+          t,
+          ProjectSheet(
+            project: _p('Get Ready', st),
+            reviewPoints: review,
+            onSeeWork: () {},
+            onClose: () {},
+          ),
+        );
+
+    testWidgets('waiting: a coin and "Points after feedback"', (tester) async {
+      await sheet(tester, FeedbackStage.waiting);
+      expect(find.text('Points after feedback'), findsOneWidget);
+      expect(find.byKey(const ValueKey('points-coin')), findsOneWidget);
+    });
+
+    testWidgets('slow feedback says the same', (tester) async {
+      await sheet(tester, FeedbackStage.slow);
+      expect(find.text('Points after feedback'), findsOneWidget);
+    });
+
+    testWidgets('valid: "+N points" from the Worker rule', (tester) async {
+      await sheet(tester, FeedbackStage.valid, review: 15);
+      expect(find.text('+15 points'), findsOneWidget);
+      expect(find.text('Points after feedback'), findsNothing);
+    });
+
+    testWidgets('valid but the rule is not known: no points line', (
+      tester,
+    ) async {
+      await sheet(tester, FeedbackStage.valid);
+      expect(find.byKey(const ValueKey('points-coin')), findsNothing);
+    });
+
+    testWidgets('not valid: +0 points', (tester) async {
+      await sheet(tester, FeedbackStage.notValid, review: 15);
+      expect(find.text('+0 points'), findsOneWidget);
+    });
+
+    testWidgets('not sent: no points line', (tester) async {
+      await sheet(tester, FeedbackStage.notSent, review: 15);
+      expect(find.byKey(const ValueKey('points-coin')), findsNothing);
+    });
+
+    testWidgets('the page shows it under the date', (tester) async {
+      await _pumpPage(
+        tester,
+        ProjectPage(
+          project: _p(
+            'Get Ready',
+            FeedbackStage.waiting,
+            at: DateTime(2026, 9, 5, 18, 10),
+          ),
+          onSendAgain: () {},
+        ),
+      );
+      expect(
+        tester.getTopLeft(find.text('Points after feedback')).dy,
+        greaterThan(tester.getTopLeft(find.textContaining('Shared 5 Sep')).dy),
+      );
+    });
+  });
+
   // Product bug #7: on a short window the "See my work" button went below the
   // screen. The content scrolls and the button stays in view.
   testWidgets('a tall sheet scrolls and See my work stays in view', (

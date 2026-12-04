@@ -11,6 +11,7 @@ import '../../../domain/learning_progress/home_dashboard_provider.dart';
 import '../../../domain/me/me_provider.dart';
 import '../../../domain/me/my_projects.dart';
 import '../../../domain/profile/profile_provider.dart';
+import '../../../domain/progress/app_config_provider.dart';
 import '../../../shared/widgets/app_nav.dart';
 import '../../../shared/widgets/settings_sheet.dart';
 import '../../../shared/widgets/load_error_view.dart';
@@ -58,7 +59,7 @@ class MeScreen extends ConsumerWidget {
   }
 
   /// The sheet of a project (design M-ME-01). "See my work" opens its page.
-  void _showProject(BuildContext context, MyProject project) {
+  void _showProject(BuildContext context, MyProject project, int reviewPoints) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled:
@@ -68,6 +69,7 @@ class MeScreen extends ConsumerWidget {
       ),
       builder: (sheet) => ProjectSheet(
         project: project,
+        reviewPoints: reviewPoints,
         onClose: () => Navigator.of(sheet).pop(),
         onSeeWork: () {
           Navigator.of(sheet).pop();
@@ -75,6 +77,7 @@ class MeScreen extends ConsumerWidget {
             MaterialPageRoute<void>(
               builder: (_) => ProjectPage(
                 project: project,
+                reviewPoints: reviewPoints,
                 // Send again starts from the activity card on Home.
                 onSendAgain: () => context.go(AppRoutes.home),
               ),
@@ -120,7 +123,16 @@ class MeScreen extends ConsumerWidget {
                     onEditProfile: () => context.go(AppRoutes.profile),
                     canSwitchProfile: profileCount >= 2,
                     onStartActivity: () => context.go(AppRoutes.home),
-                    onOpenProject: (p) => _showProject(context, p),
+                    onOpenProject: (p) => _showProject(
+                      context,
+                      p,
+                      ref
+                              .read(appConfigProvider)
+                              .valueOrNull
+                              ?.rules
+                              .reviewValid ??
+                          0,
+                    ),
                   ),
                 ),
               ],

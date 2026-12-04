@@ -9,22 +9,22 @@ import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/app_primary_button.dart';
 import '../project_text.dart';
 import 'project_chip.dart';
+import 'project_points.dart';
 
 /// One project in full (design M-ME-01): its state, when it was sent, the work,
 /// and what TAP Buddy thinks. Work that was not right also gets a warning and a
 /// way to send it again.
-///
-/// shortcut: the points of the project (design: "+40 points") are not shown. The
-/// Worker's submission list has no points for each work yet.
 class ProjectPage extends StatelessWidget {
   const ProjectPage({
     required this.project,
     required this.onSendAgain,
+    this.reviewPoints = 0,
     super.key,
   });
 
   final MyProject project;
   final VoidCallback onSendAgain;
+  final int reviewPoints;
 
   String? _sent(BuildContext context) {
     final at = project.createdAt;
@@ -95,6 +95,11 @@ class ProjectPage extends StatelessWidget {
                 ],
               ),
             ],
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ProjectPoints(project, reviewPoints: reviewPoints),
+            ),
             const SizedBox(height: 14),
             Container(
               height: 220,

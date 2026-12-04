@@ -7,6 +7,7 @@ import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/app_tonal_button.dart';
 import '../project_text.dart';
 import 'project_chip.dart';
+import 'project_points.dart';
 
 /// The bottom sheet of a project (design M-ME-01): its name, a picture of the
 /// work, how it stands, and "See my work".
@@ -15,12 +16,14 @@ class ProjectSheet extends StatelessWidget {
     required this.project,
     required this.onSeeWork,
     required this.onClose,
+    this.reviewPoints = 0,
     super.key,
   });
 
   final MyProject project;
   final VoidCallback onSeeWork;
   final VoidCallback onClose;
+  final int reviewPoints;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +87,11 @@ class ProjectSheet extends StatelessWidget {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: ProjectChip(project),
+                    ),
+                    const SizedBox(height: 10),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: ProjectPoints(project, reviewPoints: reviewPoints),
                     ),
                     const SizedBox(height: 10),
                     Text(

@@ -212,6 +212,7 @@ void main() {
     Object? syncCompleted;
     String? syncSubmissionFor;
     var syncFails = false;
+    var syncFailStatus = 500;
 
     setUp(() async {
       syncUnit = 'Unit -3-Course-A-3';
@@ -219,6 +220,7 @@ void main() {
       syncCompleted = null;
       syncSubmissionFor = null;
       syncFails = false;
+      syncFailStatus = 500;
       FlutterSecureStorage.setMockInitialValues({});
       dir = await Directory.systemTemp.createTemp('tap_worker_unit_');
       Hive.init(dir.path);
@@ -236,7 +238,7 @@ void main() {
       ]);
       adapter = FakeWorkerAdapter(
         (_) => syncFails
-            ? failure(500, 'SERVER_ERROR', 'x')
+            ? failure(syncFailStatus, 'RATE_LIMITED', 'x')
             : ok({
                 'changed': true,
                 'updated_at': 9,
@@ -326,6 +328,28 @@ void main() {
       syncFails = true;
       await repo.refreshPoints('S1');
       expect(await indexAfterAlign(), 0);
+    });
+
+    // Tracker (Dec 4): a student watched the video and sent the work, then Home
+    // showed "Start Activity" while /progress/sync answered 429.
+    test('429 on sync: the video and the work done on the phone stay', () async {
+      syncFails = true;
+      syncFailStatus = 429;
+      await repo.applyLocalProgress(learnerId: 'S1', xp: 5, videoIndex: 1);
+      await repo.applyLocalProgress(
+        learnerId: 'S1',
+        xp: 5,
+        submissionIndex: 1,
+        submissionSentOnly: true,
+      );
+      await repo.refreshPoints('S1');
+      final state = await repo.alignToWorkerUnit('S1', _units);
+      expect(state.enrollment!.videosCompleted, 1);
+      expect(
+        cache.getForeverRaw(CacheKeys.activityProgress('S1')),
+        isNotNull,
+        reason: 'the saved steps are not deleted',
+      );
     });
 
     test(

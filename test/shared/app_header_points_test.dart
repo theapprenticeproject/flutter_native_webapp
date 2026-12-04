@@ -96,11 +96,11 @@ void main() {
       expect(find.text('Have a look at your progress'), findsOneWidget);
     });
 
-    testWidgets('the greeting and the pill are on one row', (tester) async {
+    testWidgets('the greeting is above the pill (tracker 14)', (tester) async {
       await _pump(tester, home);
       final hi = tester.getCenter(find.textContaining('Hi Aarav'));
       final pill = tester.getCenter(find.text('3 Points'));
-      expect((hi.dy - pill.dy).abs(), lessThan(4));
+      expect(pill.dy, greaterThan(hi.dy + 20));
     });
 
     testWidgets('the pill is 40 high with the ring coin', (tester) async {
@@ -258,5 +258,35 @@ void askTapButtonTests() {
       expect(find.byKey(const ValueKey('points-coin')), findsNothing);
       expect(find.text('40'), findsOneWidget);
     });
+  });
+
+  // Tracker 17 (Figma M-C03): no line between the back-button bar and the step
+  // bar. The step bar draws its own line below. With no step bar (the start
+  // page) the header keeps its line.
+  Border? bottomOf(WidgetTester tester) {
+    final box = tester.widget<Container>(find.byType(Container).first);
+    return (box.decoration! as BoxDecoration).border as Border?;
+  }
+
+  testWidgets('the back header has no line when a step bar follows', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: AppHeader(title: '', showBack: true, showDivider: false),
+        ),
+      ),
+    );
+    expect(bottomOf(tester), isNull);
+  });
+
+  testWidgets('the back header has a #DEDEE3 line by default', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: AppHeader(title: '', showBack: true)),
+      ),
+    );
+    expect(bottomOf(tester)!.bottom.color, const Color(0xFFDEDEE3));
   });
 }

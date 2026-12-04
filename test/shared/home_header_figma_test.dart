@@ -64,6 +64,21 @@ void main() {
     expect(tester.takeException(), isNull, reason: 'the row overflowed');
   });
 
+  // Tracker 14: the name has its own row, so it never wraps next to the buttons.
+  testWidgets('the name is on top, the pill and Ask TAP are below it', (
+    tester,
+  ) async {
+    await _pump(tester, name: 'Shivansh Pant');
+    final hi = find.textContaining('Shivansh Pant');
+    expect(
+      tester.getBottomLeft(hi).dy,
+      lessThanOrEqualTo(
+        tester.getTopLeft(find.byKey(const ValueKey('points-pill'))).dy,
+      ),
+    );
+    expect(tester.getSize(hi).height, lessThan(30), reason: 'one line');
+  });
+
   testWidgets('Ask TAP is 96 x 48 and the pill is 40 high', (tester) async {
     await _pump(tester);
     final ask = tester.getSize(find.byType(AskTapButton));

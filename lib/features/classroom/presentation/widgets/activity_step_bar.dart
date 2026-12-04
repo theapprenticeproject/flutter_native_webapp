@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_theme.dart';
 
 import '../../../../core/theme/app_text.dart';
 import '../../../../l10n/l10n.dart';
@@ -41,7 +42,7 @@ class ActivityStepBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 11),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFE7E7EF))),
+        border: Border(bottom: BorderSide(color: AppTheme.borderColor)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
