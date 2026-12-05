@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_theme.dart';
 import '../../models/class_chat_message_model.dart';
 import '../../providers/class_chat_controller.dart';
 import 'class_message_content.dart';
+import 'class_typing_indicator.dart';
 
 class ClassChatBubbleRow extends StatelessWidget {
   const ClassChatBubbleRow({
@@ -21,8 +21,11 @@ class ClassChatBubbleRow extends StatelessWidget {
 
     if (message.contentType == ClassChatContentType.loading) {
       return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 14),
-        child: Center(child: _TypingIndicator()),
+        padding: EdgeInsets.symmetric(vertical: 6),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: ClassTypingIndicator(),
+        ),
       );
     }
 
@@ -72,68 +75,6 @@ class ClassChatBubbleRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _TypingIndicator extends StatefulWidget {
-  const _TypingIndicator();
-
-  @override
-  State<_TypingIndicator> createState() => _TypingIndicatorState();
-}
-
-class _TypingIndicatorState extends State<_TypingIndicator>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 900),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: AppTheme.classroomMessageSurface,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: SizedBox(
-        width: 40,
-        height: 16,
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: List.generate(3, (i) {
-                final t = (_controller.value + (i * 0.2)) % 1.0;
-                final scale =
-                    0.6 + 0.4 * (1 - (t - 0.5).abs() * 2).clamp(0.0, 1.0);
-                return Transform.scale(
-                  scale: scale,
-                  child: const CircleAvatar(
-                    radius: 3,
-                    backgroundColor: AppTheme.imagePlaceholder,
-                  ),
-                );
-              }),
-            );
-          },
-        ),
       ),
     );
   }
