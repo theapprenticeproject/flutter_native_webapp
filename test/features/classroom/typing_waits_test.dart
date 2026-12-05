@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/models/class_chat_message_model.dart';
+import 'package:tapapp/features/classroom/models/submission_answer_model.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_card_shell.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_message_content.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_typing_indicator.dart';
@@ -51,6 +54,54 @@ void main() {
         expect(at('AF-006'), lessThan(at('AF-007')));
       },
     );
+
+    // PM (feedback.png): TAP Buddy "writes" before "Hey Rajesh! Thanks for
+    // sending me your work", the messages that wait for the feedback.
+    // PM (quiz_start.png, M-C19 and M-C20): TAP Buddy "writes" after "I am so
+    // proud of you" and before "Let's start the ... Quiz".
+    test('typing before the quiz start bubble', () async {
+      h.controller.openVideo();
+      await h.controller.markVideoWatched();
+      h.controller.continueCheckpoint('video_reward');
+      await h.until(() => h.has('AF-007'));
+      // What was on screen at each change from here on.
+      final shots = <List<String>>[];
+      h.controller.addListener(
+        () => shots.add([for (final m in h.thread) m.stepId]),
+      );
+      await h.controller.submitAssignmentAnswer(
+        SubmissionAnswer.image('p.jpg', bytes: Uint8List.fromList([1, 2, 3])),
+      );
+      await h.until(() => h.has('QUIZ-START'));
+
+      final first = shots.indexWhere((s) => s.contains('QUIZ-START'));
+      expect(first, greaterThan(0));
+      expect(
+        shots[first],
+        isNot(contains('TYPING')),
+        reason: 'the marker goes when the bubble comes up',
+      );
+      final lastMarker = shots
+          .sublist(0, first)
+          .lastIndexWhere((s) => s.contains('TYPING'));
+      expect(lastMarker, isNonNegative, reason: 'the marker was there before');
+      // After the last marker only the bubble and its button were added.
+      final base = [
+        for (final id in shots[lastMarker])
+          if (id != 'TYPING') id,
+      ];
+      expect(shots[first], [...base, 'SAY', 'QUIZ-START']);
+    });
+
+    test('typing before the waiting-for-feedback messages', () async {
+      final w = await ChatHarness.start(waiting: true);
+      addTearDown(w.close);
+      expect(w.has('TYPING'), isTrue, reason: 'the marker comes first');
+      expect(w.thread.where((m) => m.stepId == 'SAY'), isEmpty);
+      await w.until(() => w.has('WAITING'));
+      expect(w.has('TYPING'), isFalse, reason: 'it goes when they come up');
+      expect(w.thread.where((m) => m.stepId == 'SAY'), hasLength(3));
+    });
 
     test('there is only ever one marker', () async {
       h.controller.openVideo();

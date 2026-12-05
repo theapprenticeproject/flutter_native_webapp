@@ -172,6 +172,9 @@ class ChatHarness {
   static Future<ChatHarness> start({
     int questions = 2,
     bool notValid = false,
+
+    /// The student comes back after the work was sent: it waits for feedback.
+    bool waiting = false,
   }) async {
     final h = ChatHarness();
     FlutterSecureStorage.setMockInitialValues({});
@@ -202,7 +205,7 @@ class ChatHarness {
           as Map<String, dynamic>,
     );
     final state = await learner.fetchState(learnerId: 'S1');
-    if (notValid) {
+    if (notValid || waiting) {
       state.enrollment = const EnrollmentModel(
         videosCompleted: 1,
         quizzesCompleted: 1,
@@ -222,7 +225,11 @@ class ChatHarness {
       stepRecorder: h.recorder,
       workSubmitter: FakeSubmitter(),
       feedbackTracker: FakeTracker(),
-      initialFeedback: notValid ? FeedbackStage.notValid : null,
+      initialFeedback: notValid
+          ? FeedbackStage.notValid
+          : waiting
+          ? FeedbackStage.waiting
+          : null,
       stepPause: const Duration(milliseconds: 50),
     );
     return h;

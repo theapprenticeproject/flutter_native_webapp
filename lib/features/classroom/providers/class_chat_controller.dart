@@ -661,18 +661,21 @@ class ClassChatController extends ChangeNotifier {
     _dropStatus();
     // Design M-C29: TAP Buddy says it is still checking, then the way out. The
     // app checks by itself, so there is no "Check again" button (product #53).
-    _say(l.chatWaitingHi(firstName(studentName)), status: true);
-    _say(l.chatWaitingStill, status: true);
-    _say(l.chatWaitingKeep, status: true);
-    _pushCheckpoint(
-      stepId: 'WAITING',
-      image: null,
-      text: '',
-      buttonLabel: l.chatBackHome,
-      action: 'not_today',
-      extra: {'bare': true, 'status': true},
-    );
-    _startFeedbackPolling();
+    // TAP Buddy "writes" first, as after the quiz result (PM, feedback.png).
+    _scheduleAutoAdvance(stepPause.inMilliseconds, () {
+      _say(l.chatWaitingHi(firstName(studentName)), status: true);
+      _say(l.chatWaitingStill, status: true);
+      _say(l.chatWaitingKeep, status: true);
+      _pushCheckpoint(
+        stepId: 'WAITING',
+        image: null,
+        text: '',
+        buttonLabel: l.chatBackHome,
+        action: 'not_today',
+        extra: {'bare': true, 'status': true},
+      );
+      _startFeedbackPolling();
+    }, typing: true);
   }
 
   Timer? _feedbackPoll;
@@ -1051,15 +1054,18 @@ class ClassChatController extends ChangeNotifier {
   /// Design M-C20: "Let's start the ... Quiz", then a "Quiz" button. The student
   /// taps it ([_startQuiz]) and the first question follows.
   void _showQuizStartCheckpoint() {
-    _say(l.chatStartQuiz(_currentUnit.name));
-    _pushCheckpoint(
-      stepId: 'QUIZ-START',
-      image: null,
-      text: '',
-      buttonLabel: l.chatQuizButton,
-      action: 'quiz_start',
-    );
-    _quizStartOpen = true;
+    // TAP Buddy "writes" first (Figma M-C19 and M-C20, PM quiz_start.png).
+    _scheduleAutoAdvance(stepPause.inMilliseconds, () {
+      _say(l.chatStartQuiz(_currentUnit.name));
+      _pushCheckpoint(
+        stepId: 'QUIZ-START',
+        image: null,
+        text: '',
+        buttonLabel: l.chatQuizButton,
+        action: 'quiz_start',
+      );
+      _quizStartOpen = true;
+    }, typing: true);
   }
 
   bool _quizStartOpen = false;
