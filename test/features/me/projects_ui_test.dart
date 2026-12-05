@@ -687,6 +687,39 @@ void main() {
 
     Finder circle(String state) => find.byKey(ValueKey('node-circle-$state'));
 
+    // Tracker (Dec 5, journey2.png): a long name ran past the right edge.
+    for (final width in [300.0, 325.0, 343.0]) {
+      testWidgets('a long project name wraps inside a $width wide map', (
+        tester,
+      ) async {
+        await _pump(
+          tester,
+          SizedBox(
+            width: width,
+            child: ProjectJourney(
+              projects: [
+                _p('Introduction to animation world', FeedbackStage.notSent),
+                for (final n in ['B', 'C', 'D', 'E', 'F'])
+                  _p(n, FeedbackStage.notSent),
+              ],
+              studentName: 'Rajesh Sib',
+              onOpen: (_) {},
+              onStart: () {},
+              subject: 'coding',
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final map = tester.getRect(find.byKey(const ValueKey('journey-map')));
+        final name = tester.getRect(
+          find.text('Introduction to animation world'),
+        );
+        expect(name.left, greaterThanOrEqualTo(map.left));
+        expect(name.right, lessThanOrEqualTo(map.right));
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     // Figma M-ME-01 "Status badge": 30 x 30, a 3 px white border, at the bottom
     // right of the circle: green with a check when the feedback is given, amber
     // (#FCEFD6) with a clock while it is pending.

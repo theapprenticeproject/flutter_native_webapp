@@ -216,6 +216,19 @@ class _JourneyMapState extends State<_JourneyMap> {
               return dx.clamp(-room, room).toDouble();
             }
 
+            // How far node [i] is from the middle. The tag "You are here" (92 wide,
+            // 28 to the left of the ring) must fit inside the map, so the current
+            // node stays far enough to the right (Figma M-ME-01: 38).
+            double nodeDx(int i) {
+              final offset = _offsets[i % _offsets.length];
+              return at(
+                ordered[i].state == PathState.current
+                    ? math.max(offset, 190 - box.maxWidth / 2)
+                    : offset,
+                96,
+              );
+            }
+
             return Column(
               children: [
                 const SizedBox(height: 16),
@@ -242,19 +255,14 @@ class _JourneyMapState extends State<_JourneyMap> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 28),
                     child: _Row(
-                      dx: at(
-                        // The tag "You are here" (92 wide, 28 to the left of the
-                        // ring) must fit inside the map: the current node stays
-                        // far enough to the right (Figma M-ME-01: 38).
-                        ordered[i].state == PathState.current
-                            ? math.max(
-                                _offsets[i % _offsets.length],
-                                190 - box.maxWidth / 2,
-                              )
-                            : _offsets[i % _offsets.length],
-                        96,
-                      ),
+                      dx: nodeDx(i),
                       child: _Node(
+                        // The name is centred under the circle: it may be as wide
+                        // as the room on the nearer side allows, then it wraps.
+                        labelWidth: math.max(
+                          96,
+                          box.maxWidth - 2 * nodeDx(i).abs() - 16,
+                        ),
                         key: ordered[i].state == PathState.current
                             ? _currentKey
                             : null,
@@ -307,6 +315,7 @@ class _Node extends StatelessWidget {
     required this.subject,
     required this.onOpen,
     required this.onStart,
+    required this.labelWidth,
   });
 
   final PathNode node;
@@ -314,6 +323,9 @@ class _Node extends StatelessWidget {
   final String? subject;
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
+
+  /// The most the name under the circle may take; a longer name wraps.
+  final double labelWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -457,7 +469,10 @@ class _Node extends StatelessWidget {
           else
             circle,
           const SizedBox(height: 12),
-          label,
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: labelWidth),
+            child: label,
+          ),
         ],
       ),
     );
