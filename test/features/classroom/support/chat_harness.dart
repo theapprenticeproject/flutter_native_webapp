@@ -231,6 +231,7 @@ class ChatHarness {
           ? FeedbackStage.waiting
           : null,
       stepPause: const Duration(milliseconds: 50),
+      typingPause: const Duration(milliseconds: 50),
     );
     return h;
   }

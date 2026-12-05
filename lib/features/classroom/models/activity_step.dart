@@ -49,7 +49,8 @@ ActivityStepBarState activityStepBar({
   return ActivityStepBarState(
     done: done,
     current: current,
-    skipped: skipMake && !done.contains(ActivityStep.make)
+    // Stays amber until the work is sent, also when it is the current step again.
+    skipped: makePostponed && !done.contains(ActivityStep.make)
         ? {ActivityStep.make}
         : const {},
   );

@@ -51,6 +51,7 @@ class ClassChatController extends ChangeNotifier {
     FeedbackStage? initialFeedback,
     VoidCallback? onProgressSaved,
     this.stepPause = const Duration(milliseconds: 800),
+    this.typingPause = const Duration(seconds: 3),
   }) : _flow = flow,
        _unit = unit,
        _nextUnit = nextUnit,
@@ -68,6 +69,9 @@ class ClassChatController extends ChangeNotifier {
   /// The wait before the chat goes on by itself to the next step. Short: the
   /// student can scroll back to read.
   final Duration stepPause;
+
+  /// How long the "writing" dots show at least (PM: 800 ms went by unseen).
+  final Duration typingPause;
 
   final String learnerId;
   final String phone;
@@ -1603,7 +1607,10 @@ class ClassChatController extends ChangeNotifier {
     bool typing = false,
   }) {
     if (typing) _showTyping();
-    final timer = Timer(Duration(milliseconds: ms), () {
+    final wait = typing && ms < typingPause.inMilliseconds
+        ? typingPause.inMilliseconds
+        : ms;
+    final timer = Timer(Duration(milliseconds: wait), () {
       if (_disposed) return;
       if (typing) _hideTyping();
       callback();

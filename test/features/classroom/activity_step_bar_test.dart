@@ -89,7 +89,7 @@ void main() {
   });
 
   // Tracker (Dec 4) and Figma "Make · later": a postponed Make is a dashed amber
-  // dot with the label "Make (later)", until the quiz is done.
+  // dot with the label "Make (later)", until the work is sent.
   group('a skipped Make (later)', () {
     test('is skipped while the quiz is not done', () {
       final s = _bar(video: true, postponed: true);
@@ -97,9 +97,9 @@ void main() {
       expect(s.current, ActivityStep.quiz);
     });
 
-    test('comes back as the current step after the quiz', () {
+    test('stays amber when it is the current step again after the quiz', () {
       final s = _bar(video: true, postponed: true, quiz: true);
-      expect(s.skipped, isEmpty);
+      expect(s.skipped, {ActivityStep.make});
       expect(s.current, ActivityStep.make);
     });
 
