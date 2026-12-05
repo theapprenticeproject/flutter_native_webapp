@@ -344,6 +344,15 @@ class ClassChatController extends ChangeNotifier {
       case 'AF-004':
         _showVideoStartCheckpoint();
         return;
+      case 'AF-006':
+        // Figma M-S-07: TAP Buddy "writes" before the first bubble of the work
+        // step (the pink line at the top).
+        _scheduleAutoAdvance(
+          stepPause.inMilliseconds,
+          () => _emitStaticStep(step),
+          typing: true,
+        );
+        return;
       case 'AF-007':
         _emitAssignmentStep(step);
         return;
@@ -381,10 +390,16 @@ class ClassChatController extends ChangeNotifier {
       return;
     }
 
+    // Between the bubble and the task card TAP Buddy "writes" (Figma M-S-07).
+    final typing = next == 'AF-007';
     if (step.autoAdvanceMs != null) {
-      _scheduleAutoAdvance(step.autoAdvanceMs!, () => _runStep(next));
+      _scheduleAutoAdvance(
+        step.autoAdvanceMs!,
+        () => _runStep(next),
+        typing: typing,
+      );
     } else {
-      _scheduleAutoAdvance(1100, () => _runStep(next));
+      _scheduleAutoAdvance(1100, () => _runStep(next), typing: typing);
     }
   }
 
@@ -1574,12 +1589,39 @@ class ClassChatController extends ChangeNotifier {
     unawaited(_completeUnitThenReveal());
   }
 
-  void _scheduleAutoAdvance(int ms, VoidCallback callback) {
+  /// Runs [callback] after [ms]. With [typing], the chat shows TAP Buddy
+  /// "writing" while it waits, and takes it away just before the next message.
+  void _scheduleAutoAdvance(
+    int ms,
+    VoidCallback callback, {
+    bool typing = false,
+  }) {
+    if (typing) _showTyping();
     final timer = Timer(Duration(milliseconds: ms), () {
       if (_disposed) return;
+      if (typing) _hideTyping();
       callback();
     });
     _pendingTimers.add(timer);
+  }
+
+  static const _typingStepId = 'TYPING';
+
+  void _showTyping() {
+    _messages.removeWhere((m) => m.stepId == _typingStepId);
+    _push(
+      ClassChatMessage(
+        id: _newId(),
+        stepId: _typingStepId,
+        sender: ClassChatSender.bot,
+        contentType: ClassChatContentType.loading,
+      ),
+    );
+  }
+
+  void _hideTyping() {
+    _messages.removeWhere((m) => m.stepId == _typingStepId);
+    notifyListeners();
   }
 
   void _push(ClassChatMessage message) {

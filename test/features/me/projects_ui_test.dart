@@ -7,6 +7,7 @@ import 'package:tapapp/features/me/presentation/project_journey.dart';
 import 'package:tapapp/features/me/presentation/project_page.dart';
 import 'package:tapapp/features/me/presentation/project_sheet.dart';
 import 'package:tapapp/shared/widgets/app_icon.dart';
+import 'package:tapapp/shared/widgets/dashed_circle.dart';
 
 /// Design M-ME-01: the project path, the bottom sheet and the project page.
 MyProject _p(
@@ -685,6 +686,57 @@ void main() {
     }
 
     Finder circle(String state) => find.byKey(ValueKey('node-circle-$state'));
+
+    // Tracker #5: a project waiting for a rework (the work was not right) has a
+    // dashed outer circle (Figma "Selected ring": 3 px #5B5BD6, dash 6 gap 4).
+    group('the dashed ring of a project to redo', () {
+      Future<void> pumpWith(WidgetTester tester, FeedbackStage current) async {
+        await _pump(
+          tester,
+          ProjectJourney(
+            projects: [
+              _p('Done One', FeedbackStage.valid),
+              _p('To Do', current),
+              _p('Three', FeedbackStage.notSent),
+            ],
+            studentName: 'Aarav Kumar',
+            onOpen: (_) {},
+            onStart: () {},
+            subject: 'coding',
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('not valid: a dashed circle around the project', (
+        tester,
+      ) async {
+        await pumpWith(tester, FeedbackStage.notValid);
+        final ring = tester.widget<DashedCircle>(
+          find.byKey(const ValueKey('node-dashed-ring')),
+        );
+        expect(
+          [ring.size, ring.color, ring.strokeWidth, ring.dash, ring.gap],
+          [124, const Color(0xFF5B5BD6), 3, 6, 4],
+        );
+        // It is around the project circle, in the same place as the plain ring.
+        expect(
+          tester.getCenter(find.byKey(const ValueKey('node-dashed-ring'))),
+          tester.getCenter(find.byKey(const ValueKey('node-ring'))),
+        );
+      });
+
+      for (final stage in [
+        FeedbackStage.notSent,
+        FeedbackStage.waiting,
+        FeedbackStage.valid,
+      ]) {
+        testWidgets('$stage: no dashed circle', (tester) async {
+          await pumpWith(tester, stage);
+          expect(find.byKey(const ValueKey('node-dashed-ring')), findsNothing);
+        });
+      }
+    });
 
     testWidgets('a grey box, 400 high, radius 16, that clips and scrolls', (
       tester,

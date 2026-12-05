@@ -7,6 +7,7 @@ import '../../../domain/me/my_projects.dart';
 import '../../../domain/submission/feedback_state.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/app_icon.dart';
+import '../../../shared/widgets/dashed_circle.dart';
 import '../project_text.dart';
 
 /// Figma text-secondary and text-accent.
@@ -373,6 +374,17 @@ class _Node extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                   ),
+                  // The work was not right and is waiting for a redo: the outer
+                  // circle is dashed (Figma "Selected ring", product tracker #5).
+                  if (p.stage == FeedbackStage.notValid)
+                    const DashedCircle(
+                      key: ValueKey('node-dashed-ring'),
+                      size: 124,
+                      color: Color(0xFF5B5BD6),
+                      strokeWidth: 3,
+                      dash: 6,
+                      gap: 4,
+                    ),
                   circle,
                   Positioned(
                     right: 124 + 28,

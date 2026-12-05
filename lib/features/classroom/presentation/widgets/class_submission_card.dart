@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'confetti_burst.dart';
@@ -23,6 +25,7 @@ import '../../../../shared/text/first_name.dart';
 import '../../models/submission_answer_model.dart';
 import '../../providers/class_chat_controller.dart';
 import 'class_card_shell.dart';
+import 'class_typing_indicator.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
 import '../../../../shared/widgets/app_tonal_button.dart';
 
@@ -55,9 +58,31 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
   /// The file is not a photo (or video): the red box of design M-S-05.
   bool _wrongFile = false;
 
+  /// A photo or video task comes in parts, with TAP Buddy "writing" between them
+  /// (Figma M-S-07 and M-S-09): 1 the task, 2 the "Add my work" box, 3 the
+  /// "I'll do it later" button. Other kinds come at once.
+  int _revealed = 3;
+  Timer? _revealTimer;
+
+  void _revealNext() {
+    _revealTimer = Timer(widget.controller.stepPause, () {
+      if (!mounted) return;
+      setState(() => _revealed++);
+      if (_revealed < 3) _revealNext();
+    });
+  }
+
   @override
   void initState() {
     super.initState();
+    if (_isMediaKind(
+      SubmissionKindResolver.fromSubTypes(
+        widget.message.data['subTypes'] as String? ?? '',
+      ),
+    )) {
+      _revealed = 1;
+      _revealNext();
+    }
     if (widget.message.data['autoPick'] == true) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final kind = SubmissionKindResolver.fromSubTypes(
@@ -77,6 +102,7 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
 
   @override
   void dispose() {
+    _revealTimer?.cancel();
     _textController.dispose();
     super.dispose();
   }
@@ -302,7 +328,7 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
     final isAwaiting = widget.controller.isAwaitingInput;
     final canInteract = isAwaiting && !_submitted;
 
-    return ClassCardShell(
+    final shell = ClassCardShell(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -410,9 +436,15 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
                 ),
               ),
             ),
-          _buildInputForKind(kind, canInteract),
+          if (!_isMediaKind(kind)) _buildInputForKind(kind, canInteract),
         ],
       ),
+    );
+    if (!_isMediaKind(kind)) return shell;
+    // Figma: the box and the button are their own items under the task card.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [shell, _buildInputForKind(kind, canInteract)],
     );
   }
 
@@ -551,117 +583,127 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (hasMedia) ...[
-          InkWell(
-            onTap: canInteract ? openPicker : null,
-            borderRadius: BorderRadius.circular(12),
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppTheme.borderColor),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    _isVideoPick
-                        ? Icons.videocam_outlined
-                        : Icons.image_outlined,
-                    color: AppTheme.buttonColor,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      _pickedMedia!.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
+        if (_revealed >= 2) ...[
+          if (hasMedia) ...[
+            InkWell(
+              onTap: canInteract ? openPicker : null,
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppTheme.borderColor),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      _isVideoPick
+                          ? Icons.videocam_outlined
+                          : Icons.image_outlined,
+                      color: AppTheme.buttonColor,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _pickedMedia!.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.inter(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                  ),
-                  const Icon(Icons.refresh_rounded, size: 18),
-                ],
+                    const Icon(Icons.refresh_rounded, size: 18),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
-        const SizedBox(height: 12),
-        DashedUploadBox(
-          error: _wrongFile,
-          child: Column(
-            children: [
-              if (_wrongFile)
-                const Icon(
-                  Icons.warning_amber_rounded,
-                  size: 40,
-                  color: AppTheme.dangerText,
-                )
-              else
-                const UploadBadge(),
-              const SizedBox(height: 12),
-              if (_wrongFile) ...[
+          ],
+          const SizedBox(height: 12),
+          DashedUploadBox(
+            error: _wrongFile,
+            child: Column(
+              children: [
+                if (_wrongFile)
+                  const Icon(
+                    Icons.warning_amber_rounded,
+                    size: 40,
+                    color: AppTheme.dangerText,
+                  )
+                else
+                  const UploadBadge(),
+                const SizedBox(height: 12),
+                if (_wrongFile) ...[
+                  Text(
+                    forceVideo
+                        ? context.l10n.classNotAVideo
+                        : context.l10n.classNotAPhoto,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppTheme.dangerText,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                AppPrimaryButton(
+                  label: _submitted
+                      ? context.l10n.classSent
+                      : hasMedia
+                      ? context.l10n.classShareSubmission
+                      : context.l10n.classAddMyWork,
+                  loading: _isPicking,
+                  onPressed: !canInteract || _isPicking
+                      ? null
+                      : (hasMedia ? onSubmit : openPicker),
+                ),
+                const SizedBox(height: 8),
                 Text(
                   forceVideo
-                      ? context.l10n.classNotAVideo
-                      : context.l10n.classNotAPhoto,
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: AppTheme.dangerText,
-                  ),
+                      ? context.l10n.classVideoNeeded
+                      : allowVideo
+                      ? context.l10n.classPhotoOrVideoNeeded
+                      : context.l10n.classPhotoNeeded,
+                  style: AppText.body(color: AppTheme.subheadingColor),
                 ),
-                const SizedBox(height: 10),
               ],
-              AppPrimaryButton(
-                label: _submitted
-                    ? context.l10n.classSent
-                    : hasMedia
-                    ? context.l10n.classShareSubmission
-                    : context.l10n.classAddMyWork,
-                loading: _isPicking,
-                onPressed: !canInteract || _isPicking
-                    ? null
-                    : (hasMedia ? onSubmit : openPicker),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                forceVideo
-                    ? context.l10n.classVideoNeeded
-                    : allowVideo
-                    ? context.l10n.classPhotoOrVideoNeeded
-                    : context.l10n.classPhotoNeeded,
-                style: AppText.body(color: AppTheme.subheadingColor),
-              ),
-            ],
+            ),
           ),
-        ),
-        // Design M-S-05: "Need help?" is outside the box, like "I'll do it later".
-        const SizedBox(height: 12),
-        SizedBox(
-          width: double.infinity,
-          child: AppTonalButton(
-            label: context.l10n.classNeedHelp,
-            onPressed: () => openAskTapFor(context, widget.controller),
-          ),
-        ),
-        const SizedBox(height: 8),
-        if (canInteract && !_isPicking)
+          // Design M-S-05: "Need help?" is outside the box, like "I'll do it later".
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             child: AppTonalButton(
-              label: context.l10n.classDoLater,
-              height: 56,
-              trailing: Icons.arrow_forward_rounded,
-              onPressed: () {
-                widget.controller.postponeSubmission();
-                _markSubmitted();
-              },
+              label: context.l10n.classNeedHelp,
+              onPressed: () => openAskTapFor(context, widget.controller),
             ),
+          ),
+        ],
+        if (_revealed >= 3) ...[
+          const SizedBox(height: 8),
+          if (canInteract && !_isPicking)
+            SizedBox(
+              width: double.infinity,
+              child: AppTonalButton(
+                label: context.l10n.classDoLater,
+                height: 56,
+                trailing: Icons.arrow_forward_rounded,
+                onPressed: () {
+                  widget.controller.postponeSubmission();
+                  _markSubmitted();
+                },
+              ),
+            ),
+        ],
+        // TAP Buddy "writes" until the last part comes up.
+        if (_revealed < 3)
+          const Padding(
+            padding: EdgeInsets.only(top: 12),
+            child: ClassTypingIndicator(),
           ),
       ],
     );
