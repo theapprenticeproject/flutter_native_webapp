@@ -37,4 +37,57 @@ void main() {
       );
     });
   }
+
+  // PM: the same as every other TAP Buddy bubble (Figma "Message Bubble/mobile",
+  // M-C03): 300 wide, radius 20, padding 16 and 12, Body Large text (16/24).
+  group('looks like every TAP Buddy bubble', () {
+    Future<void> pump(WidgetTester tester) => tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(width: 343, child: ClassVideoPrompt(text: text)),
+          ),
+        ),
+      ),
+    );
+
+    testWidgets('300 wide, on the left', (tester) async {
+      await pump(tester);
+      // The coloured bubble (the widget itself is as wide as its row).
+      final box = tester.getRect(
+        find
+            .descendant(
+              of: find.byType(ClassVideoPrompt),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      expect([box.left, box.width], [0, 300]);
+    });
+
+    testWidgets('radius 20, grey #EEEEF1, padding 16 and 12', (tester) async {
+      await pump(tester);
+      final c = tester.widget<Container>(
+        find.descendant(
+          of: find.byType(ClassVideoPrompt),
+          matching: find.byType(Container),
+        ),
+      );
+      final d = c.decoration! as BoxDecoration;
+      expect(d.borderRadius, BorderRadius.circular(20));
+      expect(d.color, const Color(0xFFEEEEF1));
+      expect(
+        c.padding,
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      );
+    });
+
+    testWidgets('the text is Body Large: 16, regular, line 24', (tester) async {
+      await pump(tester);
+      final style = tester.widget<Text>(find.text(text)).style!;
+      expect([style.fontSize, style.fontWeight], [16, FontWeight.w400]);
+      expect(style.height, 24 / 16);
+    });
+  });
 }
