@@ -93,7 +93,7 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
             },
           );
         },
-        data: (controller) => _ClassChatView(
+        data: (controller) => ClassChatView(
           controller: controller,
           onStartNextActivity: _startNextActivity,
         ),
@@ -106,8 +106,9 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
   );
 }
 
-class _ClassChatView extends ConsumerStatefulWidget {
-  const _ClassChatView({
+@visibleForTesting
+class ClassChatView extends ConsumerStatefulWidget {
+  const ClassChatView({
     required this.controller,
     required this.onStartNextActivity,
   });
@@ -116,10 +117,10 @@ class _ClassChatView extends ConsumerStatefulWidget {
   final VoidCallback onStartNextActivity;
 
   @override
-  ConsumerState<_ClassChatView> createState() => _ClassChatViewState();
+  ConsumerState<ClassChatView> createState() => _ClassChatViewState();
 }
 
-class _ClassChatViewState extends ConsumerState<_ClassChatView> {
+class _ClassChatViewState extends ConsumerState<ClassChatView> {
   final ScrollController _scrollController = ScrollController();
   int _lastMessageCount = 0;
 
@@ -149,7 +150,7 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
   }
 
   @override
-  void didUpdateWidget(covariant _ClassChatView oldWidget) {
+  void didUpdateWidget(covariant ClassChatView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller.removeListener(_onControllerChanged);
@@ -358,12 +359,17 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
                           );
 
                           if (!showRail) {
-                            return Center(
+                            // At the top, as tall as the screen: a short chat
+                            // starts under the step bar, not in the middle
+                            // (PM watch.png, Figma M-C03).
+                            return Align(
+                              alignment: Alignment.topCenter,
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(
                                   maxWidth: 760,
                                 ),
                                 child: Container(
+                                  height: constraints.maxHeight,
                                   color: AppTheme.classroomBackground,
                                   child: chatColumn,
                                 ),
