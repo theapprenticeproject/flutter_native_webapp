@@ -592,7 +592,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get classWatchVideo =>
-      'Watch the video by clicking on the link below📹 and earn *10 points*🪩\n\nClick here 👇👇👇';
+      'Watch the video by clicking on the link below📹 and earn *10 points*🪙\n\nClick here 👇👇👇';
 
   @override
   String classWatchTitle(String title) {
@@ -608,7 +608,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String chatVideoReward(String name, int points) {
-    return 'Wow! That’s amazing 🤩  $name, you just earned $points points🪩 for watching the video 🥳🥳🥳\n\nNow it’s time to do the activity submission 🌟';
+    return 'Wow! That’s amazing 🤩  $name, you just earned $points points🪙 for watching the video 🥳🥳🥳\n\nNow it’s time to do the activity submission 🌟';
   }
 
   @override

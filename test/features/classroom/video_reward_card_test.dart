@@ -22,7 +22,7 @@ Future<void> _pump(
           child: ClassVideoRewardCard(
             image: 'assets/class-screen/10Points.png',
             text:
-                'Wow! That’s amazing 🤩  Aarav, you just earned 10 points🪩 for '
+                'Wow! That’s amazing 🤩  Aarav, you just earned 10 points🪙 for '
                 'watching the video 🥳🥳🥳\n\nNow it’s time to do the activity '
                 'submission 🌟',
             buttonLabel: 'Continue',

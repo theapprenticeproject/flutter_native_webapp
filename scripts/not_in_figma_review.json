@@ -658,7 +658,7 @@
   {
    "key": "classWatchVideo",
    "group": "Used by the app, not in Figma. Please review.",
-   "figma": "Figma: 'Watch the video by clicking on the link below📹 and earn *10 points*🪙 Click here👇👇👇'. Same text; the emoji is 🪙 (coin), ours is 🪩.",
+   "figma": "Figma: 'Watch the video by clicking on the link below📹 and earn *10 points*🪙 Click here👇👇👇'. Same text and the same emoji (🪙, fixed 2026-12-05).",
    "check": "Not checked."
   },
   {
@@ -670,7 +670,7 @@
   {
    "key": "chatVideoReward",
    "group": "Used by the app, not in Figma. Please review.",
-   "figma": "Figma: 'Wow! That’s amazing 🤩 Aarav, you just earned 10 points🪙 for watching the video 🥳🥳🥳 Now it’s time to do the activity submission 🌟'. Same text; 🪙 in Figma, 🪩 in ours.",
+   "figma": "Figma: 'Wow! That’s amazing 🤩 Aarav, you just earned 10 points🪙 for watching the video 🥳🥳🥳 Now it’s time to do the activity submission 🌟'. Same text and the same emoji (🪙, fixed 2026-12-05).",
    "check": "Not checked."
   },
   {

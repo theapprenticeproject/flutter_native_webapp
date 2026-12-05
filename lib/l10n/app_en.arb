@@ -320,7 +320,7 @@
       }
     }
   },
-  "classWatchVideo": "Watch the video by clicking on the link below📹 and earn *10 points*🪩\n\nClick here 👇👇👇",
+  "classWatchVideo": "Watch the video by clicking on the link below📹 and earn *10 points*🪙\n\nClick here 👇👇👇",
   "classWatchTitle": "Watch: {title}",
   "@classWatchTitle": {
     "placeholders": {
@@ -331,7 +331,7 @@
   },
   "classTapBuddy": "TAP Buddy",
   "chatSaveVideoFailed": "We could not save that you watched the video. Please check your connection and retry.",
-  "chatVideoReward": "Wow! That’s amazing 🤩  {name}, you just earned {points} points🪩 for watching the video 🥳🥳🥳\n\nNow it’s time to do the activity submission 🌟",
+  "chatVideoReward": "Wow! That’s amazing 🤩  {name}, you just earned {points} points🪙 for watching the video 🥳🥳🥳\n\nNow it’s time to do the activity submission 🌟",
   "@chatVideoReward": {
     "placeholders": {
       "name": {

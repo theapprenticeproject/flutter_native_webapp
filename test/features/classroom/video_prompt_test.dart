@@ -7,7 +7,7 @@ import 'package:tapapp/features/classroom/presentation/widgets/class_video_promp
 /// no width limit, so it never wrapped.
 void main() {
   const text =
-      'Watch the video by clicking on the link below📹 and earn *10 points*🪩\n\n'
+      'Watch the video by clicking on the link below📹 and earn *10 points*🪙\n\n'
       'Click here 👇👇👇';
 
   for (final width in [280.0, 320.0, 412.0]) {

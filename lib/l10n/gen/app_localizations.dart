@@ -1139,7 +1139,7 @@ abstract class AppLocalizations {
   /// No description provided for @classWatchVideo.
   ///
   /// In en, this message translates to:
-  /// **'Watch the video by clicking on the link below📹 and earn *10 points*🪩\n\nClick here 👇👇👇'**
+  /// **'Watch the video by clicking on the link below📹 and earn *10 points*🪙\n\nClick here 👇👇👇'**
   String get classWatchVideo;
 
   /// No description provided for @classWatchTitle.
@@ -1163,7 +1163,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatVideoReward.
   ///
   /// In en, this message translates to:
-  /// **'Wow! That’s amazing 🤩  {name}, you just earned {points} points🪩 for watching the video 🥳🥳🥳\n\nNow it’s time to do the activity submission 🌟'**
+  /// **'Wow! That’s amazing 🤩  {name}, you just earned {points} points🪙 for watching the video 🥳🥳🥳\n\nNow it’s time to do the activity submission 🌟'**
   String chatVideoReward(String name, int points);
 
   /// No description provided for @chatTryPractice.

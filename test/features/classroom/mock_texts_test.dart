@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +21,7 @@ void main() {
   test('watch (M-C03)', () {
     expect(
       _en.classWatchVideo,
-      'Watch the video by clicking on the link below📹 and earn *10 points*🪩\n\n'
+      'Watch the video by clicking on the link below📹 and earn *10 points*🪙\n\n'
       'Click here 👇👇👇',
     );
   });
@@ -32,5 +33,18 @@ void main() {
       'You answered 4/5 questions correctly🥳 and earned 5 points 🪙 in total!😱💃\n\n'
       'Amazing champ!🙂',
     );
+  });
+
+  // Figma M-C03 and M-C05 end the points with the coin 🪙 (U+1FA99). The app had
+  // the disco ball 🪩 (U+1FAA9), which looks different and is missing on older
+  // phones.
+  test('the points emoji is the coin of the Figma, not the disco ball', () {
+    expect(_en.classWatchVideo, contains('🪙'));
+    expect(_en.chatVideoReward('Aarav', 10), contains('10 points🪙'));
+    for (final f in Directory('lib/l10n').listSync()) {
+      if (f is File && f.path.endsWith('.arb')) {
+        expect(f.readAsStringSync(), isNot(contains('🪩')), reason: f.path);
+      }
+    }
   });
 }
