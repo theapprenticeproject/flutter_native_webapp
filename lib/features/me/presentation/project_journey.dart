@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_text.dart';
@@ -240,7 +242,18 @@ class _JourneyMapState extends State<_JourneyMap> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 28),
                     child: _Row(
-                      dx: at(_offsets[i % _offsets.length], 96),
+                      dx: at(
+                        // The tag "You are here" (92 wide, 28 to the left of the
+                        // ring) must fit inside the map: the current node stays
+                        // far enough to the right (Figma M-ME-01: 38).
+                        ordered[i].state == PathState.current
+                            ? math.max(
+                                _offsets[i % _offsets.length],
+                                190 - box.maxWidth / 2,
+                              )
+                            : _offsets[i % _offsets.length],
+                        96,
+                      ),
                       child: _Node(
                         key: ordered[i].state == PathState.current
                             ? _currentKey
@@ -313,7 +326,7 @@ class _Node extends StatelessWidget {
     // Figma: 80 for locked and done (icon 30), 96 for the current (icon 36) with
     // a 124 ring behind it.
     final size = current ? 96.0 : 80.0;
-    final circle = Container(
+    final plainCircle = Container(
       key: ValueKey('node-circle-${node.state.name}'),
       width: size,
       height: size,
@@ -328,6 +341,53 @@ class _Node extends StatelessWidget {
         color: locked ? _secondary : Colors.white,
       ),
     );
+
+    // Figma "Status badge": 30 at the bottom right of the circle (56 of 80),
+    // green with a check when the feedback is given, amber with a clock while it
+    // is pending. Work to redo has the dashed ring instead.
+    final badge = switch ((node.state, p.stage)) {
+      (PathState.done, _) => (
+        'node-badge-done',
+        const Color(0xFF2FA866),
+        AppIcons.check,
+        Colors.white,
+      ),
+      (_, FeedbackStage.waiting) => (
+        'node-badge-waiting',
+        const Color(0xFFFCEFD6),
+        AppIcons.clock,
+        const Color(0xFF9A5B00),
+      ),
+      _ => null,
+    };
+    final circle = badge == null
+        ? plainCircle
+        : SizedBox(
+            width: size,
+            height: size,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                plainCircle,
+                Positioned(
+                  left: size * 0.7,
+                  top: size * 0.7,
+                  child: Container(
+                    key: ValueKey(badge.$1),
+                    width: 30,
+                    height: 30,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: badge.$2,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 3),
+                    ),
+                    child: AppIcon(badge.$3, size: 14, color: badge.$4),
+                  ),
+                ),
+              ],
+            ),
+          );
 
     final label = Column(
       mainAxisSize: MainAxisSize.min,

@@ -687,6 +687,130 @@ void main() {
 
     Finder circle(String state) => find.byKey(ValueKey('node-circle-$state'));
 
+    // Figma M-ME-01 "Status badge": 30 x 30, a 3 px white border, at the bottom
+    // right of the circle: green with a check when the feedback is given, amber
+    // (#FCEFD6) with a clock while it is pending.
+    group('the status badges', () {
+      Future<void> pumpWith(WidgetTester tester, FeedbackStage current) async {
+        await _pump(
+          tester,
+          ProjectJourney(
+            projects: [
+              _p('Done One', FeedbackStage.valid),
+              _p('To Do', current),
+              _p('Three', FeedbackStage.notSent),
+            ],
+            studentName: 'Aarav Kumar',
+            onOpen: (_) {},
+            onStart: () {},
+            subject: 'coding',
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      BoxDecoration deco(WidgetTester t, String key) =>
+          t.widget<Container>(find.byKey(ValueKey(key))).decoration!
+              as BoxDecoration;
+
+      testWidgets('a project with feedback: a green badge with a check', (
+        tester,
+      ) async {
+        await pumpWith(tester, FeedbackStage.notSent);
+        final badge = find.byKey(const ValueKey('node-badge-done'));
+        expect(tester.getSize(badge), const Size(30, 30));
+        final d = deco(tester, 'node-badge-done');
+        expect(d.color, const Color(0xFF2FA866));
+        expect(d.shape, BoxShape.circle);
+        expect((d.border! as Border).top.color, Colors.white);
+        expect((d.border! as Border).top.width, 3);
+        final icon = tester.widget<AppIcon>(
+          find.descendant(of: badge, matching: find.byType(AppIcon)),
+        );
+        expect([icon.asset, icon.color], [AppIcons.check, Colors.white]);
+        // At the bottom right of the 80 circle: 56 across and down (Figma).
+        final c = tester.getRect(circle('done').first);
+        final b = tester.getRect(badge);
+        expect([b.left - c.left, b.top - c.top], [56, 56]);
+      });
+
+      testWidgets('feedback pending: an amber badge with a clock', (
+        tester,
+      ) async {
+        await pumpWith(tester, FeedbackStage.waiting);
+        final badge = find.byKey(const ValueKey('node-badge-waiting'));
+        expect(tester.getSize(badge), const Size(30, 30));
+        expect(
+          deco(tester, 'node-badge-waiting').color,
+          const Color(0xFFFCEFD6),
+        );
+        final icon = tester.widget<AppIcon>(
+          find.descendant(of: badge, matching: find.byType(AppIcon)),
+        );
+        expect(
+          [icon.asset, icon.color],
+          [AppIcons.clock, const Color(0xFF9A5B00)],
+        );
+        // It sits on the current (96) circle: 0.7 across and down, as 56 of 80.
+        final c = tester.getRect(circle('current'));
+        final b = tester.getRect(badge);
+        expect(b.left - c.left, closeTo(67.2, 0.5));
+        expect(b.top - c.top, closeTo(67.2, 0.5));
+      });
+
+      for (final stage in [FeedbackStage.notValid, FeedbackStage.notSent]) {
+        testWidgets('$stage: no waiting badge', (tester) async {
+          await pumpWith(tester, stage);
+          expect(
+            find.byKey(const ValueKey('node-badge-waiting')),
+            findsNothing,
+          );
+        });
+      }
+
+      testWidgets('a locked project has no badge', (tester) async {
+        await pumpWith(tester, FeedbackStage.notSent);
+        // One done badge for "Done One" and nothing for the locked "Three".
+        expect(find.byKey(const ValueKey('node-badge-done')), findsOneWidget);
+      });
+    });
+
+    // Tracker (Dec 5, journey.png): on a narrow phone (the WhatsApp browser) the
+    // "You are here" tag was cut off at the left edge of the map.
+    for (final width in [300.0, 325.0, 343.0]) {
+      testWidgets(
+        '"You are here" and the avatar fit inside a $width wide map',
+        (tester) async {
+          await _pump(
+            tester,
+            SizedBox(
+              width: width,
+              child: ProjectJourney(
+                // The first project is the current one: last in the zigzag.
+                projects: [
+                  for (final n in ['A', 'B', 'C', 'D', 'E', 'F'])
+                    _p(n, FeedbackStage.notSent),
+                ],
+                studentName: 'Rajesh Sib',
+                onOpen: (_) {},
+                onStart: () {},
+                subject: 'coding',
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final map = tester.getRect(find.byKey(const ValueKey('journey-map')));
+          final tag = tester.getRect(find.text('You are here'));
+          final avatar = tester.getRect(find.text('RS'));
+          expect(tag.left, greaterThanOrEqualTo(map.left + 8));
+          expect(avatar.left, greaterThanOrEqualTo(map.left + 8));
+          // The current project and its ring are inside too, on the right side.
+          final ring = tester.getRect(find.byKey(const ValueKey('node-ring')));
+          expect(ring.right, lessThanOrEqualTo(map.right));
+        },
+      );
+    }
+
     // Tracker #5: a project waiting for a rework (the work was not right) has a
     // dashed outer circle (Figma "Selected ring": 3 px #5B5BD6, dash 6 gap 4).
     group('the dashed ring of a project to redo', () {
