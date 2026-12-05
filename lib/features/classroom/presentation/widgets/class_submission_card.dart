@@ -24,6 +24,7 @@ import '../../models/class_chat_message_model.dart';
 import '../../../../shared/text/first_name.dart';
 import '../../models/submission_answer_model.dart';
 import '../../providers/class_chat_controller.dart';
+import 'activity_poster.dart';
 import 'class_card_shell.dart';
 import 'class_typing_indicator.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
@@ -834,15 +835,11 @@ class SubmissionHelpDialog extends StatelessWidget {
             width: double.infinity,
             height: 220,
             decoration: BoxDecoration(
-              color: Colors.white,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: AppTheme.borderColor),
             ),
-            child: const Icon(
-              Icons.image_outlined,
-              size: 34,
-              color: AppTheme.imagePlaceholder,
-            ),
+            clipBehavior: Clip.antiAlias,
+            child: const ActivityPoster(),
           ),
           const SizedBox(height: 14),
           Text(text, style: GoogleFonts.inter(fontSize: 14, height: 1.4)),
@@ -938,11 +935,7 @@ class _ExamplePreview extends StatelessWidget {
                     : const Center(
                         child: CircularProgressIndicator(strokeWidth: 2),
                       ))
-              : const Icon(
-                  Icons.image_outlined,
-                  size: 34,
-                  color: AppTheme.imagePlaceholder,
-                ),
+              : const ActivityPoster(),
         ),
       ),
     );
