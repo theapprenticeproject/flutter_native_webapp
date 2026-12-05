@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../../../l10n/l10n.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import 'class_video_prompt.dart';
 import 'youtube_progress.dart';
 import '../../../../core/media/youtube_thumbnail.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../models/class_chat_message_model.dart';
 import '../../providers/class_chat_controller.dart';
@@ -98,13 +98,16 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
       children: [
         ClassVideoPrompt(text: context.l10n.classWatchVideo),
         const SizedBox(height: 12),
+        // Figma "Video Card/mobile" (M-C03): a white card with a thin line; only
+        // the box behind the video is grey.
         Container(
+          key: const ValueKey('video-card'),
           width: double.infinity,
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppTheme.classroomMessageSurface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppTheme.classroomMessageSurface),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppTheme.borderColor),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,13 +138,7 @@ class _ClassVideoCardState extends State<ClassVideoCard> {
               const SizedBox(height: 12),
               Text(
                 context.l10n.classWatchTitle(title),
-                // Figma Body: 14, regular.
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  height: 20 / 14,
-                  fontWeight: FontWeight.w400,
-                  color: AppTheme.textColor,
-                ),
+                style: AppText.bodyLarge(), // Figma: 16 / 24, regular
               ),
             ],
           ),

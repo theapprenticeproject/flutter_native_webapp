@@ -37,6 +37,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icons/
+    - assets/emoji/
     - assets/logos/
     - assets/splash-screen/
     - assets/google_fonts/

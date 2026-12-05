@@ -29,10 +29,20 @@ void main() {
     );
     // The cover shows the video's own picture from YouTube.
     expect(find.byKey(const Key('video-thumb')), findsOneWidget);
-    // The title under the video is Figma's Body: 14, regular.
+    // PM (watch3.png), Figma "Video Card/mobile": a WHITE card with a 1 px
+    // #DEDEE3 line, radius 20, padding 16; only the box behind the video is grey.
+    final card = tester.widget<Container>(
+      find.byKey(const ValueKey('video-card')),
+    );
+    final d = card.decoration! as BoxDecoration;
+    expect(d.color, Colors.white);
+    expect(d.borderRadius, BorderRadius.circular(20));
+    expect(d.border, Border.all(color: const Color(0xFFDEDEE3)));
+    expect(card.padding, const EdgeInsets.all(16));
+    // The title under the video is Figma's Body Large: 16, regular (M-C03).
     final title = tester.widget<Text>(find.text('Watch: Video')).style!;
     expect(title.fontWeight, FontWeight.w400);
-    expect(title.fontSize, 14);
+    expect(title.fontSize, 16);
     expect(find.byType(ElevatedButton), findsNothing);
     expect(find.textContaining('I watched'), findsNothing);
 

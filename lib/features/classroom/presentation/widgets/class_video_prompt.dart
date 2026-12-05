@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../shared/text/emoji_text.dart';
 
 /// The bubble above the video (design M-C03): "Watch the video by clicking on the
 /// link below… and earn 10 points". It looks like every TAP Buddy bubble (Figma
@@ -26,7 +27,7 @@ class ClassVideoPrompt extends StatelessWidget {
             color: AppTheme.classroomMessageSurface,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Text(text, style: AppText.bodyLarge()),
+          child: EmojiText(text, style: AppText.bodyLarge()),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_video_prompt.dart';
+import 'package:tapapp/shared/text/emoji_text.dart';
 
 /// The text above the video ("Watch the video by clicking on the link below…")
 /// was cut off at the right edge of a narrow phone: it sat in a Row that gave it
@@ -29,7 +30,7 @@ void main() {
       expect(tester.takeException(), isNull, reason: 'no overflow');
       final bubble = tester.getSize(find.byType(ClassVideoPrompt));
       expect(bubble.width, lessThanOrEqualTo(width));
-      final lineBox = tester.getSize(find.text(text));
+      final lineBox = tester.getSize(find.byType(EmojiText));
       expect(
         lineBox.width,
         lessThanOrEqualTo(width - 28),
@@ -85,7 +86,7 @@ void main() {
 
     testWidgets('the text is Body Large: 16, regular, line 24', (tester) async {
       await pump(tester);
-      final style = tester.widget<Text>(find.text(text)).style!;
+      final style = tester.widget<EmojiText>(find.byType(EmojiText)).style;
       expect([style.fontSize, style.fontWeight], [16, FontWeight.w400]);
       expect(style.height, 24 / 16);
     });

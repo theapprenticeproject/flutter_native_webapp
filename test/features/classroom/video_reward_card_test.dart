@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_video_reward_card.dart';
+import 'package:tapapp/shared/text/emoji_text.dart';
 
 /// QA bug 6: on the video-complete screen (design M-C05) the picture was a
 /// full-width square, the text was 18 and the Continue button 76 high, so the
@@ -39,14 +40,17 @@ void main() {
   rewardCardHasFixedPictureHeight();
   testWidgets('the picture is no taller than 240', (tester) async {
     await _pump(tester, size: const Size(412, 900));
-    final picture = find.byType(Image);
+    final picture = find.descendant(
+      of: find.byKey(const ValueKey('reward-picture')),
+      matching: find.byType(Image),
+    );
     expect(tester.getSize(picture).height, lessThanOrEqualTo(240));
   });
 
   testWidgets('the text is 16', (tester) async {
     await _pump(tester, size: const Size(412, 900));
-    final text = tester.widget<Text>(find.textContaining('Wow!'));
-    expect(text.style?.fontSize, 16);
+    final text = tester.widget<EmojiText>(find.byType(EmojiText));
+    expect(text.style.fontSize, 16);
   });
 
   testWidgets('the button is the app\'s standard one: 52 high', (tester) async {

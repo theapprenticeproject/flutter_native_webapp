@@ -17,6 +17,7 @@ import '../../../../core/theme/app_text.dart';
 import '../../../../shared/widgets/app_icon.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
 import '../../../../shared/widgets/app_tonal_button.dart';
+import '../../../../shared/text/emoji_text.dart';
 import '../../../../shared/text/first_name.dart';
 
 class ClassMessageContent extends StatelessWidget {
@@ -298,7 +299,7 @@ class ClassTextBubble extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Flexible(child: Text(text, style: style)),
+            Flexible(child: EmojiText(text, style: style)),
             const SizedBox(width: 8),
             const AppIcon(
               AppIcons.checkDouble,
@@ -323,7 +324,7 @@ class ClassTextBubble extends StatelessWidget {
                 : AppTheme.classroomMessageSurface,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Text(
+          child: EmojiText(
             text,
             style: isMuted
                 ? style.copyWith(fontStyle: FontStyle.italic)

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../../../shared/text/emoji_text.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
 
 /// The screen after the video (design M-C05): the points picture, TAP Buddy's
@@ -70,9 +71,8 @@ class ClassVideoRewardCard extends StatelessWidget {
                   color: AppTheme.classroomMessageSurface,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: Text(
+                child: EmojiText(
                   text,
-                  textAlign: TextAlign.left,
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     height: 1.4,
