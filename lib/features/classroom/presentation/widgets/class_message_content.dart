@@ -202,7 +202,7 @@ class ClassCheckpointCard extends StatelessWidget {
       );
     }
 
-    if (action == 'video_reward' && image != null) {
+    if (action == 'video_reward') {
       return ClassVideoRewardCard(
         image: image,
         text: message.text ?? '',
@@ -283,7 +283,8 @@ class ClassTextBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Figma "Message Bubble/mobile": radius 20, padding 12 and 16, at most 300.
+    // Figma "Message Bubble/mobile": radius 20, padding 12 and 16, 300 wide for
+    // every message (it shrinks only when the phone is narrower).
     final style = AppText.bodyLarge();
     if (isUser) {
       return Container(
@@ -314,6 +315,7 @@ class ClassTextBubble extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 300),
         child: Container(
+          width: double.infinity, // fills the 300, so every bubble is as wide
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: isWarning

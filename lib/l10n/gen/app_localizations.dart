@@ -1364,6 +1364,12 @@ abstract class AppLocalizations {
   /// **'Make'**
   String get classStepMake;
 
+  /// Design M-C03, the step bar: the Make step the student put off until after the quiz
+  ///
+  /// In en, this message translates to:
+  /// **'Make (later)'**
+  String get classStepMakeLater;
+
   /// No description provided for @classStepQuiz.
   ///
   /// In en, this message translates to:

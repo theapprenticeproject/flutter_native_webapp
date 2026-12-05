@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/models/class_chat_message_model.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_message_content.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_section_checkpoint.dart';
+import 'package:tapapp/features/classroom/presentation/widgets/class_video_reward_card.dart';
 
 import 'support/chat_harness.dart';
 
@@ -78,4 +79,43 @@ void main() {
       expect(tester.getSize(button).width, 343);
     });
   }
+
+  // Tracker (Dec 4): coming back after the video was watched (no points picture)
+  // showed the big orb card. It is a chat bubble and Continue, as after the
+  // first watch (Figma M-C05).
+  testWidgets('video_reward with no picture: a bubble and Continue, no orb', (
+    tester,
+  ) async {
+    final h = (await tester.runAsync(ChatHarness.start))!;
+    addTearDown(() => tester.runAsync(h.close));
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    final message = ClassChatMessage(
+      id: 'vr',
+      stepId: 'VIDEO-CHECKPOINT',
+      sender: ClassChatSender.bot,
+      contentType: ClassChatContentType.checkpoint,
+      text: 'Points are given only the first time you watch the video',
+      data: const {'buttonLabel': 'Continue', 'action': 'video_reward'},
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: ClassCheckpointCard(
+              message: message,
+              controller: h.controller,
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.byType(ClassTapBuddyOrb), findsNothing);
+    expect(find.byType(ClassVideoRewardCard), findsOneWidget);
+    expect(find.byKey(const ValueKey('reward-picture')), findsNothing);
+    expect(find.textContaining('Points are given only'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
+  });
 }

@@ -427,6 +427,10 @@
   },
   "classStepWatch": "Watch",
   "classStepMake": "Make",
+  "classStepMakeLater": "Make (later)",
+  "@classStepMakeLater": {
+    "description": "Design M-C03, the step bar: the Make step the student put off until after the quiz"
+  },
   "classStepQuiz": "Quiz",
   "classStepResults": "Results",
   "classGreatJob": "You did a great job, champion!",

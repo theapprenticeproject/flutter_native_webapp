@@ -4,10 +4,17 @@ enum ActivityStep { watch, make, quiz, results }
 /// Which steps are done and which one is the current one. [current] is null
 /// when everything is done.
 class ActivityStepBarState {
-  const ActivityStepBarState({required this.done, required this.current});
+  const ActivityStepBarState({
+    required this.done,
+    required this.current,
+    this.skipped = const {},
+  });
 
   final Set<ActivityStep> done;
   final ActivityStep? current;
+
+  /// Steps the student put off ("Make (later)", R-66): shown dashed and amber.
+  final Set<ActivityStep> skipped;
 }
 
 /// The step bar for the flags the activity already keeps. A done step has a
@@ -39,5 +46,11 @@ ActivityStepBarState activityStepBar({
     current = step;
     break;
   }
-  return ActivityStepBarState(done: done, current: current);
+  return ActivityStepBarState(
+    done: done,
+    current: current,
+    skipped: skipMake && !done.contains(ActivityStep.make)
+        ? {ActivityStep.make}
+        : const {},
+  );
 }

@@ -94,4 +94,65 @@ void main() {
     });
     expect(find.text('Paris is the capital.'), findsOneWidget);
   });
+
+  // Tracker (aarna.0 #9): the chat looked as if it was glitching because the
+  // wrong-answer card used its own sizes (15 and 13). It uses the app's styles:
+  // the title is the Heading (18/600, as in the right-answer toast), the lines
+  // under it are Label and Body (14).
+  testWidgets('a wrong answer uses the app text styles, not its own sizes', (
+    tester,
+  ) async {
+    await _pump(tester, {
+      'isCorrect': false,
+      'correctOptionText': 'Paris',
+      'explanation': 'Paris is the capital.',
+    });
+    final title = tester.widget<Text>(find.text('Not quite')).style!;
+    expect([title.fontSize, title.fontWeight], [18, FontWeight.w600]);
+    final answer = tester
+        .widget<Text>(find.text('Correct answer: Paris'))
+        .style!;
+    expect([answer.fontSize, answer.fontWeight], [14, FontWeight.w500]);
+    final why = tester.widget<Text>(find.text('Paris is the capital.')).style!;
+    expect([why.fontSize, why.fontWeight], [14, FontWeight.w400]);
+  });
+
+  testWidgets('the quiz summary line uses the Label style (14/500)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ClassQuizSummaryCard(
+            message: ClassChatMessage(
+              id: 's',
+              stepId: 'AF-QUIZ-SUMMARY',
+              sender: ClassChatSender.bot,
+              contentType: ClassChatContentType.quizSummary,
+              text: 'Quiz done',
+              data: const {'correct': 3, 'total': 5},
+            ),
+          ),
+        ),
+      ),
+    );
+    final t = tester.widget<Text>(find.textContaining('Quiz done')).style!;
+    expect([t.fontSize, t.fontWeight], [14, FontWeight.w500]);
+  });
+
+  // PM: the chat bubbles have the same width. The wrong-answer card was full
+  // width while the right-answer toast is 300 (Figma "Quiz Toast").
+  testWidgets('a wrong answer card is as wide as the right answer toast', (
+    tester,
+  ) async {
+    await _pump(tester, {'isCorrect': false, 'correctOptionText': 'Paris'});
+    final wrong = tester
+        .getSize(find.byKey(const ValueKey('quiz-feedback-box')))
+        .width;
+    await _pump(tester, {'isCorrect': true, 'correctOptionText': 'Paris'});
+    final right = tester
+        .getSize(find.byKey(const ValueKey('quiz-feedback-box')))
+        .width;
+    expect([wrong, right], [300, 300]);
+  });
 }

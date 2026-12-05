@@ -10,18 +10,26 @@ import '../../../../shared/widgets/app_primary_button.dart';
 class ClassVideoRewardCard extends StatelessWidget {
   const ClassVideoRewardCard({
     super.key,
-    required this.image,
     required this.text,
+    this.image,
     this.buttonLabel,
     this.onContinue,
   });
 
-  final String image;
+  /// No picture when the video was watched before: only the text bubble.
+  final String? image;
   final String text;
 
   /// No button: the chat goes on by itself (product feedback 2026-12).
   final String? buttonLabel;
   final VoidCallback? onContinue;
+
+  /// Figma M-C05: both bubbles are 300 wide, on the left, like every TAP Buddy
+  /// bubble. The button below stays 343.
+  Widget _bubble(Widget child) => Align(
+    alignment: Alignment.centerLeft,
+    child: SizedBox(width: 300, child: child),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -33,38 +41,44 @@ class ClassVideoRewardCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppTheme.classroomMessageSurface,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Center(
-                child: SizedBox(
-                  key: const ValueKey('reward-picture'),
-                  height: 240,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(image, fit: BoxFit.contain),
+            if (image != null) ...[
+              _bubble(
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppTheme.classroomMessageSurface,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Center(
+                    child: SizedBox(
+                      key: const ValueKey('reward-picture'),
+                      height: 240,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.asset(image!, fit: BoxFit.contain),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.fromLTRB(16, 12, 14, 14),
-              decoration: BoxDecoration(
-                color: AppTheme.classroomMessageSurface,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Text(
-                text,
-                textAlign: TextAlign.left,
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  height: 1.4,
-                  fontWeight: FontWeight.w400,
-                  color: AppTheme.textColor,
+              const SizedBox(height: 12),
+            ],
+            _bubble(
+              Container(
+                padding: const EdgeInsets.fromLTRB(16, 12, 14, 14),
+                decoration: BoxDecoration(
+                  color: AppTheme.classroomMessageSurface,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Text(
+                  text,
+                  textAlign: TextAlign.left,
+                  style: GoogleFonts.inter(
+                    fontSize: 16,
+                    height: 1.4,
+                    fontWeight: FontWeight.w400,
+                    color: AppTheme.textColor,
+                  ),
                 ),
               ),
             ),

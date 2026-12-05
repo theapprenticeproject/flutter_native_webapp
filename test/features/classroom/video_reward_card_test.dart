@@ -70,6 +70,32 @@ void main() {
     );
   });
 
+  // PM: the chat bubbles have the same width. Figma M-C05: the picture bubble
+  // and the text bubble are both 300 wide, on the left.
+  testWidgets('the picture bubble and the text bubble are 300 wide', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(412, 900));
+    final picture = tester.getRect(
+      find
+          .ancestor(
+            of: find.byKey(const ValueKey('reward-picture')),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+    final text = tester.getRect(
+      find
+          .ancestor(
+            of: find.textContaining('Wow!'),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+    expect([picture.width, text.width], [300, 300]);
+    expect(picture.left, text.left);
+  });
+
   testWidgets('the whole card is under 600 high on a 412 wide phone', (
     tester,
   ) async {

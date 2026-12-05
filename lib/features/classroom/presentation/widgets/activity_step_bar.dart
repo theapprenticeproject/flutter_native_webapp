@@ -4,6 +4,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_text.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/widgets/app_icon.dart';
+import '../../../../shared/widgets/dashed_circle.dart';
 import '../../models/activity_step.dart';
 
 /// The step bar under the header: 1 Watch, 2 Make, 3 Quiz, 4 Results (Figma "Step
@@ -26,10 +27,16 @@ class ActivityStepBar extends StatelessWidget {
   static const _line = Color(0xFFDEDEE3);
   static const _nextBorder = Color(0xFFC3C3CC);
   static const _secondary = Color(0xFF6E6E7A);
+  static const _laterText = Color(0xFF9A5B00);
+  static const _laterLine = Color(0xFFE8A13B);
+  static const _laterFill = Color(0xFFFCEFD6);
 
   String _label(BuildContext context, ActivityStep step) => switch (step) {
     ActivityStep.watch => context.l10n.classStepWatch,
-    ActivityStep.make => context.l10n.classStepMake,
+    ActivityStep.make =>
+      state.skipped.contains(step)
+          ? context.l10n.classStepMakeLater
+          : context.l10n.classStepMake,
     ActivityStep.quiz => context.l10n.classStepQuiz,
     ActivityStep.results => context.l10n.classStepResults,
   };
@@ -57,7 +64,12 @@ class ActivityStepBar extends StatelessWidget {
                   child: Container(
                     key: const ValueKey('step-connector'),
                     height: 2,
-                    color: state.done.contains(steps[i]) ? _purple : _line,
+                    // A step put off counts as passed (Figma "Make · later").
+                    color:
+                        state.done.contains(steps[i]) ||
+                            state.skipped.contains(steps[i])
+                        ? _purple
+                        : _line,
                   ),
                 ),
               ),
@@ -70,13 +82,27 @@ class ActivityStepBar extends StatelessWidget {
   Widget _node(BuildContext context, ActivityStep step, int number) {
     final done = state.done.contains(step);
     final current = state.current == step;
-    final kind = done ? 'done' : (current ? 'current' : 'todo');
+    final skipped = state.skipped.contains(step);
+    final kind = done
+        ? 'done'
+        : skipped
+        ? 'skipped'
+        : (current ? 'current' : 'todo');
     final tap = onStepTap;
     return GestureDetector(
       key: ValueKey('step-${step.name}-$kind'),
       behavior: HitTestBehavior.opaque,
-      onTap: tap != null && (done || current) ? () => tap(step) : null,
-      child: _nodeBody(context, step, number, done: done, current: current),
+      onTap: tap != null && (done || current || skipped)
+          ? () => tap(step)
+          : null,
+      child: _nodeBody(
+        context,
+        step,
+        number,
+        done: done,
+        current: current,
+        skipped: skipped,
+      ),
     );
   }
 
@@ -86,8 +112,16 @@ class ActivityStepBar extends StatelessWidget {
     int number, {
     required bool done,
     required bool current,
+    required bool skipped,
   }) {
-    final dot = current
+    final dot = skipped
+        ? DashedCircle(
+            size: 24,
+            color: _laterLine,
+            fill: _laterFill,
+            child: Text('$number', style: AppText.caption(color: _laterText)),
+          )
+        : current
         ? Container(
             width: 32,
             height: 32,
@@ -120,7 +154,13 @@ class ActivityStepBar extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           _label(context, step),
-          style: AppText.label(color: current ? _accent : _secondary),
+          style: AppText.label(
+            color: skipped
+                ? _laterText
+                : current
+                ? _accent
+                : _secondary,
+          ),
         ),
       ],
     );

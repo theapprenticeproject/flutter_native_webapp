@@ -117,6 +117,36 @@ void main() {
     },
   );
 
+  // Tracker #11: a greyed Confirm stayed in the chat after the question was
+  // answered and the next one came.
+  testWidgets('after Confirm, the button is gone', (tester) async {
+    await _pump(tester);
+    await tester.tap(find.text('A story'));
+    await tester.pump();
+    await tester.tap(find.text('Confirm'));
+    await tester.pump();
+    expect(find.text('Confirm'), findsNothing);
+  });
+
+  testWidgets('a question that is not waiting for an answer has no button', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ClassQuizQuestionCard(
+              message: _message,
+              awaiting: false,
+              onAnswer: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Confirm'), findsNothing);
+  });
+
   testWidgets('Confirm waits for an answer', (tester) async {
     await _pump(tester);
     final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));

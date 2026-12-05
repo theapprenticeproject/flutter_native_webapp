@@ -74,17 +74,21 @@ class _ClassQuizQuestionCardState extends State<ClassQuizQuestionCard> {
           const SizedBox(height: 16),
           _option(option.key, option.value, answerKey),
         ],
-        const SizedBox(height: 16),
-        AppPrimaryButton(
-          label: context.l10n.classConfirm,
-          tall: true,
-          onPressed: (widget.awaiting && _selectedKey != null && !_confirmed)
-              ? () {
-                  setState(() => _confirmed = true);
-                  widget.onAnswer(_selectedKey!);
-                }
-              : null,
-        ),
+        // Only while the student can answer: an answered question keeps no
+        // greyed-out button in the chat.
+        if (widget.awaiting && !_confirmed) ...[
+          const SizedBox(height: 16),
+          AppPrimaryButton(
+            label: context.l10n.classConfirm,
+            tall: true,
+            onPressed: _selectedKey != null
+                ? () {
+                    setState(() => _confirmed = true);
+                    widget.onAnswer(_selectedKey!);
+                  }
+                : null,
+          ),
+        ],
       ],
     );
   }
@@ -146,7 +150,7 @@ class ClassQuizFeedbackCard extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Container(
         key: const ValueKey('quiz-feedback-box'),
-        width: isCorrect ? 300 : null,
+        width: 300, // as wide as every TAP Buddy bubble
         padding: EdgeInsets.all(isCorrect ? 24 : 14),
         decoration: BoxDecoration(
           color: isCorrect ? const Color(0xFFE4F5EA) : const Color(0xFFFCEFD6),
@@ -180,12 +184,7 @@ class ClassQuizFeedbackCard extends StatelessWidget {
                             ? context.l10n.classCorrectPoints(earnedPoints)
                             : context.l10n.classCorrect)
                       : context.l10n.classNotQuite,
-                  style: isCorrect
-                      ? AppText.heading(color: const Color(0xFF1C1C21))
-                      : GoogleFonts.inter(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                        ),
+                  style: AppText.heading(),
                 ),
               ],
             ),
@@ -194,22 +193,14 @@ class ClassQuizFeedbackCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 context.l10n.classCorrectAnswerIs(correctOptionText),
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF4A4A55),
-                ),
+                style: AppText.label(color: const Color(0xFF4A4A55)),
               ),
             ],
             if (explanation != null && explanation.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
                 explanation,
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  height: 1.4,
-                  color: const Color(0xFF4A4A55),
-                ),
+                style: AppText.body(color: const Color(0xFF4A4A55)),
               ),
             ],
           ],
@@ -241,11 +232,7 @@ class ClassQuizSummaryCard extends StatelessWidget {
           Expanded(
             child: Text(
               '${message.text ?? context.l10n.classQuizDone}\n${context.l10n.classQuizScore(correct, total)}',
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                height: 1.4,
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppText.label(),
             ),
           ),
         ],

@@ -58,14 +58,45 @@ void main() {
     });
   }
 
-  testWidgets('a short TAP Buddy message is not full width', (tester) async {
+  testWidgets('a TAP Buddy message is not full width', (tester) async {
     await pump(tester, isUser: false);
     expect(tester.getSize(bubbleBox).width, lessThan(343));
   });
 
-  testWidgets('a long TAP Buddy message is at most 300 wide', (tester) async {
+  testWidgets('a long TAP Buddy message is 300 wide', (tester) async {
     await pump(tester, isUser: false, text: 'word ' * 80);
     expect(tester.getSize(bubbleBox).width, 300);
+  });
+
+  // Tracker (aarna.0 #9, PM: "keep the width of the chat bubbles uniform"): in
+  // the Figma every TAP Buddy bubble is 300 wide, short or long.
+  testWidgets('a short and a long TAP Buddy message are the same width', (
+    tester,
+  ) async {
+    await pump(tester, isUser: false, text: 'Hi');
+    final short = tester.getSize(bubbleBox).width;
+    await pump(tester, isUser: false, text: 'word ' * 80);
+    expect([short, tester.getSize(bubbleBox).width], [300, 300]);
+  });
+
+  testWidgets('on a narrow phone the bubble shrinks to fit, with no overflow', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 280,
+              child: ClassTextBubble(text: 'Hi', isUser: false),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.getSize(bubbleBox).width, 280);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the student\'s bubble is #E4F5EA with a grey double tick', (

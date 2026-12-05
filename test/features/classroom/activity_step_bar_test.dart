@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/models/activity_step.dart';
 import 'package:tapapp/l10n/gen/app_localizations.dart';
 import 'package:tapapp/shared/widgets/app_icon.dart';
+import 'package:tapapp/shared/widgets/dashed_circle.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/activity_step_bar.dart';
 
 /// QA bugs 8, 12 and 16: the design shows a step bar under the header on every
@@ -87,6 +88,26 @@ void main() {
     });
   });
 
+  // Tracker (Dec 4) and Figma "Make · later": a postponed Make is a dashed amber
+  // dot with the label "Make (later)", until the quiz is done.
+  group('a skipped Make (later)', () {
+    test('is skipped while the quiz is not done', () {
+      final s = _bar(video: true, postponed: true);
+      expect(s.skipped, {ActivityStep.make});
+      expect(s.current, ActivityStep.quiz);
+    });
+
+    test('comes back as the current step after the quiz', () {
+      final s = _bar(video: true, postponed: true, quiz: true);
+      expect(s.skipped, isEmpty);
+      expect(s.current, ActivityStep.make);
+    });
+
+    test('no skip when the work is sent', () {
+      expect(_bar(video: true, work: true, postponed: true).skipped, isEmpty);
+    });
+  });
+
   group('the bar', () {
     Future<void> pump(WidgetTester tester, ActivityStepBarState state) =>
         tester.pumpWidget(
@@ -116,6 +137,35 @@ void main() {
       expect(find.text('4'), findsOneWidget);
       expect(find.text('1'), findsNothing);
     });
+
+    testWidgets(
+      'a skipped Make: dashed amber dot, "Make (later)", purple lines',
+      (tester) async {
+        await pump(tester, _bar(video: true, postponed: true));
+        expect(find.byKey(const ValueKey('step-make-skipped')), findsOneWidget);
+        expect(find.text('Make'), findsNothing);
+        final label = tester.widget<Text>(find.text('Make (later)'));
+        expect(label.style!.fontSize, 14);
+        expect(label.style!.color, const Color(0xFF9A5B00));
+        final dot = tester.widget<DashedCircle>(find.byType(DashedCircle));
+        expect(
+          [dot.size, dot.color, dot.fill, dot.strokeWidth, dot.dash, dot.gap],
+          [24, const Color(0xFFE8A13B), const Color(0xFFFCEFD6), 1.5, 3, 2],
+        );
+        // Watch is done and Make is passed over: both lines before Quiz are purple.
+        final colors = [
+          for (final c in tester.widgetList<Container>(
+            find.byKey(const ValueKey('step-connector')),
+          ))
+            c.color,
+        ];
+        expect(colors, [
+          const Color(0xFF5B5BD6),
+          const Color(0xFF5B5BD6),
+          const Color(0xFFDEDEE3),
+        ]);
+      },
+    );
 
     testWidgets('exactly one step is the current one', (tester) async {
       await pump(tester, _bar(video: true));
@@ -162,6 +212,33 @@ void main() {
       );
     },
   );
+
+  // Tracker 19 (Figma M-C01): the whole start page is white, no grey bands.
+  test('the start page (design M-C01) is white all over', () {
+    final text = File(
+      'lib/features/classroom/presentation/class_screen.dart',
+    ).readAsStringSync();
+    expect(
+      RegExp(
+        r'color:\s*isVideoStartCheckpoint\s*\?\s*Colors\.white\s*:\s*AppTheme\.appBackground',
+      ).hasMatch(text),
+      isTrue,
+    );
+  });
+
+  // Tracker (aarna.0 #4): the chat has 16 px at the left and right, as every
+  // other page (it was 14).
+  test('the chat column has 16 px at the sides', () {
+    final text = File(
+      'lib/features/classroom/presentation/class_screen.dart',
+    ).readAsStringSync();
+    expect(
+      RegExp(
+        r'fromLTRB\(\s*16,\s*20,\s*16,\s*PictureBadge\.clearance',
+      ).hasMatch(text),
+      isTrue,
+    );
+  });
 
   test('the activity screen shows the bar under the header', () {
     final text = File(

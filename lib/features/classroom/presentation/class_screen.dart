@@ -19,6 +19,7 @@ import '../../../shared/widgets/app_header.dart';
 import '../../../shared/widgets/app_nav.dart';
 import '../../../shared/widgets/load_error_view.dart';
 import 'widgets/activity_step_bar.dart';
+import 'widgets/quiz_toast.dart';
 import 'widgets/chat_scroll.dart';
 import 'widgets/class_chat_row.dart';
 import 'widgets/class_message_content.dart';
@@ -301,111 +302,125 @@ class _ClassChatViewState extends ConsumerState<_ClassChatView> {
                     onStepTap: _goToStep,
                   ),
                 Expanded(
-                  child: Container(
-                    color: AppTheme.appBackground,
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final showRail = constraints.maxWidth >= 640;
+                  // A right quiz answer is a toast over the chat (PM, Dec 2026).
+                  child: QuizToastLayer(
+                    listenable: widget.controller,
+                    messages: () => widget.controller.messages,
+                    child: Container(
+                      // Figma M-C01: the start page is white all over.
+                      color: isVideoStartCheckpoint
+                          ? Colors.white
+                          : AppTheme.appBackground,
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final showRail = constraints.maxWidth >= 640;
 
-                        if (isVideoStartCheckpoint) {
+                          if (isVideoStartCheckpoint) {
+                            return Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 1060,
+                                ),
+                                child: ClassCheckpointCard(
+                                  message: widget.controller.messages.first,
+                                  controller: widget.controller,
+                                  fillAvailableHeight: true,
+                                ),
+                              ),
+                            );
+                          }
+
+                          // A scroll view with every row built (the thread is short),
+                          // so the step bar can always find where a step starts.
+                          final chatColumn = SingleChildScrollView(
+                            controller: _scrollController,
+                            padding: const EdgeInsets.fromLTRB(
+                              16,
+                              20,
+                              16,
+                              PictureBadge.clearance,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final message
+                                    in widget.controller.messages)
+                                  if (!isToastOnlyFeedback(message))
+                                    _row(message),
+                                if (showChoiceReveal)
+                                  ClassNextActivityInlineCard(
+                                    controller: widget.controller,
+                                    onStartNextActivity:
+                                        widget.onStartNextActivity,
+                                  ),
+                              ],
+                            ),
+                          );
+
+                          if (!showRail) {
+                            return Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 760,
+                                ),
+                                child: Container(
+                                  color: AppTheme.classroomBackground,
+                                  child: chatColumn,
+                                ),
+                              ),
+                            );
+                          }
+
                           return Center(
                             child: ConstrainedBox(
                               constraints: const BoxConstraints(maxWidth: 1060),
-                              child: ClassCheckpointCard(
-                                message: widget.controller.messages.first,
-                                controller: widget.controller,
-                                fillAvailableHeight: true,
-                              ),
-                            ),
-                          );
-                        }
-
-                        // A scroll view with every row built (the thread is short),
-                        // so the step bar can always find where a step starts.
-                        final chatColumn = SingleChildScrollView(
-                          controller: _scrollController,
-                          padding: const EdgeInsets.fromLTRB(
-                            14,
-                            20,
-                            14,
-                            PictureBadge.clearance,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              for (final message in widget.controller.messages)
-                                _row(message),
-                              if (showChoiceReveal)
-                                ClassNextActivityInlineCard(
-                                  controller: widget.controller,
-                                  onStartNextActivity:
-                                      widget.onStartNextActivity,
-                                ),
-                            ],
-                          ),
-                        );
-
-                        if (!showRail) {
-                          return Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 760),
-                              child: Container(
-                                color: AppTheme.classroomBackground,
-                                child: chatColumn,
-                              ),
-                            ),
-                          );
-                        }
-
-                        return Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 1060),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                      60,
-                                      14,
-                                      0,
-                                      14,
-                                    ),
-                                    child: ConstrainedBox(
-                                      constraints: const BoxConstraints(
-                                        maxWidth: 700,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        60,
+                                        14,
+                                        0,
+                                        14,
                                       ),
-                                      child: Container(
-                                        color: AppTheme.classroomBackground,
-                                        child: chatColumn,
+                                      child: ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                          maxWidth: 700,
+                                        ),
+                                        child: Container(
+                                          color: AppTheme.classroomBackground,
+                                          child: chatColumn,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                SizedBox(
-                                  width: 260,
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                      34,
-                                      20,
-                                      16,
-                                      20,
-                                    ),
-                                    child: ClassRevealRail(
-                                      unitIndex: widget.controller.unitIndex,
-                                      revealProgress: showChoiceReveal
-                                          ? 1
-                                          : widget.controller.revealProgress,
-                                      studentName:
-                                          widget.controller.studentName,
+                                  SizedBox(
+                                    width: 260,
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        34,
+                                        20,
+                                        16,
+                                        20,
+                                      ),
+                                      child: ClassRevealRail(
+                                        unitIndex: widget.controller.unitIndex,
+                                        revealProgress: showChoiceReveal
+                                            ? 1
+                                            : widget.controller.revealProgress,
+                                        studentName:
+                                            widget.controller.studentName,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),

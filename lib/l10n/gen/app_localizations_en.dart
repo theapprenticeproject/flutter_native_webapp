@@ -736,6 +736,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classStepMake => 'Make';
 
   @override
+  String get classStepMakeLater => 'Make (later)';
+
+  @override
   String get classStepQuiz => 'Quiz';
 
   @override
