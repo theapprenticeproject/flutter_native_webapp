@@ -149,14 +149,10 @@ void main() {
       expect(withStage(FeedbackStage.valid).detailOf(_en), contains('valid'));
     });
 
-    test('pending and slow: no feedback yet, and points come after', () {
+    test('pending: no feedback yet, and points come after', () {
       expect(
         withStage(FeedbackStage.waiting).detailOf(_en),
         contains('Points will be provided after feedback'),
-      );
-      expect(
-        withStage(FeedbackStage.slow).detailOf(_en),
-        contains('longer than expected'),
       );
     });
 
@@ -187,7 +183,7 @@ void main() {
     expect(p.single.unitName, 'Has work');
   });
 
-  test('pending for more than 24 hours says it is taking longer', () {
+  test('pending for days is still "Feedback pending"', () {
     final old = SubmissionInfo(
       id: 'S',
       assignmentId: 'AS-1',
@@ -197,7 +193,7 @@ void main() {
     );
     expect(
       buildProjects(units, [old], now: now).first.labelOf(_en),
-      'Taking longer than expected',
+      'Feedback pending',
     );
   });
 

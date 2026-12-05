@@ -264,11 +264,6 @@ void main() {
       );
     });
 
-    testWidgets('slow feedback says the same', (tester) async {
-      await page(tester, FeedbackStage.slow);
-      expect(find.text('Points after feedback'), findsOneWidget);
-    });
-
     testWidgets('valid: "+N points" on the date row, from the Worker rule', (
       tester,
     ) async {
@@ -418,19 +413,24 @@ void main() {
 
   // Figma M-ME-01 (wrong format): the caution box with the number of points.
   group('the caution box of work that was not right', () {
-    Future<void> notRight(WidgetTester t, {int first = 0}) => _pumpPage(
+    Future<void> notRight(WidgetTester t, {int review = 0}) => _pumpPage(
       t,
       ProjectPage(
         project: _p('Art', FeedbackStage.notValid),
-        rules: PointRules(submissionFirstAttempt: first),
+        rules: PointRules(
+          reviewValid: review,
+          submissionFirstAttempt: 25, // the first send: not this number
+        ),
         onSendAgain: () {},
       ),
     );
 
+    // A valid work earns points_review_valid; the 25 of the first send does not
+    // depend on the photo being right.
     testWidgets('says how many points the right work gets', (tester) async {
-      await notRight(tester, first: 25);
+      await notRight(tester, review: 10);
       expect(
-        find.textContaining('You will get 25 points only if you submit'),
+        find.textContaining('You will get 10 points only if you submit'),
         findsOneWidget,
       );
     });
@@ -446,7 +446,7 @@ void main() {
     });
 
     testWidgets('uses the Figma warning icon, 24', (tester) async {
-      await notRight(tester, first: 25);
+      await notRight(tester, review: 10);
       final w = tester.widget<AppIcon>(
         find.descendant(
           of: find.byKey(const ValueKey('caution-box')),
@@ -459,7 +459,7 @@ void main() {
     testWidgets('is a #FCEFD6 box, 1 px #9A5B00 line, radius 12, text 14', (
       tester,
     ) async {
-      await notRight(tester, first: 25);
+      await notRight(tester, review: 10);
       final box =
           tester
                   .widget<Container>(find.byKey(const ValueKey('caution-box')))
@@ -469,7 +469,7 @@ void main() {
       expect(box.borderRadius, BorderRadius.circular(12));
       expect(box.border, Border.all(color: const Color(0xFF9A5B00)));
       final t = tester.widget<Text>(
-        find.textContaining('You will get 25 points'),
+        find.textContaining('You will get 10 points'),
       );
       expect(
         [t.style!.fontSize, t.style!.color],

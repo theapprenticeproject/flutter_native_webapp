@@ -1,20 +1,13 @@
 import '../progress/progress_models.dart';
 
-/// How long the student waits before we say "taking longer than expected".
-/// Feedback is released at 15:00, 16:30 and 21:00 IST, so the longest normal
-/// wait is about 17 hours. The product team decides the final time (A13).
-const slowFeedbackAfter = Duration(hours: 24);
-
 /// Where the student's work stands (R-68, R-76, R-83).
 enum FeedbackStage {
   /// No submission yet (never sent, or postponed).
   notSent,
 
-  /// Sent, and no feedback yet: "I'm looking at your work, please wait".
+  /// Sent, and no feedback yet: "I'm looking at your work, please wait". It
+  /// stays like this however long it takes (the Figma has no "slow" text).
   waiting,
-
-  /// Still no feedback after [slowFeedbackAfter].
-  slow,
 
   /// Valid feedback: the Results step opens and so can the next unit.
   valid,
@@ -28,20 +21,11 @@ enum FeedbackStage {
 }
 
 /// The stage for the newest submission of an assignment. A work is valid only
-/// when [SubmissionInfo.isValid] (API contract, section 4). `now` is a
-/// parameter so a test can set the time.
-FeedbackStage feedbackStage(
-  SubmissionInfo? latest, {
-  DateTime? now,
-  Duration slowAfter = slowFeedbackAfter,
-}) {
+/// when [SubmissionInfo.isValid] (API contract, section 4). [now] is not used
+/// any more (there is no slow state); callers still pass it.
+FeedbackStage feedbackStage(SubmissionInfo? latest, {DateTime? now}) {
   if (latest == null) return FeedbackStage.notSent;
-  if (latest.isPending) {
-    final sent = latest.createdAt;
-    final late =
-        sent != null && (now ?? DateTime.now()).difference(sent) > slowAfter;
-    return late ? FeedbackStage.slow : FeedbackStage.waiting;
-  }
+  if (latest.isPending) return FeedbackStage.waiting;
   if (latest.isValid) return FeedbackStage.valid;
   return FeedbackStage.notValid;
 }

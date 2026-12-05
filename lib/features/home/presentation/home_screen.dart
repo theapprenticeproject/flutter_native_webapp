@@ -19,7 +19,6 @@ import 'widgets/quiz_pending_card.dart';
 import 'widgets/send_project_card.dart';
 import 'widgets/start_activity_card.dart';
 import 'widgets/submission_pending_card.dart';
-import '../../../domain/submission/feedback_state.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -108,8 +107,6 @@ class _HomeDashboard extends StatelessWidget {
                               isWide: isWide,
                               completionPoints: dashboard.completionPoints,
                               name: firstName(progress.studentName),
-                              slowFeedback:
-                                  dashboard.feedback == FeedbackStage.slow,
                               onContinue: dashboard.showCompletionCelebration
                                   ? onContinue
                                   : null,
@@ -155,7 +152,6 @@ class _StageContent extends StatelessWidget {
   final int completionPoints;
   final String name;
   final VoidCallback? onContinue;
-  final bool slowFeedback;
 
   const _StageContent({
     required this.stage,
@@ -164,7 +160,6 @@ class _StageContent extends StatelessWidget {
     required this.completionPoints,
     required this.name,
     required this.onContinue,
-    this.slowFeedback = false,
   });
 
   @override
@@ -179,11 +174,7 @@ class _StageContent extends StatelessWidget {
       );
     }
 
-    final card = _ActiveCard(
-      stage: stage,
-      unit: unit!,
-      slowFeedback: slowFeedback,
-    );
+    final card = _ActiveCard(stage: stage, unit: unit!);
     // Figma M-F2-01: the card alone, with no TAP Buddy picture under it.
     return Center(
       child: ConstrainedBox(
@@ -265,13 +256,8 @@ class _CompletedStage extends StatelessWidget {
 class _ActiveCard extends ConsumerWidget {
   final LearningStage stage;
   final CourseUnit unit;
-  final bool slowFeedback;
 
-  const _ActiveCard({
-    required this.stage,
-    required this.unit,
-    required this.slowFeedback,
-  });
+  const _ActiveCard({required this.stage, required this.unit});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -306,13 +292,11 @@ class _ActiveCard extends ConsumerWidget {
         courseDisplay: unit.courseDisplay,
         unitName: unit.unitName,
         thumbnailUrl: unit.thumbnailUrl,
-        slow: slowFeedback,
       ),
       LearningStage.feedbackReady => SubmissionPendingCard(
         courseDisplay: unit.courseDisplay,
         unitName: unit.unitName,
         thumbnailUrl: unit.thumbnailUrl,
-        slow: false,
         ready: true,
         onOpen: () => context.go(AppRoutes.classroom),
       ),

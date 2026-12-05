@@ -45,7 +45,6 @@ void main() {
     'submission pending': const SubmissionPendingCard(
       courseDisplay: '003',
       unitName: _title,
-      slow: false,
     ),
   };
 

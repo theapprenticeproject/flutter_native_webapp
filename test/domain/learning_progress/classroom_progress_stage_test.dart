@@ -152,11 +152,7 @@ void main() {
     });
 
     test('sent, quiz done, no valid feedback yet: awaiting feedback', () {
-      for (final f in [
-        FeedbackStage.waiting,
-        FeedbackStage.slow,
-        FeedbackStage.notValid,
-      ]) {
+      for (final f in [FeedbackStage.waiting, FeedbackStage.notValid]) {
         expect(stage(f), ClassroomProgressStage.awaitingFeedback, reason: '$f');
       }
     });
@@ -219,8 +215,8 @@ void main() {
       }
     });
 
-    test('waiting, slow or unknown feedback stays "submission pending"', () {
-      for (final f in [FeedbackStage.waiting, FeedbackStage.slow, null]) {
+    test('waiting or unknown feedback stays "submission pending"', () {
+      for (final f in [FeedbackStage.waiting, null]) {
         expect(
           homeStageFor(ClassroomProgressStage.awaitingFeedback, f),
           LearningStage.submissionPending,

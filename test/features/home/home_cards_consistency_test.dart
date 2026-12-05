@@ -57,7 +57,6 @@ void main() {
       courseDisplay: '003',
       unitName: _title,
       thumbnailUrl: _thumb,
-      slow: false,
     ),
   };
 

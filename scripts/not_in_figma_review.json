@@ -188,12 +188,6 @@
    "check": "Not checked."
   },
   {
-   "key": "homeFeedbackSlowText",
-   "group": "Home or project state. Figma draws only some of these; the app needs all.",
-   "figma": "",
-   "check": "Not checked."
-  },
-  {
    "key": "homeFeedbackWaitingText",
    "group": "Home or project state. Figma draws only some of these; the app needs all.",
    "figma": "",
@@ -242,12 +236,6 @@
    "check": "Not checked."
   },
   {
-   "key": "projectSlow",
-   "group": "Home or project state. Figma draws only some of these; the app needs all.",
-   "figma": "",
-   "check": "Not checked."
-  },
-  {
    "key": "projectNotSentDetail",
    "group": "Home or project state. Figma draws only some of these; the app needs all.",
    "figma": "",
@@ -255,12 +243,6 @@
   },
   {
    "key": "projectWaitingDetail",
-   "group": "Home or project state. Figma draws only some of these; the app needs all.",
-   "figma": "",
-   "check": "Not checked."
-  },
-  {
-   "key": "projectSlowDetail",
    "group": "Home or project state. Figma draws only some of these; the app needs all.",
    "figma": "",
    "check": "Not checked."
@@ -696,12 +678,6 @@
    "group": "Used by the app, not in Figma. Please review.",
    "figma": "No Figma text. Looks like old prototype text.",
    "check": "LEGACY. Only for a unit that has no assignment (the phone checks the work itself). In v1 every work is sent to the Worker, so this does not run. Suggest: drop."
-  },
-  {
-   "key": "chatSlowFeedback",
-   "group": "Used by the app, not in Figma. Please review.",
-   "figma": "",
-   "check": "Not checked."
   },
   {
    "key": "chatBackHome",

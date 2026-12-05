@@ -12,7 +12,6 @@ class SubmissionPendingCard extends ConsumerWidget {
     super.key,
     required this.courseDisplay,
     required this.unitName,
-    required this.slow,
     this.ready = false,
     this.onOpen,
     this.thumbnailUrl,
@@ -20,9 +19,6 @@ class SubmissionPendingCard extends ConsumerWidget {
 
   final String courseDisplay;
   final String unitName;
-
-  /// Feedback is taking longer than expected (24 hours, A13).
-  final bool slow;
 
   /// The feedback is valid and waiting to be seen (R-68): the button opens it.
   final bool ready;
@@ -41,11 +37,7 @@ class SubmissionPendingCard extends ConsumerWidget {
             : Icons.schedule_rounded,
         text: ready ? l.homeFeedbackReady : l.homePendingFeedback,
       ),
-      body: ready
-          ? l.homeFeedbackReadyText
-          : slow
-          ? l.homeFeedbackSlowText
-          : l.homeFeedbackWaitingText,
+      body: ready ? l.homeFeedbackReadyText : l.homeFeedbackWaitingText,
       buttonLabel: ready ? l.homeSeeFeedback : l.homeCheckAgain,
       onPressed: ready
           ? onOpen

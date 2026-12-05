@@ -33,8 +33,7 @@ class ProjectPoints extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (project.stage != FeedbackStage.waiting &&
-        project.stage != FeedbackStage.slow) {
+    if (project.stage != FeedbackStage.waiting) {
       return const SizedBox.shrink();
     }
     return Row(

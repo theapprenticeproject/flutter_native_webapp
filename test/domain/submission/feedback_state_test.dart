@@ -39,6 +39,46 @@ void main() {
       expect(feedbackStage(row, now: now), FeedbackStage.waiting);
     });
 
+    // Dec 5: the evaluation service was down, so the Worker marked the work
+    // `Failed` but left `result_status` at `Pending`. It has not been judged:
+    // keep waiting. The product team's service will redrive these.
+    test('status Failed with result Pending is still waiting', () {
+      final row = _row(
+        status: 'Failed',
+        result: 'Pending',
+        score: null,
+        createdAt: '2026-11-16T08:00:00Z',
+      );
+      expect(row.isValid, isFalse);
+      expect(feedbackStage(row, now: now), FeedbackStage.waiting);
+    });
+
+    // `status` Failed is a problem on our side (the evaluation service), whatever
+    // `result_status` says: the child is not penalised. A judged work has
+    // `status` Completed.
+    test('status Failed is waiting, whatever the result says', () {
+      for (final result in ['Failed', 'Success - Flagged', null]) {
+        final row = _row(
+          status: 'Failed',
+          result: result,
+          score: null,
+          createdAt: '2026-11-16T08:00:00Z',
+        );
+        expect(
+          feedbackStage(row, now: now),
+          FeedbackStage.waiting,
+          reason: '$result',
+        );
+      }
+    });
+
+    test('status Completed with result Failed is still not valid', () {
+      expect(
+        feedbackStage(_row(result: 'Failed'), now: now),
+        FeedbackStage.notValid,
+      );
+    });
+
     test('processing counts as waiting', () {
       expect(
         feedbackStage(
@@ -49,39 +89,19 @@ void main() {
       );
     });
 
-    test('pending for more than 24 hours: taking longer than expected', () {
+    // Dec 5: the Figma has no "slow" text, so waiting never changes.
+    test('pending for days: still waiting', () {
       final row = _row(
         status: 'Pending',
         result: 'Pending',
-        createdAt: '2026-11-15T11:59:00Z',
-      );
-      expect(feedbackStage(row, now: now), FeedbackStage.slow);
-    });
-
-    test('exactly at the limit is still waiting', () {
-      final row = _row(
-        status: 'Pending',
-        result: 'Pending',
-        createdAt: '2026-11-15T12:00:00Z',
+        createdAt: '2026-11-10T11:59:00Z',
       );
       expect(feedbackStage(row, now: now), FeedbackStage.waiting);
     });
 
-    test('no send time known: waiting, never slow', () {
+    test('no send time known: waiting', () {
       final row = _row(status: 'Pending', result: 'Pending');
       expect(feedbackStage(row, now: now), FeedbackStage.waiting);
-    });
-
-    test('the slow limit can be changed', () {
-      final row = _row(
-        status: 'Pending',
-        result: 'Pending',
-        createdAt: '2026-11-16T08:00:00Z',
-      );
-      expect(
-        feedbackStage(row, now: now, slowAfter: const Duration(hours: 2)),
-        FeedbackStage.slow,
-      );
     });
   });
 

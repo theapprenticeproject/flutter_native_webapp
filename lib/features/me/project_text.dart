@@ -8,7 +8,6 @@ extension MyProjectText on MyProject {
   String labelOf(AppLocalizations l) => switch (stage) {
     FeedbackStage.notSent => l.projectNotStarted,
     FeedbackStage.waiting => l.projectFeedbackPending,
-    FeedbackStage.slow => l.projectSlow,
     FeedbackStage.valid => l.projectFeedbackGiven,
     FeedbackStage.notValid => l.projectWrongFormat,
   };
@@ -22,8 +21,6 @@ extension MyProjectText on MyProject {
         return l.projectNotSentDetail;
       case FeedbackStage.waiting:
         return l.projectWaitingDetail;
-      case FeedbackStage.slow:
-        return l.projectSlowDetail;
       case FeedbackStage.valid:
         return text.isEmpty ? l.projectValidDetail : text;
       case FeedbackStage.notValid:

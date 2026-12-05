@@ -141,10 +141,6 @@ class AppLocalizationsMr extends AppLocalizations {
       'Your feedback is ready! Tap to see what I think.';
 
   @override
-  String get homeFeedbackSlowText =>
-      'Your feedback is taking longer than expected. Please check again a little later.';
-
-  @override
   String get homeFeedbackWaitingText =>
       'I\'m looking at your work. Please wait, and come back later to see my feedback.\n\nPoints will be provided after feedback.';
 
@@ -200,9 +196,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get projectFeedbackPending => 'Feedback pending';
 
   @override
-  String get projectSlow => 'Taking longer than expected';
-
-  @override
   String get projectFeedbackGiven => 'Feedback given';
 
   @override
@@ -214,10 +207,6 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get projectWaitingDetail =>
       'I\'m looking at your work. Please wait. Points will be provided after feedback.';
-
-  @override
-  String get projectSlowDetail =>
-      'Your feedback is taking longer than expected. Please check again a little later.';
 
   @override
   String get projectValidDetail => 'Your project is valid. Well done!';
@@ -625,10 +614,6 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get chatTryPractice =>
       'That\'s a good try — let\'s keep practicing this one.';
-
-  @override
-  String get chatSlowFeedback =>
-      'Your feedback is taking longer than expected 🕒\nPlease check again a little later.';
 
   @override
   String get chatBackHome => 'Back to Home';

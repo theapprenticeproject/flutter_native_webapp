@@ -74,7 +74,15 @@ class SubmissionInfo {
 
   String get _status => status.toLowerCase();
 
-  bool get isPending => _status == 'pending' || _status == 'processing';
+  /// Not judged yet. `status` `Failed` is a problem in the evaluation service,
+  /// not the child's work: it waits too. The work is redriven later.
+  // shortcut: any `Failed` status waits. If the Worker ever uses it for a bad
+  // upload, the child would wait for nothing: ask the backend team for a code.
+  bool get isPending =>
+      _status == 'pending' ||
+      _status == 'processing' ||
+      _status == 'failed' ||
+      (resultStatus ?? '').toLowerCase() == 'pending';
   bool get isGraded => _status == 'completed';
 
   /// The work counts (API contract section 4): `Success - Original`, and a score

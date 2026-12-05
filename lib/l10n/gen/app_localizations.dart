@@ -344,12 +344,6 @@ abstract class AppLocalizations {
   /// **'Your feedback is ready! Tap to see what I think.'**
   String get homeFeedbackReadyText;
 
-  /// No description provided for @homeFeedbackSlowText.
-  ///
-  /// In en, this message translates to:
-  /// **'Your feedback is taking longer than expected. Please check again a little later.'**
-  String get homeFeedbackSlowText;
-
   /// No description provided for @homeFeedbackWaitingText.
   ///
   /// In en, this message translates to:
@@ -446,12 +440,6 @@ abstract class AppLocalizations {
   /// **'Feedback pending'**
   String get projectFeedbackPending;
 
-  /// No description provided for @projectSlow.
-  ///
-  /// In en, this message translates to:
-  /// **'Taking longer than expected'**
-  String get projectSlow;
-
   /// No description provided for @projectFeedbackGiven.
   ///
   /// In en, this message translates to:
@@ -475,12 +463,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I\'m looking at your work. Please wait. Points will be provided after feedback.'**
   String get projectWaitingDetail;
-
-  /// No description provided for @projectSlowDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Your feedback is taking longer than expected. Please check again a little later.'**
-  String get projectSlowDetail;
 
   /// No description provided for @projectValidDetail.
   ///
@@ -1189,12 +1171,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That\'s a good try — let\'s keep practicing this one.'**
   String get chatTryPractice;
-
-  /// No description provided for @chatSlowFeedback.
-  ///
-  /// In en, this message translates to:
-  /// **'Your feedback is taking longer than expected 🕒\nPlease check again a little later.'**
-  String get chatSlowFeedback;
 
   /// No description provided for @chatBackHome.
   ///

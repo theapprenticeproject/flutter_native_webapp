@@ -646,13 +646,9 @@ class ClassChatController extends ChangeNotifier {
     _dropStatus();
     // Design M-C29: TAP Buddy says it is still checking, then the way out. The
     // app checks by itself, so there is no "Check again" button (product #53).
-    if (stage == FeedbackStage.slow) {
-      _say(l.chatSlowFeedback, status: true);
-    } else {
-      _say(l.chatWaitingHi(firstName(studentName)), status: true);
-      _say(l.chatWaitingStill, status: true);
-      _say(l.chatWaitingKeep, status: true);
-    }
+    _say(l.chatWaitingHi(firstName(studentName)), status: true);
+    _say(l.chatWaitingStill, status: true);
+    _say(l.chatWaitingKeep, status: true);
     _pushCheckpoint(
       stepId: 'WAITING',
       image: null,

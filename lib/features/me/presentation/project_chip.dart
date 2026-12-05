@@ -24,7 +24,7 @@ class ProjectChip extends StatelessWidget {
         AppTheme.successGreen,
         AppIcons.check,
       ),
-      FeedbackStage.waiting || FeedbackStage.slow => (
+      FeedbackStage.waiting => (
         const Color(0xFFFDEBD2),
         const Color(0xFFB26A00),
         AppIcons.clock,

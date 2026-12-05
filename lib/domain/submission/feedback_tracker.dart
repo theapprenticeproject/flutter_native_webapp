@@ -65,13 +65,6 @@ class FeedbackTracker {
     final name = raw['stage'] as String?;
     final stage = FeedbackStage.values.where((s) => s.name == name).firstOrNull;
     if (stage == null) return null;
-
-    // A waiting state turns slow with time, also while the phone is offline.
-    final sent = DateTime.tryParse((raw['sent_at'] as String?) ?? '');
-    if (stage == FeedbackStage.waiting && sent != null) {
-      final late = (now ?? DateTime.now()).difference(sent) > slowFeedbackAfter;
-      if (late) return const FeedbackCheck(FeedbackStage.slow);
-    }
     return FeedbackCheck(stage);
   }
 

@@ -140,7 +140,8 @@ void main() {
     final later = now.add(const Duration(hours: 30));
     expect(
       (await offline.check('S1', 'AS-1', now: later))?.stage,
-      FeedbackStage.slow,
+      FeedbackStage.waiting,
+      reason: 'a long wait never turns into another state',
     );
   });
 

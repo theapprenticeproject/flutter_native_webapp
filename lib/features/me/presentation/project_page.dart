@@ -30,7 +30,7 @@ class ProjectPage extends StatelessWidget {
   final MyProject project;
   final VoidCallback onSendAgain;
 
-  /// The server's point rules: the points of a valid work, and of a first try.
+  /// The server's point rules: a valid work earns [PointRules.reviewValid].
   final PointRules rules;
 
   String? _sent(BuildContext context) {
@@ -51,9 +51,7 @@ class ProjectPage extends StatelessWidget {
     final finished = finishedPointsText(l, project, rules.reviewValid);
     final url = project.viewUrl;
     final notRight = project.stage == FeedbackStage.notValid;
-    final pending =
-        project.stage == FeedbackStage.waiting ||
-        project.stage == FeedbackStage.slow;
+    final pending = project.stage == FeedbackStage.waiting;
     final thinks = switch (project.stage) {
       FeedbackStage.waiting => l.projectThinksWaiting,
       _ => project.detailOf(l),
@@ -156,10 +154,8 @@ class ProjectPage extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        rules.submissionFirstAttempt > 0
-                            ? l.projectWarningPoints(
-                                rules.submissionFirstAttempt,
-                              )
+                        rules.reviewValid > 0
+                            ? l.projectWarningPoints(rules.reviewValid)
                             : l.projectWarning,
                         style: AppText.body(color: const Color(0xFF9A5B00)),
                       ),
