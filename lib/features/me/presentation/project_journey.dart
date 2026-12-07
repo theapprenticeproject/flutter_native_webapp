@@ -446,9 +446,10 @@ class _Node extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                   ),
-                  // The work was not right and is waiting for a redo: the outer
-                  // circle is dashed (Figma "Selected ring", product tracker #5).
-                  if (p.stage == FeedbackStage.notValid)
+                  // The work waits for feedback or for a redo: the outer circle is
+                  // dashed (Figma "Selected ring", tracker #5, PM pending.png).
+                  if (p.stage == FeedbackStage.notValid ||
+                      p.stage == FeedbackStage.waiting)
                     const DashedCircle(
                       key: ValueKey('node-dashed-ring'),
                       size: 124,

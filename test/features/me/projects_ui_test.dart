@@ -844,8 +844,8 @@ void main() {
       );
     }
 
-    // Tracker #5: a project waiting for a rework (the work was not right) has a
-    // dashed outer circle (Figma "Selected ring": 3 px #5B5BD6, dash 6 gap 4).
+    // Tracker #5: a project waiting for a rework (the work was not right) or for
+    // feedback (PM, pending.png) has a dashed outer circle (Figma "Selected ring": 3 px #5B5BD6, dash 6 gap 4).
     group('the dashed ring of a project to redo', () {
       Future<void> pumpWith(WidgetTester tester, FeedbackStage current) async {
         await _pump(
@@ -865,29 +865,27 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      testWidgets('not valid: a dashed circle around the project', (
-        tester,
-      ) async {
-        await pumpWith(tester, FeedbackStage.notValid);
-        final ring = tester.widget<DashedCircle>(
-          find.byKey(const ValueKey('node-dashed-ring')),
-        );
-        expect(
-          [ring.size, ring.color, ring.strokeWidth, ring.dash, ring.gap],
-          [124, const Color(0xFF5B5BD6), 3, 6, 4],
-        );
-        // It is around the project circle, in the same place as the plain ring.
-        expect(
-          tester.getCenter(find.byKey(const ValueKey('node-dashed-ring'))),
-          tester.getCenter(find.byKey(const ValueKey('node-ring'))),
-        );
-      });
+      for (final stage in [FeedbackStage.notValid, FeedbackStage.waiting]) {
+        testWidgets('$stage: a dashed circle around the project', (
+          tester,
+        ) async {
+          await pumpWith(tester, stage);
+          final ring = tester.widget<DashedCircle>(
+            find.byKey(const ValueKey('node-dashed-ring')),
+          );
+          expect(
+            [ring.size, ring.color, ring.strokeWidth, ring.dash, ring.gap],
+            [124, const Color(0xFF5B5BD6), 3, 6, 4],
+          );
+          // It is around the project circle, in the same place as the plain ring.
+          expect(
+            tester.getCenter(find.byKey(const ValueKey('node-dashed-ring'))),
+            tester.getCenter(find.byKey(const ValueKey('node-ring'))),
+          );
+        });
+      }
 
-      for (final stage in [
-        FeedbackStage.notSent,
-        FeedbackStage.waiting,
-        FeedbackStage.valid,
-      ]) {
+      for (final stage in [FeedbackStage.notSent, FeedbackStage.valid]) {
         testWidgets('$stage: no dashed circle', (tester) async {
           await pumpWith(tester, stage);
           expect(find.byKey(const ValueKey('node-dashed-ring')), findsNothing);
