@@ -720,9 +720,11 @@ void main() {
       });
     }
 
-    // Figma M-ME-01 "Status badge": 30 x 30, a 3 px white border, at the bottom
-    // right of the circle: green with a check when the feedback is given, amber
-    // (#FCEFD6) with a clock while it is pending.
+    // Figma M-ME-01 "Status badge", made 1.5 times bigger by the product team (7
+    // Dec, row 6): 45 x 45, a 4.5 px white border, at the bottom right: green with
+    // a check when the feedback is given, amber (#FCEFD6) with a clock while it is
+    // pending. Its middle is 2 px outside the edge: of the circle, and on the
+    // current project of the dotted ring, so the clock peeps out of it.
     group('the status badges', () {
       Future<void> pumpWith(WidgetTester tester, FeedbackStage current) async {
         await _pump(
@@ -751,20 +753,23 @@ void main() {
       ) async {
         await pumpWith(tester, FeedbackStage.notSent);
         final badge = find.byKey(const ValueKey('node-badge-done'));
-        expect(tester.getSize(badge), const Size(30, 30));
+        expect(tester.getSize(badge), const Size(45, 45));
         final d = deco(tester, 'node-badge-done');
         expect(d.color, const Color(0xFF2FA866));
         expect(d.shape, BoxShape.circle);
         expect((d.border! as Border).top.color, Colors.white);
-        expect((d.border! as Border).top.width, 3);
+        expect((d.border! as Border).top.width, 4.5);
         final icon = tester.widget<AppIcon>(
           find.descendant(of: badge, matching: find.byType(AppIcon)),
         );
         expect([icon.asset, icon.color], [AppIcons.check, Colors.white]);
-        // At the bottom right of the 80 circle: 56 across and down (Figma).
+        expect(icon.size, 21);
+        // Its middle is 2 px outside the edge of the 80 circle, at the bottom
+        // right (45 degrees): 47.2 across and down.
         final c = tester.getRect(circle('done').first);
         final b = tester.getRect(badge);
-        expect([b.left - c.left, b.top - c.top], [56, 56]);
+        expect(b.left - c.left, closeTo(47.2, 0.5));
+        expect(b.top - c.top, closeTo(47.2, 0.5));
       });
 
       testWidgets('feedback pending: an amber badge with a clock', (
@@ -772,7 +777,7 @@ void main() {
       ) async {
         await pumpWith(tester, FeedbackStage.waiting);
         final badge = find.byKey(const ValueKey('node-badge-waiting'));
-        expect(tester.getSize(badge), const Size(30, 30));
+        expect(tester.getSize(badge), const Size(45, 45));
         expect(
           deco(tester, 'node-badge-waiting').color,
           const Color(0xFFFCEFD6),
@@ -784,11 +789,18 @@ void main() {
           [icon.asset, icon.color],
           [AppIcons.clock, const Color(0xFF9A5B00)],
         );
-        // It sits on the current (96) circle: 0.7 across and down, as 56 of 80.
+        // On the current (96) circle it sits on the dotted ring (124): its middle
+        // is 2 px outside the ring, so it peeps out of it.
         final c = tester.getRect(circle('current'));
         final b = tester.getRect(badge);
-        expect(b.left - c.left, closeTo(67.2, 0.5));
-        expect(b.top - c.top, closeTo(67.2, 0.5));
+        expect(b.left - c.left, closeTo(70.8, 0.5));
+        expect(b.top - c.top, closeTo(70.8, 0.5));
+        final ring = tester.getRect(find.byKey(const ValueKey('node-ring')));
+        expect(
+          b.right,
+          greaterThan(ring.right),
+          reason: 'it peeps out of the dotted circle',
+        );
       });
 
       for (final stage in [FeedbackStage.notValid, FeedbackStage.notSent]) {

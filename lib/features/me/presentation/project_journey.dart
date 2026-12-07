@@ -13,6 +13,9 @@ import '../../../shared/widgets/dashed_circle.dart';
 import '../project_text.dart';
 
 /// Figma text-secondary and text-accent.
+/// The status badge (clock, check): 1.5 times the Figma 30 (product team).
+const _badgeSize = 45.0;
+
 const _secondary = Color(0xFF6E6E7A);
 const _accent = Color(0xFF3E3EA8);
 
@@ -383,6 +386,11 @@ class _Node extends StatelessWidget {
       ),
       _ => null,
     };
+    // The badge is 1.5 times the Figma size (product team, 7 Dec). Its middle is
+    // 2 px outside the edge, at 45 degrees: of the circle, and on the current
+    // project of the dotted ring (124), so it peeps out of it.
+    final edge = current ? 62.0 : size / 2;
+    final badgeOffset = size / 2 + (edge + 2) * 0.7071 - _badgeSize / 2;
     final circle = badge == null
         ? plainCircle
         : SizedBox(
@@ -393,19 +401,19 @@ class _Node extends StatelessWidget {
               children: [
                 plainCircle,
                 Positioned(
-                  left: size * 0.7,
-                  top: size * 0.7,
+                  left: badgeOffset,
+                  top: badgeOffset,
                   child: Container(
                     key: ValueKey(badge.$1),
-                    width: 30,
-                    height: 30,
+                    width: _badgeSize,
+                    height: _badgeSize,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: badge.$2,
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 3),
+                      border: Border.all(color: Colors.white, width: 4.5),
                     ),
-                    child: AppIcon(badge.$3, size: 14, color: badge.$4),
+                    child: AppIcon(badge.$3, size: 21, color: badge.$4),
                   ),
                 ),
               ],
