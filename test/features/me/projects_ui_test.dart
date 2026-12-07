@@ -217,7 +217,7 @@ void main() {
           onSendAgain: () => again++,
         ),
       );
-      expect(find.text('Wrong format'), findsOneWidget);
+      expect(find.text('Wrong submission'), findsOneWidget);
       expect(find.textContaining('do better next time'), findsOneWidget);
       await tester.tap(find.text('Send again'));
       expect(again, 1);
