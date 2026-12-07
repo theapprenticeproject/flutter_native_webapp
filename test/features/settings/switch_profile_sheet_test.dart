@@ -145,7 +145,7 @@ void main() {
       final title = tester.widget<Text>(find.text('Switch Profile')).style!;
       expect([title.fontSize, title.fontWeight], [24, FontWeight.w700]);
       final prompt = tester
-          .widget<Text>(find.text('Hi Champ, please select who I will talk to'))
+          .widget<Text>(find.text('Who is learning with me today?'))
           .style!;
       expect([prompt.fontSize, prompt.fontWeight], [12, FontWeight.w400]);
       expect(prompt.color, const Color(0xFF6E6E7A));

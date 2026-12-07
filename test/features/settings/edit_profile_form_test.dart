@@ -35,7 +35,7 @@ void main() {
     for (final t in [
       'Edit profile',
       'Update your details',
-      'Personal Details',
+      'Your details',
       'First name',
       'Last name',
       'Language',
@@ -43,7 +43,7 @@ void main() {
       'Is a brother or sister also using TAP?',
       'Phone number',
       'Verified ✓',
-      'Update & continue',
+      'Save and continue',
     ]) {
       expect(find.text(t), findsOneWidget, reason: t);
     }
@@ -57,12 +57,12 @@ void main() {
     await _pump(tester);
     final s = tester.widget<Text>(find.text('Edit profile')).style!;
     expect([s.fontSize, s.fontWeight], [24, FontWeight.w700]);
-    await tester.ensureVisible(find.text('Update & continue'));
+    await tester.ensureVisible(find.text('Save and continue'));
     expect(
       tester
           .getSize(
             find.ancestor(
-              of: find.text('Update & continue'),
+              of: find.text('Save and continue'),
               matching: find.byType(ElevatedButton),
             ),
           )
@@ -80,10 +80,10 @@ void main() {
     await _pump(tester, onBack: () => back++);
     await tester.tap(find.byKey(const ValueKey('edit-back')));
     expect(back, 1);
-    await tester.ensureVisible(find.text('Update & continue'));
+    await tester.ensureVisible(find.text('Save and continue'));
     final button = tester.widget<ElevatedButton>(
       find.ancestor(
-        of: find.text('Update & continue'),
+        of: find.text('Save and continue'),
         matching: find.byType(ElevatedButton),
       ),
     );

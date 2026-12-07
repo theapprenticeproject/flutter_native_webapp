@@ -118,7 +118,7 @@ void main() {
 
     testWidgets('has the four labels of the design', (tester) async {
       await pump(tester, _bar());
-      for (final l in ['Watch', 'Make', 'Quiz', 'Results']) {
+      for (final l in ['Watch', 'Make', 'Quiz', 'Result']) {
         expect(find.text(l), findsOneWidget);
       }
     });
@@ -322,7 +322,7 @@ void main() {
       'labels are Label 14 / 500: dark purple when current, else grey',
       (tester) async {
         await pumpBar(tester, mixed());
-        for (final l in ['Watch', 'Make', 'Quiz', 'Results']) {
+        for (final l in ['Watch', 'Make', 'Quiz', 'Result']) {
           final st = style(tester, l);
           expect(
             [st.fontSize, st.fontWeight],
@@ -332,7 +332,7 @@ void main() {
         }
         expect(style(tester, 'Quiz').color, const Color(0xFF3E3EA8)); // current
         expect(style(tester, 'Watch').color, const Color(0xFF6E6E7A)); // done
-        expect(style(tester, 'Results').color, const Color(0xFF6E6E7A)); // next
+        expect(style(tester, 'Result').color, const Color(0xFF6E6E7A)); // next
       },
     );
 

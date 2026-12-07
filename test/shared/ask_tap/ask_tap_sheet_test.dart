@@ -59,7 +59,7 @@ void main() {
   ) async {
     await _pump(tester);
     expect(find.text('TAP Buddy'), findsOneWidget);
-    expect(find.text('Hey there Aarav!\nHow may I help you?'), findsOneWidget);
+    expect(find.text('Hello Aarav!\nHow may I help you?'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
     expect(find.textContaining('click the button'), findsNothing);
   });
@@ -80,16 +80,16 @@ void main() {
     });
     expect(find.text('Photo kaise bhejte hain?'), findsOneWidget);
     expect(find.text('Tap Add my work.'), findsOneWidget);
-    expect(find.text('Back to my activity'), findsOneWidget);
+    expect(find.text('Back to activity'), findsOneWidget);
   });
 
-  testWidgets('opened from Home: no "Back to my activity"', (tester) async {
+  testWidgets('opened from Home: no "Back to activity"', (tester) async {
     await _pump(tester);
     await tester.enterText(find.byType(TextField), 'What is a sprite?');
     await tester.tap(find.byType(IconButton).last);
     await tester.pump();
     await tester.pump();
-    expect(find.text('Back to my activity'), findsNothing);
+    expect(find.text('Back to activity'), findsNothing);
   });
 
   testWidgets('the answers can be selected and copied', (tester) async {
@@ -119,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.ancestor(
-        of: find.text('Hey there Aarav!\nHow may I help you?'),
+        of: find.text('Hello Aarav!\nHow may I help you?'),
         matching: find.byType(SelectionArea),
       ),
       findsOneWidget,

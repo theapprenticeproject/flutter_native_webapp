@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/friends_made_row.dart';
 
-/// Design M-S-01 and M-S-04: under the prompt, "See what friends made 👀" and
+/// Design M-S-01 and M-S-04: under the prompt, "See what your friends made 👀" and
 /// three tiles with 🐱 🚀 🌈. They are part of the design, not placeholders.
 void main() {
   testWidgets('the label and the three emoji tiles', (tester) async {
@@ -11,7 +11,7 @@ void main() {
         home: Scaffold(body: FriendsMadeRow(onTap: () {})),
       ),
     );
-    expect(find.text('See what friends made 👀'), findsOneWidget);
+    expect(find.text('See what your friends made 👀'), findsOneWidget);
     for (final e in ['🐱', '🚀', '🌈']) {
       expect(find.text(e), findsOneWidget);
     }
@@ -26,7 +26,7 @@ void main() {
         home: Scaffold(body: FriendsMadeRow(onTap: () => taps++)),
       ),
     );
-    await tester.tap(find.text('See what friends made 👀'));
+    await tester.tap(find.text('See what your friends made 👀'));
     await tester.tap(find.text('🚀'));
     expect(taps, 2);
   });

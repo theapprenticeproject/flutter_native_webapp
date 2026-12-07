@@ -14,7 +14,7 @@ void main() {
   test('can send again, with the Worker\'s feedback: it, then the hint', () {
     expect(
       notValidText(_en, feedback: 'Too dark.', name: 'Asha'),
-      'Too dark.\n\nNo worries; please send it again!',
+      'Too dark.\n\nNo worries, just send it again!',
     );
   });
 
@@ -22,9 +22,9 @@ void main() {
     for (final none in [null, '', '   ']) {
       expect(
         notValidText(_en, feedback: none, name: 'Asha'),
-        'Hi Asha 👋\nI couldn\'t review your work 🥺 Because the photo was either '
-        'a bit unclear or not of today\'s activity.\n\n'
-        'No worries; please send it again!',
+        'Hi Asha 👋\nI couldn’t check your work 🥺 The photo was a bit blurry, '
+        'or it wasn’t from today’s activity.\n\n'
+        'No worries, just send it again!',
       );
     }
   });

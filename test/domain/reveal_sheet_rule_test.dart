@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/domain/learning_progress/picture_pieces.dart';
 
 /// R-69 and the mock M-C26b: the partial picture lives in the badge (quarters).
-/// The big "Today's picture" sheet opens by itself when the results screen shows
+/// The big "Today’s puzzle" sheet opens by itself when the results screen shows
 /// (all 4 pieces open), about 2 seconds later. On a wide screen the side panel
 /// already shows the picture.
 void main() {

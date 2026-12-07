@@ -6,7 +6,7 @@ import 'package:tapapp/features/classroom/presentation/widgets/class_section_che
 
 /// R-17: messages never play by themselves, and a speaker icon plays a clip
 /// when the student taps it (task D15). Until D15 there is no audio, so the app
-/// must not say "TAP Buddy is speaking" or offer "Hear again". A student would
+/// must not say "TAP Buddy is speaking" or offer "Play audio". A student would
 /// wait for a sound that never comes.
 void main() {
   testWidgets('TAP Buddy does not say it is speaking and does not pulse', (
@@ -28,7 +28,7 @@ void main() {
     );
   });
 
-  testWidgets('the checkpoint has no "Hear again" button', (tester) async {
+  testWidgets('the checkpoint has no "Play audio" button', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -44,11 +44,11 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.textContaining('Hear again'), findsNothing);
+    expect(find.textContaining('Play audio'), findsNothing);
     expect(find.text('Let us start the quiz'), findsOneWidget);
   });
 
-  test('no screen in lib/ shows "Speaking" or "Hear again" before D15', () {
+  test('no screen in lib/ shows "Speaking" or "Play audio" before D15', () {
     final found = <String>[];
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
@@ -57,7 +57,7 @@ void main() {
       if (f.path.contains('/l10n/gen/')) continue;
       final text = f.readAsStringSync();
       if (text.contains("'Speaking'") ||
-          text.contains("'Hear again'") ||
+          text.contains("'Play audio'") ||
           text.contains('classSpeaking') ||
           text.contains('classHearAgain')) {
         found.add(f.path);

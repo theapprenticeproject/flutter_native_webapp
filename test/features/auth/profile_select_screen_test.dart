@@ -12,7 +12,7 @@ import 'package:tapapp/features/auth/presentation/profile_select_screen.dart';
 /// QA bugs 1 and 2: the picker must look like the design (M-F1-01): the two
 /// logos, the round TAP Buddy picture, "Welcome", "Hi Champ, please select who I
 /// will talk to", and one row for each student with the initials, the name,
-/// "Class N • subject" and a Select button. No "Hear again": there is no audio
+/// "Class N • subject" and a Select button. No "Play audio": there is no audio
 /// in v1.
 RedeemedStudent _s(String id, String name, String grade, String course) =>
     RedeemedStudent(
@@ -69,13 +69,10 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
-    expect(find.text('Welcome'), findsOneWidget);
-    expect(
-      find.text('Hi Champ, please select who I will talk to'),
-      findsOneWidget,
-    );
+    expect(find.text('Hi Champ! I am TAP Buddy 😊'), findsOneWidget);
+    expect(find.text('Who is learning with me today?'), findsOneWidget);
     expect(find.byType(Image), findsWidgets);
-    expect(find.text('Hear again'), findsNothing);
+    expect(find.text('Play audio'), findsNothing);
     expect(find.text("Who's learning today?"), findsNothing);
   });
 

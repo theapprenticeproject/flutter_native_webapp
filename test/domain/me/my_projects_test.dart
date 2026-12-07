@@ -7,7 +7,7 @@ import 'package:tapapp/domain/program_content/course_detail_model.dart';
 import 'package:tapapp/domain/progress/progress_models.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 
-/// R-87: "My projects this year" comes from the submissions and the course's
+/// R-87: "Projects this year" comes from the submissions and the course's
 /// assignments. The labels follow the Figma: pending, given, wrong format.
 CourseUnitModel _unit(String name, String aid) => CourseUnitModel(
   name: name,
@@ -78,9 +78,9 @@ void main() {
     final p = buildProjects(units, rows, now: now);
     expect(p[0].labelOf(_en), 'Feedback given');
     expect(p[1].labelOf(_en), 'Feedback pending');
-    expect(p[2].labelOf(_en), 'Wrong format');
+    expect(p[2].labelOf(_en), 'Not a photo or video');
     // No attempt limit: a failed second attempt is also "send again".
-    expect(p[3].labelOf(_en), 'Wrong format');
+    expect(p[3].labelOf(_en), 'Not a photo or video');
     expect(p[4].labelOf(_en), 'Not started');
   });
 

@@ -65,7 +65,7 @@ void main() {
           onStart: () {},
         ),
       );
-      expect(find.text('My projects this year'), findsOneWidget);
+      expect(find.text('Projects this year'), findsOneWidget);
       expect(find.text('1'), findsWidgets); // the counter: the number ...
       expect(find.text('/ 4 done'), findsOneWidget); // ... and the rest
       expect(
@@ -179,7 +179,7 @@ void main() {
         expect(find.text('Smart Budget'), findsOneWidget);
         expect(find.text('Feedback given'), findsOneWidget);
         expect(find.textContaining('Shared 5 Sep'), findsOneWidget);
-        expect(find.text('TAP Buddy thinks'), findsOneWidget);
+        expect(find.text('What TAP Buddy thinks'), findsOneWidget);
         expect(find.text('Your budget adds up.'), findsOneWidget);
         expect(find.text('Send again'), findsNothing);
       },
@@ -217,7 +217,7 @@ void main() {
           onSendAgain: () => again++,
         ),
       );
-      expect(find.text('Wrong format'), findsOneWidget);
+      expect(find.text('Not a photo or video'), findsOneWidget);
       expect(find.textContaining('do better next time'), findsOneWidget);
       await tester.tap(find.text('Send again'));
       expect(again, 1);
@@ -431,7 +431,7 @@ void main() {
     testWidgets('says how many points the right work gets', (tester) async {
       await notRight(tester, review: 10);
       expect(
-        find.textContaining('You will get 10 points only if you submit'),
+        find.textContaining('You’ll get 10 points only when you send'),
         findsOneWidget,
       );
     });
@@ -441,7 +441,7 @@ void main() {
     ) async {
       await notRight(tester);
       expect(
-        find.textContaining('You will get points only if'),
+        find.textContaining('You’ll get points only when'),
         findsOneWidget,
       );
     });
@@ -470,7 +470,7 @@ void main() {
       expect(box.borderRadius, BorderRadius.circular(12));
       expect(box.border, Border.all(color: const Color(0xFF9A5B00)));
       final t = tester.widget<Text>(
-        find.textContaining('You will get 10 points'),
+        find.textContaining('You’ll get 10 points'),
       );
       expect(
         [t.style!.fontSize, t.style!.color],
@@ -527,7 +527,7 @@ void main() {
       expect(date.style!.color, const Color(0xFF6E6E7A));
       final points = styleOf(tester, 'Points after feedback');
       expect([points.fontSize, points.color], [14, const Color(0xFF6E6E7A)]);
-      final thinks = styleOf(tester, 'TAP Buddy thinks');
+      final thinks = styleOf(tester, 'What TAP Buddy thinks');
       expect([thinks.fontSize, thinks.fontWeight], [18, FontWeight.w600]);
       final body = styleOf(
         tester,
@@ -598,7 +598,7 @@ void main() {
 
     testWidgets('the title is Heading: 18 / 600', (tester) async {
       await pumpPath(tester);
-      final s = style(tester, 'My projects this year');
+      final s = style(tester, 'Projects this year');
       expect(
         [s.fontSize, s.fontWeight, s.height],
         [18, FontWeight.w600, 24 / 18],

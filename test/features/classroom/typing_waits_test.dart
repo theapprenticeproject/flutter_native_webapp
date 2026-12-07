@@ -174,11 +174,11 @@ void main() {
     ) async {
       await pump(tester);
       expect(find.byType(ClassCardShell), findsOneWidget, reason: 'the task');
-      expect(find.text('Add my work 📷'), findsNothing);
+      expect(find.text('Add your work 📷'), findsNothing);
       expect(find.byType(ClassTypingIndicator), findsOneWidget);
 
       await tester.pump(pause);
-      expect(find.text('Add my work 📷'), findsOneWidget);
+      expect(find.text('Add your work 📷'), findsOneWidget);
       expect(find.textContaining("I'll do it later"), findsNothing);
       expect(
         find.byType(ClassTypingIndicator),

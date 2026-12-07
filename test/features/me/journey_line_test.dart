@@ -5,7 +5,7 @@ import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/features/me/presentation/project_journey.dart';
 import 'package:tapapp/l10n/gen/app_localizations.dart';
 
-/// The line under "My projects this year" (Figma M-ME-01 and M-ME-02). The
+/// The line under "Projects this year" (Figma M-ME-01 and M-ME-02). The
 /// number of projects left comes from the journey itself: the circles.
 List<MyProject> _projects(int done, int total) => [
   for (var i = 0; i < total; i++)
@@ -49,7 +49,9 @@ void main() {
   ) async {
     await _pump(tester, 3, 6);
     expect(
-      find.text('Halfway there! Finish 3 more to complete 2026–27 🎉'),
+      find.text(
+        'Halfway there! Finish 3 more projects to complete TAP activities 💪',
+      ),
       findsOneWidget,
     );
   });
