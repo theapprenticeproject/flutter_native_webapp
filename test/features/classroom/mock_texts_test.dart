@@ -35,6 +35,15 @@ void main() {
     );
   });
 
+  test('quiz end, 0 to 2 right (product team, 8 Dec)', () {
+    expect(
+      _en.chatQuizEndLow('Aarav', 2, 5, 2),
+      'You gave your best Aarav!🙂\n'
+      'You answered 2/5 questions correctly and earned 2 points 🪙 in total!😱💃\n\n'
+      'I know you will do better next time 🤩',
+    );
+  });
+
   // Figma M-C03 and M-C05 end the points with the coin 🪙 (U+1FA99). The app had
   // the disco ball 🪩 (U+1FAA9), which looks different and is missing on older
   // phones.

@@ -556,6 +556,24 @@
       }
     }
   },
+  "chatQuizEndLow": "You gave your best {name}!🙂\nYou answered {correct}/{total} questions correctly and earned {points} points 🪙 in total!😱💃\n\nI know you will do better next time 🤩",
+  "@chatQuizEndLow": {
+    "description": "Quiz end, 0 to 2 answers right (product team, 8 Dec). More than 2 right: chatQuizEnd.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "galleryNotHere": "Your work isn't here yet",
   "galleryNotHereBody": "Share your work to show it to TAP students.",
   "galleryNotHerePoints": "Share it to earn +{points} points and show it to TAP students.",

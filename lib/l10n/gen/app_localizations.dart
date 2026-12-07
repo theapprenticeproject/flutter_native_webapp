@@ -1604,6 +1604,12 @@ abstract class AppLocalizations {
   /// **'You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🥳 and earned {points} points 🪙 in total!😱💃\n\nAmazing champ!🙂'**
   String chatQuizEnd(String name, int correct, int total, int points);
 
+  /// Quiz end, 0 to 2 answers right (product team, 8 Dec). More than 2 right: chatQuizEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave your best {name}!🙂\nYou answered {correct}/{total} questions correctly and earned {points} points 🪙 in total!😱💃\n\nI know you will do better next time 🤩'**
+  String chatQuizEndLow(String name, int correct, int total, int points);
+
   /// No description provided for @galleryNotHere.
   ///
   /// In en, this message translates to:

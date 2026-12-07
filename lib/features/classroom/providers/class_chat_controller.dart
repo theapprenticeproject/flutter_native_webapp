@@ -1230,12 +1230,11 @@ class ClassChatController extends ChangeNotifier {
       _showProgressSaveRetry(l.chatSaveQuizFailed, action: 'save_quiz');
       return;
     }
-    final art = quizEndArt(
-      correct: _quizCorrectCount,
-      total: _quizQuestions.length,
-    );
-    // Design M-C22: the picture and the score in TAP Buddy's words. With nothing
-    // right there is no picture, so the plain summary stays.
+    final total = _quizQuestions.length;
+    final art = quizEndArt(correct: _quizCorrectCount, total: total);
+    // Design M-C22 and the product team (8 Dec): two tiers in TAP Buddy's words.
+    // More than 2 right: the picture and "You are very smart". 0 to 2 right: "You
+    // gave your best", no picture. A quiz with no questions keeps the plain card.
     if (art != null) {
       _pushCheckpoint(
         stepId: 'QUIZ-COMPLETE-ART',
@@ -1248,7 +1247,16 @@ class ClassChatController extends ChangeNotifier {
         l.chatQuizEnd(
           firstName(studentName),
           _quizCorrectCount,
-          _quizQuestions.length,
+          total,
+          _accumulatedQuizPoints,
+        ),
+      );
+    } else if (total > 0) {
+      _say(
+        l.chatQuizEndLow(
+          firstName(studentName),
+          _quizCorrectCount,
+          total,
           _accumulatedQuizPoints,
         ),
       );
@@ -1262,7 +1270,7 @@ class ClassChatController extends ChangeNotifier {
           text: _interpolate(
             _flow.step('AF-011')?.displayText ?? l.chatQuizComplete,
           ),
-          data: {'correct': _quizCorrectCount, 'total': _quizQuestions.length},
+          data: {'correct': _quizCorrectCount, 'total': total},
         ),
       );
     }

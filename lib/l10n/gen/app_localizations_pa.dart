@@ -890,6 +890,11 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
+  String chatQuizEndLow(String name, int correct, int total, int points) {
+    return 'You gave your best $name!🙂\nYou answered $correct/$total questions correctly and earned $points points 🪙 in total!😱💃\n\nI know you will do better next time 🤩';
+  }
+
+  @override
   String get galleryNotHere => 'Your work isn\'t here yet';
 
   @override
