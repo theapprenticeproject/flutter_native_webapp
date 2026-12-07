@@ -175,8 +175,8 @@ void main() {
     }
 
     // Project 1 has valid feedback that the student has not opened yet, so Home
-    // is still on it ("Check Feedback"). The next project, not started, must say
-    // Start Activity (PM, journey.png).
+    // is still on it ("Check Feedback"). The next project has no Start bubble: a
+    // tap would only open the feedback (R-68; PM, journey.png and feedback.png).
     for (final f in [FeedbackStage.valid, FeedbackStage.notValid]) {
       testWidgets('$f feedback: the next project does not say it', (
         tester,
@@ -199,13 +199,8 @@ void main() {
             ? 'Check Feedback'
             : 'Reshare Submission';
         expect(find.text(card), findsOneWidget, reason: 'the level card');
-        // Valid: project 2 is next, with the Start bubble. Not valid: project 1
-        // is the one to redo, and project 2 waits locked, with no bubble.
-        expect(
-          find.text('Start Activity'),
-          f == FeedbackStage.valid ? findsOneWidget : findsNothing,
-          reason: 'bubble',
-        );
+        // No Start bubble in either case: the feedback comes first (R-68).
+        expect(find.text('Start Activity'), findsNothing, reason: 'bubble');
       });
     }
 

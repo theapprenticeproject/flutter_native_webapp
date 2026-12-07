@@ -36,7 +36,7 @@ class MeView extends StatelessWidget {
     required this.onOpenProject,
     required this.onStartActivity,
     this.startLabel,
-    this.journeyStartLabel,
+    this.canStartNext = true,
     this.subject,
     this.canSwitchProfile = true,
     super.key,
@@ -67,10 +67,9 @@ class MeView extends StatelessWidget {
   /// Dec). Null: "Start Activity".
   final String? startLabel;
 
-  /// The words in the bubble above the next project. They can differ from the
-  /// card: the card is about the activity the student is on (it may wait for
-  /// feedback), the bubble about the next project, which may be a new one.
-  final String? journeyStartLabel;
+  /// False while the feedback of the activity the student is on is not seen yet
+  /// (R-68): the next project cannot be started before it.
+  final bool canStartNext;
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +118,8 @@ class MeView extends StatelessWidget {
                     studentName: studentName,
                     onOpen: onOpenProject,
                     onStart: onStartActivity,
-                    startLabel: journeyStartLabel,
+                    startLabel: startLabel,
+                    canStart: canStartNext,
                     subject: subject,
                   ),
                 ],

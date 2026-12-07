@@ -35,7 +35,7 @@ Future<void> _pump(
   String? subject = 'science-lab',
   VoidCallback? onStart,
   String? startLabel,
-  String? journeyStartLabel,
+  bool canStartNext = true,
   VoidCallback? onSwitch,
   VoidCallback? onSettings,
   VoidCallback? onEdit,
@@ -58,7 +58,7 @@ Future<void> _pump(
           level: level,
           onStartActivity: onStart ?? () {},
           startLabel: startLabel,
-          journeyStartLabel: journeyStartLabel,
+          canStartNext: canStartNext,
           projects: projects,
           onSwitchProfile: onSwitch ?? () {},
           onSettings: onSettings ?? () {},
@@ -429,7 +429,6 @@ void main() {
         await _pump(
           tester,
           startLabel: label,
-          journeyStartLabel: label,
           projects: [_p('One', FeedbackStage.notSent)],
         );
         expect(find.text(label), findsNWidgets(2));
@@ -437,16 +436,31 @@ void main() {
       });
     }
 
-    // The card is about the activity the student is on. The bubble is above the
-    // next project, which may be another activity: its own words, not those.
-    testWidgets('the bubble can have words of its own', (tester) async {
+    // The feedback of the activity before is not seen yet (R-68): the next project
+    // cannot be started. No bubble, and a tap opens its sheet, not the activity.
+    testWidgets('next project cannot be started yet: no bubble, no start', (
+      tester,
+    ) async {
+      var started = 0;
+      MyProject? opened;
       await _pump(
         tester,
         startLabel: 'Check Feedback',
-        projects: [_p('One', FeedbackStage.notSent)],
+        canStartNext: false,
+        onStart: () => started++,
+        onOpen: (p) => opened = p,
+        projects: [
+          _p('Done One', FeedbackStage.valid),
+          _p('Next Two', FeedbackStage.notSent),
+        ],
       );
-      expect(find.text('Check Feedback'), findsOneWidget);
-      expect(find.text('Start Activity'), findsOneWidget);
+      expect(find.text('Check Feedback'), findsOneWidget, reason: 'the card');
+      expect(find.text('Start Activity'), findsNothing, reason: 'no bubble');
+      expect(find.text('Up next'), findsOneWidget);
+      await tester.tap(find.text('Next Two'));
+      await tester.pump();
+      expect(started, 0);
+      expect(opened?.unitName, 'Next Two');
     });
 
     testWidgets('no label given: Start Activity', (tester) async {

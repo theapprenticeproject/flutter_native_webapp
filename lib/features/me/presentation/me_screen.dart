@@ -113,13 +113,12 @@ class MeScreen extends ConsumerWidget {
       ActivityCta.checkFeedback => l.meCheckFeedback,
       ActivityCta.reshareSubmission => l.meReshareSubmission,
     };
-    // The bubble is above the next project, not yet started. While the feedback
-    // of the activity before it is waiting, "Check Feedback" belongs to that
-    // activity (the card), so the bubble stays "Start Activity".
-    final journeyStartLabel =
-        cta == ActivityCta.checkFeedback || cta == ActivityCta.reshareSubmission
-        ? null
-        : startLabel;
+    // Valid or not valid feedback comes first: the app keeps the student on that
+    // activity until it is seen (R-68). So the next project cannot be started
+    // yet, and has no bubble. The card says what to do.
+    final canStartNext =
+        cta != ActivityCta.checkFeedback &&
+        cta != ActivityCta.reshareSubmission;
 
     return AppNav(
       child: Scaffold(
@@ -150,7 +149,7 @@ class MeScreen extends ConsumerWidget {
                     onEditProfile: () => context.go(AppRoutes.profile),
                     canSwitchProfile: profileCount >= 2,
                     startLabel: startLabel,
-                    journeyStartLabel: journeyStartLabel,
+                    canStartNext: canStartNext,
                     // Into the activity, where the next step is (as the Home card).
                     onStartActivity: () => context.go(
                       inActivity ? AppRoutes.classroom : AppRoutes.home,

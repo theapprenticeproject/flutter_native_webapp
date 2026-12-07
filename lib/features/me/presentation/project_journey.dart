@@ -37,6 +37,7 @@ class ProjectJourney extends StatelessWidget {
     required this.onOpen,
     required this.onStart,
     this.startLabel,
+    this.canStart = true,
     this.subject,
     super.key,
   });
@@ -54,6 +55,10 @@ class ProjectJourney extends StatelessWidget {
   /// The words in the start bubble. They follow the milestone (product team, 7
   /// Dec). Null: "Start Activity".
   final String? startLabel;
+
+  /// False while the feedback of the activity before is not seen yet (R-68): the
+  /// next project then has no start bubble, and a tap opens its sheet.
+  final bool canStart;
 
   /// Figma M-ME-02 (nothing done yet) and M-ME-01 (half done or more). The
   /// number left is the circles not done. Other counts have no copy yet.
@@ -139,6 +144,7 @@ class ProjectJourney extends StatelessWidget {
               onOpen: onOpen,
               onStart: onStart,
               startLabel: startLabel,
+              canStart: canStart,
             ),
           ],
         ],
@@ -163,6 +169,7 @@ class _JourneyMap extends StatefulWidget {
     required this.onOpen,
     required this.onStart,
     required this.startLabel,
+    required this.canStart,
   });
 
   final List<PathNode> nodes;
@@ -171,6 +178,7 @@ class _JourneyMap extends StatefulWidget {
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
   final String? startLabel;
+  final bool canStart;
 
   @override
   State<_JourneyMap> createState() => _JourneyMapState();
@@ -283,6 +291,7 @@ class _JourneyMapState extends State<_JourneyMap> {
                         onOpen: widget.onOpen,
                         onStart: widget.onStart,
                         startLabel: widget.startLabel,
+                        canStart: widget.canStart,
                       ),
                     ),
                   ),
@@ -328,6 +337,7 @@ class _Node extends StatelessWidget {
     required this.onOpen,
     required this.onStart,
     required this.startLabel,
+    required this.canStart,
     required this.labelWidth,
   });
 
@@ -337,6 +347,7 @@ class _Node extends StatelessWidget {
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
   final String? startLabel;
+  final bool canStart;
 
   /// The most the name under the circle may take; a longer name wraps.
   final double labelWidth;
@@ -441,12 +452,12 @@ class _Node extends StatelessWidget {
     );
 
     return InkWell(
-      onTap: locked ? null : (upNext ? onStart : () => onOpen(p)),
+      onTap: locked ? null : (upNext && canStart ? onStart : () => onOpen(p)),
       borderRadius: BorderRadius.circular(16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (upNext) ...[
+          if (upNext && canStart) ...[
             _StartBubble(label: startLabel),
             const SizedBox(height: 4),
           ],
