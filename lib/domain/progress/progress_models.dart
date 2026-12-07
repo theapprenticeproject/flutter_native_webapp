@@ -270,6 +270,21 @@ class PointRules {
             quizPerCorrect * quizQuestions
       : null;
 
+  /// What the student has earned so far in ONE activity (product team, 7 Dec):
+  /// it starts at 0 and grows with each step. [quizPoints] is what the quiz gave.
+  /// Null when the rules are not known.
+  int? earned({
+    required bool videoDone,
+    required bool workSent,
+    required bool feedbackValid,
+    required int quizPoints,
+  }) => known
+      ? (videoDone ? video : 0) +
+            (workSent ? submissionFirstAttempt : 0) +
+            (feedbackValid ? reviewValid : 0) +
+            quizPoints
+      : null;
+
   factory PointRules.fromJson(Map<String, dynamic> json) {
     Map<String, dynamic> part(String key) =>
         (json[key] as Map?)?.cast<String, dynamic>() ?? const {};

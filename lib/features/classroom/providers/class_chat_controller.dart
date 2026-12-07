@@ -186,6 +186,18 @@ class ClassChatController extends ChangeNotifier {
       _accumulatedSubmissionPoints +
       _accumulatedQuizPoints;
 
+  /// The points of THIS activity so far (shown in the header): 0 at the start,
+  /// more with each step. Null when the server's rules are not known.
+  // shortcut: the quiz points are the ones given in this visit. After the app is
+  // reopened a finished quiz counts 0 here, because the Worker sends no points
+  // for each unit. Use the real number when it does.
+  int? activityPointsEarned(PointRules rules) => rules.earned(
+    videoDone: _videoWatchedThisUnit && _videoProgressSaved,
+    workSent: _submissionAcceptedThisUnit,
+    feedbackValid: _feedback == FeedbackStage.valid,
+    quizPoints: _accumulatedQuizPoints,
+  );
+
   int get startingPoints => _startingPoints;
 
   int get displayedTotalPoints => startingPoints + sessionTotalPoints;
