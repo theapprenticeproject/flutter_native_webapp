@@ -35,6 +35,7 @@ Future<void> _pump(
   String? subject = 'science-lab',
   VoidCallback? onStart,
   String? startLabel,
+  String? journeyStartLabel,
   VoidCallback? onSwitch,
   VoidCallback? onSettings,
   VoidCallback? onEdit,
@@ -57,6 +58,7 @@ Future<void> _pump(
           level: level,
           onStartActivity: onStart ?? () {},
           startLabel: startLabel,
+          journeyStartLabel: journeyStartLabel,
           projects: projects,
           onSwitchProfile: onSwitch ?? () {},
           onSettings: onSettings ?? () {},
@@ -420,19 +422,32 @@ void main() {
   // Product team (7 Dec, row 4): the card button and the bubble above the current
   // project follow the milestone, not always "Start Activity".
   group('the start button follows the milestone', () {
-    for (final label in ['Share Submission', 'Start Quiz', 'Check Feedback']) {
+    for (final label in ['Share Submission', 'Start Quiz']) {
       testWidgets('$label: in the level card and above the project', (
         tester,
       ) async {
         await _pump(
           tester,
           startLabel: label,
+          journeyStartLabel: label,
           projects: [_p('One', FeedbackStage.notSent)],
         );
         expect(find.text(label), findsNWidgets(2));
         expect(find.text('Start Activity'), findsNothing);
       });
     }
+
+    // The card is about the activity the student is on. The bubble is above the
+    // next project, which may be another activity: its own words, not those.
+    testWidgets('the bubble can have words of its own', (tester) async {
+      await _pump(
+        tester,
+        startLabel: 'Check Feedback',
+        projects: [_p('One', FeedbackStage.notSent)],
+      );
+      expect(find.text('Check Feedback'), findsOneWidget);
+      expect(find.text('Start Activity'), findsOneWidget);
+    });
 
     testWidgets('no label given: Start Activity', (tester) async {
       await _pump(tester, projects: [_p('One', FeedbackStage.notSent)]);

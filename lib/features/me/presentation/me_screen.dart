@@ -103,15 +103,23 @@ class MeScreen extends ConsumerWidget {
         dashboard.unit != null &&
         dashboard.stage != LearningStage.completed;
     final l = context.l10n;
-    final startLabel = !inActivity
+    final cta = inActivity
+        ? activityCta(dashboard.stage, dashboard.feedback)
+        : ActivityCta.start;
+    final startLabel = switch (cta) {
+      ActivityCta.start => null,
+      ActivityCta.shareSubmission => l.meShareSubmission,
+      ActivityCta.startQuiz => l.meStartQuiz,
+      ActivityCta.checkFeedback => l.meCheckFeedback,
+      ActivityCta.reshareSubmission => l.meReshareSubmission,
+    };
+    // The bubble is above the next project, not yet started. While the feedback
+    // of the activity before it is waiting, "Check Feedback" belongs to that
+    // activity (the card), so the bubble stays "Start Activity".
+    final journeyStartLabel =
+        cta == ActivityCta.checkFeedback || cta == ActivityCta.reshareSubmission
         ? null
-        : switch (activityCta(dashboard.stage, dashboard.feedback)) {
-            ActivityCta.start => null,
-            ActivityCta.shareSubmission => l.meShareSubmission,
-            ActivityCta.startQuiz => l.meStartQuiz,
-            ActivityCta.checkFeedback => l.meCheckFeedback,
-            ActivityCta.reshareSubmission => l.meReshareSubmission,
-          };
+        : startLabel;
 
     return AppNav(
       child: Scaffold(
@@ -142,6 +150,7 @@ class MeScreen extends ConsumerWidget {
                     onEditProfile: () => context.go(AppRoutes.profile),
                     canSwitchProfile: profileCount >= 2,
                     startLabel: startLabel,
+                    journeyStartLabel: journeyStartLabel,
                     // Into the activity, where the next step is (as the Home card).
                     onStartActivity: () => context.go(
                       inActivity ? AppRoutes.classroom : AppRoutes.home,

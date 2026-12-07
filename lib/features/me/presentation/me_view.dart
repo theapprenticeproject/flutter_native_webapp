@@ -36,6 +36,7 @@ class MeView extends StatelessWidget {
     required this.onOpenProject,
     required this.onStartActivity,
     this.startLabel,
+    this.journeyStartLabel,
     this.subject,
     this.canSwitchProfile = true,
     super.key,
@@ -65,6 +66,11 @@ class MeView extends StatelessWidget {
   /// The words of the start buttons. They follow the milestone (product team, 7
   /// Dec). Null: "Start Activity".
   final String? startLabel;
+
+  /// The words in the bubble above the next project. They can differ from the
+  /// card: the card is about the activity the student is on (it may wait for
+  /// feedback), the bubble about the next project, which may be a new one.
+  final String? journeyStartLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +119,7 @@ class MeView extends StatelessWidget {
                     studentName: studentName,
                     onOpen: onOpenProject,
                     onStart: onStartActivity,
-                    startLabel: startLabel,
+                    startLabel: journeyStartLabel,
                     subject: subject,
                   ),
                 ],

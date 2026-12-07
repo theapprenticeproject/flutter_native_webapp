@@ -10,6 +10,7 @@ import 'package:tapapp/domain/learning_progress/activity_models.dart';
 import 'package:tapapp/domain/learning_progress/classroom_progress_stage.dart';
 import 'package:tapapp/domain/learning_progress/home_dashboard_provider.dart';
 import 'package:tapapp/domain/me/level.dart';
+import 'package:tapapp/domain/me/my_projects.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/domain/program_content/program_content_provider.dart';
 import 'package:tapapp/domain/me/me_provider.dart';
@@ -35,6 +36,7 @@ Future<_FakeRepo> _pumpMe(
   ClassroomProgressStage stage = ClassroomProgressStage.watchVideo,
   FeedbackStage? feedback,
   LevelProgress? level,
+  List<MyProject> projects = const [],
 }) async {
   tester.view.physicalSize = const Size(420, 2600);
   tester.view.devicePixelRatio = 1;
@@ -63,7 +65,7 @@ Future<_FakeRepo> _pumpMe(
             subject: null,
             points: 10,
             level: level,
-            projects: [],
+            projects: projects,
           ),
         ),
         activeProfileProvider.overrideWith(
@@ -169,6 +171,41 @@ void main() {
         await tester.tap(find.text(e.value));
         await tester.pumpAndSettle();
         expect(find.text('ACTIVITY PAGE'), findsOneWidget);
+      });
+    }
+
+    // Project 1 has valid feedback that the student has not opened yet, so Home
+    // is still on it ("Check Feedback"). The next project, not started, must say
+    // Start Activity (PM, journey.png).
+    for (final f in [FeedbackStage.valid, FeedbackStage.notValid]) {
+      testWidgets('$f feedback: the next project does not say it', (
+        tester,
+      ) async {
+        await _pumpMe(
+          tester,
+          stage: ClassroomProgressStage.awaitingFeedback,
+          feedback: f,
+          level: level,
+          projects: [
+            MyProject(unitName: 'One', assignmentId: 'A1', stage: f),
+            const MyProject(
+              unitName: 'Two',
+              assignmentId: 'A2',
+              stage: FeedbackStage.notSent,
+            ),
+          ],
+        );
+        final card = f == FeedbackStage.valid
+            ? 'Check Feedback'
+            : 'Reshare Submission';
+        expect(find.text(card), findsOneWidget, reason: 'the level card');
+        // Valid: project 2 is next, with the Start bubble. Not valid: project 1
+        // is the one to redo, and project 2 waits locked, with no bubble.
+        expect(
+          find.text('Start Activity'),
+          f == FeedbackStage.valid ? findsOneWidget : findsNothing,
+          reason: 'bubble',
+        );
       });
     }
 
