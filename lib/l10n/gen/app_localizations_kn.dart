@@ -969,6 +969,18 @@ class AppLocalizationsKn extends AppLocalizations {
   String get meStartActivity => 'Start Activity';
 
   @override
+  String get meShareSubmission => 'Share Submission';
+
+  @override
+  String get meStartQuiz => 'Start Quiz';
+
+  @override
+  String get meCheckFeedback => 'Check Feedback';
+
+  @override
+  String get meReshareSubmission => 'Reshare Submission';
+
+  @override
   String get meProjectsHint => 'Tap a project to see your work and feedback 👆';
 
   @override

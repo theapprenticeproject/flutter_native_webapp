@@ -34,6 +34,7 @@ Future<void> _pump(
   int points = 120,
   String? subject = 'science-lab',
   VoidCallback? onStart,
+  String? startLabel,
   VoidCallback? onSwitch,
   VoidCallback? onSettings,
   VoidCallback? onEdit,
@@ -55,6 +56,7 @@ Future<void> _pump(
           subject: subject,
           level: level,
           onStartActivity: onStart ?? () {},
+          startLabel: startLabel,
           projects: projects,
           onSwitchProfile: onSwitch ?? () {},
           onSettings: onSettings ?? () {},
@@ -414,4 +416,36 @@ void main() {
       expect(find.textContaining('Not Asha'), findsNothing);
     },
   );
+
+  // Product team (7 Dec, row 4): the card button and the bubble above the current
+  // project follow the milestone, not always "Start Activity".
+  group('the start button follows the milestone', () {
+    for (final label in ['Share Submission', 'Start Quiz', 'Check Feedback']) {
+      testWidgets('$label: in the level card and above the project', (
+        tester,
+      ) async {
+        await _pump(
+          tester,
+          startLabel: label,
+          projects: [_p('One', FeedbackStage.notSent)],
+        );
+        expect(find.text(label), findsNWidgets(2));
+        expect(find.text('Start Activity'), findsNothing);
+      });
+    }
+
+    testWidgets('no label given: Start Activity', (tester) async {
+      await _pump(tester, projects: [_p('One', FeedbackStage.notSent)]);
+      expect(find.text('Start Activity'), findsNWidgets(2));
+    });
+
+    testWidgets('Reshare Submission: in the level card', (tester) async {
+      await _pump(
+        tester,
+        startLabel: 'Reshare Submission',
+        projects: [_p('One', FeedbackStage.notValid)],
+      );
+      expect(find.text('Reshare Submission'), findsOneWidget);
+    });
+  });
 }

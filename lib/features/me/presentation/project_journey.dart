@@ -33,6 +33,7 @@ class ProjectJourney extends StatelessWidget {
     required this.studentName,
     required this.onOpen,
     required this.onStart,
+    this.startLabel,
     this.subject,
     super.key,
   });
@@ -44,8 +45,12 @@ class ProjectJourney extends StatelessWidget {
   final String studentName;
   final void Function(MyProject) onOpen;
 
-  /// "Start Activity": the student goes to Home, where the activity waits.
+  /// The start bubble: the student goes to the activity.
   final VoidCallback onStart;
+
+  /// The words in the start bubble. They follow the milestone (product team, 7
+  /// Dec). Null: "Start Activity".
+  final String? startLabel;
 
   /// Figma M-ME-02 (nothing done yet) and M-ME-01 (half done or more). The
   /// number left is the circles not done. Other counts have no copy yet.
@@ -130,6 +135,7 @@ class ProjectJourney extends StatelessWidget {
               subject: subject,
               onOpen: onOpen,
               onStart: onStart,
+              startLabel: startLabel,
             ),
           ],
         ],
@@ -153,6 +159,7 @@ class _JourneyMap extends StatefulWidget {
     required this.subject,
     required this.onOpen,
     required this.onStart,
+    required this.startLabel,
   });
 
   final List<PathNode> nodes;
@@ -160,6 +167,7 @@ class _JourneyMap extends StatefulWidget {
   final String? subject;
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
+  final String? startLabel;
 
   @override
   State<_JourneyMap> createState() => _JourneyMapState();
@@ -271,6 +279,7 @@ class _JourneyMapState extends State<_JourneyMap> {
                         subject: widget.subject,
                         onOpen: widget.onOpen,
                         onStart: widget.onStart,
+                        startLabel: widget.startLabel,
                       ),
                     ),
                   ),
@@ -315,6 +324,7 @@ class _Node extends StatelessWidget {
     required this.subject,
     required this.onOpen,
     required this.onStart,
+    required this.startLabel,
     required this.labelWidth,
   });
 
@@ -323,6 +333,7 @@ class _Node extends StatelessWidget {
   final String? subject;
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
+  final String? startLabel;
 
   /// The most the name under the circle may take; a longer name wraps.
   final double labelWidth;
@@ -427,7 +438,10 @@ class _Node extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (upNext) ...[const _StartBubble(), const SizedBox(height: 4)],
+          if (upNext) ...[
+            _StartBubble(label: startLabel),
+            const SizedBox(height: 4),
+          ],
           if (current)
             // The ring, and "You are here" to its left.
             SizedBox(
@@ -483,7 +497,9 @@ class _Node extends StatelessWidget {
 /// The "Start Activity" bubble above the current project: a white box with a
 /// purple border and a pointer down to the node (Figma "Start bubble").
 class _StartBubble extends StatelessWidget {
-  const _StartBubble();
+  const _StartBubble({this.label});
+
+  final String? label;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -499,7 +515,7 @@ class _StartBubble extends StatelessWidget {
           border: Border.all(color: AppTheme.buttonColor, width: 1.5),
         ),
         child: Text(
-          context.l10n.meStartActivity,
+          label ?? context.l10n.meStartActivity,
           style: AppText.label(color: _accent),
         ),
       ),

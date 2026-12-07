@@ -1730,6 +1730,30 @@ abstract class AppLocalizations {
   /// **'Start Activity'**
   String get meStartActivity;
 
+  /// No description provided for @meShareSubmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Submission'**
+  String get meShareSubmission;
+
+  /// No description provided for @meStartQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Quiz'**
+  String get meStartQuiz;
+
+  /// No description provided for @meCheckFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Feedback'**
+  String get meCheckFeedback;
+
+  /// No description provided for @meReshareSubmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Reshare Submission'**
+  String get meReshareSubmission;
+
   /// No description provided for @meProjectsHint.
   ///
   /// In en, this message translates to:
