@@ -31,7 +31,7 @@ void main() {
   });
 
   testWidgets('"See what friends made" is Caption 12/400', (tester) async {
-    await tester.pumpWidget(_wrap(FriendsMadeRow(onTap: () {})));
+    await tester.pumpWidget(_wrap(FriendsMadeRow(onOpen: (_) {})));
     final s = _style(tester, 'See what friends made 👀');
     expect([s.fontSize, s.fontWeight], [12, FontWeight.w400]);
   });

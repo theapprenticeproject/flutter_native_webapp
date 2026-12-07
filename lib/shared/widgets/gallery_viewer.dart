@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import '../../../l10n/l10n.dart';
+import '../../l10n/l10n.dart';
 
-import '../../../core/theme/app_text.dart';
-import '../../../core/theme/app_theme.dart';
-import '../../../shared/widgets/app_icon.dart';
-import '../../../domain/gallery/gallery_models.dart';
-import '../../../shared/widgets/app_primary_button.dart';
+import '../../core/theme/app_text.dart';
+import '../../core/theme/app_theme.dart';
+import 'app_icon.dart';
+import '../../domain/gallery/gallery_models.dart';
+import 'app_primary_button.dart';
 
 /// Figma text-secondary and text-accent.
 const _secondary = Color(0xFF6E6E7A);

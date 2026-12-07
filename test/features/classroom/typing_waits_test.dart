@@ -1,7 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tapapp/domain/gallery/gallery_notifier.dart';
+import 'package:tapapp/domain/gallery/gallery_provider.dart';
+import 'package:tapapp/domain/gallery/gallery_repository.dart';
 import 'package:tapapp/features/classroom/models/class_chat_message_model.dart';
 import 'package:tapapp/features/classroom/models/submission_answer_model.dart';
 import 'package:tapapp/features/classroom/presentation/widgets/class_card_shell.dart';
@@ -15,6 +19,11 @@ import 'support/chat_harness.dart';
 /// make step, TAP Buddy "writes" before the first bubble, between the bubble and
 /// the task card, between the card and the "Add my work" box, and between that
 /// box and "I'll do it later". The marker goes when the next part comes up.
+class _NoRepo implements GalleryRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   group('the chat (controller)', () {
     late ChatHarness h;
@@ -150,16 +159,22 @@ void main() {
         );
       }
       await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: ClassMessageContent(
-                message: message,
-                controller: h.controller,
-                isUser: false,
+        ProviderScope(
+          // The "friends made" row reads the Gallery; no network here.
+          overrides: [
+            galleryProvider.overrideWith((ref) => GalleryNotifier(_NoRepo())),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: ClassMessageContent(
+                  message: message,
+                  controller: h.controller,
+                  isUser: false,
+                ),
               ),
             ),
           ),

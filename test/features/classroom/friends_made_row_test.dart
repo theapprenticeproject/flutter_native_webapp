@@ -8,7 +8,7 @@ void main() {
   testWidgets('the label and the three emoji tiles', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(body: FriendsMadeRow(onTap: () {})),
+        home: Scaffold(body: FriendsMadeRow(onOpen: (_) {})),
       ),
     );
     expect(find.text('See what friends made 👀'), findsOneWidget);
@@ -17,25 +17,26 @@ void main() {
     }
   });
 
-  testWidgets('a tap on the label or on a tile opens the Gallery', (
+  testWidgets('a tap on the label opens the first work, on a tile its own', (
     tester,
   ) async {
-    var taps = 0;
+    final opened = <int>[];
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(body: FriendsMadeRow(onTap: () => taps++)),
+        home: Scaffold(body: FriendsMadeRow(onOpen: opened.add)),
       ),
     );
     await tester.tap(find.text('See what friends made 👀'));
     await tester.tap(find.text('🚀'));
-    expect(taps, 2);
+    await tester.tap(find.text('🌈'));
+    expect(opened, [0, 1, 2]);
   });
 
   testWidgets('the three tiles have the same width', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: SizedBox(width: 330, child: FriendsMadeRow(onTap: () {})),
+          body: SizedBox(width: 330, child: FriendsMadeRow(onOpen: (_) {})),
         ),
       ),
     );
@@ -61,7 +62,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: Center(
-            child: SizedBox(width: 319, child: FriendsMadeRow(onTap: () {})),
+            child: SizedBox(width: 319, child: FriendsMadeRow(onOpen: (_) {})),
           ),
         ),
       ),
