@@ -187,6 +187,23 @@ void main() {
       },
     );
 
+    // Product team (Dec): the Gallery shows valid work of the activity the student
+    // is on, as an example of what to make. The API has `assignment_id` for it.
+    test('sends the assignment id when it has one, and only then', () async {
+      final adapter = FakeWorkerAdapter((_) => ok(_page([_img('1', 'A B')])));
+      final repo = repoFor(adapter);
+      await repo.page(
+        assignmentId: 'Escape the Shopping Trap Submission-62836',
+      );
+      await repo.page();
+
+      expect(
+        adapter.seen[0].query['assignment_id'],
+        'Escape the Shopping Trap Submission-62836',
+      );
+      expect(adapter.seen[1].query.containsKey('assignment_id'), isFalse);
+    });
+
     test('nothing shared yet: an empty page, no more', () async {
       final adapter = FakeWorkerAdapter((_) => ok(_page([])));
       final page = await repoFor(adapter).page();
@@ -243,6 +260,25 @@ void main() {
         expect(n.state.hasMore, isFalse);
       },
     );
+
+    test('load more and a retry keep asking for the same assignment', () async {
+      var call = 0;
+      final adapter = FakeWorkerAdapter((_) {
+        call++;
+        return call == 1
+            ? ok(_page([_img('1', 'A B')], cursor: 'c1', truncated: true))
+            : ok(_page([_img('2', 'C D')]));
+      });
+      final n = GalleryNotifier(repoFor(adapter));
+      await n.load(assignmentId: 'AS-3');
+      await n.loadMore();
+      await n.load(); // the retry button: no id given, the same one is used
+
+      for (final c in adapter.seen) {
+        expect(c.query['assignment_id'], 'AS-3');
+      }
+      expect(adapter.seen, hasLength(3));
+    });
 
     test('a failed first load is a failure, and retrying works', () async {
       var fail = true;

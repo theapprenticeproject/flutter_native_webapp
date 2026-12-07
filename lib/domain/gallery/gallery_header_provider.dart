@@ -4,6 +4,7 @@ import '../learner/learner_state_provider.dart';
 import '../learning_progress/classroom_progress_stage.dart';
 import '../learning_progress/home_dashboard_provider.dart';
 import '../profile/profile_provider.dart';
+import '../program_content/course_detail_model.dart';
 import '../program_content/program_content_provider.dart';
 import '../progress/progress_models.dart';
 import '../submission/feedback_provider.dart';
@@ -37,7 +38,8 @@ class GalleryHeader {
   final int quizQuestions;
 }
 
-final galleryHeaderProvider = FutureProvider.autoDispose<GalleryHeader>((
+/// The activity (unit) the student is on, or null with no course or no units.
+final currentUnitProvider = FutureProvider.autoDispose<CourseUnitModel?>((
   ref,
 ) async {
   final profile = await ref.watch(activeProfileProvider.future);
@@ -47,29 +49,44 @@ final galleryHeaderProvider = FutureProvider.autoDispose<GalleryHeader>((
     learnerStateDataProvider(profile.learnerId).future,
   );
   final course = state.enrollment?.course;
-  if (course == null) {
-    return const GalleryHeader(
-      activityTitle: null,
-      shared: false,
-      ownWorkUrl: null,
-    );
-  }
+  if (course == null) return null;
   final units = (await ref.watch(
     courseDetailDataProvider(course).future,
   )).units;
-  if (units.isEmpty) {
-    return const GalleryHeader(
-      activityTitle: null,
-      shared: false,
-      ownWorkUrl: null,
-    );
-  }
+  if (units.isEmpty) return null;
 
   final index = ClassroomProgressResolver.resolveUnitIndexForCourse(
     state.enrollment!,
     units,
   );
-  final unit = units[index];
+  return units[index];
+});
+
+/// The assignment of the current activity (the id the API calls
+/// `assignment_id`). The Gallery asks for the valid work of this assignment, as
+/// an example of what to make. Null when there is none.
+final currentAssignmentIdProvider = FutureProvider.autoDispose<String?>((
+  ref,
+) async {
+  final unit = await ref.watch(currentUnitProvider.future);
+  final id = unit?.assignments.firstOrNull?.assignmentId;
+  return id == null || id.isEmpty ? null : id;
+});
+
+final galleryHeaderProvider = FutureProvider.autoDispose<GalleryHeader>((
+  ref,
+) async {
+  final profile = await ref.watch(activeProfileProvider.future);
+  if (profile == null) throw const NoActiveProfileException();
+
+  final unit = await ref.watch(currentUnitProvider.future);
+  if (unit == null) {
+    return const GalleryHeader(
+      activityTitle: null,
+      shared: false,
+      ownWorkUrl: null,
+    );
+  }
   final assignmentId = unit.assignments.firstOrNull?.assignmentId ?? '';
 
   SubmissionInfo? latest;
