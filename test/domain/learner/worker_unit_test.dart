@@ -211,6 +211,7 @@ void main() {
     Object? syncActivity;
     Object? syncCompleted;
     String? syncSubmissionFor;
+    var syncResult = 'Pending';
     var syncFails = false;
     var syncFailStatus = 500;
 
@@ -219,6 +220,7 @@ void main() {
       syncActivity = null;
       syncCompleted = null;
       syncSubmissionFor = null;
+      syncResult = 'Pending';
       syncFails = false;
       syncFailStatus = 500;
       FlutterSecureStorage.setMockInitialValues({});
@@ -250,8 +252,10 @@ void main() {
                   'last_submission': {
                     'submission_id': 'SUB-1',
                     'assignment_id_link': syncSubmissionFor,
-                    'status': 'Processing',
-                    'result_status': 'Pending',
+                    'status': syncResult == 'Pending'
+                        ? 'Processing'
+                        : 'Completed',
+                    'result_status': syncResult,
                     'attempt_number': 1,
                     'attempts_remaining': 1,
                   },
@@ -526,6 +530,46 @@ void main() {
         await repo.refreshPoints('S1');
         final state = await repo.alignToWorkerUnit('S1', _units);
         expect(state.enrollment!.quizzesCompleted, 3);
+      },
+    );
+
+    // Seen on the dev Worker: a flagged work, and `/sync` already names the next
+    // unit (`unit_completed: true`). The next unit opens only after VALID
+    // feedback (R-83), so the student stays on the unit with the bad work.
+    for (final result in ['Success - Flagged', 'Failed']) {
+      test(
+        '$result work: the student stays on its unit, not the next',
+        () async {
+          syncUnit = 'Unit -3-Course-A-3'; // the Worker has moved on
+          syncActivity = 'quiz';
+          syncCompleted = [];
+          syncResult = result;
+          syncSubmissionFor = 'AS-Unit -2-Course-A-2';
+          await repo.refreshPoints('S1');
+          final state = await repo.alignToWorkerUnit('S1', _units);
+          expect(
+            ClassroomProgressResolver.resolveUnitIndexForCourse(
+              state.enrollment!,
+              _units,
+            ),
+            1,
+          );
+          // Video and quiz are done, the work waits for a valid one.
+          expect(state.enrollment!.videosCompleted, 2);
+          expect(state.enrollment!.quizzesCompleted, 2);
+          expect(state.enrollment!.submissionIndex, 1);
+        },
+      );
+    }
+
+    test(
+      'a valid work for the earlier unit: the Worker\'s unit stands',
+      () async {
+        syncCompleted = [];
+        syncResult = 'Success - Original';
+        syncSubmissionFor = 'AS-Unit -2-Course-A-2';
+        await repo.refreshPoints('S1');
+        expect(await indexAfterAlign(), 2);
       },
     );
   });
