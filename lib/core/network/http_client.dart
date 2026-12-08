@@ -28,7 +28,11 @@ class RateLimitedException implements Exception {
 }
 
 class HttpClient {
-  HttpClient(this._secureTokenStore, {Dio? dio}) : _dio = dio ?? Dio() {
+  HttpClient(
+    this._secureTokenStore, {
+    Dio? dio,
+    this.retryDelay = const Duration(milliseconds: 500),
+  }) : _dio = dio ?? Dio() {
     _dio.options.baseUrl = AppConstants.workerBaseUrl;
     _dio.options.connectTimeout = const Duration(seconds: 15);
     _dio.options.receiveTimeout = const Duration(seconds: 20);
@@ -49,6 +53,7 @@ class HttpClient {
 
   final Dio _dio;
   final SecureTokenStore _secureTokenStore;
+  final Duration retryDelay;
 
   /// Calls a route of the v1 Worker and returns its `data` object.
   ///
@@ -77,7 +82,7 @@ class HttpClient {
     String? bearer,
   }) async {
     try {
-      return await _sendOnce(method, path, query, body, bearer);
+      return await _sendOnceRetrying(method, path, query, body, bearer);
     } on ApiException catch (e) {
       // The student token lives 30 days and is never renewed by the Worker. Ask
       // for a new one with the phone token, then try the same call once more.
@@ -87,6 +92,24 @@ class HttpClient {
           bearer == null &&
           !path.startsWith('/auth/');
       if (!canRenew || !await _renewStudentToken()) rethrow;
+      return _sendOnceRetrying(method, path, query, body, bearer);
+    }
+  }
+
+  /// The Worker marks UPSTREAM_ERROR (502) "safe to retry": a refresh works.
+  /// Try once more after a short wait, then give up.
+  Future<Map<String, dynamic>> _sendOnceRetrying(
+    String method,
+    String path,
+    Map<String, dynamic>? query,
+    Map<String, dynamic>? body,
+    String? bearer,
+  ) async {
+    try {
+      return await _sendOnce(method, path, query, body, bearer);
+    } on ApiException catch (e) {
+      if (e.code != 'UPSTREAM_ERROR') rethrow;
+      await Future<void>.delayed(retryDelay);
       return _sendOnce(method, path, query, body, bearer);
     }
   }
