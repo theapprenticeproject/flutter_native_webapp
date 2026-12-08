@@ -148,6 +148,17 @@ class ClassChatController extends ChangeNotifier {
   bool _videoProgressSaved = false;
   bool _submissionProgressSaved = false;
   bool _quizProgressSaved = false;
+
+  /// How many times a step was finished in this visit (Watch, Make, Quiz, and the
+  /// activity itself). The screen drops confetti for each one (product team,
+  /// 8 Dec). Opening a finished activity does not count.
+  int _celebrations = 0;
+  int get celebrationCount => _celebrations;
+  void _celebrate() {
+    _celebrations++;
+    notifyListeners();
+  }
+
   bool _submissionRewardShown = false;
 
   SubmissionAnswer? _pendingWorkAnswer;
@@ -792,7 +803,7 @@ class ClassChatController extends ChangeNotifier {
         'pointsLabel': earned > 0 ? l.classActivityPoints : l.classYourPoints,
       },
     );
-    notifyListeners();
+    _celebrate(); // the activity is done (it also notifies)
   }
 
   /// The Results chat is over: mark the submission step as done on the phone,
@@ -1436,7 +1447,10 @@ class ClassChatController extends ChangeNotifier {
       saved = false;
     }
     _videoProgressSaved = saved;
-    if (saved) _onProgressSaved?.call();
+    if (saved) {
+      _onProgressSaved?.call();
+      _celebrate();
+    }
     return saved;
   }
 
@@ -1463,7 +1477,10 @@ class ClassChatController extends ChangeNotifier {
       saved = false;
     }
     _submissionProgressSaved = saved;
-    if (saved) _onProgressSaved?.call();
+    if (saved) {
+      _onProgressSaved?.call();
+      _celebrate();
+    }
     return saved;
   }
 
@@ -1498,7 +1515,10 @@ class ClassChatController extends ChangeNotifier {
       saved = false;
     }
     _quizProgressSaved = saved;
-    if (saved) _onProgressSaved?.call();
+    if (saved) {
+      _onProgressSaved?.call();
+      _celebrate();
+    }
     return saved;
   }
 
