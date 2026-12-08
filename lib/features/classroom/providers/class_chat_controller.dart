@@ -1,5 +1,4 @@
 import '../../../shared/text/first_name.dart';
-import 'not_valid_text.dart';
 import 'quiz_end_art.dart';
 import 'video_reward.dart';
 import '../../../l10n/gen/app_localizations.dart';
@@ -50,6 +49,7 @@ class ClassChatController extends ChangeNotifier {
     required FeedbackTracker feedbackTracker,
     FeedbackStage? initialFeedback,
     VoidCallback? onProgressSaved,
+    this.rules = const PointRules(),
     this.stepPause = const Duration(milliseconds: 800),
     this.typingPause = const Duration(seconds: 3),
   }) : _flow = flow,
@@ -76,6 +76,9 @@ class ClassChatController extends ChangeNotifier {
   final String learnerId;
   final String phone;
   final String studentName;
+
+  /// The points the Worker gives for each step (`/app/config`).
+  final PointRules rules;
   final String courseDisplay;
   final int unitIndex;
 
@@ -824,17 +827,26 @@ class ClassChatController extends ChangeNotifier {
   /// can send again, as often as needed: there is no limit on attempts.
   void _showNotValid() {
     _dropStatus();
-    // Design M-C25: the reason, a pro tip, then the upload box.
+    // Design M-C25A: the "Wrong submission!" picture, the Worker's reason when
+    // it sent one, TAP Buddy's message, then the upload box.
+    final name = firstName(studentName);
+    _pushCheckpoint(
+      stepId: 'NOT-VALID-ART',
+      image: 'assets/class-screen/wrong-submission.webp',
+      text: '',
+      buttonLabel: '',
+      action: 'wrong_submission_art',
+    );
+    final reason = _latestSubmission?.feedback?.trim() ?? '';
+    if (reason.isNotEmpty) _say(reason, warning: true, status: true);
+    // The review-valid points, like the project page (product team, 8 Dec).
     _say(
-      notValidText(
-        l,
-        feedback: _latestSubmission?.feedback,
-        name: firstName(studentName),
-      ),
+      rules.reviewValid > 0
+          ? l.chatWrongSubmission(name, rules.reviewValid)
+          : l.chatWrongSubmissionNoPoints(name),
       warning: true,
       status: true,
     );
-    _say(l.chatProTip, warning: true, status: true);
     _pushCheckpoint(
       stepId: 'NOT-VALID',
       image: null,

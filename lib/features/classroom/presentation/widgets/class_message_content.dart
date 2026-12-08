@@ -176,7 +176,9 @@ class ClassCheckpointCard extends StatelessWidget {
       );
     }
 
-    if ((action == 'quiz_begin_art' || action == 'quiz_complete_art') &&
+    if ((action == 'quiz_begin_art' ||
+            action == 'quiz_complete_art' ||
+            action == 'wrong_submission_art') &&
         image != null) {
       // Figma "KEEP Lets begin" and "KEEP Wow champ": a grey bubble, 300 wide,
       // radius 14, the picture 277 square at 12 from the left and 8 from the top.

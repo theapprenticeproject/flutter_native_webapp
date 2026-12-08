@@ -719,6 +719,16 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
+  String chatWrongSubmission(String name, int points) {
+    return '*Oh no $name!!!*💔\nYou did not submit the work correctly🥺\n\nYou will get $points points only if you submit your work as photo/video📷\n\nI know you will do better next time 💪';
+  }
+
+  @override
+  String chatWrongSubmissionNoPoints(String name) {
+    return '*Oh no $name!!!*💔\nYou did not submit the work correctly🥺\n\nYou will get points only if you submit your work as photo/video📷\n\nI know you will do better next time 💪';
+  }
+
+  @override
   String get profileWelcome => 'Hi Champ! I am TAP Buddy 😊';
 
   @override

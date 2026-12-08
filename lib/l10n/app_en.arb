@@ -415,6 +415,27 @@
       }
     }
   },
+  "chatWrongSubmission": "*Oh no {name}!!!*💔\nYou did not submit the work correctly🥺\n\nYou will get {points} points only if you submit your work as photo/video📷\n\nI know you will do better next time 💪",
+  "@chatWrongSubmission": {
+    "description": "TAP Buddy, a work that is not valid (Figma M-C25A). The points are the config's.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "chatWrongSubmissionNoPoints": "*Oh no {name}!!!*💔\nYou did not submit the work correctly🥺\n\nYou will get points only if you submit your work as photo/video📷\n\nI know you will do better next time 💪",
+  "@chatWrongSubmissionNoPoints": {
+    "description": "The same, when the points are not known.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "profileWelcome": "Hi Champ! I am TAP Buddy 😊",
   "profileClass": "Class {grade}",
   "@profileClass": {

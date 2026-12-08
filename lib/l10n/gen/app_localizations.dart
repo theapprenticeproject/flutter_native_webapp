@@ -1334,6 +1334,18 @@ abstract class AppLocalizations {
   /// **'Hi {name} 👋\nI couldn’t check your work 🥺 The photo was a bit blurry, or it wasn’t from today’s activity.\n\nNo worries, just send it again!'**
   String chatSendCorrectedOnly(String name);
 
+  /// TAP Buddy, a work that is not valid (Figma M-C25A). The points are the config's.
+  ///
+  /// In en, this message translates to:
+  /// **'*Oh no {name}!!!*💔\nYou did not submit the work correctly🥺\n\nYou will get {points} points only if you submit your work as photo/video📷\n\nI know you will do better next time 💪'**
+  String chatWrongSubmission(String name, int points);
+
+  /// The same, when the points are not known.
+  ///
+  /// In en, this message translates to:
+  /// **'*Oh no {name}!!!*💔\nYou did not submit the work correctly🥺\n\nYou will get points only if you submit your work as photo/video📷\n\nI know you will do better next time 💪'**
+  String chatWrongSubmissionNoPoints(String name);
+
   /// No description provided for @profileWelcome.
   ///
   /// In en, this message translates to:

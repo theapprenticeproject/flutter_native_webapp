@@ -45,7 +45,11 @@ void main() {
     );
   }
 
-  for (final action in ['quiz_begin_art', 'quiz_complete_art']) {
+  for (final action in [
+    'quiz_begin_art',
+    'quiz_complete_art',
+    'wrong_submission_art',
+  ]) {
     testWidgets('$action: a plain grey bubble with only the picture', (
       tester,
     ) async {
