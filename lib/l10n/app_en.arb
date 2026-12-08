@@ -86,7 +86,6 @@
   "projectWaitingDetail": "I'm looking at your work. Please wait. Points will be provided after feedback.",
   "projectValidDetail": "Your project is valid. Well done!",
   "projectNotValidDefault": "This project needs another try.",
-  "projectNotValidHint": "Open the activity from Home to send it again.",
   "galleryThisActivity": "THIS WEEK'S ACTIVITY",
   "galleryYourSubmission": "Your work",
   "galleryFromStudents": "From TAP students like you",
@@ -786,7 +785,7 @@
       }
     }
   },
-  "projectWrongSubmission": "Not today’s activity",
+  "projectWrongSubmission": "Wrong submission",
   "@projectWrongSubmission": {
     "description": "NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. A second kind of \"not right\" pill)"
   },

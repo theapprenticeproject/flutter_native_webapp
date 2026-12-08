@@ -217,7 +217,7 @@ void main() {
           onSendAgain: () => again++,
         ),
       );
-      expect(find.text('Not today’s activity'), findsOneWidget);
+      expect(find.text('Wrong submission'), findsOneWidget);
       expect(find.textContaining('do better next time'), findsOneWidget);
       await tester.tap(find.text('Send again'));
       expect(again, 1);
@@ -426,8 +426,8 @@ void main() {
       ),
     );
 
-    // A valid work earns points_review_valid; the 25 of the first send does not
-    // depend on the photo being right.
+    // A valid work earns points_review_valid, from /app/config (product team,
+    // 8 Dec: the number comes from the config). The mock says 25: not used.
     testWidgets('says how many points the right work gets', (tester) async {
       await notRight(tester, review: 10);
       expect(

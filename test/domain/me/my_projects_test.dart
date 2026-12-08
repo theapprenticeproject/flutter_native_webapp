@@ -8,7 +8,7 @@ import 'package:tapapp/domain/progress/progress_models.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 
 /// R-87: "Projects this year" comes from the submissions and the course's
-/// assignments. The labels follow the Figma: pending, given, not today's activity
+/// assignments. The labels follow the Figma: pending, given, wrong submission
 /// (one label for every work that is not valid: the Worker gives no reason,
 /// product team 8 Dec).
 CourseUnitModel _unit(String name, String aid) => CourseUnitModel(
@@ -80,9 +80,9 @@ void main() {
     final p = buildProjects(units, rows, now: now);
     expect(p[0].labelOf(_en), 'Feedback given');
     expect(p[1].labelOf(_en), 'Feedback pending');
-    expect(p[2].labelOf(_en), 'Not today’s activity');
+    expect(p[2].labelOf(_en), 'Wrong submission');
     // No attempt limit: a failed second attempt is also "send again".
-    expect(p[3].labelOf(_en), 'Not today’s activity');
+    expect(p[3].labelOf(_en), 'Wrong submission');
     expect(p[4].labelOf(_en), 'Not started');
   });
 
@@ -158,13 +158,17 @@ void main() {
       );
     });
 
-    test('wrong format: the reason, and how to send again', () {
-      final d = withStage(
-        FeedbackStage.notValid,
-        feedback: 'Too dark.',
-      ).detailOf(_en);
-      expect(d, contains('Too dark.'));
-      expect(d, contains('send'));
+    // The product mock (8 Dec) shows only the Worker's text: the "Send again"
+    // button already says what to do.
+    test('wrong submission: only the Worker reason, or a short default', () {
+      expect(
+        withStage(FeedbackStage.notValid, feedback: 'Too dark.').detailOf(_en),
+        'Too dark.',
+      );
+      expect(
+        withStage(FeedbackStage.notValid).detailOf(_en),
+        'This project needs another try.',
+      );
     });
 
     test('not started: says so', () {

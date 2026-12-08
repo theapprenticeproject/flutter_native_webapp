@@ -476,12 +476,6 @@ abstract class AppLocalizations {
   /// **'This project needs another try.'**
   String get projectNotValidDefault;
 
-  /// No description provided for @projectNotValidHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the activity from Home to send it again.'**
-  String get projectNotValidHint;
-
   /// No description provided for @galleryThisActivity.
   ///
   /// In en, this message translates to:
@@ -1961,7 +1955,7 @@ abstract class AppLocalizations {
   /// NOT IN THE APP YET (design M-ME-01 and M-ME-02, Me. A second kind of "not right" pill)
   ///
   /// In en, this message translates to:
-  /// **'Not today’s activity'**
+  /// **'Wrong submission'**
   String get projectWrongSubmission;
 
   /// Design M-ME-01 and M-ME-02, Me. Project sheet, while the feedback is pending

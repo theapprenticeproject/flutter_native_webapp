@@ -216,10 +216,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get projectNotValidDefault => 'This project needs another try.';
 
   @override
-  String get projectNotValidHint =>
-      'Open the activity from Home to send it again.';
-
-  @override
   String get galleryThisActivity => 'THIS WEEK\'S ACTIVITY';
 
   @override
@@ -1101,7 +1097,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get projectWrongSubmission => 'Not today’s activity';
+  String get projectWrongSubmission => 'Wrong submission';
 
   @override
   String get projectSheetWaiting =>

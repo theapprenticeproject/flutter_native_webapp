@@ -3,7 +3,7 @@ import '../../domain/submission/feedback_state.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 /// The words for a project in "My projects this year" (the Figma frames:
-/// pending, given, not today's activity).
+/// pending, given, wrong submission).
 extension MyProjectText on MyProject {
   String labelOf(AppLocalizations l) => switch (stage) {
     FeedbackStage.notSent => l.projectNotStarted,
@@ -24,8 +24,7 @@ extension MyProjectText on MyProject {
       case FeedbackStage.valid:
         return text.isEmpty ? l.projectValidDetail : text;
       case FeedbackStage.notValid:
-        return '${text.isEmpty ? l.projectNotValidDefault : text}\n\n'
-            '${l.projectNotValidHint}';
+        return text.isEmpty ? l.projectNotValidDefault : text;
     }
   }
 }
