@@ -29,7 +29,7 @@ void main() {
     expect(
       _en.chatQuizEnd('Aarav', 4, 5, 5),
       'You are very smart Aarav!🤩\n'
-      'You answered 4/5 questions correctly🥳 and earned 5 points 🪙 in total!😱💃\n\n'
+      'You answered *4/5* questions correctly🥳 and earned *5 points* 🪙 in total!😱💃\n\n'
       'Amazing champ!🙂',
     );
   });
@@ -38,8 +38,26 @@ void main() {
     expect(
       _en.chatQuizEndLow('Aarav', 2, 5, 2),
       'You gave your best Aarav!🙂\n'
-      'You answered 2/5 questions correctly and earned 2 points 🪙 in total!😱💃\n\n'
+      'You answered *2/5* questions correctly and earned *2 points* 🪙 in total!😱💃\n\n'
       'I know you will do better next time 🤩',
+    );
+  });
+
+  // Product team, 8 Dec: the Hindi for both quiz messages. The count and the
+  // points are between stars: they are bold.
+  test('quiz end in Hindi, with the count and the points in bold', () {
+    final hi = lookupAppLocalizations(const Locale('hi'));
+    expect(
+      hi.chatQuizEnd('Aarav', 4, 5, 5),
+      'आप बहुत होशियार हैं Aarav!🤩\n'
+      'आपने *4/5* सवालों के सही जवाब दिए🥳 और कुल मिलाकर *5 पॉइंट्स* कमाए🪙!😱💃\n\n'
+      'शानदार चैंप!🙂',
+    );
+    expect(
+      hi.chatQuizEndLow('Aarav', 2, 5, 2),
+      'आपने अपना पूरा प्रयास किया Aarav!🙂\n'
+      'आपने *2/5* सवालों के सही जवाब दिए और कुल मिलाकर *2 पॉइंट्स* कमाए🪙!😱💃\n\n'
+      'मुझे पता है अगली बार आप और बेहतर करेंगे🤩',
     );
   });
 

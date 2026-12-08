@@ -53,6 +53,61 @@ void main() {
     expect(tester.widget<Text>(find.byType(Text)).semanticsLabel, text);
   });
 
+  // Product team, 8 Dec: words between *stars* are bold (WhatsApp style). The
+  // stars themselves are not shown.
+  group('*bold* words', () {
+    List<InlineSpan> spans(WidgetTester t) {
+      final all = <InlineSpan>[];
+      t.widget<RichText>(find.byType(RichText).first).text.visitChildren((s) {
+        all.add(s);
+        return true;
+      });
+      return all;
+    }
+
+    testWidgets('the words between stars are bold, the stars are gone', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        app(const EmojiText('earn *10 points* now', style: style)),
+      );
+      final rich = tester.widget<RichText>(find.byType(RichText).first);
+      expect(rich.text.toPlainText(), 'earn 10 points now');
+      final bold = [
+        for (final s in spans(tester))
+          if (s is TextSpan && s.style?.fontWeight == FontWeight.w700) s.text,
+      ];
+      expect(bold, ['10 points']);
+    });
+
+    testWidgets('bold and the coin picture work together', (tester) async {
+      await tester.pumpWidget(
+        app(const EmojiText('*Oh no!*💔 earn *10 points*🪙', style: style)),
+      );
+      expect(find.byType(Image), findsOneWidget);
+      final rich = tester.widget<RichText>(find.byType(RichText).first);
+      expect(
+        rich.text.toPlainText(includePlaceholders: false),
+        'Oh no!💔 earn 10 points',
+      );
+    });
+
+    testWidgets('a screen reader does not hear the stars', (tester) async {
+      await tester.pumpWidget(
+        app(const EmojiText('earn *10 points*🪙', style: style)),
+      );
+      expect(
+        tester.widget<Text>(find.byType(Text)).semanticsLabel,
+        'earn 10 points🪙',
+      );
+    });
+
+    testWidgets('a single star stays as it is', (tester) async {
+      await tester.pumpWidget(app(const EmojiText('5 * 3 = 15', style: style)));
+      expect(find.text('5 * 3 = 15'), findsOneWidget);
+    });
+  });
+
   test('the two pictures exist, are PNG files and are sharp enough', () {
     for (final name in ['1f4f9', '1fa99']) {
       final bytes = File('assets/emoji/$name.png').readAsBytesSync();
