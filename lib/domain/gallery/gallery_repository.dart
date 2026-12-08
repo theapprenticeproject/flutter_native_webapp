@@ -15,12 +15,15 @@ class GalleryRepository {
   /// shortcut: 8 works a page (R-85 says 5 to 10, "to be decided").
   static const pageSize = 8;
 
-  Future<GalleryPage> page({String? cursor}) async {
+  /// [assignmentId]: only valid work of that assignment, as an example of what
+  /// to make. Without it the Worker picks any valid work.
+  Future<GalleryPage> page({String? cursor, String? assignmentId}) async {
     final data = await _http.getApi(
       '/gallery',
       query: {
         'limit': pageSize,
         'cursor': ?cursor,
+        'assignment_id': ?assignmentId,
         'scope_cache_token': ?_scopeToken,
       },
     );

@@ -1601,8 +1601,14 @@ abstract class AppLocalizations {
   /// No description provided for @chatQuizEnd.
   ///
   /// In en, this message translates to:
-  /// **'Great job, {name}! 🤩 You got {correct} out of {total} right and earned {points} points 🪙. Keep going, champ! 💃💃💃'**
+  /// **'You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🥳 and earned {points} points 🪙 in total!😱💃\n\nAmazing champ!🙂'**
   String chatQuizEnd(String name, int correct, int total, int points);
+
+  /// Quiz end, 0 to 2 answers right (product team, 8 Dec). More than 2 right: chatQuizEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave your best {name}!🙂\nYou answered {correct}/{total} questions correctly and earned {points} points 🪙 in total!😱💃\n\nI know you will do better next time 🤩'**
+  String chatQuizEndLow(String name, int correct, int total, int points);
 
   /// No description provided for @galleryNotHere.
   ///
@@ -1729,6 +1735,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start Activity'**
   String get meStartActivity;
+
+  /// No description provided for @meShareSubmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Submission'**
+  String get meShareSubmission;
+
+  /// No description provided for @meStartQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Quiz'**
+  String get meStartQuiz;
+
+  /// No description provided for @meCheckFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Feedback'**
+  String get meCheckFeedback;
+
+  /// No description provided for @meReshareSubmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Reshare Submission'**
+  String get meReshareSubmission;
 
   /// No description provided for @meProjectsHint.
   ///

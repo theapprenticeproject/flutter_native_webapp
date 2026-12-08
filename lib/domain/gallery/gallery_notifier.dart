@@ -50,10 +50,14 @@ class GalleryNotifier extends StateNotifier<GalleryState> {
   final GalleryRepository _repo;
   String? _cursor;
 
-  Future<void> load() async {
+  /// The assignment whose work is shown. Kept for "load more" and for a retry.
+  String? _assignmentId;
+
+  Future<void> load({String? assignmentId}) async {
+    if (assignmentId != null) _assignmentId = assignmentId;
     state = const GalleryState();
     try {
-      final page = await _repo.page();
+      final page = await _repo.page(assignmentId: _assignmentId);
       _cursor = page.cursor;
       state = GalleryState(
         items: page.items,
@@ -69,7 +73,10 @@ class GalleryNotifier extends StateNotifier<GalleryState> {
     if (!state.hasMore || state.loadingMore || state.loading) return;
     state = state.copyWith(loadingMore: true, moreFailed: false);
     try {
-      final page = await _repo.page(cursor: _cursor);
+      final page = await _repo.page(
+        cursor: _cursor,
+        assignmentId: _assignmentId,
+      );
       _cursor = page.cursor;
       // The order is random, so the same work can come twice: show it once.
       final seen = state.items.map((i) => i.submissionId).toSet();

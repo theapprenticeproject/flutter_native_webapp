@@ -539,8 +539,26 @@
   "askTapBusy": "I need a short rest 😅 Please ask me again in a little while.",
   "askTapFailed": "I could not answer right now. Please try again.",
   "askTapBack": "Back to activity",
-  "chatQuizEnd": "Great job, {name}! 🤩 You got {correct} out of {total} right and earned {points} points 🪙. Keep going, champ! 💃💃💃",
+  "chatQuizEnd": "You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🥳 and earned {points} points 🪙 in total!😱💃\n\nAmazing champ!🙂",
   "@chatQuizEnd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "chatQuizEndLow": "You gave your best {name}!🙂\nYou answered {correct}/{total} questions correctly and earned {points} points 🪙 in total!😱💃\n\nI know you will do better next time 🤩",
+  "@chatQuizEndLow": {
+    "description": "Quiz end, 0 to 2 answers right (product team, 8 Dec). More than 2 right: chatQuizEnd.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -631,6 +649,10 @@
   "meFirstActivity": "Finish your first activity to start earning points",
   "mePointsHelpTitle": "What are points?",
   "meStartActivity": "Start Activity",
+  "meShareSubmission": "Share Submission",
+  "meStartQuiz": "Start Quiz",
+  "meCheckFeedback": "Check Feedback",
+  "meReshareSubmission": "Reshare Submission",
   "meProjectsHint": "Tap a project to see your work and feedback 👆",
   "meYouAreHere": "You are here",
   "meJourneyStart": "🚩 Start",

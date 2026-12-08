@@ -3,13 +3,13 @@ import '../../domain/submission/feedback_state.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 /// The words for a project in "My projects this year" (the Figma frames:
-/// pending, given, wrong format).
+/// pending, given, not today's activity).
 extension MyProjectText on MyProject {
   String labelOf(AppLocalizations l) => switch (stage) {
     FeedbackStage.notSent => l.projectNotStarted,
     FeedbackStage.waiting => l.projectFeedbackPending,
     FeedbackStage.valid => l.projectFeedbackGiven,
-    FeedbackStage.notValid => l.projectWrongFormat,
+    FeedbackStage.notValid => l.projectWrongSubmission,
   };
 
   /// The Worker's feedback when there is some, and a plain line for each state

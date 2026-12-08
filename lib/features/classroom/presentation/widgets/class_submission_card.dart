@@ -6,10 +6,8 @@ import 'confetti_burst.dart';
 import '../../../../shared/widgets/app_header.dart' show ActivityPointsCoin;
 import '../../../../core/theme/app_text.dart';
 import '../../../../l10n/l10n.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/router/app_routes.dart';
 import '../../../../shared/media/file_kind.dart';
 import '../../../../shared/media/image_encoder.dart';
 import '../ask_tap_launcher.dart';
@@ -392,7 +390,7 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
           if (_isMediaKind(kind)) ...[
             // Design M-S-01 and M-S-04: the real work of the others is in the
             // Gallery (R-85).
-            FriendsMadeRow(onTap: () => context.go(AppRoutes.gallery)),
+            const ClassFriendsMade(),
             const SizedBox(height: 12),
           ],
           if (_showFriendExamples(kind)) ...[

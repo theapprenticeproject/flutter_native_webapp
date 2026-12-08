@@ -7,6 +7,8 @@ import '../../../core/router/app_routes.dart';
 import '../../../domain/auth/auth_provider.dart';
 import '../../../domain/auth/redeemed_student.dart';
 import '../../../domain/learner/learner_state_provider.dart';
+import '../../../domain/learning_progress/activity_cta.dart';
+import '../../../domain/learning_progress/activity_models.dart';
 import '../../../domain/learning_progress/home_dashboard_provider.dart';
 import '../../../domain/me/me_provider.dart';
 import '../../../domain/me/my_projects.dart';
@@ -93,6 +95,30 @@ class MeScreen extends ConsumerWidget {
     final async = ref.watch(meDataProvider);
     final activeId = ref.watch(activeProfileProvider).valueOrNull?.learnerId;
     final profileCount = ref.watch(linkRosterProvider).valueOrNull?.length ?? 0;
+    // The start buttons follow the milestone, as on Home (product team, 7 Dec).
+    // Until Home's answer is there, they say "Start Activity".
+    final dashboard = ref.watch(learningDashboardProvider).valueOrNull;
+    final inActivity =
+        dashboard != null &&
+        dashboard.unit != null &&
+        dashboard.stage != LearningStage.completed;
+    final l = context.l10n;
+    final cta = inActivity
+        ? activityCta(dashboard.stage, dashboard.feedback)
+        : ActivityCta.start;
+    final startLabel = switch (cta) {
+      ActivityCta.start => null,
+      ActivityCta.shareSubmission => l.meShareSubmission,
+      ActivityCta.startQuiz => l.meStartQuiz,
+      ActivityCta.checkFeedback => l.meCheckFeedback,
+      ActivityCta.reshareSubmission => l.meReshareSubmission,
+    };
+    // Valid or not valid feedback comes first: the app keeps the student on that
+    // activity until it is seen (R-68). So the next project cannot be started
+    // yet, and has no bubble. The card says what to do.
+    final canStartNext =
+        cta != ActivityCta.checkFeedback &&
+        cta != ActivityCta.reshareSubmission;
 
     return AppNav(
       child: Scaffold(
@@ -122,7 +148,12 @@ class MeScreen extends ConsumerWidget {
                         showSettingsSheet(context, name: data.studentName),
                     onEditProfile: () => context.go(AppRoutes.profile),
                     canSwitchProfile: profileCount >= 2,
-                    onStartActivity: () => context.go(AppRoutes.home),
+                    startLabel: startLabel,
+                    canStartNext: canStartNext,
+                    // Into the activity, where the next step is (as the Home card).
+                    onStartActivity: () => context.go(
+                      inActivity ? AppRoutes.classroom : AppRoutes.home,
+                    ),
                     onOpenProject: (p) => _showProject(
                       context,
                       p,

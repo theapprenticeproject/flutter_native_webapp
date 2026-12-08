@@ -28,8 +28,18 @@ void main() {
   test('quiz end (M-C22)', () {
     expect(
       _en.chatQuizEnd('Aarav', 4, 5, 5),
-      'Great job, Aarav! 🤩 You got 4 out of 5 right and earned 5 points 🪙. '
-      'Keep going, champ! 💃💃💃',
+      'You are very smart Aarav!🤩\n'
+      'You answered 4/5 questions correctly🥳 and earned 5 points 🪙 in total!😱💃\n\n'
+      'Amazing champ!🙂',
+    );
+  });
+
+  test('quiz end, 0 to 2 right (product team, 8 Dec)', () {
+    expect(
+      _en.chatQuizEndLow('Aarav', 2, 5, 2),
+      'You gave your best Aarav!🙂\n'
+      'You answered 2/5 questions correctly and earned 2 points 🪙 in total!😱💃\n\n'
+      'I know you will do better next time 🤩',
     );
   });
 

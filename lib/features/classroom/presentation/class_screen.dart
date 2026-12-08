@@ -271,11 +271,12 @@ class _ClassChatViewState extends ConsumerState<ClassChatView> {
                 ClassChatContentType.checkpoint &&
             widget.controller.messages.first.data['action'] == 'video';
 
-        final activityPoints = ref
-            .watch(appConfigProvider)
-            .valueOrNull
-            ?.rules
-            .activityPoints(quizQuestions: widget.controller.quizQuestionCount);
+        // What this activity has given so far: 0 at the start, more with each
+        // step (product team, 7 Dec). Without the point rules, the total.
+        final rules = ref.watch(appConfigProvider).valueOrNull?.rules;
+        final activityPoints = rules == null
+            ? null
+            : widget.controller.activityPointsEarned(rules);
 
         // The badge floats at the bottom right (design M-C03, M-C05).
         return Stack(
@@ -286,8 +287,8 @@ class _ClassChatViewState extends ConsumerState<ClassChatView> {
                   title: isVideoStartCheckpoint
                       ? widget.controller.unitName
                       : '',
-                  // The pill shows what THIS activity can earn (design M-C03),
-                  // from the server's point rules. Without them, the total.
+                  // The pill shows what THIS activity has earned so far (design
+                  // M-C03, product team 7 Dec). Without the rules, the total.
                   pointsAreActivity: activityPoints != null,
                   points:
                       activityPoints ?? widget.controller.displayedTotalPoints,

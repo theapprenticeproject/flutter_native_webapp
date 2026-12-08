@@ -34,6 +34,8 @@ Future<void> _pump(
   int points = 120,
   String? subject = 'science-lab',
   VoidCallback? onStart,
+  String? startLabel,
+  bool canStartNext = true,
   VoidCallback? onSwitch,
   VoidCallback? onSettings,
   VoidCallback? onEdit,
@@ -55,6 +57,8 @@ Future<void> _pump(
           subject: subject,
           level: level,
           onStartActivity: onStart ?? () {},
+          startLabel: startLabel,
+          canStartNext: canStartNext,
           projects: projects,
           onSwitchProfile: onSwitch ?? () {},
           onSettings: onSettings ?? () {},
@@ -414,4 +418,63 @@ void main() {
       expect(find.textContaining('Not Asha'), findsNothing);
     },
   );
+
+  // Product team (7 Dec, row 4): the card button and the bubble above the current
+  // project follow the milestone, not always "Start Activity".
+  group('the start button follows the milestone', () {
+    for (final label in ['Share Submission', 'Start Quiz']) {
+      testWidgets('$label: in the level card and above the project', (
+        tester,
+      ) async {
+        await _pump(
+          tester,
+          startLabel: label,
+          projects: [_p('One', FeedbackStage.notSent)],
+        );
+        expect(find.text(label), findsNWidgets(2));
+        expect(find.text('Start Activity'), findsNothing);
+      });
+    }
+
+    // The feedback of the activity before is not seen yet (R-68): the next project
+    // cannot be started. No bubble, and a tap opens its sheet, not the activity.
+    testWidgets('next project cannot be started yet: no bubble, no start', (
+      tester,
+    ) async {
+      var started = 0;
+      MyProject? opened;
+      await _pump(
+        tester,
+        startLabel: 'Check Feedback',
+        canStartNext: false,
+        onStart: () => started++,
+        onOpen: (p) => opened = p,
+        projects: [
+          _p('Done One', FeedbackStage.valid),
+          _p('Next Two', FeedbackStage.notSent),
+        ],
+      );
+      expect(find.text('Check Feedback'), findsOneWidget, reason: 'the card');
+      expect(find.text('Start Activity'), findsNothing, reason: 'no bubble');
+      expect(find.text('Up next'), findsOneWidget);
+      await tester.tap(find.text('Next Two'));
+      await tester.pump();
+      expect(started, 0);
+      expect(opened?.unitName, 'Next Two');
+    });
+
+    testWidgets('no label given: Start Activity', (tester) async {
+      await _pump(tester, projects: [_p('One', FeedbackStage.notSent)]);
+      expect(find.text('Start Activity'), findsNWidgets(2));
+    });
+
+    testWidgets('Reshare Submission: in the level card', (tester) async {
+      await _pump(
+        tester,
+        startLabel: 'Reshare Submission',
+        projects: [_p('One', FeedbackStage.notValid)],
+      );
+      expect(find.text('Reshare Submission'), findsOneWidget);
+    });
+  });
 }

@@ -13,6 +13,9 @@ import '../../../shared/widgets/dashed_circle.dart';
 import '../project_text.dart';
 
 /// Figma text-secondary and text-accent.
+/// The status badge (clock, check): 1.5 times the Figma 30 (product team).
+const _badgeSize = 45.0;
+
 const _secondary = Color(0xFF6E6E7A);
 const _accent = Color(0xFF3E3EA8);
 
@@ -33,6 +36,8 @@ class ProjectJourney extends StatelessWidget {
     required this.studentName,
     required this.onOpen,
     required this.onStart,
+    this.startLabel,
+    this.canStart = true,
     this.subject,
     super.key,
   });
@@ -44,8 +49,16 @@ class ProjectJourney extends StatelessWidget {
   final String studentName;
   final void Function(MyProject) onOpen;
 
-  /// "Start Activity": the student goes to Home, where the activity waits.
+  /// The start bubble: the student goes to the activity.
   final VoidCallback onStart;
+
+  /// The words in the start bubble. They follow the milestone (product team, 7
+  /// Dec). Null: "Start Activity".
+  final String? startLabel;
+
+  /// False while the feedback of the activity before is not seen yet (R-68): the
+  /// next project then has no start bubble, and a tap opens its sheet.
+  final bool canStart;
 
   /// Figma M-ME-02 (nothing done yet) and M-ME-01 (half done or more). The
   /// number left is the circles not done. Other counts have no copy yet.
@@ -130,6 +143,8 @@ class ProjectJourney extends StatelessWidget {
               subject: subject,
               onOpen: onOpen,
               onStart: onStart,
+              startLabel: startLabel,
+              canStart: canStart,
             ),
           ],
         ],
@@ -153,6 +168,8 @@ class _JourneyMap extends StatefulWidget {
     required this.subject,
     required this.onOpen,
     required this.onStart,
+    required this.startLabel,
+    required this.canStart,
   });
 
   final List<PathNode> nodes;
@@ -160,6 +177,8 @@ class _JourneyMap extends StatefulWidget {
   final String? subject;
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
+  final String? startLabel;
+  final bool canStart;
 
   @override
   State<_JourneyMap> createState() => _JourneyMapState();
@@ -271,6 +290,8 @@ class _JourneyMapState extends State<_JourneyMap> {
                         subject: widget.subject,
                         onOpen: widget.onOpen,
                         onStart: widget.onStart,
+                        startLabel: widget.startLabel,
+                        canStart: widget.canStart,
                       ),
                     ),
                   ),
@@ -315,6 +336,8 @@ class _Node extends StatelessWidget {
     required this.subject,
     required this.onOpen,
     required this.onStart,
+    required this.startLabel,
+    required this.canStart,
     required this.labelWidth,
   });
 
@@ -323,6 +346,8 @@ class _Node extends StatelessWidget {
   final String? subject;
   final void Function(MyProject) onOpen;
   final VoidCallback onStart;
+  final String? startLabel;
+  final bool canStart;
 
   /// The most the name under the circle may take; a longer name wraps.
   final double labelWidth;
@@ -372,6 +397,11 @@ class _Node extends StatelessWidget {
       ),
       _ => null,
     };
+    // The badge is 1.5 times the Figma size (product team, 7 Dec). Its middle is
+    // 2 px outside the edge, at 45 degrees: of the circle, and on the current
+    // project of the dotted ring (124), so it peeps out of it.
+    final edge = current ? 62.0 : size / 2;
+    final badgeOffset = size / 2 + (edge + 2) * 0.7071 - _badgeSize / 2;
     final circle = badge == null
         ? plainCircle
         : SizedBox(
@@ -382,19 +412,19 @@ class _Node extends StatelessWidget {
               children: [
                 plainCircle,
                 Positioned(
-                  left: size * 0.7,
-                  top: size * 0.7,
+                  left: badgeOffset,
+                  top: badgeOffset,
                   child: Container(
                     key: ValueKey(badge.$1),
-                    width: 30,
-                    height: 30,
+                    width: _badgeSize,
+                    height: _badgeSize,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: badge.$2,
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 3),
+                      border: Border.all(color: Colors.white, width: 4.5),
                     ),
-                    child: AppIcon(badge.$3, size: 14, color: badge.$4),
+                    child: AppIcon(badge.$3, size: 21, color: badge.$4),
                   ),
                 ),
               ],
@@ -422,12 +452,15 @@ class _Node extends StatelessWidget {
     );
 
     return InkWell(
-      onTap: locked ? null : (upNext ? onStart : () => onOpen(p)),
+      onTap: locked ? null : (upNext && canStart ? onStart : () => onOpen(p)),
       borderRadius: BorderRadius.circular(16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (upNext) ...[const _StartBubble(), const SizedBox(height: 4)],
+          if (upNext && canStart) ...[
+            _StartBubble(label: startLabel),
+            const SizedBox(height: 4),
+          ],
           if (current)
             // The ring, and "You are here" to its left.
             SizedBox(
@@ -483,7 +516,9 @@ class _Node extends StatelessWidget {
 /// The "Start Activity" bubble above the current project: a white box with a
 /// purple border and a pointer down to the node (Figma "Start bubble").
 class _StartBubble extends StatelessWidget {
-  const _StartBubble();
+  const _StartBubble({this.label});
+
+  final String? label;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -499,7 +534,7 @@ class _StartBubble extends StatelessWidget {
           border: Border.all(color: AppTheme.buttonColor, width: 1.5),
         ),
         child: Text(
-          context.l10n.meStartActivity,
+          label ?? context.l10n.meStartActivity,
           style: AppText.label(color: _accent),
         ),
       ),

@@ -35,6 +35,8 @@ class MeView extends StatelessWidget {
     required this.onEditProfile,
     required this.onOpenProject,
     required this.onStartActivity,
+    this.startLabel,
+    this.canStartNext = true,
     this.subject,
     this.canSwitchProfile = true,
     super.key,
@@ -60,6 +62,14 @@ class MeView extends StatelessWidget {
   final bool canSwitchProfile;
   final void Function(MyProject) onOpenProject;
   final VoidCallback onStartActivity;
+
+  /// The words of the start buttons. They follow the milestone (product team, 7
+  /// Dec). Null: "Start Activity".
+  final String? startLabel;
+
+  /// False while the feedback of the activity the student is on is not seen yet
+  /// (R-68): the next project cannot be started before it.
+  final bool canStartNext;
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +107,7 @@ class MeView extends StatelessWidget {
                       level: level!,
                       isNew: isNew,
                       onStart: onStartActivity,
+                      label: startLabel,
                     ),
                     const SizedBox(height: 16),
                   ],
@@ -107,6 +118,8 @@ class MeView extends StatelessWidget {
                     studentName: studentName,
                     onOpen: onOpenProject,
                     onStart: onStartActivity,
+                    startLabel: startLabel,
+                    canStart: canStartNext,
                     subject: subject,
                   ),
                 ],
@@ -390,11 +403,13 @@ class _LevelCard extends StatelessWidget {
     required this.level,
     required this.isNew,
     required this.onStart,
+    this.label,
   });
 
   final LevelProgress level;
   final bool isNew;
   final VoidCallback onStart;
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -454,7 +469,7 @@ class _LevelCard extends StatelessWidget {
           ],
           const SizedBox(height: 14),
           AppPrimaryButton(
-            label: context.l10n.meStartActivity,
+            label: label ?? context.l10n.meStartActivity,
             onPressed: onStart,
           ),
         ],

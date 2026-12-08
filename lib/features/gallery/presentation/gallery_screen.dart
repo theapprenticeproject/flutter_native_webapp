@@ -9,8 +9,8 @@ import '../../../domain/gallery/gallery_provider.dart';
 import '../../../domain/progress/app_config_provider.dart';
 import '../../../shared/media/open_in_new_tab.dart';
 import '../../../shared/widgets/app_nav.dart';
+import '../../../shared/widgets/gallery_viewer.dart';
 import 'gallery_view.dart';
-import 'gallery_viewer.dart';
 
 /// The Gallery tab (R-1, R-6, D9).
 class GalleryScreen extends ConsumerWidget {

@@ -887,7 +887,12 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String chatQuizEnd(String name, int correct, int total, int points) {
-    return 'Great job, $name! 🤩 You got $correct out of $total right and earned $points points 🪙. Keep going, champ! 💃💃💃';
+    return 'You are very smart $name!🤩\nYou answered $correct/$total questions correctly🥳 and earned $points points 🪙 in total!😱💃\n\nAmazing champ!🙂';
+  }
+
+  @override
+  String chatQuizEndLow(String name, int correct, int total, int points) {
+    return 'You gave your best $name!🙂\nYou answered $correct/$total questions correctly and earned $points points 🪙 in total!😱💃\n\nI know you will do better next time 🤩';
   }
 
   @override
@@ -968,6 +973,18 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get meStartActivity => 'Start Activity';
+
+  @override
+  String get meShareSubmission => 'Share Submission';
+
+  @override
+  String get meStartQuiz => 'Start Quiz';
+
+  @override
+  String get meCheckFeedback => 'Check Feedback';
+
+  @override
+  String get meReshareSubmission => 'Reshare Submission';
 
   @override
   String get meProjectsHint => 'Tap a project to see your work and feedback 👆';

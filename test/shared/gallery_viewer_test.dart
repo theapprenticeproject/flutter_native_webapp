@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapapp/domain/gallery/gallery_models.dart';
-import 'package:tapapp/features/gallery/presentation/gallery_viewer.dart';
+import 'package:tapapp/shared/widgets/gallery_viewer.dart';
 import 'package:tapapp/shared/widgets/app_icon.dart';
 
 /// R-6: a full-screen viewer, "1/9", previous and next, "Swipe to see more".

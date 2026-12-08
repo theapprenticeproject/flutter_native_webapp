@@ -19,8 +19,9 @@ void main() {
     expect(t('chatStartQuiz'), 'Let’s start the {unit} Quiz🚀🚀🚀'); // M-C20
     expect(
       t('chatQuizEnd'),
-      'Great job, {name}! 🤩 You got {correct} out of {total} right and earned '
-      '{points} points 🪙. Keep going, champ! 💃💃💃',
+      'You are very smart {name}!🤩\nYou answered {correct}/{total} questions '
+      'correctly🥳 and earned {points} points 🪙 in total!😱💃\n\n'
+      'Amazing champ!🙂',
     ); // M-C22
     expect(
       t('chatResultsHi'),
