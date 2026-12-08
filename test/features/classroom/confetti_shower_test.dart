@@ -71,7 +71,16 @@ void main() {
         () => h.thread.where((m) => m.stepId == 'AF-QUIZ-FEEDBACK').length > i,
       );
     }
-    await h.until(() => h.controller.celebrationCount >= 3);
+    await h.until(
+      () => h.thread.any((m) => (m.text ?? '').contains('questions correctly')),
+    );
     expect(h.controller.celebrationCount, 3, reason: 'Quiz is done');
+    // Then the "wait for your feedback" message comes: no second shower.
+    await h.until(
+      () => h.thread.any(
+        (m) => (m.text ?? '').contains('Thanks for sending me your work'),
+      ),
+    );
+    expect(h.controller.celebrationCount, 3, reason: 'waiting is not a win');
   });
 }
