@@ -39,11 +39,10 @@ void main() {
     expect(find.textContaining('longer than expected'), findsNothing);
   });
 
-  testWidgets('it has a Check again button, and no technical text', (
-    tester,
-  ) async {
+  testWidgets('it has no button, and no technical text', (tester) async {
     await _pump(tester);
-    expect(find.text('Check again'), findsOneWidget);
+    expect(find.text('Check again'), findsNothing);
+    expect(find.byType(ElevatedButton), findsNothing);
     expect(find.textContaining('Exception'), findsNothing);
   });
 

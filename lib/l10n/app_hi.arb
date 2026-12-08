@@ -148,5 +148,8 @@
   "classChooseAction": "Choose an action",
   "classCameraOption": "Camera",
   "classPhotosOption": "Photos",
-  "chatIMadeThis": "मैंने यह बनाया"
+  "chatIMadeThis": "मैंने यह बनाया",
+  "classNotQuite": "अरे नहीं चैंप 😭",
+  "classCorrectAnswerIs": "सही उत्तर: {answer}",
+  "chatWatchFull": "चैंप, पॉइंट्स 🪙 जीतने के लिए पूरा वीडियो 📹 अंत तक देखना"
 }

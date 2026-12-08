@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../domain/learning_progress/home_dashboard_provider.dart';
 import 'activity_card.dart';
 
 /// The work is sent and the student waits for feedback (R-4, R-68). There is
-/// nothing to do, so the card has only "Check again", which asks the Worker.
+/// nothing to do, so the card has no button (product team, 8 Dec: "Check again"
+/// did nothing the student could see). Home reloads when the student comes
+/// back to it (the tab, or opening the app again); it does not poll.
 class SubmissionPendingCard extends ConsumerWidget {
   const SubmissionPendingCard({
     super.key,
@@ -31,17 +32,15 @@ class SubmissionPendingCard extends ConsumerWidget {
     return ActivityCard(
       title: unitName,
       thumbnailUrl: thumbnailUrl,
-      chip: ActivityChip(
+      status: ActivityStatusPill(
         icon: ready
             ? Icons.check_circle_outline_rounded
             : Icons.schedule_rounded,
         text: ready ? l.homeFeedbackReady : l.homePendingFeedback,
       ),
       body: ready ? l.homeFeedbackReadyText : l.homeFeedbackWaitingText,
-      buttonLabel: ready ? l.homeSeeFeedback : l.homeCheckAgain,
-      onPressed: ready
-          ? onOpen
-          : () => ref.invalidate(learningDashboardProvider),
+      buttonLabel: ready ? l.homeSeeFeedback : null,
+      onPressed: ready ? onOpen : null,
     );
   }
 }

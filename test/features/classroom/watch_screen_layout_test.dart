@@ -34,6 +34,8 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 600));
+    // The "watch the full video" message comes after the typing dots.
+    await tester.pump(const Duration(seconds: 2));
     return h;
   }
 

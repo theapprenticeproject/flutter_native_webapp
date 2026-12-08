@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeToDoSend.
   ///
   /// In en, this message translates to:
-  /// **'To do: Send project'**
+  /// **'Pending: Submission'**
   String get homeToDoSend;
 
   /// No description provided for @homeSendProject.
@@ -1109,7 +1109,7 @@ abstract class AppLocalizations {
   /// No description provided for @classNotQuite.
   ///
   /// In en, this message translates to:
-  /// **'Not quite'**
+  /// **'Oh no champ 😭'**
   String get classNotQuite;
 
   /// No description provided for @classCorrectAnswerIs.
@@ -1135,6 +1135,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watch the video 📹 below to earn *10 points* 🪙👇👇👇'**
   String get classWatchVideo;
+
+  /// No description provided for @chatWatchFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Champ watch the full video till end to win points 🪙'**
+  String get chatWatchFull;
 
   /// No description provided for @classWatchTitle.
   ///

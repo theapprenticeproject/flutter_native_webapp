@@ -53,7 +53,7 @@
   "homeFeedbackWaitingText": "I'm looking at your work. Please wait, and come back later to see my feedback.\n\nPoints will be provided after feedback.",
   "homeSeeFeedback": "See feedback",
   "homeCheckAgain": "Check again",
-  "homeToDoSend": "To do: Send project",
+  "homeToDoSend": "Pending: Submission",
   "homeSendProject": "Send my project",
   "meSubtitle": "Here’s how you’re doing this year",
   "meClass": "Class {grade}",
@@ -298,7 +298,7 @@
     }
   },
   "classCorrect": "Correct Answer!",
-  "classNotQuite": "Not quite",
+  "classNotQuite": "Oh no champ 😭",
   "classCorrectAnswerIs": "Correct answer: {answer}",
   "@classCorrectAnswerIs": {
     "placeholders": {
@@ -320,6 +320,7 @@
     }
   },
   "classWatchVideo": "Watch the video 📹 below to earn *10 points* 🪙👇👇👇",
+  "chatWatchFull": "Champ watch the full video till end to win points 🪙",
   "classWatchTitle": "Watch: {title}",
   "@classWatchTitle": {
     "placeholders": {

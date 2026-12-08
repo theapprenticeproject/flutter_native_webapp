@@ -456,6 +456,12 @@ class ClassChatController extends ChangeNotifier {
     );
     _awaitingInput = true;
     notifyListeners();
+    // Issue 14: TAP Buddy writes (the dots, 3 s), then says to watch it all.
+    if (!_videoWatchedThisUnit) {
+      _scheduleAutoAdvance(0, () {
+        if (!_videoWatchedThisUnit) _say(l.chatWatchFull);
+      }, typing: true);
+    }
   }
 
   Future<void> markVideoWatched() async {

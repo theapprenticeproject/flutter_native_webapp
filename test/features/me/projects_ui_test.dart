@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tapapp/core/theme/app_theme.dart';
 import 'package:tapapp/domain/me/my_projects.dart';
 import 'package:tapapp/domain/progress/progress_models.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
@@ -813,6 +814,42 @@ void main() {
         });
       }
 
+      // Product team (8 Dec, issue 6): a wrong submission also has an icon, and
+      // the label has a colour for each state: amber, red, green.
+      testWidgets('wrong submission: a red badge with a warning', (
+        tester,
+      ) async {
+        await pumpWith(tester, FeedbackStage.notValid);
+        final badge = find.byKey(const ValueKey('node-badge-wrong'));
+        expect(tester.getSize(badge), const Size(45, 45));
+        expect(deco(tester, 'node-badge-wrong').color, const Color(0xFFFBE4E4));
+        final icon = tester.widget<AppIcon>(
+          find.descendant(of: badge, matching: find.byType(AppIcon)),
+        );
+        expect(
+          [icon.asset, icon.color],
+          [AppIcons.warning, AppTheme.dangerText],
+        );
+      });
+
+      Color? labelColor(WidgetTester t, String text) =>
+          t.widget<Text>(find.text(text)).style?.color;
+
+      testWidgets('the label is amber while pending', (tester) async {
+        await pumpWith(tester, FeedbackStage.waiting);
+        expect(labelColor(tester, 'Feedback pending'), const Color(0xFFB26A00));
+      });
+
+      testWidgets('the label is red for a wrong submission', (tester) async {
+        await pumpWith(tester, FeedbackStage.notValid);
+        expect(labelColor(tester, 'Wrong submission'), AppTheme.dangerText);
+      });
+
+      testWidgets('the label is green when feedback is given', (tester) async {
+        await pumpWith(tester, FeedbackStage.notSent);
+        expect(labelColor(tester, 'Feedback given'), AppTheme.successGreen);
+      });
+
       testWidgets('a locked project has no badge', (tester) async {
         await pumpWith(tester, FeedbackStage.notSent);
         // One done badge for "Done One" and nothing for the locked "Three".
@@ -920,6 +957,36 @@ void main() {
         find.descendant(of: map, matching: find.byType(SingleChildScrollView)),
         findsOneWidget,
       );
+    });
+
+    // Product team (8 Dec, issue 5): a soft white fade at the top and the bottom
+    // of the map, so the middle is in clear focus and there is more to scroll to.
+    testWidgets('a white fade at the top and at the bottom', (tester) async {
+      await pumpMap(tester);
+      final map = tester.getRect(find.byKey(const ValueKey('journey-map')));
+      for (final (key, top) in [
+        ('journey-fade-top', true),
+        ('journey-fade-bottom', false),
+      ]) {
+        final fade = find.byKey(ValueKey(key));
+        expect(fade, findsOneWidget, reason: key);
+        final r = tester.getRect(fade);
+        expect(r.height, 32);
+        expect(top ? r.top : r.bottom, top ? map.top : map.bottom);
+        final g =
+            (tester.widget<DecoratedBox>(fade).decoration as BoxDecoration)
+                    .gradient!
+                as LinearGradient;
+        // White at the edge of the map, clear towards the middle.
+        expect(g.colors.first, Colors.white);
+        expect(g.colors.last.a, 0);
+        expect(g.begin, top ? Alignment.topCenter : Alignment.bottomCenter);
+        expect(
+          find.ancestor(of: fade, matching: find.byType(IgnorePointer)),
+          findsWidgets,
+          reason: 'taps go through to the projects',
+        );
+      }
     });
 
     testWidgets('circles: 80 for locked and done, 96 for the current', (

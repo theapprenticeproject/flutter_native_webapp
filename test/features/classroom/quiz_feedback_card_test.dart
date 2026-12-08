@@ -44,7 +44,7 @@ void main() {
         'correctOptionText': 'Paris',
         'explanation': 'Paris is the capital.',
       });
-      expect(find.text('Not quite'), findsOneWidget);
+      expect(find.text('Oh no champ 😭'), findsOneWidget);
       expect(find.text('Correct answer: Paris'), findsOneWidget);
       expect(find.text('Paris is the capital.'), findsOneWidget);
     },
@@ -107,7 +107,7 @@ void main() {
       'correctOptionText': 'Paris',
       'explanation': 'Paris is the capital.',
     });
-    final title = tester.widget<Text>(find.text('Not quite')).style!;
+    final title = tester.widget<Text>(find.text('Oh no champ 😭')).style!;
     expect([title.fontSize, title.fontWeight], [18, FontWeight.w600]);
     final answer = tester
         .widget<Text>(find.text('Correct answer: Paris'))

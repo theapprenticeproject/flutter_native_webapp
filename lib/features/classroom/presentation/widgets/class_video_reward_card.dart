@@ -45,19 +45,20 @@ class ClassVideoRewardCard extends StatelessWidget {
             if (image != null) ...[
               _bubble(
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  // Product team, 8 Dec (issue 2): the picture fills the bubble
+                  // like the other art bubbles: 277 square, 12 left, 11 right.
+                  padding: const EdgeInsets.fromLTRB(12, 8, 11, 8),
                   decoration: BoxDecoration(
                     color: AppTheme.classroomMessageSurface,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Center(
-                    child: SizedBox(
-                      key: const ValueKey('reward-picture'),
-                      height: 240,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: Image.asset(image!, fit: BoxFit.contain),
-                      ),
+                  child: SizedBox(
+                    key: const ValueKey('reward-picture'),
+                    width: 277,
+                    height: 277,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(3),
+                      child: Image.asset(image!, fit: BoxFit.contain),
                     ),
                   ),
                 ),

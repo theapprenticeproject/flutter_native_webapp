@@ -151,7 +151,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get homeCheckAgain => 'Check again';
 
   @override
-  String get homeToDoSend => 'To do: Send project';
+  String get homeToDoSend => 'Pending: Submission';
 
   @override
   String get homeSendProject => 'Send my project';
@@ -572,7 +572,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get classCorrect => 'Correct Answer!';
 
   @override
-  String get classNotQuite => 'Not quite';
+  String get classNotQuite => 'Oh no champ 😭';
 
   @override
   String classCorrectAnswerIs(String answer) {
@@ -590,6 +590,10 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get classWatchVideo =>
       'Watch the video 📹 below to earn *10 points* 🪙👇👇👇';
+
+  @override
+  String get chatWatchFull =>
+      'Champ watch the full video till end to win points 🪙';
 
   @override
   String classWatchTitle(String title) {
