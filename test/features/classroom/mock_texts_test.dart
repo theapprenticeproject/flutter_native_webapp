@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
@@ -71,6 +72,22 @@ void main() {
       if (f is File && f.path.endsWith('.arb')) {
         expect(f.readAsStringSync(), isNot(contains('🪩')), reason: f.path);
       }
+    }
+  });
+
+  // The Hindi file comes from the product team's sheet. A key that English does
+  // not have, or other {placeholders}, would show wrong text or crash.
+  test('every Hindi text has an English key and the same placeholders', () {
+    Map<String, dynamic> read(String f) =>
+        jsonDecode(File('lib/l10n/$f').readAsStringSync())
+            as Map<String, dynamic>;
+    final en = read('app_en.arb');
+    final hi = read('app_hi.arb');
+    Set<String> holes(String s) =>
+        RegExp(r'\{(\w+)\}').allMatches(s).map((m) => m[1]!).toSet();
+    for (final k in hi.keys.where((k) => !k.startsWith('@'))) {
+      expect(en.containsKey(k), isTrue, reason: '$k is not in English');
+      expect(holes(hi[k] as String), holes(en[k] as String), reason: k);
     }
   });
 }

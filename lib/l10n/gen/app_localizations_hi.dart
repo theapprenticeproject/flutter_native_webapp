@@ -16,13 +16,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'Go to the WhatsApp message from TAP and tap the link in it. You will come back here and be ready to learn.';
 
   @override
-  String get navHome => 'Home';
+  String get navHome => 'होम';
 
   @override
-  String get navGallery => 'Gallery';
+  String get navGallery => 'गैलरी';
 
   @override
-  String get navMe => 'Profile';
+  String get navMe => 'प्रोफ़ाइल';
 
   @override
   String get linkOpening => 'Opening your link...';
@@ -37,7 +37,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get buttonOk => 'OK';
 
   @override
-  String get buttonTryAgain => 'Try again';
+  String get buttonTryAgain => 'फिर से कोशिश करो';
 
   @override
   String get errorCourseNotReadyTitle => 'This course is not ready';
@@ -88,7 +88,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'This phone number is not signed up for TAP yet. Please ask your teacher.';
 
   @override
-  String get homeTitle => 'Home';
+  String get homeTitle => 'होम';
 
   @override
   String get homeCourseNotReady =>
@@ -128,7 +128,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeStartQuiz => 'Start Quiz';
 
   @override
-  String get homeStartActivity => 'Start Activity';
+  String get homeStartActivity => 'एक्टिविटी शुरू करो';
 
   @override
   String get homeFeedbackReady => 'Feedback ready';
@@ -157,7 +157,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeSendProject => 'Send my project';
 
   @override
-  String get meSubtitle => 'Here’s how you’re doing this year';
+  String get meSubtitle => 'यह रहा इस साल का तुम्हारा प्रोग्रेस';
 
   @override
   String meClass(String grade) {
@@ -165,18 +165,17 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get meTotalPoints => 'Total points earned';
+  String get meTotalPoints => 'अब तक जीते कुल पॉइंट्स';
 
   @override
-  String get mePointsHelp =>
-      'Earn points by completing TAP Activities every week!';
+  String get mePointsHelp => 'हर हफ़्ते TAP का काम पूरा करो और पॉइंट्स जीतो!';
 
   @override
-  String get meProjectsTitle => 'Projects this year';
+  String get meProjectsTitle => 'इस साल के प्रोजेक्ट्स';
 
   @override
   String meProjectsOfTotal(int total) {
-    return '/ $total done';
+    return '/ $total पूरे';
   }
 
   @override
@@ -184,7 +183,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'No projects yet. Finish an activity to see it here.';
 
   @override
-  String get meSettings => 'Settings';
+  String get meSettings => 'सेटिंग्स';
 
   @override
   String get switchProfileFailed =>
@@ -194,13 +193,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get projectNotStarted => 'Not started';
 
   @override
-  String get projectFeedbackPending => 'Feedback pending';
+  String get projectFeedbackPending => 'फ़ीडबैक बाकी है';
 
   @override
-  String get projectFeedbackGiven => 'Feedback given';
+  String get projectFeedbackGiven => 'फ़ीडबैक मिल गया';
 
   @override
-  String get projectWrongFormat => 'Not a photo or video';
+  String get projectWrongFormat => 'फ़ोटो या वीडियो नहीं है';
 
   @override
   String get projectNotSentDetail => 'You have not sent this project yet.';
@@ -220,13 +219,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'Open the activity from Home to send it again.';
 
   @override
-  String get galleryThisActivity => 'THIS WEEK\'S ACTIVITY';
+  String get galleryThisActivity => 'इस हफ़्ते की एक्टिविटी';
 
   @override
-  String get galleryYourSubmission => 'Your work';
+  String get galleryYourSubmission => 'तुम्हारा काम';
 
   @override
-  String get galleryFromStudents => 'From TAP students like you';
+  String get galleryFromStudents => 'तुम्हारे जैसे TAP दोस्तों का काम';
 
   @override
   String get galleryLoadFailed =>
@@ -240,13 +239,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'We couldn\'t load more. Please try again.';
 
   @override
-  String get galleryLoadMore => 'Load more';
+  String get galleryLoadMore => 'और देखो';
 
   @override
-  String get galleryShareWork => 'Share your work';
+  String get galleryShareWork => 'अपना काम शेयर करो';
 
   @override
-  String get galleryYouShared => 'You\'ve shared';
+  String get galleryYouShared => 'तुमने शेयर किया';
 
   @override
   String galleryVideoBy(String initials) {
@@ -265,7 +264,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get galleryPrevious => 'Previous';
 
   @override
-  String get galleryNext => 'Next';
+  String get galleryNext => 'आगे बढ़ो';
 
   @override
   String galleryPosition(int n, int total) {
@@ -273,30 +272,30 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get gallerySwipe => 'Swipe to see more';
+  String get gallerySwipe => 'और देखने के लिए स्वाइप करो';
 
   @override
-  String get galleryWantToShare => 'Want to share your work too?';
+  String get galleryWantToShare => 'अपना काम भी शेयर करना है?';
 
   @override
   String get galleryOpenVideo => 'Open video';
 
   @override
   String profileNotYou(String name) {
-    return 'Not $name? Switch to your profile';
+    return 'तुम $name नहीं हो? अपनी प्रोफ़ाइल चुनो';
   }
 
   @override
-  String get profileSwitch => 'Switch Profile';
+  String get profileSwitch => 'प्रोफ़ाइल बदलो';
 
   @override
-  String get profileSwitchButton => 'Switch profile';
+  String get profileSwitchButton => 'प्रोफ़ाइल बदलो';
 
   @override
-  String get profileSheetSwitch => 'Select';
+  String get profileSheetSwitch => 'चुनो';
 
   @override
-  String get subjectScience => 'Science';
+  String get subjectScience => 'विज्ञान';
 
   @override
   String get subjectArts => 'Art';
@@ -305,13 +304,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get subjectCoding => 'Coding';
 
   @override
-  String get subjectFinLit => 'Financial Literacy';
+  String get subjectFinLit => 'वित्तीय साक्षरता';
 
   @override
-  String get profileSheetSelected => 'Selected';
+  String get profileSheetSelected => 'चुना गया';
 
   @override
-  String get profilePickPrompt => 'Who is learning with me today?';
+  String get profilePickPrompt => 'आज मेरे साथ कौन सीखेगा?';
 
   @override
   String get profilesNone => 'No student profiles found for this account.';
@@ -327,16 +326,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileStudent => 'Student';
 
   @override
-  String get profileSelected => 'Selected ✓';
+  String get profileSelected => 'चुना गया';
 
   @override
-  String get profileSelect => 'Select';
+  String get profileSelect => 'चुनो';
 
   @override
   String get welcomeThere => 'there';
 
   @override
-  String get buttonContinue => 'Continue';
+  String get buttonContinue => 'आगे बढ़ो';
 
   @override
   String get splashWelcome => 'Welcome to TAP!';
@@ -355,7 +354,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'We had trouble loading this page. Please check your internet connection and try again.';
 
   @override
-  String get errorPageButton => 'Try Again';
+  String get errorPageButton => 'फिर से कोशिश करो';
 
   @override
   String get errorPageDesktopTitle => 'Hey Champ\nI am not able to talk to you';
@@ -369,41 +368,41 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String headerHi(String name) {
-    return 'Hi $name 👋';
+    return 'हेलो $name 👋';
   }
 
   @override
   String get loadingDefault => 'Loading...';
 
   @override
-  String get buttonRetry => 'Try again';
+  String get buttonRetry => 'फिर से कोशिश करो';
 
   @override
-  String get settingsPersonal => 'Your details';
+  String get settingsPersonal => 'तुम्हारी जानकारी';
 
   @override
-  String get settingsFirstName => 'First name';
+  String get settingsFirstName => 'पहला नाम';
 
   @override
-  String get settingsLastName => 'Last name';
+  String get settingsLastName => 'सरनेम';
 
   @override
-  String get settingsLanguage => 'Language';
+  String get settingsLanguage => 'भाषा';
 
   @override
-  String get settingsSibling => 'Is a brother or sister also using TAP?';
+  String get settingsSibling => 'क्या तुम्हारे भाई या बहन भी TAP पर सीखते हैं?';
 
   @override
-  String get settingsYes => 'Yes';
+  String get settingsYes => 'हाँ';
 
   @override
-  String get settingsNo => 'No';
+  String get settingsNo => 'नहीं';
 
   @override
-  String get settingsPhone => 'Phone number';
+  String get settingsPhone => 'फ़ोन नंबर';
 
   @override
-  String get settingsVerified => 'Verified';
+  String get settingsVerified => 'वेरिफ़ाइड';
 
   @override
   String get classFileReadFailed =>
@@ -414,7 +413,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'Couldn\'t access that. Please try again.';
 
   @override
-  String get classTodaysActivity => 'TODAY\'S ACTIVITY 🏎️🏎️';
+  String get classTodaysActivity => 'आज का काम 📣 📣 📣';
 
   @override
   String classStep(int n, int total) {
@@ -431,7 +430,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'We couldn\'t load that file. Please try picking it again.';
 
   @override
-  String get classHintText => 'Type your answer here...';
+  String get classHintText => 'अपना जवाब यहाँ लिखो…';
 
   @override
   String get classHintAudio => 'Type or transcribe your answer here...';
@@ -446,22 +445,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classSent => 'Sent';
 
   @override
-  String get classDoLater => 'I\'ll do it later';
+  String get classDoLater => 'अभी नहीं, बाद में';
 
   @override
   String get classFriendsSent => 'Friends sent 👀';
 
   @override
-  String get classFriendsSaid => 'See what your friends wrote 👀';
+  String get classFriendsSaid => 'देखो दोस्तों ने क्या लिखा 👀';
 
   @override
-  String get classSeeFriends => 'See what your friends made 👀';
+  String get classSeeFriends => 'देखो दोस्तों ने क्या बनाया 👀';
 
   @override
   String get classKindEmoji => '👉 Emoji';
 
   @override
-  String get classKindText => '💬 Text';
+  String get classKindText => '🔤 टेक्स्ट';
 
   @override
   String get classKindAudio => '🎤 Audio';
@@ -470,7 +469,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classKindTextAudio => '💬 Text / 🎤 Audio';
 
   @override
-  String get classKindPhoto => '📸 Photo';
+  String get classKindPhoto => '📸 फ़ोटो';
 
   @override
   String get classKindVideo => '🎥 Video';
@@ -497,7 +496,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String classCongratsName(String name) {
-    return 'Congratulations $name! 🥳';
+    return 'शाबाश $name! 🥳';
   }
 
   @override
@@ -544,7 +543,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'You\'ve finished your activities for now. Come back soon for the next one!';
 
   @override
-  String get classTodaysPicture => 'Today’s puzzle';
+  String get classTodaysPicture => 'आज का पज़ल';
 
   @override
   String get classPictureUnlocked =>
@@ -573,7 +572,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get classCorrect => 'Correct Answer!';
+  String get classCorrect => 'सही जवाब!';
 
   @override
   String get classNotQuite => 'Not quite';
@@ -593,11 +592,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get classWatchVideo =>
-      'Watch the video 📹 below to earn *10 points* 🪙👇👇👇';
+      '*10 पॉइंट्स* 🪙 जीतने के लिए नीचे दिया गया वीडियो 📹 देखो👇👇👇';
 
   @override
   String classWatchTitle(String title) {
-    return 'Watch: $title';
+    return 'देखो: $title';
   }
 
   @override
@@ -609,7 +608,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String chatVideoReward(String name, int points) {
-    return 'Wow! That’s amazing $name 🤩, you just earned $points points🪙 for watching the video 🥳🥳🥳\n\nNow it’s time to make your project 🌟';
+    return 'वाह $name, कमाल कर दिया! 🤩 वीडियो देखकर तुमने $points पॉइंट्स जीते 🪙 🥳🥳🥳\nअब कुछ बनाने का समय है 🌟';
   }
 
   @override
@@ -623,7 +622,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatValidDefault => 'Great work! Your project is valid ✅';
 
   @override
-  String get chatYesYesYes => 'Yes Yes Yes 😍';
+  String get chatYesYesYes => 'हाँ हाँ हाँ 😍';
 
   @override
   String chatSendCorrected(String reason) {
@@ -653,7 +652,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatProTip =>
-      'Pro tip: Take the photo in good lighting and make sure your whole work is in it 📸.\n\nI can’t wait to see what you made! 🤩 You can do this! 💪';
+      'एक बात याद रखना: फ़ोटो अच्छी रोशनी में खींचो और ध्यान रखो कि तुम्हारा पूरा काम उसमें दिखे 📸।\nमुझे तुम्हारा काम देखने का बहुत मन है! 🤩 चलो, लग जाओ काम पर! 💪';
 
   @override
   String get chatQuizComplete => 'Quiz complete!';
@@ -664,7 +663,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get chatQuizButton => 'Quiz';
+  String get chatQuizButton => 'क्विज़';
 
   @override
   String chatTodayPlay(String unit) {
@@ -672,7 +671,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get chatWatchButton => 'Watch video';
+  String get chatWatchButton => 'वीडियो देखो';
 
   @override
   String get chatSaveQuizFailed =>
@@ -690,7 +689,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatSaveGeneric => 'Something went wrong saving your progress.';
 
   @override
-  String get chatLaterEcho => 'I\'ll do it later 🕒';
+  String get chatLaterEcho => 'अभी नहीं, बाद में 🕒';
 
   @override
   String chatPraise(String name, int points) {
@@ -698,11 +697,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get classPictureFullTitle => 'You completed the whole puzzle! 🥳';
+  String get classPictureFullTitle => 'तुमने पूरा पज़ल बना लिया! 🥳';
 
   @override
   String get classPictureFullBody =>
-      'You finished all 4 steps. Great job, champ!';
+      'तुमने चारों स्टेप पूरे कर लिए। शाबाश, चैंप!';
 
   @override
   String classPicturePartTitle(int n) {
@@ -723,7 +722,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get profileWelcome => 'Hi Champ! I am TAP Buddy 😊';
+  String get profileWelcome => 'नमस्ते चैंप! मैं हूँ TAP Buddy 😊';
 
   @override
   String profileClass(String grade) {
@@ -734,23 +733,23 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classStepWatch => 'Watch';
 
   @override
-  String get classStepMake => 'Make';
+  String get classStepMake => 'बनाओ';
 
   @override
-  String get classStepMakeLater => 'Make (later)';
+  String get classStepMakeLater => 'बनाओ (बाद में)';
 
   @override
-  String get classStepQuiz => 'Quiz';
+  String get classStepQuiz => 'क्विज़';
 
   @override
-  String get classStepResults => 'Result';
+  String get classStepResults => 'रिज़ल्ट';
 
   @override
-  String get classGreatJob => 'You did a great job, champion!';
+  String get classGreatJob => 'तुमने बहुत बढ़िया काम किया, चैंपियन!';
 
   @override
   String chatSubmissionProud(String name) {
-    return 'I am so proud of you $name🤩👑';
+    return '$name, मुझे तुम पर बहुत गर्व है🤩👑';
   }
 
   @override
@@ -775,30 +774,30 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get classAddMyWork => 'Add your work 📷';
+  String get classAddMyWork => 'अपना काम भेजो 📸';
 
   @override
-  String get classCheckBeforeSending => 'Check your work before sending';
+  String get classCheckBeforeSending => 'भेजने से पहले अपना काम देखो';
 
   @override
-  String get classSendToBuddy => 'Send to TAP Buddy';
+  String get classSendToBuddy => 'TAP Buddy को भेजो';
 
   @override
-  String get classChangeFile => 'Change file';
+  String get classChangeFile => 'फ़ाइल बदलो';
 
   @override
-  String get classRightPhoto => 'Photo · right kind for this activity';
+  String get classRightPhoto => 'फ़ोटो · इस एक्टिविटी के लिए सही';
 
   @override
   String get classRightVideo => 'Video · right kind for this activity';
 
   @override
   String classSendingPercent(int percent) {
-    return 'Sending… $percent%';
+    return 'भेजा जा रहा है… $percent%';
   }
 
   @override
-  String get classPhotoNeeded => '1 photo needed';
+  String get classPhotoNeeded => '1 फ़ोटो चाहिए';
 
   @override
   String get classVideoNeeded => '1 video needed';
@@ -808,14 +807,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get classNotAPhoto =>
-      'Oh no champ! 😞 This is not a photo. Try another one 🙂';
+      'ओहो चैंप! 😞 यह तो फ़ोटो नहीं है। कोई दूसरा फ़ोटो चुनो 📸';
 
   @override
   String get classNotAVideo =>
       'Oh no champ! 😞 This is not a video. Try another one 🙂';
 
   @override
-  String get classNeedHelp => 'Need help? 🙋';
+  String get classNeedHelp => 'मदद चाहिए? 🙋';
 
   @override
   String chatResultsHi(String name) {
@@ -834,14 +833,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatWaitingStill =>
-      'I am still checking it and will share my thoughts with you real soon! 🌟';
+      'मैं अभी इसे देख रही हूँ और बहुत जल्दी बताऊँगी कि मुझे कैसा लगा! 🌟';
 
   @override
   String get chatWaitingKeep =>
-      'Keep completing the activities and share your work to win more! 💎\n\nI will meet you again ✌️\n\nByeeee 👋👋';
+      'ऐसे ही सीखते रहो, अपना काम भेजते रहो और ज़्यादा इनाम जीतो! 💎\nफिर मिलेंगे ✌️\nबाय-बाय 👋👋';
 
   @override
-  String get classActivityPoints => 'Activity Points';
+  String get classActivityPoints => 'एक्टिविटी पॉइंट्स';
 
   @override
   String get classYourPoints => 'Your points';
@@ -853,19 +852,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get classOfflineHint =>
-      'Looks like your internet is off. Tap the button below to try again.';
+      'लगता है तुम्हारा इंटरनेट बंद है। फिर से कोशिश करने के लिए नीचे वाला बटन दबाओ।';
 
   @override
-  String get headerAskTap => 'Ask TAP';
+  String get headerAskTap => 'TAP से पूछो';
 
   @override
   String get askTapTitle => 'TAP Buddy';
 
   @override
-  String get askTapSubtitle => 'Your learning didi';
+  String get askTapSubtitle => 'तुम्हारी पढ़ाई वाली दीदी';
 
   @override
-  String get askTapToday => 'Today';
+  String get askTapToday => 'आज';
 
   @override
   String askTapHello(String name) {
@@ -873,7 +872,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get askTapHint => 'Type here...';
+  String get askTapHint => 'यहाँ लिखो…';
 
   @override
   String get askTapBusy =>
@@ -883,7 +882,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get askTapFailed => 'I could not answer right now. Please try again.';
 
   @override
-  String get askTapBack => 'Back to activity';
+  String get askTapBack => 'एक्टिविटी पर वापस जाओ';
 
   @override
   String chatQuizEnd(String name, int correct, int total, int points) {
@@ -896,7 +895,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get galleryNotHere => 'Your work isn\'t here yet';
+  String get galleryNotHere => 'तुम्हारा काम अभी यहाँ नहीं है';
 
   @override
   String get galleryNotHereBody =>
@@ -919,40 +918,40 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String galleryFromStudentsSub(String grade) {
-    return 'Class $grade · Shared from schools across TAP';
+    return 'क्लास $grade · अलग-अलग स्कूलों के TAP दोस्तों से';
   }
 
   @override
   String meWelcome(String name) {
-    return 'Welcome, $name 👋';
+    return 'नमस्ते, $name 👋';
   }
 
   @override
-  String get meSubtitleNew => 'Let\'s start your TAP journey';
+  String get meSubtitleNew => 'चलो, TAP का सफ़र शुरू करते हैं';
 
   @override
-  String get meMyLevel => 'Level';
+  String get meMyLevel => 'लेवल';
 
   @override
-  String get meYourLevel => 'Your level';
+  String get meYourLevel => 'तुम्हारा लेवल';
 
   @override
-  String get meSkillsTitle => 'You’re getting better at';
+  String get meSkillsTitle => 'तुम्हारी खूबियाँ ✨';
 
   @override
-  String get meSkillsNone => 'Skills you get good at will show up here';
+  String get meSkillsNone => 'तुम्हारी खूबियाँ यहाँ दिखेंगी';
 
   @override
-  String get meSkill1 => '💡 Making new things';
+  String get meSkill1 => '💡 नई चीज़ें बनाना';
 
   @override
-  String get meSkill2 => '🧩 Solving tricky problems';
+  String get meSkill2 => '🧩 मुश्किल सवाल हल करना';
 
   @override
-  String get meSkill3 => '🗣️ Sharing ideas';
+  String get meSkill3 => '🗣️ अपने आइडिया बताना';
 
   @override
-  String get meSkill4 => '⏰ Being on time';
+  String get meSkill4 => '⏰ समय पर काम करना';
 
   @override
   String meLevelPoints(String label) {
@@ -966,13 +965,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get meFirstActivity =>
-      'Finish your first activity to start earning points';
+      'पॉइंट्स जीतने के लिए अपनी पहली एक्टिविटी पूरी करो';
 
   @override
-  String get mePointsHelpTitle => 'What are points?';
+  String get mePointsHelpTitle => 'पॉइंट्स क्या हैं?';
 
   @override
-  String get meStartActivity => 'Start Activity';
+  String get meStartActivity => 'एक्टिविटी शुरू करो';
 
   @override
   String get meShareSubmission => 'Share Submission';
@@ -987,19 +986,20 @@ class AppLocalizationsHi extends AppLocalizations {
   String get meReshareSubmission => 'Reshare Submission';
 
   @override
-  String get meProjectsHint => 'Tap a project to see your work and feedback 👆';
+  String get meProjectsHint =>
+      'अपना काम और फ़ीडबैक देखने के लिए किसी प्रोजेक्ट पर टैप करो 👆';
 
   @override
-  String get meYouAreHere => 'You are here';
+  String get meYouAreHere => 'तुम यहाँ हो';
 
   @override
-  String get meJourneyStart => '🚩 Start';
+  String get meJourneyStart => 'शुरू करो';
 
   @override
-  String get meUpNext => 'Up next';
+  String get meUpNext => 'अब आगे';
 
   @override
-  String get meUnlocksSoon => 'Unlocks soon';
+  String get meUnlocksSoon => 'जल्द खुलेगा';
 
   @override
   String meProjectN(int n) {
@@ -1007,7 +1007,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get projectSeeMyWork => 'See my work';
+  String get projectSeeMyWork => 'अपना काम देखो';
 
   @override
   String projectShared(String date) {
@@ -1015,48 +1015,48 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get projectThinks => 'What TAP Buddy thinks';
+  String get projectThinks => 'TAP Buddy क्या सोचती है';
 
   @override
   String get projectThinksWaiting =>
-      'I\'m still looking at your work. I\'ll share what I think very soon!';
+      'मैं अभी भी तुम्हारा काम देख रही हूँ। बहुत जल्दी बताऊँगी कि मुझे कैसा लगा!';
 
   @override
   String get projectWarning =>
       'You’ll get points only when you send your work as a photo or video 📷\nI know you’ll do better next time 💪';
 
   @override
-  String get projectSendAgain => 'Send again';
+  String get projectSendAgain => 'फिर से भेजो';
 
   @override
-  String get settingsSheetSubtitle => 'Ask a grown-up before changing these';
+  String get settingsSheetSubtitle => 'इन्हें बदलने से पहले किसी बड़े से पूछो';
 
   @override
-  String get settingsAppLanguage => 'App language';
+  String get settingsAppLanguage => 'ऐप की भाषा';
 
   @override
-  String get settingsLangOther => 'Other';
+  String get settingsLangOther => 'दूसरी';
 
   @override
-  String get settingsReadAloud => 'Read messages aloud';
+  String get settingsReadAloud => 'मैसेज पढ़कर सुनाओ';
 
   @override
-  String get settingsReadAloudHint => 'Buddy reads every message out loud';
+  String get settingsReadAloudHint => 'Buddy हर मैसेज पढ़कर सुनाती है';
 
   @override
-  String get settingsTheme => 'Theme';
+  String get settingsTheme => 'थीम';
 
   @override
-  String get settingsThemeDefault => 'Default';
+  String get settingsThemeDefault => 'डिफ़ॉल्ट';
 
   @override
-  String get settingsThemeLight => 'Light';
+  String get settingsThemeLight => 'लाइट';
 
   @override
-  String get settingsThemeDark => 'Dark';
+  String get settingsThemeDark => 'डार्क';
 
   @override
-  String get settingsAccount => 'Your account';
+  String get settingsAccount => 'तुम्हारा अकाउंट';
 
   @override
   String settingsAccountBody(String name) {
@@ -1064,31 +1064,31 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get settingsDeactivate => 'Deactivate Account';
+  String get settingsDeactivate => 'अकाउंट बंद करो';
 
   @override
-  String get settingsDelete => 'Delete Account';
+  String get settingsDelete => 'अकाउंट हटाओ';
 
   @override
-  String get editProfile => 'Edit profile';
+  String get editProfile => 'प्रोफ़ाइल बदलो';
 
   @override
-  String get editProfileSubtitle => 'Update your details';
+  String get editProfileSubtitle => 'अपनी जानकारी बदलो';
 
   @override
-  String get editUpdate => 'Save and continue';
+  String get editUpdate => 'सेव करो और आगे बढ़ो';
 
   @override
   String meHalfway(int n, String year) {
-    return 'Halfway there! Finish $n more projects to complete TAP activities 💪';
+    return 'आधा रास्ता पूरा! TAP एक्टिविटीज़ पूरी करने के लिए बस $n प्रोजेक्ट और भेजो 💪';
   }
 
   @override
   String get meJourneyStarts =>
-      'Your journey starts here! Finish a project to unlock the next one 🚀';
+      'तुम्हारा सफ़र यहाँ से शुरू होता है! अगला प्रोजेक्ट खोलने के लिए एक प्रोजेक्ट पूरा करो 🚀';
 
   @override
-  String get mePointsAfterFeedback => 'Points after feedback';
+  String get mePointsAfterFeedback => 'फ़ीडबैक के बाद पॉइंट्स';
 
   @override
   String meProjectPoints(int n) {
@@ -1101,20 +1101,20 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get projectWrongSubmission => 'Not today’s activity';
+  String get projectWrongSubmission => 'आज की एक्टिविटी का नहीं';
 
   @override
   String get projectSheetWaiting =>
-      'TAP Buddy is still checking your work. Check back soon!';
+      'TAP Buddy अभी भी तुम्हारा काम देख रही है। थोड़ी देर बाद फिर से देखो!';
 
   @override
   String projectWarningPoints(int points) {
-    return 'You’ll get $points points only when you send your work as a photo or video 📷\nI know you’ll do better next time 💪';
+    return '$points पॉइंट्स तभी मिलेंगे जब तुम अपना काम फ़ोटो या वीडियो में भेजो 📷\nमुझे पता है, अगली बार और अच्छा होगा 💪';
   }
 
   @override
   String galleryEndsIn(int days, int hours) {
-    return 'Ends in $days days $hours hrs';
+    return '$days दिन $hours घंटे में खत्म';
   }
 
   @override
@@ -1123,17 +1123,17 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get classHearAgain => 'Play audio';
+  String get classHearAgain => 'ऑडियो सुनो 🔊';
 
   @override
-  String get classSpeaking => 'Speaking';
+  String get classSpeaking => 'बोल रही है...';
 
   @override
-  String get chatReadyAddWork => 'Ready? Add your work here 👇';
+  String get chatReadyAddWork => 'तैयार हो? अपना काम यहाँ भेजो 👇';
 
   @override
   String chatGreatQuizPoints(int points) {
-    return 'Great quiz! 🎉 Ready to send your work now? You\'ll get +$points points';
+    return 'क्विज़ बहुत बढ़िया रहा! 🎉 अब अपना काम भेजने के लिए तैयार हो? तुम्हें +$points पॉइंट्स मिलेंगे 🪙';
   }
 
   @override
@@ -1149,5 +1149,5 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classPhotosOption => 'Photos';
 
   @override
-  String get chatIMadeThis => 'I made this';
+  String get chatIMadeThis => 'मैंने यह बनाया';
 }
