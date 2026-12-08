@@ -109,8 +109,10 @@ class LearnerStateRepository {
     _workerUnitId = null;
     _workerActivityKnown = false;
     _workerCompleted = null;
+    _workerLastSubmission = null;
     try {
       final sync = await progress.sync(lastUpdated: 0);
+      _workerLastSubmission = sync.changed ? sync.lastSubmission : null;
       _workerUnitId = sync.currentLearningUnit;
       // `changed: false` carries no data: nothing is known then.
       _workerActivityKnown = sync.changed;
@@ -166,6 +168,10 @@ class LearnerStateRepository {
   /// Null when the Worker did not send the list.
   Set<String>? _workerCompleted;
 
+  /// The newest work, from the same sync. Used to keep the student on a unit
+  /// whose work is not valid, even when the Worker already names the next unit.
+  SubmissionInfo? _workerLastSubmission;
+
   /// Puts the student on the unit the Worker says (`current_learning_unit`): the
   /// Worker rejects progress for a unit that is not next in sequence. Does
   /// nothing when there is no fresh answer (the sync failed, or the Worker named
@@ -180,7 +186,9 @@ class LearnerStateRepository {
     final id = _workerUnitId;
     final activity = _workerActivity;
     final activityKnown = _workerActivityKnown;
-    final completed = _workerCompleted;
+    var completed = _workerCompleted;
+    final last = _workerLastSubmission;
+    _workerLastSubmission = null;
     _workerUnitId = null;
     _workerActivity = null;
     _workerActivityKnown = false;
@@ -189,8 +197,22 @@ class LearnerStateRepository {
     if (id == null || id.isEmpty || enrollment == null) {
       return restoreLocalProgress(state);
     }
-    final index = units.indexWhere((u) => u.unitId == id);
+    var index = units.indexWhere((u) => u.unitId == id);
     if (index < 0) throw UnitNotBundledException(id);
+
+    // The next unit opens only after VALID feedback (R-83), but the Worker names
+    // the next unit as soon as the work is graded, even a flagged one. Stay on
+    // the unit of that work: its video and quiz are done, the work is not.
+    final held = last == null || !last.isGraded || last.isValid
+        ? -1
+        : units.indexWhere(
+            (u) =>
+                u.assignments.any((a) => a.assignmentId == last.assignmentId),
+          );
+    if (held >= 0 && held < index) {
+      index = held;
+      completed = const {'video', 'quiz', 'submission'};
+    }
 
     // The student has just finished this unit: the feedback was valid and seen,
     // so the phone closed it. The Worker can be a moment behind and still name

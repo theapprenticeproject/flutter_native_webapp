@@ -228,10 +228,11 @@ void main() {
       );
 
       expect(rig.calls.where((c) => c == 'PUT'), hasLength(1));
-      expect(rig.keys, hasLength(2));
+      // 502 is tried twice by the client, then the student's retry is a third.
+      expect(rig.keys, hasLength(3));
       expect(
-        rig.keys[0],
-        rig.keys[1],
+        rig.keys.toSet(),
+        hasLength(1),
         reason: 'the key is kept until it works',
       );
     },

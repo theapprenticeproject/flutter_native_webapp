@@ -13,7 +13,11 @@ void main() {
 
   HttpClient clientFor(FakeWorkerAdapter adapter) {
     final dio = Dio()..httpClientAdapter = adapter;
-    return HttpClient(SecureTokenStore(const FlutterSecureStorage()), dio: dio);
+    return HttpClient(
+      SecureTokenStore(const FlutterSecureStorage()),
+      dio: dio,
+      retryDelay: Duration.zero,
+    );
   }
 
   test('returns the data of an ok answer', () async {
@@ -49,6 +53,40 @@ void main() {
         throwsA(isA<ApiException>().having((e) => e.code, 'code', code)),
       );
     }
+  });
+
+  test('UPSTREAM_ERROR is tried once more, then works', () async {
+    var calls = 0;
+    final adapter = FakeWorkerAdapter(
+      (_) => ++calls == 1
+          ? failure(502, 'UPSTREAM_ERROR', 'safe to retry')
+          : ok({'a': 1}),
+    );
+    final data = await clientFor(adapter).postApi('/auth/redeem');
+    expect(data, {'a': 1});
+    expect(adapter.seen, hasLength(2));
+  });
+
+  test('UPSTREAM_ERROR twice: the error comes out, no third call', () async {
+    final adapter = FakeWorkerAdapter(
+      (_) => failure(502, 'UPSTREAM_ERROR', 'safe to retry'),
+    );
+    await expectLater(
+      clientFor(adapter).postApi('/x'),
+      throwsA(
+        isA<ApiException>().having((e) => e.code, 'code', 'UPSTREAM_ERROR'),
+      ),
+    );
+    expect(adapter.seen, hasLength(2));
+  });
+
+  test('other errors are not tried again', () async {
+    final adapter = FakeWorkerAdapter((_) => failure(409, 'CONFLICT', 'm'));
+    await expectLater(
+      clientFor(adapter).postApi('/x'),
+      throwsA(isA<ApiException>()),
+    );
+    expect(adapter.seen, hasLength(1));
   });
 
   test('a reply that is not the envelope becomes SERVER_ERROR', () async {
