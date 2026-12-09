@@ -56,7 +56,7 @@ void main() {
     expect(find.text('Glowing LED Card'), findsOneWidget);
     expect(find.textContaining("You'll earn"), findsNothing);
     expect(find.textContaining('Points'), findsNothing);
-    await tester.tap(find.text('Send my project'));
+    await tester.tap(find.text('Send your work'));
     expect(taps, 1);
   });
 

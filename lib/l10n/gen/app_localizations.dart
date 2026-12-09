@@ -371,7 +371,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSendProject.
   ///
   /// In en, this message translates to:
-  /// **'Send my project'**
+  /// **'Send your work'**
   String get homeSendProject;
 
   /// No description provided for @meSubtitle.
@@ -1751,7 +1751,7 @@ abstract class AppLocalizations {
   /// No description provided for @meShareSubmission.
   ///
   /// In en, this message translates to:
-  /// **'Share Submission'**
+  /// **'Send your work'**
   String get meShareSubmission;
 
   /// No description provided for @meStartQuiz.

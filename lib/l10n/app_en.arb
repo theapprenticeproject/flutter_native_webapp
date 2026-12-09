@@ -54,7 +54,7 @@
   "homeSeeFeedback": "See feedback",
   "homeCheckAgain": "Check again",
   "homeToDoSend": "Pending: Submission",
-  "homeSendProject": "Send my project",
+  "homeSendProject": "Send your work",
   "meSubtitle": "Here’s how you’re doing this year",
   "meClass": "Class {grade}",
   "@meClass": {
@@ -670,7 +670,7 @@
   "meFirstActivity": "Finish your first activity to start earning points",
   "mePointsHelpTitle": "What are points?",
   "meStartActivity": "Start Activity",
-  "meShareSubmission": "Share Submission",
+  "meShareSubmission": "Send your work",
   "meStartQuiz": "Start Quiz",
   "meCheckFeedback": "Check Feedback",
   "meReshareSubmission": "Reshare Submission",

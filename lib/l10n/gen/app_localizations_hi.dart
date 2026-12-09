@@ -154,7 +154,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeToDoSend => 'Pending: Submission';
 
   @override
-  String get homeSendProject => 'Send my project';
+  String get homeSendProject => 'अपना काम भेजो';
 
   @override
   String get meSubtitle => 'यह रहा इस साल का तुम्हारा प्रोग्रेस';
@@ -984,7 +984,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get meStartActivity => 'एक्टिविटी शुरू करो';
 
   @override
-  String get meShareSubmission => 'Share Submission';
+  String get meShareSubmission => 'अपना काम भेजो';
 
   @override
   String get meStartQuiz => 'Start Quiz';

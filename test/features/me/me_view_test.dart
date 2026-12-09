@@ -422,7 +422,7 @@ void main() {
   // Product team (7 Dec, row 4): the card button and the bubble above the current
   // project follow the milestone, not always "Start Activity".
   group('the start button follows the milestone', () {
-    for (final label in ['Share Submission', 'Start Quiz']) {
+    for (final label in ['Send your work', 'Start Quiz']) {
       testWidgets('$label: in the level card and above the project', (
         tester,
       ) async {
