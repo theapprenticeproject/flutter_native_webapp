@@ -5,7 +5,6 @@ import 'package:tapapp/domain/me/my_projects.dart';
 import 'package:tapapp/domain/progress/progress_models.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/features/me/presentation/project_journey.dart';
-import 'package:tapapp/features/me/presentation/project_page.dart';
 import 'package:tapapp/features/me/presentation/project_sheet.dart';
 import 'package:tapapp/shared/widgets/app_icon.dart';
 import 'package:tapapp/shared/widgets/dashed_circle.dart';
@@ -43,7 +42,13 @@ Future<void> _pumpPage(WidgetTester tester, Widget page) async {
   tester.view.physicalSize = const Size(420, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
-  await tester.pumpWidget(MaterialApp(home: page));
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: Align(alignment: Alignment.bottomCenter, child: page),
+      ),
+    ),
+  );
   await tester.pump();
 }
 
@@ -167,7 +172,9 @@ void main() {
       (tester) async {
         await _pumpPage(
           tester,
-          ProjectPage(
+          ProjectSheet(
+            onClose: () {},
+
             project: _p(
               'Smart Budget',
               FeedbackStage.valid,
@@ -189,7 +196,9 @@ void main() {
     testWidgets('waiting: TAP Buddy is still looking', (tester) async {
       await _pumpPage(
         tester,
-        ProjectPage(
+        ProjectSheet(
+          onClose: () {},
+
           project: _p('Get Ready', FeedbackStage.waiting),
           onSendAgain: () {},
         ),
@@ -209,7 +218,9 @@ void main() {
       var again = 0;
       await _pumpPage(
         tester,
-        ProjectPage(
+        ProjectSheet(
+          onClose: () {},
+
           project: _p(
             'Art from Waste',
             FeedbackStage.notValid,
@@ -225,22 +236,30 @@ void main() {
     });
   });
 
-  testWidgets('the bottom sheet: the name, the state and See my work', (
+  // Product team (8 Dec): one sheet with everything; no "See my work" step.
+  testWidgets('the sheet has the whole project and no second step', (
     tester,
   ) async {
-    var seen = 0;
-    await _pump(
+    var closed = 0;
+    await _pumpPage(
       tester,
       ProjectSheet(
-        project: _p('Get Ready For ScratchJr', FeedbackStage.waiting),
-        onSeeWork: () => seen++,
-        onClose: () {},
+        project: _p(
+          'Get Ready For ScratchJr',
+          FeedbackStage.waiting,
+          at: DateTime(2026, 9, 5, 18, 10),
+        ),
+        onSendAgain: () {},
+        onClose: () => closed++,
       ),
     );
     expect(find.text('Get Ready For ScratchJr'), findsOneWidget);
     expect(find.text('Feedback pending'), findsOneWidget);
-    await tester.tap(find.text('See my work'));
-    expect(seen, 1);
+    expect(find.textContaining('Shared 5 Sep'), findsOneWidget);
+    expect(find.text('What TAP Buddy thinks'), findsOneWidget);
+    expect(find.text('See my work'), findsNothing);
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    expect(closed, 1);
   });
 
   // Tracker 18 and the Figma M-ME-01: the points of the project are on the page
@@ -250,7 +269,9 @@ void main() {
     Future<void> page(WidgetTester t, FeedbackStage st, {int review = 0}) =>
         _pumpPage(
           t,
-          ProjectPage(
+          ProjectSheet(
+            onClose: () {},
+
             project: _p('Get Ready', st, at: DateTime(2026, 9, 5, 18, 10)),
             rules: PointRules(reviewValid: review),
             onSendAgain: () {},
@@ -287,22 +308,9 @@ void main() {
       await page(tester, FeedbackStage.notValid, review: 15);
       expect(find.text('+0 points'), findsOneWidget);
     });
-
-    testWidgets('the sheet has no points row (Figma)', (tester) async {
-      await _pump(
-        tester,
-        ProjectSheet(
-          project: _p('Get Ready', FeedbackStage.waiting),
-          onSeeWork: () {},
-          onClose: () {},
-        ),
-      );
-      expect(find.text('Points after feedback'), findsNothing);
-    });
   });
 
-  // Figma M-ME-01: the picture is 343 x 180 (radius 12) in the sheet and
-  // 343 x 258 (radius 16) on the page; both on #EEEEF1.
+  // Figma M-ME-01: the picture is 343 x 180 (radius 12), on #EEEEF1.
   group('the picture sizes', () {
     BoxDecoration photoBox(WidgetTester t) =>
         t
@@ -310,12 +318,12 @@ void main() {
                 .decoration!
             as BoxDecoration;
 
-    testWidgets('sheet: 180 high, radius 12', (tester) async {
-      await _pump(
+    testWidgets('180 high, radius 12', (tester) async {
+      await _pumpPage(
         tester,
         ProjectSheet(
           project: _p('Get Ready', FeedbackStage.waiting),
-          onSeeWork: () {},
+          onSendAgain: () {},
           onClose: () {},
         ),
       );
@@ -325,21 +333,6 @@ void main() {
       );
       expect(photoBox(tester).borderRadius, BorderRadius.circular(12));
       expect(photoBox(tester).color, const Color(0xFFEEEEF1));
-    });
-
-    testWidgets('page: 258 high, radius 16', (tester) async {
-      await _pumpPage(
-        tester,
-        ProjectPage(
-          project: _p('Get Ready', FeedbackStage.waiting),
-          onSendAgain: () {},
-        ),
-      );
-      expect(
-        tester.getSize(find.byKey(const ValueKey('project-photo'))).height,
-        258,
-      );
-      expect(photoBox(tester).borderRadius, BorderRadius.circular(16));
     });
   });
 
@@ -353,7 +346,9 @@ void main() {
     Future<void> page(WidgetTester t, FeedbackStage st, {int review = 0}) =>
         _pumpPage(
           t,
-          ProjectPage(
+          ProjectSheet(
+            onClose: () {},
+
             project: _p('Get Ready', st, at: DateTime(2026, 9, 12, 16, 30)),
             rules: PointRules(reviewValid: review),
             onSendAgain: () {},
@@ -363,7 +358,7 @@ void main() {
     testWidgets('an 18 clock, 8 before the date', (tester) async {
       await page(tester, FeedbackStage.waiting);
       final clock = find.descendant(
-        of: find.byType(ProjectPage),
+        of: find.byType(ProjectSheet),
         matching: icon(AppIcons.clock),
       );
       // The chip has a clock too: the date row's is the 18 one.
@@ -417,7 +412,9 @@ void main() {
   group('the caution box of work that was not right', () {
     Future<void> notRight(WidgetTester t, {int review = 0}) => _pumpPage(
       t,
-      ProjectPage(
+      ProjectSheet(
+        onClose: () {},
+
         project: _p('Art', FeedbackStage.notValid),
         rules: PointRules(
           reviewValid: review,
@@ -485,14 +482,12 @@ void main() {
     TextStyle styleOf(WidgetTester t, String text) =>
         t.widget<Text>(find.text(text)).style!;
 
-    testWidgets('sheet: title 24 bold, chip 18 medium, text 16', (
-      tester,
-    ) async {
+    testWidgets('title 24 bold, chip 18 medium', (tester) async {
       await _pump(
         tester,
         ProjectSheet(
           project: _p('Get Ready For ScratchJr', FeedbackStage.waiting),
-          onSeeWork: () {},
+          onSendAgain: () {},
           onClose: () {},
         ),
       );
@@ -504,8 +499,6 @@ void main() {
         tester.getSize(find.byKey(const ValueKey('project-chip'))).height,
         32,
       );
-      const text = 'TAP Buddy is still checking your work. Check back soon!';
-      expect(styleOf(tester, text).fontSize, 16);
     });
 
     testWidgets('page: title 24, date 14, TAP Buddy thinks 18, text 14', (
@@ -513,7 +506,9 @@ void main() {
     ) async {
       await _pumpPage(
         tester,
-        ProjectPage(
+        ProjectSheet(
+          onClose: () {},
+
           project: _p(
             'Get Ready',
             FeedbackStage.waiting,
@@ -538,15 +533,15 @@ void main() {
     });
   });
 
-  // Product bug #7: on a short window the "See my work" button went below the
-  // screen. The content scrolls and the button stays in view.
-  testWidgets('a tall sheet scrolls and See my work stays in view', (
+  // Product bug #7: on a short window the button went below the screen. The
+  // content scrolls and "Send again" stays in view.
+  testWidgets('a tall sheet scrolls and Send again stays in view', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(375, 560);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
-    var seen = 0;
+    var again = 0;
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -561,7 +556,7 @@ void main() {
                   FeedbackStage.notValid,
                   feedback: 'This project needs another try. ' * 6,
                 ),
-                onSeeWork: () => seen++,
+                onSendAgain: () => again++,
                 onClose: () {},
               ),
             ),
@@ -571,10 +566,10 @@ void main() {
     );
     await tester.pump();
     expect(tester.takeException(), isNull, reason: 'the sheet overflowed');
-    final button = tester.getRect(find.text('See my work'));
+    final button = tester.getRect(find.text('Send again'));
     expect(button.bottom, lessThanOrEqualTo(560));
-    await tester.tap(find.text('See my work'));
-    expect(seen, 1);
+    await tester.tap(find.text('Send again'));
+    expect(again, 1);
   });
 
   // Figma "Project Journey/mobile" (M-ME-01): Heading title, a counter with a big
