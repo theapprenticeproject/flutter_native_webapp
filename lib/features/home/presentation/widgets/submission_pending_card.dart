@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../shared/widgets/app_header.dart' show ActivityPointsCoin;
 import 'activity_card.dart';
 
 /// The work is sent and the student waits for feedback (R-4, R-68). There is
@@ -16,6 +17,7 @@ class SubmissionPendingCard extends ConsumerWidget {
     this.ready = false,
     this.onOpen,
     this.thumbnailUrl,
+    this.points,
   });
 
   final String courseDisplay;
@@ -25,6 +27,9 @@ class SubmissionPendingCard extends ConsumerWidget {
   final bool ready;
   final VoidCallback? onOpen;
   final String? thumbnailUrl;
+
+  /// The points of the activity, when the server tells them (Figma "Card v2").
+  final int? points;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,6 +43,12 @@ class SubmissionPendingCard extends ConsumerWidget {
             : Icons.schedule_rounded,
         text: ready ? l.homeFeedbackReady : l.homePendingFeedback,
       ),
+      chip: points == null
+          ? null
+          : ActivityChip(
+              leading: const ActivityPointsCoin(size: 16),
+              text: l.homePointsPill(points!),
+            ),
       body: ready ? l.homeFeedbackReadyText : l.homeFeedbackWaitingText,
       buttonLabel: ready ? l.homeSeeFeedback : null,
       onPressed: ready ? onOpen : null,

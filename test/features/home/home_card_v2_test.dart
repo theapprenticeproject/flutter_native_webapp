@@ -95,4 +95,46 @@ void main() {
     );
     expect(find.text('See feedback'), findsOneWidget);
   });
+
+  // Tester (9 Dec, hime.png): the waiting card had no points pill either.
+  testWidgets('waiting: the points pill is under the title', (tester) async {
+    await _pump(
+      tester,
+      const SubmissionPendingCard(
+        courseDisplay: 'S',
+        unitName: 'Glowing LED Card',
+        points: 40,
+      ),
+    );
+    expect(find.text('+40 points'), findsOneWidget);
+    final title = tester.getTopLeft(find.text('Glowing LED Card')).dy;
+    final points = tester.getTopLeft(find.text('+40 points')).dy;
+    expect(title < points, isTrue);
+    expect(find.byType(AppPrimaryButton), findsNothing);
+  });
+
+  testWidgets('ready: the points pill shows too', (tester) async {
+    await _pump(
+      tester,
+      SubmissionPendingCard(
+        courseDisplay: 'S',
+        unitName: 'Glowing LED Card',
+        points: 40,
+        ready: true,
+        onOpen: () {},
+      ),
+    );
+    expect(find.text('+40 points'), findsOneWidget);
+  });
+
+  testWidgets('waiting, points not known: no pill', (tester) async {
+    await _pump(
+      tester,
+      const SubmissionPendingCard(
+        courseDisplay: 'S',
+        unitName: 'Glowing LED Card',
+      ),
+    );
+    expect(find.textContaining('+'), findsNothing);
+  });
 }

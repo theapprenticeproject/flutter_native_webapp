@@ -294,11 +294,13 @@ class _ActiveCard extends ConsumerWidget {
         courseDisplay: unit.courseDisplay,
         unitName: unit.unitName,
         thumbnailUrl: unit.thumbnailUrl,
+        points: points,
       ),
       LearningStage.feedbackReady => SubmissionPendingCard(
         courseDisplay: unit.courseDisplay,
         unitName: unit.unitName,
         thumbnailUrl: unit.thumbnailUrl,
+        points: points,
         ready: true,
         onOpen: () => context.go(AppRoutes.classroom),
       ),
