@@ -38,13 +38,13 @@ Future<void> _pump(
 
 void main() {
   rewardCardHasFixedPictureHeight();
-  testWidgets('the picture is no taller than 277', (tester) async {
+  testWidgets('the picture is no taller than 276', (tester) async {
     await _pump(tester, size: const Size(412, 900));
     final picture = find.descendant(
       of: find.byKey(const ValueKey('reward-picture')),
       matching: find.byType(Image),
     );
-    expect(tester.getSize(picture).height, lessThanOrEqualTo(277));
+    expect(tester.getSize(picture).height, lessThanOrEqualTo(276));
   });
 
   testWidgets('the text is 16', (tester) async {
@@ -119,14 +119,14 @@ void main() {
 /// picture must have its height at once, else the scroll stops short and the
 /// last lines of text stay below the screen (QA, M-C05).
 void rewardCardHasFixedPictureHeight() {
-  testWidgets('the picture box is 277 high before the picture is decoded', (
+  testWidgets('the picture box is 276 high before the picture is decoded', (
     tester,
   ) async {
     await _pump(tester, size: const Size(412, 800));
     final box = tester.widget<SizedBox>(
       find.byKey(const ValueKey('reward-picture')),
     );
-    expect(box.height, 277);
-    expect(box.width, 277, reason: 'fills the 300 bubble: 12 left, 11 right');
+    expect(box.height, 276);
+    expect(box.width, 276, reason: 'fills the 300 bubble: 12 on each side');
   });
 }

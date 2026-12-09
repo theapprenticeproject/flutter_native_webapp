@@ -8,7 +8,7 @@ import 'package:tapapp/features/classroom/presentation/widgets/class_video_rewar
 import 'support/chat_harness.dart';
 
 /// Figma "KEEP Lets begin" (M-C20) and "KEEP Wow champ" (M-C22): a grey bubble
-/// (#EEEEF1, radius 14, 300 wide) with the picture, 277
+/// (#EEEEF1, radius 14, 300 wide) with the picture, 276
 /// square. No avatar and no button.
 void main() {
   Future<void> pump(
@@ -61,7 +61,12 @@ void main() {
       expect(d.color, const Color(0xFFEEEEF1));
       expect(d.borderRadius, BorderRadius.circular(14));
       expect(tester.getSize(bubble).width, 300);
-      expect(tester.getSize(find.byType(Image)), const Size(277, 277));
+      expect(tester.getSize(find.byType(Image)), const Size(276, 276));
+      // Same grey on the left and on the right (tester, 9 Dec: the left looked
+      // fatter, because it was 12 against 11).
+      final pic = tester.getRect(find.byType(Image));
+      final box = tester.getRect(bubble);
+      expect(pic.left - box.left, box.right - pic.right);
     });
   }
 
