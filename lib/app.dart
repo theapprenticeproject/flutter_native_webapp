@@ -15,7 +15,7 @@ class App extends ConsumerWidget {
     final language = ref.watch(studentLanguageProvider);
 
     return MaterialApp.router(
-      title: 'TAP Academy',
+      title: 'TAP Buddy',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.themeData,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

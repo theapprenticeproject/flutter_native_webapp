@@ -26,7 +26,12 @@ void main() {
   });
 
   test('web/ still has the files the app needs', () {
-    for (final name in ['index.html', 'manifest.json', 'favicon.png']) {
+    for (final name in [
+      'index.html',
+      'manifest.json',
+      'favicon.ico',
+      'favicon.svg',
+    ]) {
       expect(
         File('web/$name').existsSync(),
         isTrue,
