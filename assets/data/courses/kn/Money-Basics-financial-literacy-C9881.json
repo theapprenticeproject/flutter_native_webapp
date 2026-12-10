@@ -7,6 +7,7 @@
   "desc": "A test description about the course. To Test the description field about the course. I don't know what more to right. But still I need to right something right? Why course Descriptions are so long? Who reads it anyway",
   "units": [
     {
+      "uid": "LU-DUMMY-C9881-U01",
       "nm": "Money Gets a Plan 💰",
       "desc": "Needs, Wants, Budgeting",
       "rwc": "Pencil, Eraser",
@@ -14,6 +15,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U01-V01",
           "id": 91,
           "nm": "Can Ravi save fifty rupees? 💰",
           "desc": "Students will create a basic budget by listing needs, wants, and a savings goal to learn how to manage money wisely.",
@@ -22,10 +24,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U01",
         "id": 94,
         "nm": "Can you budget your money? 💰",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U01-Q01",
             "q": "ಬಜೆಟ್ ಎಂದರೇನು?",
             "opts": {
               "1": "ನಿಮಗೆ ಇಷ್ಟವಾದ ಆಟಗಳ ಪಟ್ಟಿ",
@@ -35,21 +39,25 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U01-Q02",
             "q": "ಇವುಗಳಲ್ಲಿ ಅವಶ್ಯಕತೆ ಯಾವುದು?",
             "opts": { "1": "ಶಾಲೆಯ ನೋಟ್‌ಬುಕ್", "2": "ಐಸ್‌ಕ್ರೀಂ", "3": "ಸಿನೆಮಾ ಟಿಕೆಟ್" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U01-Q03",
             "q": "ನಿಮ್ಮ ಆದಾಯ ₹200 ಮತ್ತು ₹50 ಉಳಿಸಲು ಬಯಸಿದರೆ ಎಷ್ಟು ಖರ್ಚು ಮಾಡಬಹುದು?",
             "opts": { "1": "₹250", "2": "₹150", "3": "₹50" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U01-Q04",
             "q": "ನಿಮ್ಮ ಬಳಿ ₹10 ಇದೆ. ಬಸ್ ಟಿಕೆಟ್ ಅಥವಾ ಚಾಕಲೇಟ್ ಖರೀದಿಸಬಹುದು. ಮೊದಲು ಏನು ಆಯ್ಕೆ ಮಾಡಬೇಕು?",
             "opts": { "1": "ಚಾಕಲೇಟ್", "2": "ಎರಡೂ ಒಟ್ಟಿಗೆ", "3": "ಬಸ್ ಟಿಕೆಟ್" },
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U01-Q05",
             "q": "ಹಣ ಬಳಸುವ ಸರಿಯಾದ ಕ್ರಮ ಯಾವುದು?",
             "opts": {
               "1": "ಮೊದಲು ಹಣ ಉಳಿಸಿ → ಅವಶ್ಯಕತೆಗಳಿಗೆ ಖರ್ಚು ಮಾಡಿ → ಬಯಕೆಗಳಿಗೆ ಖರ್ಚು ಮಾಡಿ",
@@ -62,6 +70,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U01-A01",
           "id": "Build-Ravi's-Weekly-Budget-Plan-💰-Basic",
           "seq": 86,
           "nm": "Build Ravi's Weekly Budget Plan 💰",
@@ -113,6 +122,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U02",
       "nm": "Needs vs Wants Sorted 🛒",
       "desc": "Needs and Wants",
       "rwc": "Pencil, Eraser",
@@ -120,6 +130,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U02-V01",
           "id": 92,
           "nm": "Can needs beat your wants? 🛒",
           "desc": "Students will sort examples into ‘Needs’ and ‘Wants’ columns and illustrate them with small icons to understand smart money choices.",
@@ -128,10 +139,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U02",
         "id": 95,
         "nm": "Need or want — which wins? 🤔",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U02-Q01",
             "q": "ಆದಾಯ ಎಂದರೆ ಏನು?",
             "opts": {
               "1": "ಏನಾದರೂ ಖರೀದಿಸಲು ಪಾವತಿಸಿದ ಹಣ",
@@ -141,6 +154,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U02-Q02",
             "q": "ನಮ್ಮ ಅವಶ್ಯಕತೆಗಳು ಮತ್ತು ಬಯಕೆಗಳನ್ನು ಅರ್ಥ ಮಾಡಿಕೊಳ್ಳುವುದು ಏಕೆ ಮುಖ್ಯ?",
             "opts": {
               "1": "ಹೆಚ್ಚು ಬಯಕೆಗಳನ್ನು ಖರೀದಿಸಲು",
@@ -150,16 +164,19 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U02-Q03",
             "q": "ನಿಮ್ಮ ಬಳಿ ₹50 ಇದ್ದು ₹40 ಔಷಧ ಮತ್ತು ₹20 ಚಿಪ್ಸ್ ಬೇಕಾದರೆ ಏನು ಕೊಳ್ಳಬೇಕು?",
             "opts": { "1": "ಮೊದಲು ಔಷಧ", "2": "ಮೊದಲು ಚಿಪ್ಸ್", "3": "ಏನೂ ಬೇಡ, ಉಳಿಸಿ" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U02-Q04",
             "q": "ಹಣ ಖರ್ಚು ಮಾಡುವ ಮೊದಲು ಅವಶ್ಯಕತೆ ಮತ್ತು ಬಯಕೆ ನಡುವೆ ಆಯ್ಕೆ ಮಾಡುವಾಗ ಯಾವ ಕೌಶಲ ಬಳಸುತ್ತೀರಿ?",
             "opts": { "1": "ಸೃಜನಶೀಲತೆ", "2": "ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳುವಿಕೆ", "3": "ಸಂವಹನ" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U02-Q05",
             "q": "ಇವುಗಳಲ್ಲಿ ಯಾವುದು ಜವಾಬ್ದಾರಿಯುತ ಹಣಕಾಸು ನಡವಳಿಕೆ ತೋರಿಸುತ್ತದೆ?",
             "opts": {
               "1": "ವಿಡಿಯೋ ಗೇಮ್‌ಗಳು ಮತ್ತು ಚಲನಚಿತ್ರಗಳಿಗೆ ಹೆಚ್ಚು ಖರ್ಚು ಮಾಡುವುದು",
@@ -172,6 +189,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U02-A01",
           "id": "Sort-Your-Needs-and-Wants-🛒-Remedial",
           "seq": 87,
           "nm": "Sort Your Needs and Wants 🛒",
@@ -223,6 +241,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U03",
       "nm": "Account Opens the Door 🏦",
       "desc": "Process of opening a bank account",
       "rwc": "Pencil, Eraser",
@@ -230,6 +249,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U03-V01",
           "id": 93,
           "nm": "Can five steps open accounts? 🏦",
           "desc": "Students will learn the step-by-step process of opening a bank account through the story of Ananya. They will understand how to choose a bank, fill out an account opening form, submit important documents, complete KYC, and receive a welcome kit. This lesson also teaches students how to use decision-making skills to pick the right account type and get the correct documents ready. Through a simple activity, they will list the five steps and required documents, helping them feel confident about opening a bank account in real life.",
@@ -238,15 +258,18 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U03",
         "id": 96,
         "nm": "Can you open a bank account? 🏦",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U03-Q01",
             "q": "ಸಾಮಾನ್ಯ ಜನರು ಉಳಿತಾಯಕ್ಕಾಗಿ ಯಾವ ರೀತಿಯ ಖಾತೆ ಬಳಸುತ್ತಾರೆ?",
             "opts": { "1": "ಚಾಲ್ತಿ ಖಾತೆ", "2": "ಉಳಿತಾಯ ಖಾತೆ", "3": "ಸ್ಥಿರ ಠೇವಣಿ ಖಾತೆ" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U03-Q02",
             "q": "ಬ್ಯಾಂಕ್ ಆಧಾರ್ ಕಾರ್ಡ್‌ನಂತಹ ದಾಖಲೆಗಳನ್ನು ಏಕೆ ಕೇಳುತ್ತದೆ?",
             "opts": {
               "1": "KYC ಪೂರ್ಣಗೊಳಿಸಿ ಗುರುತು ದೃಢೀಕರಿಸಲು",
@@ -256,11 +279,13 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U03-Q03",
             "q": "ಬ್ಯಾಂಕ್ ಖಾತೆ ತೆರೆಯಲು ಯಾವ ದಾಖಲೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತೀರಿ?",
             "opts": { "1": "ಶಾಲಾ ಗುರುತು ಚೀಟಿ", "2": "ಆಧಾರ್ ಕಾರ್ಡ್", "3": "ಲೈಬ್ರರಿ ಕಾರ್ಡ್" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U03-Q04",
             "q": "ಅನನ್ಯ ಖಾತೆ ತೆರೆಯಲು ಬಯಸುತ್ತಾಳೆ. ಉಳಿತಾಯ ಖಾತೆ ಮತ್ತು ಚಾಲ್ತಿ ಖಾತೆ ನಡುವೆ ಗೊಂದಲಕ್ಕೊಳಗಾಗಿದ್ದಾಳೆ. ಅವಳಿಗೆ ಯಾವುದು ಉತ್ತಮ?",
             "opts": {
               "1": "ಚಾಲ್ತಿ ಖಾತೆ ಏಕೆಂದರೆ ಅವಳು ವಿದ್ಯಾರ್ಥಿ",
@@ -270,6 +295,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U03-Q05",
             "q": "ಮನೆ ಹತ್ತಿರ ಎರಡು ಬ್ಯಾಂಕ್‌ಗಳಿದ್ದರೆ ಖಾತೆ ಎಲ್ಲಿ ತೆರೆಯಬೇಕು ಎಂದು ಹೇಗೆ ನಿರ್ಧರಿಸುತ್ತೀರಿ?",
             "opts": {
               "1": "ಯಾದೃಚ್ಛಿಕವಾಗಿ ಆಯ್ಕೆ ಮಾಡಿ",
@@ -282,6 +308,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U03-A01",
           "id": "Map-the-Bank-Account-Steps-🏦-Basic",
           "seq": 88,
           "nm": "Map the Bank Account Steps 🏦",
@@ -333,6 +360,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U04",
       "nm": "Steps to the Bank 🏧",
       "desc": "How to open a bank account?",
       "rwc": "Pencil, Eraser, Colors",
@@ -340,6 +368,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U04-V01",
           "id": 94,
           "nm": "Can eight steps get savings? 🏧",
           "desc": "In this activity, students will learn about how to open a bank account and the importance of saving money safely. By following simple 8 steps, they will understand how banks help us keep money secure, allow us to deposit or withdraw money, and provide useful tools like passbooks and ATM cards. Through this lesson, students will explore the difference between saving and current accounts and learn how to make responsible financial decisions with the help of their parents.",
@@ -348,15 +377,18 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U04",
         "id": 97,
         "nm": "Is your ATM PIN safe? 🔐",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U04-Q01",
             "q": "ATM ಯಂತ್ರದಿಂದ ಹಣ ತೆಗೆಯಲು ಸಹಾಯ ಮಾಡುವ ಕಾರ್ಡ್‌ನ ಹೆಸರು ಏನು?",
             "opts": { "1": "ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್", "2": "ಡೆಬಿಟ್ ಕಾರ್ಡ್", "3": "ಮನಿ ಕಾರ್ಡ್" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U04-Q02",
             "q": "ಉಳಿತಾಯ ಖಾತೆ ಚಾಲ್ತಿ ಖಾತೆಗಿಂತ ಹೇಗೆ ಭಿನ್ನ?",
             "opts": {
               "1": "ಎರಡೂ ಒಂದೇ",
@@ -366,6 +398,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U04-Q03",
             "q": "ಪ್ರಿಯಾ ಮೊದಲ ಬ್ಯಾಂಕ್ ಖಾತೆ ತೆರೆಯಲು ಬಯಸುತ್ತಾಳೆ. ಬ್ಯಾಂಕ್‌ಗೆ ಹೋಗುವ ಮೊದಲು ಏನು ಮಾಡಬೇಕು?",
             "opts": {
               "1": "ಆಧಾರ್ ಕಾರ್ಡ್ ಮತ್ತು ಫೋಟೋದಂತಹ ದಾಖಲೆಗಳು ಸಂಗ್ರಹಿಸಿ",
@@ -375,6 +408,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U04-Q04",
             "q": "ATM ನಲ್ಲಿ ಅಪರಿಚಿತರು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ ಎಂದು PIN ಕೇಳಿದರೆ ಏನು ಮಾಡಬೇಕು?",
             "opts": {
               "1": "ಅವರು ಒಳ್ಳೆಯವರಾಗಿ ಕಾಣುವುದರಿಂದ ಹೇಳಿ",
@@ -384,6 +418,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U04-Q05",
             "q": "ಕುಟುಂಬ ಹೊಸ ರೆಫ್ರಿಜರೇಟರ್‌ಗಾಗಿ ಉಳಿಸಲು ಬಯಸಿದರೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?",
             "opts": {
               "1": "ಉಳಿತಾಯ ಖಾತೆ ತೆರೆದು ನಿಯಮಿತವಾಗಿ ಸಣ್ಣ ಮೊತ್ತ ಸೇರಿಸಲು ಸೂಚಿಸಿ",
@@ -396,6 +431,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U04-A01",
           "id": "Complete-the-Eight-Step-Guide-🏧-Remedial",
           "seq": 89,
           "nm": "Complete the Eight Step Guide 🏧",
@@ -447,6 +483,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U05",
       "nm": "RBI Runs the Show 🏛️",
       "desc": "Central Bank and Commercial Banks",
       "rwc": "Pencil, Eraser",
@@ -454,6 +491,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U05-V01",
           "id": 95,
           "nm": "Can RBI control all banks? 🏛️",
           "desc": "Students will learn the difference between the Central Bank and Commercial Banks using simple examples like a school principal and teachers. They will understand how the Reserve Bank of India (RBI) regulates all banks, prints money, and keeps the banking system safe. Students will also explore how commercial banks help people save money and take loans. Through a creative activity, they will identify banks, draw logos, and list their functions, helping them make smart decisions about saving money.",
@@ -462,10 +500,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U05",
         "id": 98,
         "nm": "Who controls all the banks? 🏛️",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U05-Q01",
             "q": "ಭಾರತದ ಕೇಂದ್ರ ಬ್ಯಾಂಕ್ ಯಾವುದು?",
             "opts": {
               "1": "ಸ್ಟೇಟ್ ಬ್ಯಾಂಕ್ ಆಫ್ ಇಂಡಿಯಾ (SBI)",
@@ -475,11 +515,13 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U05-Q02",
             "q": "ಹಣ ಉಳಿಸಲು ಅಥವಾ ಅಂಗಡಿಗಾಗಿ ಸಾಲ ತೆಗೆಯಲು ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?",
             "opts": { "1": "ವಾಣಿಜ್ಯ ಬ್ಯಾಂಕ್", "2": "ಕೇಂದ್ರ ಬ್ಯಾಂಕ್", "3": "ಸ್ನೇಹಿತರ ಬಳಿ ಹೋಗಿ" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U05-Q03",
             "q": "ಕೇಂದ್ರ ಮತ್ತು ವಾಣಿಜ್ಯ ಬ್ಯಾಂಕ್‌ಗಳ ನಡುವಿನ ವ್ಯತ್ಯಾಸ ಏನು?",
             "opts": {
               "1": "ವಾಣಿಜ್ಯ ಬ್ಯಾಂಕ್ ಹಣ ನಿರ್ವಹಿಸುತ್ತದೆ, ಕೇಂದ್ರ ಬ್ಯಾಂಕ್ ಸಾಲ ನೀಡುತ್ತದೆ",
@@ -489,11 +531,13 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U05-Q04",
             "q": "ಹಣ ಉಳಿಸಲು ಸುರಕ್ಷಿತ ಬ್ಯಾಂಕ್ ಆಯ್ಕೆ ಮಾಡುವಾಗ ಯಾವ ಕೌಶಲ ಬಳಸುತ್ತೀರಿ?",
             "opts": { "1": "ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳುವಿಕೆ", "2": "ಖರ್ಚು ಮಾಡುವಿಕೆ", "3": "ಸೃಜನಶೀಲತೆ" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U05-Q05",
             "q": "ಇವುಗಳಲ್ಲಿ ಯಾವುದು ಜವಾಬ್ದಾರಿಯುತ ನಡವಳಿಕೆ ತೋರಿಸುತ್ತದೆ?",
             "opts": {
               "1": "ಅಪರಿಚಿತರಿಗೆ ಹಣ ಸುರಕ್ಷಿತ ಇಡಲು ನೀಡುವುದು",
@@ -506,6 +550,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U05-A01",
           "id": "Map-Central-and-Commercial-Banks-🏛️-Intermediate",
           "seq": 90,
           "nm": "Map Central and Commercial Banks 🏛️",
@@ -557,6 +602,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U06",
       "nm": "Spot the Fake Signal 🚨",
       "desc": "Central Bank and Commercial Banks",
       "rwc": "Pencil, Eraser",
@@ -564,6 +610,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U06-V01",
           "id": 96,
           "nm": "Can you spot a fraud? 🚨",
           "desc": "Students will explore the difference between the Central Bank and Commercial Banks by matching their functions and identifying real-life examples.",
@@ -572,10 +619,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U06",
         "id": 99,
         "nm": "Which bank should you pick? 🏦",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U06-Q01",
             "q": "ಭಾರತದ ಕೇಂದ್ರ ಬ್ಯಾಂಕ್‌ನ ಹೆಸರು ಏನು?",
             "opts": {
               "1": "ಭಾರತೀಯ ರಿಸರ್ವ್ ಬ್ಯಾಂಕ್",
@@ -585,6 +634,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U06-Q02",
             "q": "ಕೇಂದ್ರ ಬ್ಯಾಂಕ್‌ನ ಮುಖ್ಯ ಕಾರ್ಯಗಳಲ್ಲಿ ಒಂದು ಯಾವುದು?",
             "opts": {
               "1": "ಮನೆ ಮತ್ತು ವ್ಯಾಪಾರಕ್ಕೆ ಸಾಲ ನೀಡುವುದು",
@@ -594,16 +644,19 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U06-Q03",
             "q": "ಹಣ ಸುರಕ್ಷಿತ ಇಟ್ಟು ಬೇಕಾದಾಗ ತೆಗೆಯಲು ಯಾವ ರೀತಿಯ ಬ್ಯಾಂಕ್‌ಗೆ ಹೋಗಬೇಕು?",
             "opts": { "1": "ವಾಣಿಜ್ಯ ಬ್ಯಾಂಕ್", "2": "ಕೇಂದ್ರ ಬ್ಯಾಂಕ್", "3": "ಸ್ಥಳೀಯ ಅಂಗಡಿ" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U06-Q04",
             "q": "ರಾಜು ಸೈಕಲ್‌ಗಾಗಿ ಹಣ ಉಳಿಸಲು ಬಯಸುತ್ತಾನೆ. ಬ್ಯಾಂಕ್‌ಗಳು ಅವನ ಹಣ ಸುರಕ್ಷಿತ ಇಡಬಲ್ಲವು ಎಂದು ಕೇಳಿದ್ದಾನೆ. ಉಳಿತಾಯ ಖಾತೆ ತೆರೆಯಲು ಯಾವ ಬ್ಯಾಂಕ್ ಆಯ್ಕೆ ಮಾಡಬೇಕು?",
             "opts": { "1": "ಕೇಂದ್ರ ಬ್ಯಾಂಕ್", "2": "ವಾಣಿಜ್ಯ ಬ್ಯಾಂಕ್", "3": "ಆಟಿಕೆ ಬ್ಯಾಂಕ್" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U06-Q05",
             "q": "ನೇಹಾ ಬ್ಯಾಂಕ್‌ಗಳ ಬಗ್ಗೆ ಕಲಿಯುತ್ತಿದ್ದಾಳೆ ಮತ್ತು ವ್ಯಾಪಾರ ಸಾಲಕ್ಕೆ ಬ್ಯಾಂಕ್ ಆಯ್ಕೆ ಮಾಡಲು ಪಾಲಕರಿಗೆ ಸಹಾಯ ಮಾಡಲು ಬಯಸುತ್ತಾಳೆ. ಯಾವ ಅಂಶ ಹೆಚ್ಚು ಪರಿಗಣಿಸಬೇಕು?",
             "opts": {
               "1": "ಬ್ಯಾಂಕ್ ಕಟ್ಟಡದ ಬಣ್ಣ",
@@ -616,6 +669,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U06-A01",
           "id": "Identify-Real-and-Fake-Messages-🚨-Remedial",
           "seq": 91,
           "nm": "Identify Real and Fake Messages 🚨",
@@ -667,6 +721,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U07",
       "nm": "Fraud Gets Caught 🕵️",
       "desc": "Identify banking frauds",
       "rwc": "Pencil, Eraser, Colors",
@@ -674,6 +729,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U07-V01",
           "id": 97,
           "nm": "Can fake calls steal money? 🕵️",
           "desc": "Students will become young detectives and learn how to stay safe from banking frauds. Through real-life examples, they will understand how fake calls, messages, and links trick people into sharing personal information. Students will learn the golden rule — never share PINs, OTPs, or bank details — and use decision-making skills to check whether a message is real or fake. By the end, they will know how to protect themselves and their families from fraud.",
@@ -682,10 +738,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U07",
         "id": 100,
         "nm": "Can a call steal your money? 📞",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U07-Q01",
             "q": "ವಂಚನೆ ಕರೆ ಎಂದರೇನು?",
             "opts": {
               "1": "ಸಹಾಯ ಕೇಳುವ ಸ್ನೇಹಿತರ ಕರೆ.",
@@ -695,6 +753,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U07-Q02",
             "q": "ಬ್ಯಾಂಕ್ ವಿವರಗಳು ಕೇಳುವ ಸಂದೇಶದಲ್ಲಿ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಬಾರದು ಏಕೆ?",
             "opts": {
               "1": "ಅದು ಮೋಜಿನ ಆಟಕ್ಕೆ ಕರೆದುಕೊಂಡು ಹೋಗಬಹುದು.",
@@ -704,6 +763,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U07-Q03",
             "q": "ಯಾರಾದರೂ ಫೋನ್‌ನಲ್ಲಿ ATM PIN ಕೇಳಿದರೆ ಏನು ಮಾಡಬೇಕು?",
             "opts": {
               "1": "ಹೇಳಬೇಡಿ ಮತ್ತು ದೊಡ್ಡವರಿಗೆ ತಿಳಿಸಿ.",
@@ -713,6 +773,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U07-Q04",
             "q": "ನಿಮ್ಮ ಸ್ನೇಹಿತರಿಗೆ ಬಹುಮಾನ ಗೆದ್ದಿದ್ದಾರೆ ಎಂದು ಸಂದೇಶ ಬಂದು ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಪಡೆದುಕೊಳ್ಳಲು ಹೇಳಿದರೆ ಸುರಕ್ಷಿತ ಇರಲು ಏನು ಮಾಡಬೇಕು?",
             "opts": {
               "1": "ಬಹುಮಾನ ಪಡೆಯಲು ತಕ್ಷಣ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ.",
@@ -722,6 +783,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U07-Q05",
             "q": "ಬ್ಯಾಂಕ್‌ನಿಂದ ಎಂದು ಹೇಳಿ ಸಮಸ್ಯೆ ಸರಿಪಡಿಸಲು ಖಾತೆ ಸಂಖ್ಯೆ ಕೇಳಿ ಕರೆ ಬಂದರೆ ಉತ್ತಮ ನಿರ್ಧಾರ ಯಾವುದು?",
             "opts": {
               "1": "ಕರೆ ಕಡಿತ ಮಾಡಿ ನಂಬಿಕಾರ್ಹ ದೊಡ್ಡವರಿಗೆ ಕರೆ ಬಗ್ಗೆ ಹೇಳಿ.",
@@ -734,6 +796,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U07-A01",
           "id": "Design-a-Fraud-Awareness-Poster-🕵️-Intermediate",
           "seq": 92,
           "nm": "Design a Fraud Awareness Poster 🕵️",
@@ -785,6 +848,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U08",
       "nm": "Poster Warns the World 📢",
       "desc": "Banking Safety",
       "rwc": "Pencil, Eraser",
@@ -792,6 +856,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U08-V01",
           "id": 98,
           "nm": "Can a poster warn people? 📢",
           "desc": "In this activity, students will learn simple rules to stay safe from banking fraud. Through everyday examples like unknown calls or messages, they will identify what is safe and unsafe. They will complete a basic Do’s and Don’ts sorting activity to understand how to protect their money.",
@@ -800,10 +865,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U08",
         "id": 101,
         "nm": "Can a message be a scam? 📱",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U08-Q01",
             "q": "ಸ್ಕ್ರಿಪ್ಟ್‌ನಲ್ಲಿ ಇಂದಿನ ಮುಖ್ಯ ಗುರಿ ಏನು?",
             "opts": {
               "1": "ವಂಚನೆಯನ್ನು ಗುರುತಿಸಿ ಸರಿಯಾದ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳಲು",
@@ -813,6 +880,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U08-Q02",
             "q": "ಫೋನ್‌ನಲ್ಲಿ ಎಂದಿಗೂ ನಿಮ್ಮ ATM ಪಿನ್ ಅಥವಾ ಕಾರ್ಡ್ ವಿವರಗಳನ್ನು ಏಕೆ ಹಂಚಿಕೊಳ್ಳಬಾರದು?",
             "opts": {
               "1": "ಏಕೆಂದರೆ ಬ್ಯಾಂಕ್‌ಗಳು ಫೋನ್‌ನಲ್ಲಿ ಎಂದಿಗೂ ಈ ವಿವರಗಳನ್ನು ಕೇಳುವುದಿಲ್ಲ",
@@ -822,6 +890,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U08-Q03",
             "q": "ಅನುಮಾನಾಸ್ಪದ ಕರೆ ಅಥವಾ ಸಂದೇಶ ಬಂದಾಗ ನಿಮ್ಮನ್ನು ಹೇಗೆ ರಕ್ಷಿಸಿಕೊಳ್ಳಬಹುದು?",
             "opts": {
               "1": "ಮಿಸ್ ಆಗದಂತೆ ತ್ವರಿತವಾಗಿ ಪ್ರತಿಕ್ರಿಯಿಸಿ",
@@ -831,6 +900,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U08-Q04",
             "q": "ರೋಹಿತ್‌ನ ತಂದೆ ಹಣ ಗೆದ್ದಿದ್ದೀರಿ ಎಂದು ಹೇಳುವ ಸಂದೇಶ ಪಡೆದು ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿದರು. ಅವರು ಬದಲಾಗಿ ಏನು ಮಾಡಬೇಕಿತ್ತು?",
             "opts": {
               "1": "ಬಹುಮಾನ ದೃಢಪಡಿಸಲು ಬ್ಯಾಂಕ್‌ಗೆ ಕರೆ ಮಾಡಿ",
@@ -840,6 +910,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U08-Q05",
             "q": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಎಂದು ಹೇಳಿಕೊಳ್ಳುವ ಸಂಖ್ಯೆಯಿಂದ CVV ಕೇಳುವ ಸಂದೇಶ ಬಂದರೆ ಉತ್ತಮ ಕ್ರಮ ಯಾವುದು?",
             "opts": {
               "1": "ಅದರ ನಿಜತ್ವ ಪರಿಶೀಲಿಸಲು ಸಂದೇಶಕ್ಕೆ ಉತ್ತರಿಸಿ",
@@ -852,6 +923,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U08-A01",
           "id": "Design-a-Banking-Safety-Poster-📢-Remedial",
           "seq": 93,
           "nm": "Design a Banking Safety Poster 📢",
@@ -902,6 +974,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U09",
       "nm": "Interest Grows Your Money 📈",
       "desc": "Simple and compound interest.",
       "rwc": "Pencil, Eraser",
@@ -909,6 +982,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U09-V01",
           "id": 99,
           "nm": "Can interest beat simple savings? 📈",
           "desc": "In this activity, students become Interest Investigators and help Jinal understand how money grows in a bank. Students learn the meaning of interest and explore the difference between Simple Interest and Compound Interest using formulas and real-life examples. By comparing how ₹1000 grows over time under both types of interest, students discover why compound interest earns more in the long run. Through calculation, comparison, and decision-making, students help Jinal choose the better option for growing her savings.",
@@ -917,10 +991,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U09",
         "id": 102,
         "nm": "Can interest grow your savings? 📈",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U09-Q01",
             "q": "ಬ್ಯಾಂಕಿಂಗ್ ಸಂದರ್ಭದಲ್ಲಿ ಬಡ್ಡಿಯ ವ್ಯಾಖ್ಯಾನ ಏನು?",
             "opts": {
               "1": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಯಿಂದ ನೀವು ಹಿಂಪಡೆಯುವ ಹಣ",
@@ -930,6 +1006,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U09-Q02",
             "q": "ಸರಳ ಬಡ್ಡಿ ಮತ್ತು ಚಕ್ರಬಡ್ಡಿ ನಡುವಿನ ಮುಖ್ಯ ವ್ಯತ್ಯಾಸ ಏನು?",
             "opts": {
               "1": "ಸರಳ ಬಡ್ಡಿ ಉಳಿತಾಯ ಖಾತೆಗಳಿಗೆ ಮಾತ್ರ, ಚಕ್ರಬಡ್ಡಿ ಸ್ಥಿರ ಠೇವಣಿಗಳಿಗೆ",
@@ -939,16 +1016,19 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C9881-U09-Q03",
             "q": "ಸರಳ ಬಡ್ಡಿ ಸೂತ್ರ ಬಳಸಿ ₹1000 ಗೆ 10% ದರದಲ್ಲಿ ಒಂದು ವರ್ಷದ ಬಡ್ಡಿ ಎಷ್ಟು?",
             "opts": { "1": "₹100", "2": "₹100", "3": "₹10" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U09-Q04",
             "q": "ಜಿನಲ್ ಮೂರು ವರ್ಷಗಳಲ್ಲಿ ತನ್ನ ಗಳಿಕೆ ಗರಿಷ್ಠಗೊಳಿಸಲು ಬಯಸುತ್ತಾಳೆ. ಉದಾಹರಣೆ ಆಧಾರದ ಮೇಲೆ ಯಾವ ಬಡ್ಡಿ ವಿಧ ಆರಿಸಬೇಕು?",
             "opts": { "1": "ಸರಳ ಬಡ್ಡಿ", "2": "ಬಡ್ಡಿ ಇಲ್ಲ", "3": "ಚಕ್ರಬಡ್ಡಿ" },
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C9881-U09-Q05",
             "q": "ಜಿನಲ್ ಒಂದು ವರ್ಷದ ಅಲ್ಪಾವಧಿ ಹೂಡಿಕೆಗೆ ಸರಳ ಮತ್ತು ಚಕ್ರಬಡ್ಡಿ ನಡುವೆ ನಿರ್ಧರಿಸಬೇಕಿದ್ದರೆ ಸ್ಕ್ರಿಪ್ಟ್ ಪ್ರಕಾರ ಯಾವುದು ಹೆಚ್ಚು ಲಾಭದಾಯಕ?",
             "opts": {
               "1": "ಎರಡೂ ಒಂದೇ, ಒಂದು ವರ್ಷಕ್ಕೆ ಒಂದೇ ಬಡ್ಡಿ ನೀಡುತ್ತವೆ",
@@ -961,6 +1041,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U09-A01",
           "id": "Compare-Simple-and-Compound-Interest-📈-Advanced",
           "seq": 94,
           "nm": "Compare Simple and Compound Interest 📈",
@@ -1012,6 +1093,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C9881-U10",
       "nm": "Bank Gives Extra Back 🏦",
       "desc": "Simple Interest",
       "rwc": "Pencil, Eraser",
@@ -1019,6 +1101,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C9881-U10-V01",
           "id": 100,
           "nm": "Can a bank grow money? 🏦",
           "desc": "In this activity, students learn the concept of interest—the extra money a bank gives when they save. Through a child-friendly example comparing a piggy bank to a real bank, students understand how Simple Interest works as a fixed amount earned every year. Students then complete a fill-in-the-blank exercise and draw a picture of something they want to save for, helping them connect interest to real-life goals in a fun and creative way.",
@@ -1027,10 +1110,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C9881-U10",
         "id": 103,
         "nm": "Does a piggy bank earn interest? 🐷",
         "qs": [
           {
+            "qid": "QN-DUMMY-C9881-U10-Q01",
             "q": "ಪಿಗ್ಗಿ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ₹100 ಹಾಕಿದರೆ ಏನಾಗುತ್ತದೆ?",
             "opts": {
               "1": "ಅದು ₹100 ರಂತೆಯೇ ಉಳಿಯುತ್ತದೆ",
@@ -1040,16 +1125,19 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U10-Q02",
             "q": "ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಉಳಿತಾಯ ಮಾಡಿದಾಗ ಸಿಗುವ ಹೆಚ್ಚುವರಿ ಹಣವನ್ನು ಏನೆಂದು ಕರೆಯಲಾಗುತ್ತದೆ?",
             "opts": { "1": "ಬಡ್ಡಿ", "2": "ಬೋನಸ್", "3": "ಭತ್ತ್ಯ" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U10-Q03",
             "q": "ವರ್ಷಕ್ಕೆ ₹4 ಸರಳ ಬಡ್ಡಿಯ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ₹100 ಉಳಿಸಿದರೆ 1 ವರ್ಷದ ನಂತರ ಎಷ್ಟು ಇರುತ್ತದೆ?",
             "opts": { "1": "₹104", "2": "₹100", "3": "₹110" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U10-Q04",
             "q": "ಅನಾಯಾ ಬಳಿ ₹500 ಇದೆ. ಅವಳು ಅದನ್ನು ಪಿಗ್ಗಿ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಅಥವಾ ಬಡ್ಡಿ ಗಳಿಸುವ ಬ್ಯಾಂಕ್ ಖಾತೆಯಲ್ಲಿ ಇಡಬಹುದು. ಕಾಲಾನಂತರದಲ್ಲಿ ಹಣ ಬೆಳೆಯಬೇಕಿದ್ದರೆ ಏನು ಮಾಡಬೇಕು?",
             "opts": {
               "1": "ಬಡ್ಡಿ ಗಳಿಸಲು ಬ್ಯಾಂಕ್ ಖಾತೆಯಲ್ಲಿ ಉಳಿಸಿ",
@@ -1059,6 +1147,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C9881-U10-Q05",
             "q": "ರೋಹನ್ ಹೊಸ ಬೈಕ್ ಕೊಳ್ಳಲು ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಹಣ ಉಳಿಸಿ ಬಡ್ಡಿ ಗಳಿಸಲು ಯೋಜಿಸುತ್ತಾನೆ. ಅವನ ಗೆಳೆಯ ಈಗಲೇ ಖರ್ಚು ಮಾಡಲು ಸಲಹೆ ನೀಡುತ್ತಾನೆ. ರೋಹನ್‌ಗೆ ಉತ್ತಮ ನಿರ್ಧಾರ ಯಾವುದು?",
             "opts": {
               "1": "ಬೇರೆ ಯಾವುದಾದರೂ ಖರ್ಚು ಮಾಡಿ",
@@ -1071,6 +1160,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C9881-U10-A01",
           "id": "Complete-the-Simple-Interest-Activity-🏦-Remedial",
           "seq": 95,
           "nm": "Complete the Simple Interest Activity 🏦",

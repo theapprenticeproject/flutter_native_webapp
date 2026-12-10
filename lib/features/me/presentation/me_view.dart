@@ -1,0 +1,539 @@
+import 'package:flutter/material.dart';
+import '../../../l10n/l10n.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../../core/theme/app_theme.dart';
+import '../../../domain/gallery/gallery_models.dart' show initialsOf;
+import '../../../domain/me/level.dart';
+import '../../../domain/me/my_projects.dart';
+import '../../../shared/text/first_name.dart';
+import '../../../shared/text/subject_label.dart';
+import '../../../shared/widgets/app_header.dart'
+    show PointsCoin, PostOnboardingBrand;
+import '../../../core/theme/app_text.dart';
+import '../../../shared/widgets/app_icon.dart';
+import '../../../shared/widgets/app_primary_button.dart';
+import '../../../shared/widgets/app_tonal_button.dart';
+import 'project_journey.dart';
+import '../../../shared/widgets/profile_switcher.dart';
+
+/// The body of Me (R-7; design M-ME-01 and M-ME-02): the switch-profile strip,
+/// the welcome line with the settings button, profile, level, points, "My
+/// projects this year". It takes plain data so it is easy to test. v1 leaves
+/// out signing out (R-35). "Edit profile" and the settings button open screens
+/// that are only the design for now: nothing is saved (no profile API yet).
+class MeView extends StatelessWidget {
+  const MeView({
+    required this.studentName,
+    required this.grade,
+    required this.school,
+    required this.points,
+    required this.level,
+    required this.projects,
+    required this.onSwitchProfile,
+    required this.onSettings,
+    required this.onEditProfile,
+    required this.onOpenProject,
+    required this.onStartActivity,
+    this.startLabel,
+    this.canStartNext = true,
+    this.subject,
+    this.canSwitchProfile = true,
+    super.key,
+  });
+
+  final String studentName;
+  final String grade;
+  final String? school;
+
+  /// The category of the course, for example `science-lab`.
+  final String? subject;
+  final int points;
+
+  /// Null when the Worker's tiers are not known.
+  final LevelProgress? level;
+  final List<MyProject> projects;
+  final VoidCallback onSwitchProfile;
+  final VoidCallback onSettings;
+  final VoidCallback onEditProfile;
+
+  /// The "Not Aarav? Switch to your profile" bar only helps when another profile
+  /// is on the phone (product bug #10).
+  final bool canSwitchProfile;
+  final void Function(MyProject) onOpenProject;
+  final VoidCallback onStartActivity;
+
+  /// The words of the start buttons. They follow the milestone (product team, 7
+  /// Dec). Null: "Start Activity".
+  final String? startLabel;
+
+  /// False while the feedback of the activity the student is on is not seen yet
+  /// (R-68): the next project cannot be started before it.
+  final bool canStartNext;
+
+  @override
+  Widget build(BuildContext context) {
+    // A student who has not earned a point yet sees the "start" version.
+    final isNew = points == 0;
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        if (canSwitchProfile)
+          SwitchProfileBar(
+            studentName: firstName(studentName),
+            onSwitchDialog: onSwitchProfile,
+          ),
+        _Top(name: studentName, isNew: isNew, onSettings: onSettings),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _ProfileCard(
+                    name: studentName,
+                    grade: grade,
+                    subject: subject,
+                    school: school,
+                    level: level,
+                    isNew: isNew,
+                    onEdit: onEditProfile,
+                  ),
+                  const SizedBox(height: 16),
+                  if (level != null) ...[
+                    _LevelCard(
+                      level: level!,
+                      isNew: isNew,
+                      onStart: onStartActivity,
+                      label: startLabel,
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                  _PointsCard(points: points),
+                  const SizedBox(height: 22),
+                  ProjectJourney(
+                    projects: projects,
+                    studentName: studentName,
+                    onOpen: onOpenProject,
+                    onStart: onStartActivity,
+                    startLabel: startLabel,
+                    canStart: canStartNext,
+                    subject: subject,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Figma text-secondary.
+const _secondary = Color(0xFF6E6E7A);
+
+/// Figma text-accent.
+const _accent = Color(0xFF3E3EA8);
+
+BoxDecoration _card() => BoxDecoration(
+  color: Colors.white,
+  borderRadius: BorderRadius.circular(20),
+  border: Border.all(color: AppTheme.borderColor),
+);
+
+/// The white top: the logos, "Welcome Aarav 👋" and the settings button.
+class _Top extends StatelessWidget {
+  const _Top({
+    required this.name,
+    required this.isNew,
+    required this.onSettings,
+  });
+
+  final String name;
+  final bool isNew;
+  final VoidCallback onSettings;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.white,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Long-press the logos to see which build this is.
+          const PostOnboardingBrand(),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.l10n.meWelcome(firstName(name)),
+                      style: AppText.title(),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      isNew
+                          ? context.l10n.meSubtitleNew
+                          : context.l10n.meSubtitle,
+                      style: AppText.body(color: _secondary),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: context.l10n.meSettings,
+                onPressed: onSettings,
+                icon: const AppIcon(AppIcons.settings),
+                style: IconButton.styleFrom(
+                  fixedSize: const Size(48, 48),
+                  side: const BorderSide(color: AppTheme.borderColor),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Design M-ME-01: the initials, the name with a tick, class, subject and
+/// school, "My level" with the TAP Buddy picture, and the skill chips.
+class _ProfileCard extends StatelessWidget {
+  const _ProfileCard({
+    required this.name,
+    required this.grade,
+    required this.subject,
+    required this.school,
+    required this.level,
+    required this.isNew,
+    required this.onEdit,
+  });
+
+  final VoidCallback onEdit;
+  final String name;
+  final String grade;
+  final String? subject;
+  final String? school;
+  final LevelProgress? level;
+  final bool isNew;
+
+  @override
+  Widget build(BuildContext context) {
+    final skills = [
+      context.l10n.meSkill1,
+      context.l10n.meSkill2,
+      context.l10n.meSkill3,
+      context.l10n.meSkill4,
+    ];
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: _card(),
+      child: Column(
+        children: [
+          // R-60: initials, never a photo of the student.
+          Container(
+            width: 56,
+            height: 56,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              color: Color(0xFFE8E8FB),
+              shape: BoxShape.circle,
+            ),
+            child: Text(
+              initialsOf(name),
+              style: GoogleFonts.inter(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.buttonColor,
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  name,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.heading(),
+                ),
+              ),
+              const SizedBox(width: 6),
+              const AppIcon(
+                AppIcons.successSolid,
+                size: 20,
+                color: AppTheme.successGreen,
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              if (grade.isNotEmpty)
+                _Fact(AppIcons.book, context.l10n.meClass(grade)),
+              if (subjectLabel(context.l10n, subject) case final word?)
+                _Fact(AppIcons.forSubject(subject), word),
+            ],
+          ),
+          if (school != null && school!.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            _Fact(AppIcons.school, school!),
+          ],
+          const SizedBox(height: 16),
+          // Figma "Edit profile" (M-ME-01): 56 high, tonal, radius 12.
+          SizedBox(
+            key: const ValueKey('edit-profile-button'),
+            width: double.infinity,
+            child: AppTonalButton(
+              label: context.l10n.editProfile,
+              height: 56,
+              onPressed: onEdit,
+            ),
+          ),
+          if (level != null) ...[
+            const SizedBox(height: 14),
+            const Divider(height: 1, color: AppTheme.borderColor),
+            const SizedBox(height: 12),
+            Text(
+              context.l10n.meMyLevel,
+              style: AppText.caption(color: _secondary),
+            ),
+            const SizedBox(height: 2),
+            Text(level!.name, style: AppText.label(color: _accent)),
+            // shortcut: every level shows the Bronze pictures until the designer
+            // sends the art for Silver, Gold and Platinum. Then pick by level.id.
+            ...[
+              const SizedBox(height: 8),
+              Image.asset(
+                'assets/profile-screen/bronze-buddy.png',
+                height: 190,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ],
+          ],
+          const SizedBox(height: 12),
+          const Divider(height: 1, color: AppTheme.borderColor),
+          const SizedBox(height: 12),
+          if (isNew)
+            Text(
+              context.l10n.meSkillsNone,
+              textAlign: TextAlign.center,
+              style: AppText.caption(),
+            )
+          else ...[
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                context.l10n.meSkillsTitle,
+                style: AppText.bodyLarge(),
+              ),
+            ),
+            const SizedBox(height: 8),
+            // shortcut: the same four tags for every student (R-95). The
+            // curriculum team gives the real tags later.
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [for (final skill in skills) _SkillChip(skill)],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Fact extends StatelessWidget {
+  const _Fact(this.icon, this.text);
+
+  /// A Figma icon (`AppIcons`).
+  final String icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      AppIcon(icon, size: 16, color: AppTheme.successGreen),
+      const SizedBox(width: 4),
+      Flexible(
+        child: Text(text, style: AppText.label(color: _secondary)),
+      ),
+    ],
+  );
+}
+
+class _SkillChip extends StatelessWidget {
+  const _SkillChip(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(999),
+      border: Border.all(color: AppTheme.borderColor),
+    ),
+    child: Text(text, style: AppText.label()),
+  );
+}
+
+/// Design M-ME-01: the level, the bar, the points to go and "Start Activity".
+class _LevelCard extends StatelessWidget {
+  const _LevelCard({
+    required this.level,
+    required this.isNew,
+    required this.onStart,
+    this.label,
+  });
+
+  final LevelProgress level;
+  final bool isNew;
+  final VoidCallback onStart;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: _card(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(
+                  'assets/profile-screen/bronze-thumb.png',
+                  width: 44,
+                  height: 44,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox(width: 44),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.meYourLevel,
+                    style: AppText.caption(color: _secondary),
+                  ),
+                  Text(level.name, style: AppText.heading()),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              value: level.fraction,
+              minHeight: 8,
+              backgroundColor: const Color(0xFFE8E8EE),
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                AppTheme.buttonColor,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(context.l10n.meLevelPoints(level.label), style: AppText.label()),
+          if (level.nextName != null) ...[
+            const SizedBox(height: 2),
+            Text(
+              isNew
+                  ? context.l10n.meFirstActivity
+                  : context.l10n.meMorePoints(level.remaining, level.nextName!),
+              style: AppText.caption(color: _secondary),
+            ),
+          ],
+          const SizedBox(height: 14),
+          AppPrimaryButton(
+            label: label ?? context.l10n.meStartActivity,
+            onPressed: onStart,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Design M-ME-01: the total points, and what points are.
+class _PointsCard extends StatelessWidget {
+  const _PointsCard({required this.points});
+  final int points;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: _card(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFFCEFD6), // Figma bg-warn-soft
+                  shape: BoxShape.circle,
+                ),
+                child: const PointsCoin(size: 24),
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.meTotalPoints,
+                    style: AppText.caption(color: _secondary),
+                  ),
+                  Text('$points', style: AppText.title()),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFCEFD6), // Figma bg-warn-soft
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(context.l10n.mePointsHelpTitle, style: AppText.label()),
+                const SizedBox(height: 2),
+                Text(context.l10n.mePointsHelp, style: AppText.body()),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

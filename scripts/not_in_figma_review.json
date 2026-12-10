@@ -1,0 +1,875 @@
+{
+ "source": "Texts the app uses that the Figma main page 'App Design_Jan'27 Release' (Desktop, Mobile, R1.1) does not have, found on 2026-12-03 by comparing the text. It is a snapshot: keys added to the app later are not in it.",
+ "keys": [
+  {
+   "key": "openLinkTitle",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Reachable. The router sends anyone with no signed-in student (or an ended session) here. Not designed in Figma: the sign-in designs (R1.1) are a later release. You see it only when you open the app without the WhatsApp link."
+  },
+  {
+   "key": "openLinkBody",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Reachable. Same page as openLinkTitle (no student signed in, or the session ended)."
+  },
+  {
+   "key": "linkOpening",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Reachable: shown while the WhatsApp link is being opened."
+  },
+  {
+   "key": "linkNotWorkingTitle",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Reachable: the link is old or wrong (UNAUTHORIZED on login)."
+  },
+  {
+   "key": "linkNotWorkingMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Reachable: the link is old or wrong (UNAUTHORIZED on login)."
+  },
+  {
+   "key": "buttonOk",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorCourseNotReadyTitle",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorCourseNotReadyMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorSessionEndedTitle",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorSessionEndedMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorWaitTitle",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorWaitMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorNoCourseTitle",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorNoCourseMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorNoInternetMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorGenericMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorNotFoundTitle",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorNotFoundMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeCourseNotReady",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeCongrats",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Reachable: Home 'completed' card, shown after an activity is finished. Not in Figma."
+  },
+  {
+   "key": "homeActivityComplete",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Reachable: Home 'completed' card, shown after an activity is finished. Not in Figma."
+  },
+  {
+   "key": "homeDoneForWeek",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Reachable (Home 'completed' card) but says 'week' although there is no weekly limit. Ask the product team."
+  },
+  {
+   "key": "homePoints",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeReadyForNext",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Reachable: Home 'completed' card, shown after an activity is finished. Not in Figma."
+  },
+  {
+   "key": "homeSeeYouNextWeek",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Reachable (Home 'completed' card) but says 'next week' although there is no weekly limit. Ask the product team."
+  },
+  {
+   "key": "homeLetsGo",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Reachable: Home 'completed' card, shown after an activity is finished. Not in Figma."
+  },
+  {
+   "key": "homePendingQuiz",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeStartQuiz",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeFeedbackReady",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homePendingFeedback",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeFeedbackReadyText",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeFeedbackWaitingText",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeSeeFeedback",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeCheckAgain",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeToDoSend",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "homeSendProject",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "meNoProjects",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "switchProfileFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "projectNotStarted",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "projectNotSentDetail",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "projectWaitingDetail",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "projectValidDetail",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "projectNotValidDefault",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "projectNotValidHint",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryLoadFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryEmpty",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has no empty Gallery text.",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryLoadMoreFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryVideoBy",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryWorkBy",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryClose",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma uses an icon button; no text.",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryPrevious",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma uses an arrow; no text.",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryPosition",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: '1 of 9', '2 of 9'. Same pattern.",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryOpenVideo",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has no text for it.",
+   "check": "Not checked."
+  },
+  {
+   "key": "subjectArts",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma shows only 'Science' and 'Financial Literacy'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "subjectCoding",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma shows only 'Science' and 'Financial Literacy'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "profilesNone",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "profilesLoadFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "profileLoadFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "profileStudent",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "profileSelected",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: 'Selected' (no tick).",
+   "check": "Not checked."
+  },
+  {
+   "key": "welcomeThere",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "splashWelcome",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "splashBroughtBy",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "splashGovt",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "errorPageMessage",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "loadingDefault",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classFileReadFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classFileAccessFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classTodaysActivity",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma (desktop only): 'Today’s activity 📣📣📣'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classStep",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma shows only the numbers 1 to 4 in the step bar.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classWillCheck",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classFileLoadFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classHintText",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classHintAudio",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classShareSubmission",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classSubmit",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classSent",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classKindEmoji",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has only the chips Photo, Text and Voice.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classKindText",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: '🔤 Text'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classKindAudio",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: '🎤 Voice'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classKindTextAudio",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has '🔤 Text' and '🎤 Voice' as two chips.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classKindVideo",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has only the chips Photo, Text and Voice.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classKindPhotoVideo",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has only the chips Photo, Text and Voice.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classHowToSubmit",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. The old submission help dialog.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classCheck",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classScore",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classNoSubmissionPoints",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Reachable: shown on the upload card when an attempt earns no points (a send after the first). Not in Figma."
+  },
+  {
+   "key": "classSubmissionHelp",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. The old submission help dialog.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classWantToContinue",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classStartNext",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classLetsGo",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classMaybeLater",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classBackHome",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classCourseComplete",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classCourseCompleteBody",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classWatchAnother",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classYoullEarn",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classDidWell",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classFinishedForNow",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Part of the old 'what next' screen.",
+   "check": "Reachable. Shown at the end of the chat after the results (the 'what next' card) and on the class page when the Home celebration is on. Not in Figma, so ask whether this step stays."
+  },
+  {
+   "key": "classPictureUnlocked",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma (desktop only): 'Congratulations !!!🥳 You have unlocked Nobita! You did a great job champion! I am so proud of you 👏'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classPictureLocked",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma (desktop only): 'Finish each step to uncover the secret character!'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classPictureSemantics",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classQuizQuestion",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: 'Q1. Which of these can you make in ScratchJr?'. Same pattern.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classConfirm",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has no Confirm button in the quiz.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classCorrectPoints",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma toast: 'Correct Answer!' and '+15 points' as two texts.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classNotQuite",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classCorrectAnswerIs",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classQuizDone",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classQuizScore",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classWatchVideo",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: 'Watch the video by clicking on the link below📹 and earn *10 points*🪙 Click here👇👇👇'. Same text and the same emoji (🪙, fixed 2026-12-05).",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSaveVideoFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatVideoReward",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: 'Wow! That’s amazing 🤩 Aarav, you just earned 10 points🪙 for watching the video 🥳🥳🥳 Now it’s time to do the activity submission 🌟'. Same text and the same emoji (🪙, fixed 2026-12-05).",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatTryPractice",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Looks like old prototype text.",
+   "check": "LEGACY. Only for a unit that has no assignment (the phone checks the work itself). In v1 every work is sent to the Worker, so this does not run. Suggest: drop."
+  },
+  {
+   "key": "chatBackHome",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatValidDefault",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSendCorrected",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatFileTooBig",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSubmitAgain",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatAlreadySent",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSendWorkFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSaveSubmissionFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatQuizComplete",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "No Figma text. Looks like old prototype text.",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSaveQuizFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSaveSubmissionStill",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSaveVideoStill",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatSaveGeneric",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatLaterEcho",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatPraise",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma (M-C19): 'I am so proud of you Aarav🤩👑' (our chatSubmissionProud). This one is older.",
+   "check": "LEGACY. Only for a unit that has no assignment (the phone checks the work itself). In v1 every work is sent to the Worker, so this does not run. Suggest: drop."
+  },
+  {
+   "key": "classPicturePartTitle",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma (desktop only) has other texts: '1 piece open! 🎉…', '2 of 4 uncovered — halfway!'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classPicturePartBody",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma (desktop only) has other texts: '1 piece open! 🎉…', 'Just 1 piece left!…'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatVideoRepeat",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classRightVideo",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has only the Photo text ('Photo · right kind for this activity').",
+   "check": "Not checked."
+  },
+  {
+   "key": "classVideoNeeded",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has only '1 photo needed'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classPhotoOrVideoNeeded",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has only '1 photo needed'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "classNotAVideo",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma has only the photo version.",
+   "check": "Not checked."
+  },
+  {
+   "key": "chatWaitingStill",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "askTapHint",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: 'Type here…' (one ellipsis character). Same text.",
+   "check": "Not checked."
+  },
+  {
+   "key": "askTapBusy",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "askTapFailed",
+   "group": "App message (error, loading or saving). Figma does not draw it; the app needs it.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryNotHereBody",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryNotHerePoints",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: 'Share it before the timer ends to earn +25 points and show it to TAP students.'",
+   "check": "Not checked."
+  },
+  {
+   "key": "galleryWantToSharePoints",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: 'Share it before the timer ends to earn +25 points.'",
+   "check": "Not checked."
+  },
+  {
+   "key": "meJourneyStart",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma: '🚩 Start of 2026–27'.",
+   "check": "Not checked."
+  },
+  {
+   "key": "projectWarning",
+   "group": "Home or project state. Figma draws only some of these; the app needs all.",
+   "figma": "",
+   "check": "Not checked."
+  },
+  {
+   "key": "classVideoOption",
+   "group": "Used by the app, not in Figma. Please review.",
+   "figma": "Figma's picker has Camera, Photos and Files.",
+   "check": "Not checked."
+  }
+ ]
+}

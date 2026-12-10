@@ -1,0 +1,462 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/router/app_routes.dart';
+import 'ask_tap_launcher.dart';
+import '../../../core/theme/app_theme.dart';
+import '../models/activity_step.dart';
+import '../models/class_chat_message_model.dart';
+import '../providers/class_chat_controller.dart';
+import '../providers/class_chat_provider.dart';
+import '../../../domain/learning_progress/class_session_bootstrap_provider.dart';
+import '../../../domain/learning_progress/home_dashboard_provider.dart';
+import '../../../domain/learner/learner_state_provider.dart';
+import '../../../domain/profile/profile_provider.dart';
+import '../../../shared/widgets/app_header.dart';
+import '../../../shared/widgets/app_nav.dart';
+import '../../../shared/widgets/load_error_view.dart';
+import 'widgets/activity_step_bar.dart';
+import 'widgets/quiz_toast.dart';
+import 'widgets/chat_scroll.dart';
+import 'widgets/class_chat_row.dart';
+import 'widgets/class_message_content.dart';
+import 'widgets/class_loading_skeleton.dart';
+import 'widgets/class_reveal_widgets.dart';
+import 'widgets/confetti_burst.dart';
+import '../../../domain/learning_progress/picture_pieces.dart';
+import '../../../domain/progress/app_config_provider.dart';
+import 'widgets/picture_badge.dart';
+
+class ClassScreen extends ConsumerStatefulWidget {
+  const ClassScreen({super.key});
+
+  @override
+  ConsumerState<ClassScreen> createState() => _ClassScreenState();
+}
+
+class _ClassScreenState extends ConsumerState<ClassScreen> {
+  int _attempt = 0;
+
+  Future<void> _startNextActivity() async {
+    final profile = await ref.read(activeProfileProvider.future);
+    if (profile == null) return;
+    final repository = await ref.read(learnerStateRepositoryProvider.future);
+    await repository.clearHomeCelebration(profile.learnerId);
+    ref.invalidate(learningDashboardProvider);
+    ref.invalidate(classSessionBootstrapProvider);
+    if (!mounted) return;
+    setState(() => _attempt++);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dashboardAsync = ref.watch(learningDashboardProvider);
+
+    return dashboardAsync.when(
+      loading: () => _scaffold(const ClassLoadingSkeleton()),
+      error: (_, _) => _buildClassSession(),
+      data: (dashboard) {
+        if (dashboard.showCompletionCelebration && dashboard.unit != null) {
+          return _scaffold(
+            ClassPendingActivityChoiceBody(
+              unit: dashboard.unit!,
+              onStart: _startNextActivity,
+              onMaybeLater: () => context.go(AppRoutes.home),
+            ),
+          );
+        }
+        return _buildClassSession();
+      },
+    );
+  }
+
+  Widget _buildClassSession() {
+    final controllerAsync = ref.watch(classChatControllerProvider(_attempt));
+
+    return _scaffold(
+      controllerAsync.when(
+        loading: () => const ClassLoadingSkeleton(),
+        error: (error, _) {
+          if (error is NoUnitAvailableException) {
+            return ClassNoActivityBody(
+              unitIndex: 0,
+              onHome: () => context.go(AppRoutes.home),
+            );
+          }
+          return LoadErrorView(
+            error: error,
+            onRetry: () {
+              ref.invalidate(classSessionBootstrapProvider);
+              ref.invalidate(classChatControllerProvider(_attempt));
+            },
+          );
+        },
+        data: (controller) => ClassChatView(
+          controller: controller,
+          onStartNextActivity: _startNextActivity,
+        ),
+      ),
+    );
+  }
+
+  Widget _scaffold(Widget body) => AppNav(
+    child: Scaffold(backgroundColor: AppTheme.appBackground, body: body),
+  );
+}
+
+@visibleForTesting
+class ClassChatView extends ConsumerStatefulWidget {
+  const ClassChatView({
+    required this.controller,
+    required this.onStartNextActivity,
+  });
+
+  final ClassChatController controller;
+  final VoidCallback onStartNextActivity;
+
+  @override
+  ConsumerState<ClassChatView> createState() => _ClassChatViewState();
+}
+
+class _ClassChatViewState extends ConsumerState<ClassChatView> {
+  final ScrollController _scrollController = ScrollController();
+  int _lastMessageCount = 0;
+
+  /// Where each step starts in the thread: tapping a step in the step bar goes
+  /// back to it (product bugs #34 and #58).
+  ActivityStep? _lastStep;
+  bool _stepJustChanged = false;
+  final StepStarts _starts = StepStarts();
+  final Map<String, GlobalKey> _rowKeys = {};
+
+  /// Messages that were already on screen: they do not play the entrance again
+  /// when scrolled back into view.
+  final Set<String> _seen = {};
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_onControllerChanged);
+    _lastStep = widget.controller.stepBar.current;
+    _starts.sync(
+      [for (final m in widget.controller.messages) m.id],
+      _lastStep,
+      stepChanged: false,
+    );
+    _lastMessageCount = widget.controller.messages.length;
+    _seen.addAll(widget.controller.messages.map((m) => m.id));
+  }
+
+  @override
+  void didUpdateWidget(covariant ClassChatView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_onControllerChanged);
+      widget.controller.addListener(_onControllerChanged);
+      _lastMessageCount = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_onControllerChanged);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _openPicture() => showRevealSheet(
+    context,
+    unitIndex: widget.controller.unitIndex,
+    pieces: widget.controller.unlockedPictureCount,
+  );
+
+  void _onControllerChanged() {
+    final narrow = MediaQuery.sizeOf(context).width < 640;
+    final due = widget.controller.takeRevealSheetDue();
+    if (shouldShowRevealSheet(due: due, narrow: narrow)) {
+      Future<void>.delayed(revealSheetDelay, () {
+        if (mounted) _openPicture();
+      });
+    }
+
+    if (widget.controller.outcome == ClassSessionOutcome.leave) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.go(AppRoutes.home);
+      });
+    }
+    final step = widget.controller.stepBar.current;
+    if (step != _lastStep) {
+      _lastStep = step;
+      _stepJustChanged = true;
+    }
+    final messages = widget.controller.messages;
+    final changed = _starts.sync(
+      [for (final m in messages) m.id],
+      step,
+      stepChanged: _stepJustChanged,
+    );
+    if (changed) {
+      if (messages.length > _lastMessageCount) _stepJustChanged = false;
+      _lastMessageCount = messages.length;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
+      // A picture decodes and a card grows a little after the message appears.
+      // Scroll again, so the last card does not stay under the 2/4 badge (QA 14).
+      for (final ms in const [250, 700]) {
+        Future<void>.delayed(Duration(milliseconds: ms), () {
+          if (mounted) _scrollToBottom();
+        });
+      }
+    }
+  }
+
+  void _scrollToBottom() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      _scrollController.position.maxScrollExtent,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOut,
+    );
+  }
+
+  /// The student tapped a step in the step bar: back to where it started.
+  void _goToStep(ActivityStep step) {
+    final id = _starts.startOf(step);
+    final context = id == null ? null : _rowKeys[id]?.currentContext;
+    // Not in this thread (for example after a reopen): nothing to go back to.
+    if (context == null) return;
+    Scrollable.ensureVisible(
+      context,
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOut,
+    );
+  }
+
+  Widget _row(ClassChatMessage message) {
+    final animate = !_seen.contains(message.id);
+    // Seen only after the entrance is over, so a rebuild in between does not
+    // cut it short.
+    if (animate) {
+      Future<void>.delayed(
+        const Duration(milliseconds: 400),
+        () => _seen.add(message.id),
+      );
+    }
+    return KeyedSubtree(
+      key: _rowKeys.putIfAbsent(message.id, GlobalKey.new),
+      child: ChatAppear(
+        animate: animate,
+        child: ClassChatBubbleRow(
+          message: message,
+          controller: widget.controller,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: widget.controller,
+      builder: (context, _) {
+        final showChoiceReveal =
+            widget.controller.outcome == ClassSessionOutcome.choice;
+        // Design M-C01: the start page has the activity name and no points, no
+        // step bar and no picture badge. Design M-C03: the later screens have the
+        // points and the step bar, and no name.
+        final isVideoStartCheckpoint =
+            widget.controller.messages.length == 1 &&
+            widget.controller.messages.first.contentType ==
+                ClassChatContentType.checkpoint &&
+            widget.controller.messages.first.data['action'] == 'video';
+
+        // What this activity has given so far: 0 at the start, more with each
+        // step (product team, 7 Dec). Without the point rules, the total.
+        final rules = ref.watch(appConfigProvider).valueOrNull?.rules;
+        final activityPoints = rules == null
+            ? null
+            : widget.controller.activityPointsEarned(rules);
+
+        // The badge floats at the bottom right (design M-C03, M-C05).
+        return Stack(
+          children: [
+            Column(
+              children: [
+                AppHeader(
+                  title: isVideoStartCheckpoint
+                      ? widget.controller.unitName
+                      : '',
+                  // The pill shows what THIS activity has earned so far (design
+                  // M-C03, product team 7 Dec). Without the rules, the total.
+                  pointsAreActivity: activityPoints != null,
+                  points:
+                      activityPoints ?? widget.controller.displayedTotalPoints,
+                  showBack: true,
+                  showDivider: isVideoStartCheckpoint, // else the step bar's
+                  showPoints: !isVideoStartCheckpoint,
+                  onBack: () => context.go(AppRoutes.home),
+                  onAskTap: () => openAskTapFor(context, widget.controller),
+                ),
+                if (!isVideoStartCheckpoint)
+                  ActivityStepBar(
+                    state: widget.controller.stepBar,
+                    onStepTap: _goToStep,
+                  ),
+                Expanded(
+                  // A right quiz answer is a toast over the chat (PM, Dec 2026).
+                  child: QuizToastLayer(
+                    listenable: widget.controller,
+                    messages: () => widget.controller.messages,
+                    child: Container(
+                      // Figma M-C01: the start page is white all over.
+                      color: isVideoStartCheckpoint
+                          ? Colors.white
+                          : AppTheme.appBackground,
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final showRail = constraints.maxWidth >= 640;
+
+                          if (isVideoStartCheckpoint) {
+                            return Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 1060,
+                                ),
+                                child: ClassCheckpointCard(
+                                  message: widget.controller.messages.first,
+                                  controller: widget.controller,
+                                  fillAvailableHeight: true,
+                                ),
+                              ),
+                            );
+                          }
+
+                          // A scroll view with every row built (the thread is short),
+                          // so the step bar can always find where a step starts.
+                          final chatColumn = SingleChildScrollView(
+                            controller: _scrollController,
+                            padding: const EdgeInsets.fromLTRB(
+                              16,
+                              20,
+                              16,
+                              PictureBadge.clearance,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final message
+                                    in widget.controller.messages)
+                                  if (!isToastOnlyFeedback(message))
+                                    _row(message),
+                                if (showChoiceReveal)
+                                  ClassNextActivityInlineCard(
+                                    controller: widget.controller,
+                                    onStartNextActivity:
+                                        widget.onStartNextActivity,
+                                  ),
+                              ],
+                            ),
+                          );
+
+                          if (!showRail) {
+                            // At the top, as tall as the screen: a short chat
+                            // starts under the step bar, not in the middle
+                            // (PM watch.png, Figma M-C03).
+                            return Align(
+                              alignment: Alignment.topCenter,
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 760,
+                                ),
+                                child: Container(
+                                  height: constraints.maxHeight,
+                                  color: AppTheme.classroomBackground,
+                                  child: chatColumn,
+                                ),
+                              ),
+                            );
+                          }
+
+                          return Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 1060),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        60,
+                                        14,
+                                        0,
+                                        14,
+                                      ),
+                                      child: ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                          maxWidth: 700,
+                                        ),
+                                        child: Container(
+                                          color: AppTheme.classroomBackground,
+                                          child: chatColumn,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 260,
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        34,
+                                        20,
+                                        16,
+                                        20,
+                                      ),
+                                      child: ClassRevealRail(
+                                        unitIndex: widget.controller.unitIndex,
+                                        revealProgress: showChoiceReveal
+                                            ? 1
+                                            : widget.controller.revealProgress,
+                                        studentName:
+                                            widget.controller.studentName,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+                if (widget.controller.isAwaitingContinue && !showChoiceReveal)
+                  ClassContinueBar(
+                    onContinue: widget.controller.continueAfterReview,
+                  ),
+              ],
+            ),
+            if (!isVideoStartCheckpoint)
+              Positioned(
+                right: PictureBadge.margin,
+                bottom: PictureBadge.margin,
+                child: PictureBadge(
+                  pieces: widget.controller.unlockedPictureCount,
+                  unitIndex: widget.controller.unitIndex,
+                  onTap: _openPicture,
+                ),
+              ),
+            if (widget.controller.celebrationCount > 0)
+              Positioned.fill(
+                child: ConfettiShower(
+                  key: ValueKey(widget.controller.celebrationCount),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}

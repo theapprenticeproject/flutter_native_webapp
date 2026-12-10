@@ -17,19 +17,30 @@
     <base href="$FLUTTER_BASE_HREF" />
 
     <meta charset="UTF-8" />
+    <!-- A phone lays the page out at its own width from the first byte (the
+         WhatsApp browser showed the app narrower). Zoom stays on. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
     <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
     <meta name="description" content="A new Flutter project." />
 
-    <!-- iOS meta tags & icons -->
+    <!-- TAP Buddy icons (product team, 9 Dec). The paths are relative to the
+         base href, like the rest of the page. -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="apple-mobile-web-app-title" content="tapapp" />
-    <link rel="apple-touch-icon" href="icons/Icon-192.png" />
+    <meta name="apple-mobile-web-app-title" content="TAP Buddy" />
+    <meta name="application-name" content="TAP Buddy" />
+    <meta name="theme-color" content="#082F34" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon.png" />
-
-    <title>tapapp</title>
+    <title>TAP Buddy</title>
     <link rel="manifest" href="manifest.json" />
   </head>
   <body>
