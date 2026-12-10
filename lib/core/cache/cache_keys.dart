@@ -43,4 +43,7 @@ class CacheKeys {
 
   static String homeCelebration(String learnerId) =>
       _k('activity:$learnerId:home_celebration');
+
+  static String welcomeSeen(String learnerId) =>
+      _k('activity:$learnerId:welcome_seen');
 }

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tapapp/core/theme/app_theme.dart';
 import 'package:tapapp/domain/me/my_projects.dart';
 import 'package:tapapp/domain/progress/progress_models.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 import 'package:tapapp/features/me/presentation/project_journey.dart';
-import 'package:tapapp/features/me/presentation/project_page.dart';
 import 'package:tapapp/features/me/presentation/project_sheet.dart';
 import 'package:tapapp/shared/widgets/app_icon.dart';
 import 'package:tapapp/shared/widgets/dashed_circle.dart';
@@ -42,7 +42,13 @@ Future<void> _pumpPage(WidgetTester tester, Widget page) async {
   tester.view.physicalSize = const Size(420, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
-  await tester.pumpWidget(MaterialApp(home: page));
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: Align(alignment: Alignment.bottomCenter, child: page),
+      ),
+    ),
+  );
   await tester.pump();
 }
 
@@ -65,7 +71,7 @@ void main() {
           onStart: () {},
         ),
       );
-      expect(find.text('My projects this year'), findsOneWidget);
+      expect(find.text('Projects this year'), findsOneWidget);
       expect(find.text('1'), findsWidgets); // the counter: the number ...
       expect(find.text('/ 4 done'), findsOneWidget); // ... and the rest
       expect(
@@ -166,7 +172,9 @@ void main() {
       (tester) async {
         await _pumpPage(
           tester,
-          ProjectPage(
+          ProjectSheet(
+            onClose: () {},
+
             project: _p(
               'Smart Budget',
               FeedbackStage.valid,
@@ -179,7 +187,7 @@ void main() {
         expect(find.text('Smart Budget'), findsOneWidget);
         expect(find.text('Feedback given'), findsOneWidget);
         expect(find.textContaining('Shared 5 Sep'), findsOneWidget);
-        expect(find.text('TAP Buddy thinks'), findsOneWidget);
+        expect(find.text('What TAP Buddy thinks'), findsOneWidget);
         expect(find.text('Your budget adds up.'), findsOneWidget);
         expect(find.text('Send again'), findsNothing);
       },
@@ -188,7 +196,9 @@ void main() {
     testWidgets('waiting: TAP Buddy is still looking', (tester) async {
       await _pumpPage(
         tester,
-        ProjectPage(
+        ProjectSheet(
+          onClose: () {},
+
           project: _p('Get Ready', FeedbackStage.waiting),
           onSendAgain: () {},
         ),
@@ -208,7 +218,9 @@ void main() {
       var again = 0;
       await _pumpPage(
         tester,
-        ProjectPage(
+        ProjectSheet(
+          onClose: () {},
+
           project: _p(
             'Art from Waste',
             FeedbackStage.notValid,
@@ -224,22 +236,30 @@ void main() {
     });
   });
 
-  testWidgets('the bottom sheet: the name, the state and See my work', (
+  // Product team (8 Dec): one sheet with everything; no "See my work" step.
+  testWidgets('the sheet has the whole project and no second step', (
     tester,
   ) async {
-    var seen = 0;
-    await _pump(
+    var closed = 0;
+    await _pumpPage(
       tester,
       ProjectSheet(
-        project: _p('Get Ready For ScratchJr', FeedbackStage.waiting),
-        onSeeWork: () => seen++,
-        onClose: () {},
+        project: _p(
+          'Get Ready For ScratchJr',
+          FeedbackStage.waiting,
+          at: DateTime(2026, 9, 5, 18, 10),
+        ),
+        onSendAgain: () {},
+        onClose: () => closed++,
       ),
     );
     expect(find.text('Get Ready For ScratchJr'), findsOneWidget);
     expect(find.text('Feedback pending'), findsOneWidget);
-    await tester.tap(find.text('See my work'));
-    expect(seen, 1);
+    expect(find.textContaining('Shared 5 Sep'), findsOneWidget);
+    expect(find.text('What TAP Buddy thinks'), findsOneWidget);
+    expect(find.text('See my work'), findsNothing);
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    expect(closed, 1);
   });
 
   // Tracker 18 and the Figma M-ME-01: the points of the project are on the page
@@ -249,7 +269,9 @@ void main() {
     Future<void> page(WidgetTester t, FeedbackStage st, {int review = 0}) =>
         _pumpPage(
           t,
-          ProjectPage(
+          ProjectSheet(
+            onClose: () {},
+
             project: _p('Get Ready', st, at: DateTime(2026, 9, 5, 18, 10)),
             rules: PointRules(reviewValid: review),
             onSendAgain: () {},
@@ -286,22 +308,9 @@ void main() {
       await page(tester, FeedbackStage.notValid, review: 15);
       expect(find.text('+0 points'), findsOneWidget);
     });
-
-    testWidgets('the sheet has no points row (Figma)', (tester) async {
-      await _pump(
-        tester,
-        ProjectSheet(
-          project: _p('Get Ready', FeedbackStage.waiting),
-          onSeeWork: () {},
-          onClose: () {},
-        ),
-      );
-      expect(find.text('Points after feedback'), findsNothing);
-    });
   });
 
-  // Figma M-ME-01: the picture is 343 x 180 (radius 12) in the sheet and
-  // 343 x 258 (radius 16) on the page; both on #EEEEF1.
+  // Figma M-ME-01: the picture is 343 x 180 (radius 12), on #EEEEF1.
   group('the picture sizes', () {
     BoxDecoration photoBox(WidgetTester t) =>
         t
@@ -309,12 +318,12 @@ void main() {
                 .decoration!
             as BoxDecoration;
 
-    testWidgets('sheet: 180 high, radius 12', (tester) async {
-      await _pump(
+    testWidgets('180 high, radius 12', (tester) async {
+      await _pumpPage(
         tester,
         ProjectSheet(
           project: _p('Get Ready', FeedbackStage.waiting),
-          onSeeWork: () {},
+          onSendAgain: () {},
           onClose: () {},
         ),
       );
@@ -324,21 +333,6 @@ void main() {
       );
       expect(photoBox(tester).borderRadius, BorderRadius.circular(12));
       expect(photoBox(tester).color, const Color(0xFFEEEEF1));
-    });
-
-    testWidgets('page: 258 high, radius 16', (tester) async {
-      await _pumpPage(
-        tester,
-        ProjectPage(
-          project: _p('Get Ready', FeedbackStage.waiting),
-          onSendAgain: () {},
-        ),
-      );
-      expect(
-        tester.getSize(find.byKey(const ValueKey('project-photo'))).height,
-        258,
-      );
-      expect(photoBox(tester).borderRadius, BorderRadius.circular(16));
     });
   });
 
@@ -352,7 +346,9 @@ void main() {
     Future<void> page(WidgetTester t, FeedbackStage st, {int review = 0}) =>
         _pumpPage(
           t,
-          ProjectPage(
+          ProjectSheet(
+            onClose: () {},
+
             project: _p('Get Ready', st, at: DateTime(2026, 9, 12, 16, 30)),
             rules: PointRules(reviewValid: review),
             onSendAgain: () {},
@@ -362,7 +358,7 @@ void main() {
     testWidgets('an 18 clock, 8 before the date', (tester) async {
       await page(tester, FeedbackStage.waiting);
       final clock = find.descendant(
-        of: find.byType(ProjectPage),
+        of: find.byType(ProjectSheet),
         matching: icon(AppIcons.clock),
       );
       // The chip has a clock too: the date row's is the 18 one.
@@ -416,7 +412,9 @@ void main() {
   group('the caution box of work that was not right', () {
     Future<void> notRight(WidgetTester t, {int review = 0}) => _pumpPage(
       t,
-      ProjectPage(
+      ProjectSheet(
+        onClose: () {},
+
         project: _p('Art', FeedbackStage.notValid),
         rules: PointRules(
           reviewValid: review,
@@ -426,12 +424,12 @@ void main() {
       ),
     );
 
-    // A valid work earns points_review_valid; the 25 of the first send does not
-    // depend on the photo being right.
+    // A valid work earns points_review_valid, from /app/config (product team,
+    // 8 Dec: the number comes from the config). The mock says 25: not used.
     testWidgets('says how many points the right work gets', (tester) async {
       await notRight(tester, review: 10);
       expect(
-        find.textContaining('You will get 10 points only if you submit'),
+        find.textContaining('You’ll get 10 points only when you send'),
         findsOneWidget,
       );
     });
@@ -441,7 +439,7 @@ void main() {
     ) async {
       await notRight(tester);
       expect(
-        find.textContaining('You will get points only if'),
+        find.textContaining('You’ll get points only when'),
         findsOneWidget,
       );
     });
@@ -470,7 +468,7 @@ void main() {
       expect(box.borderRadius, BorderRadius.circular(12));
       expect(box.border, Border.all(color: const Color(0xFF9A5B00)));
       final t = tester.widget<Text>(
-        find.textContaining('You will get 10 points'),
+        find.textContaining('You’ll get 10 points'),
       );
       expect(
         [t.style!.fontSize, t.style!.color],
@@ -484,14 +482,12 @@ void main() {
     TextStyle styleOf(WidgetTester t, String text) =>
         t.widget<Text>(find.text(text)).style!;
 
-    testWidgets('sheet: title 24 bold, chip 18 medium, text 16', (
-      tester,
-    ) async {
+    testWidgets('title 24 bold, chip 18 medium', (tester) async {
       await _pump(
         tester,
         ProjectSheet(
           project: _p('Get Ready For ScratchJr', FeedbackStage.waiting),
-          onSeeWork: () {},
+          onSendAgain: () {},
           onClose: () {},
         ),
       );
@@ -503,8 +499,6 @@ void main() {
         tester.getSize(find.byKey(const ValueKey('project-chip'))).height,
         32,
       );
-      const text = 'TAP Buddy is still checking your work. Check back soon!';
-      expect(styleOf(tester, text).fontSize, 16);
     });
 
     testWidgets('page: title 24, date 14, TAP Buddy thinks 18, text 14', (
@@ -512,7 +506,9 @@ void main() {
     ) async {
       await _pumpPage(
         tester,
-        ProjectPage(
+        ProjectSheet(
+          onClose: () {},
+
           project: _p(
             'Get Ready',
             FeedbackStage.waiting,
@@ -527,7 +523,7 @@ void main() {
       expect(date.style!.color, const Color(0xFF6E6E7A));
       final points = styleOf(tester, 'Points after feedback');
       expect([points.fontSize, points.color], [14, const Color(0xFF6E6E7A)]);
-      final thinks = styleOf(tester, 'TAP Buddy thinks');
+      final thinks = styleOf(tester, 'What TAP Buddy thinks');
       expect([thinks.fontSize, thinks.fontWeight], [18, FontWeight.w600]);
       final body = styleOf(
         tester,
@@ -537,15 +533,15 @@ void main() {
     });
   });
 
-  // Product bug #7: on a short window the "See my work" button went below the
-  // screen. The content scrolls and the button stays in view.
-  testWidgets('a tall sheet scrolls and See my work stays in view', (
+  // Product bug #7: on a short window the button went below the screen. The
+  // content scrolls and "Send again" stays in view.
+  testWidgets('a tall sheet scrolls and Send again stays in view', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(375, 560);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
-    var seen = 0;
+    var again = 0;
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -560,7 +556,7 @@ void main() {
                   FeedbackStage.notValid,
                   feedback: 'This project needs another try. ' * 6,
                 ),
-                onSeeWork: () => seen++,
+                onSendAgain: () => again++,
                 onClose: () {},
               ),
             ),
@@ -570,10 +566,10 @@ void main() {
     );
     await tester.pump();
     expect(tester.takeException(), isNull, reason: 'the sheet overflowed');
-    final button = tester.getRect(find.text('See my work'));
+    final button = tester.getRect(find.text('Send again'));
     expect(button.bottom, lessThanOrEqualTo(560));
-    await tester.tap(find.text('See my work'));
-    expect(seen, 1);
+    await tester.tap(find.text('Send again'));
+    expect(again, 1);
   });
 
   // Figma "Project Journey/mobile" (M-ME-01): Heading title, a counter with a big
@@ -598,7 +594,7 @@ void main() {
 
     testWidgets('the title is Heading: 18 / 600', (tester) async {
       await pumpPath(tester);
-      final s = style(tester, 'My projects this year');
+      final s = style(tester, 'Projects this year');
       expect(
         [s.fontSize, s.fontWeight, s.height],
         [18, FontWeight.w600, 24 / 18],
@@ -813,6 +809,42 @@ void main() {
         });
       }
 
+      // Product team (8 Dec, issue 6): a wrong submission also has an icon, and
+      // the label has a colour for each state: amber, red, green.
+      testWidgets('wrong submission: a red badge with a warning', (
+        tester,
+      ) async {
+        await pumpWith(tester, FeedbackStage.notValid);
+        final badge = find.byKey(const ValueKey('node-badge-wrong'));
+        expect(tester.getSize(badge), const Size(45, 45));
+        expect(deco(tester, 'node-badge-wrong').color, const Color(0xFFFBE4E4));
+        final icon = tester.widget<AppIcon>(
+          find.descendant(of: badge, matching: find.byType(AppIcon)),
+        );
+        expect(
+          [icon.asset, icon.color],
+          [AppIcons.warning, AppTheme.dangerText],
+        );
+      });
+
+      Color? labelColor(WidgetTester t, String text) =>
+          t.widget<Text>(find.text(text)).style?.color;
+
+      testWidgets('the label is amber while pending', (tester) async {
+        await pumpWith(tester, FeedbackStage.waiting);
+        expect(labelColor(tester, 'Feedback pending'), const Color(0xFFB26A00));
+      });
+
+      testWidgets('the label is red for a wrong submission', (tester) async {
+        await pumpWith(tester, FeedbackStage.notValid);
+        expect(labelColor(tester, 'Wrong submission'), AppTheme.dangerText);
+      });
+
+      testWidgets('the label is green when feedback is given', (tester) async {
+        await pumpWith(tester, FeedbackStage.notSent);
+        expect(labelColor(tester, 'Feedback given'), AppTheme.successGreen);
+      });
+
       testWidgets('a locked project has no badge', (tester) async {
         await pumpWith(tester, FeedbackStage.notSent);
         // One done badge for "Done One" and nothing for the locked "Three".
@@ -920,6 +952,36 @@ void main() {
         find.descendant(of: map, matching: find.byType(SingleChildScrollView)),
         findsOneWidget,
       );
+    });
+
+    // Product team (8 Dec, issue 5): a soft white fade at the top and the bottom
+    // of the map, so the middle is in clear focus and there is more to scroll to.
+    testWidgets('a white fade at the top and at the bottom', (tester) async {
+      await pumpMap(tester);
+      final map = tester.getRect(find.byKey(const ValueKey('journey-map')));
+      for (final (key, top) in [
+        ('journey-fade-top', true),
+        ('journey-fade-bottom', false),
+      ]) {
+        final fade = find.byKey(ValueKey(key));
+        expect(fade, findsOneWidget, reason: key);
+        final r = tester.getRect(fade);
+        expect(r.height, 32);
+        expect(top ? r.top : r.bottom, top ? map.top : map.bottom);
+        final g =
+            (tester.widget<DecoratedBox>(fade).decoration as BoxDecoration)
+                    .gradient!
+                as LinearGradient;
+        // White at the edge of the map, clear towards the middle.
+        expect(g.colors.first, Colors.white);
+        expect(g.colors.last.a, 0);
+        expect(g.begin, top ? Alignment.topCenter : Alignment.bottomCenter);
+        expect(
+          find.ancestor(of: fade, matching: find.byType(IgnorePointer)),
+          findsWidgets,
+          reason: 'taps go through to the projects',
+        );
+      }
     });
 
     testWidgets('circles: 80 for locked and done, 96 for the current', (

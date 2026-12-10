@@ -10,7 +10,8 @@ import 'package:tapapp/features/home/presentation/widgets/submission_pending_car
 /// QA: "Home > Submit Project and Quiz: buttons and UI colours are inconsistent
 /// and do not match the design". Figma has one activity card (M-F2-01): a
 /// thumbnail, the title, a chip (#FCEFD6) and a 56 high primary button
-/// (#5B5BD6). The four Home cards must all look like it.
+/// (#5B5BD6). The four Home cards must all look like it. Card v2 (product team,
+/// 8 Dec): a white status pill above the title; the waiting card has no button.
 const _title = 'Get Ready For ScratchJr';
 const _thumb = 'assets/none.webp';
 
@@ -60,7 +61,13 @@ void main() {
     ),
   };
 
-  for (final entry in cards.entries) {
+  // The waiting card has no button: it checks by itself (product team, 8 Dec).
+  final withButton = {
+    for (final e in cards.entries)
+      if (e.key != 'submission pending') e.key: e.value,
+  };
+
+  for (final entry in withButton.entries) {
     testWidgets('${entry.key}: thumbnail, a 56 high purple button', (
       tester,
     ) async {
@@ -74,15 +81,14 @@ void main() {
   }
 
   for (final name in ['quiz pending', 'send project', 'submission pending']) {
-    testWidgets('$name: the chip has the design colours', (tester) async {
+    testWidgets('$name: a white status pill with a thin line', (tester) async {
       await _pump(tester, cards[name]!);
-      final chip = tester.widget<Container>(
-        find.byKey(const ValueKey('activity-chip')),
+      final pill = tester.widget<Container>(
+        find.byKey(const ValueKey('activity-status')),
       );
-      expect(
-        (chip.decoration! as BoxDecoration).color,
-        const Color(0xFFFCEFD6),
-      );
+      final d = pill.decoration! as BoxDecoration;
+      expect(d.color, Colors.white);
+      expect(d.border, isNotNull);
     });
   }
 
@@ -93,13 +99,13 @@ void main() {
     expect(find.byKey(const ValueKey('activity-chip')), findsNothing);
   });
 
-  testWidgets('the title and the button sit in the same place on every card', (
+  testWidgets('the title and the button line up on every card with a button', (
     tester,
   ) async {
     final titles = <Offset>[];
     final buttons = <Rect>[];
     final gapsToBottom = <double>[];
-    for (final card in cards.values) {
+    for (final card in withButton.values) {
       await _pump(tester, card);
       titles.add(tester.getTopLeft(find.text(_title)));
       final button = tester.getRect(find.byType(ElevatedButton));
@@ -111,7 +117,6 @@ void main() {
       );
     }
     expect(titles.map((o) => o.dx).toSet().length, 1, reason: '$titles');
-    expect(titles.map((o) => o.dy).toSet().length, 1, reason: '$titles');
     expect(buttons.map((r) => r.left).toSet().length, 1, reason: '$buttons');
     expect(buttons.map((r) => r.width).toSet().length, 1, reason: '$buttons');
     expect(gapsToBottom.toSet().length, 1, reason: '$gapsToBottom');

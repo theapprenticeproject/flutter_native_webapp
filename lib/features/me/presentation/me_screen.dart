@@ -21,7 +21,6 @@ import '../../../shared/widgets/load_error_view.dart';
 import '../../../shared/widgets/loading_view.dart';
 import '../../../shared/widgets/profile_switcher.dart';
 import 'me_view.dart';
-import 'project_page.dart';
 import 'project_sheet.dart';
 
 /// The Me tab (R-7). It replaces the old Passport and Profile screens.
@@ -61,30 +60,24 @@ class MeScreen extends ConsumerWidget {
     );
   }
 
-  /// The sheet of a project (design M-ME-01). "See my work" opens its page.
+  /// One sheet with everything about a project (design M-ME-01, product team
+  /// 8 Dec): no second page. "Send again" starts from the activity card on Home.
   void _showProject(BuildContext context, MyProject project, PointRules rules) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled:
           true, // as high as the window needs; the content scrolls
+      showDragHandle: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (sheet) => ProjectSheet(
         project: project,
+        rules: rules,
         onClose: () => Navigator.of(sheet).pop(),
-        onSeeWork: () {
+        onSendAgain: () {
           Navigator.of(sheet).pop();
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => ProjectPage(
-                project: project,
-                rules: rules,
-                // Send again starts from the activity card on Home.
-                onSendAgain: () => context.go(AppRoutes.home),
-              ),
-            ),
-          );
+          context.go(AppRoutes.home);
         },
       ),
     );

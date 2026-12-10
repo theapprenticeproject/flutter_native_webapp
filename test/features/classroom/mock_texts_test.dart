@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
@@ -13,7 +14,7 @@ void main() {
   test('start (M-C01)', () {
     expect(
       _en.chatTodayPlay('ScratchJr'),
-      "Today we're going to play with ScratchJr!\n"
+      'Today we will build with ScratchJr!\n'
       'Watch a short video, then make your own project.',
     );
   });
@@ -21,8 +22,7 @@ void main() {
   test('watch (M-C03)', () {
     expect(
       _en.classWatchVideo,
-      'Watch the video by clicking on the link below📹 and earn *10 points*🪙\n\n'
-      'Click here 👇👇👇',
+      'Watch the video 📹 below to earn *10 points* 🪙👇👇👇',
     );
   });
 
@@ -30,7 +30,7 @@ void main() {
     expect(
       _en.chatQuizEnd('Aarav', 4, 5, 5),
       'You are very smart Aarav!🤩\n'
-      'You answered 4/5 questions correctly🥳 and earned 5 points 🪙 in total!😱💃\n\n'
+      'You answered *4/5* questions correctly🥳 and earned *5 points* 🪙 in total!😱💃\n\n'
       'Amazing champ!🙂',
     );
   });
@@ -39,8 +39,26 @@ void main() {
     expect(
       _en.chatQuizEndLow('Aarav', 2, 5, 2),
       'You gave your best Aarav!🙂\n'
-      'You answered 2/5 questions correctly and earned 2 points 🪙 in total!😱💃\n\n'
+      'You answered *2/5* questions correctly and earned *2 points* 🪙 in total!😱💃\n\n'
       'I know you will do better next time 🤩',
+    );
+  });
+
+  // Product team, 8 Dec: the Hindi for both quiz messages. The count and the
+  // points are between stars: they are bold.
+  test('quiz end in Hindi, with the count and the points in bold', () {
+    final hi = lookupAppLocalizations(const Locale('hi'));
+    expect(
+      hi.chatQuizEnd('Aarav', 4, 5, 5),
+      'आप बहुत होशियार हैं Aarav!🤩\n'
+      'आपने *4/5* सवालों के सही जवाब दिए🥳 और कुल मिलाकर *5 पॉइंट्स* कमाए🪙!😱💃\n\n'
+      'शानदार चैंप!🙂',
+    );
+    expect(
+      hi.chatQuizEndLow('Aarav', 2, 5, 2),
+      'आपने अपना पूरा प्रयास किया Aarav!🙂\n'
+      'आपने *2/5* सवालों के सही जवाब दिए और कुल मिलाकर *2 पॉइंट्स* कमाए🪙!😱💃\n\n'
+      'मुझे पता है अगली बार आप और बेहतर करेंगे🤩',
     );
   });
 
@@ -54,6 +72,22 @@ void main() {
       if (f is File && f.path.endsWith('.arb')) {
         expect(f.readAsStringSync(), isNot(contains('🪩')), reason: f.path);
       }
+    }
+  });
+
+  // The Hindi file comes from the product team's sheet. A key that English does
+  // not have, or other {placeholders}, would show wrong text or crash.
+  test('every Hindi text has an English key and the same placeholders', () {
+    Map<String, dynamic> read(String f) =>
+        jsonDecode(File('lib/l10n/$f').readAsStringSync())
+            as Map<String, dynamic>;
+    final en = read('app_en.arb');
+    final hi = read('app_hi.arb');
+    Set<String> holes(String s) =>
+        RegExp(r'\{(\w+)\}').allMatches(s).map((m) => m[1]!).toSet();
+    for (final k in hi.keys.where((k) => !k.startsWith('@'))) {
+      expect(en.containsKey(k), isTrue, reason: '$k is not in English');
+      expect(holes(hi[k] as String), holes(en[k] as String), reason: k);
     }
   });
 }

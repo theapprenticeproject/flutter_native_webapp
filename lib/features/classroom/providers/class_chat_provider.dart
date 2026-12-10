@@ -10,6 +10,8 @@ import '../../../domain/learning_progress/class_session_bootstrap_provider.dart'
 import '../../../domain/learning_progress/home_dashboard_provider.dart';
 import '../../../domain/profile/student_language_provider.dart';
 import '../../../domain/learner/learner_state_provider.dart';
+import '../../../domain/progress/app_config_provider.dart';
+import '../../../domain/progress/progress_models.dart';
 import '../../../domain/progress/progress_provider.dart';
 import '../../../domain/progress/step_recorder.dart';
 import '../../../domain/submission/feedback_provider.dart';
@@ -55,6 +57,10 @@ final classChatControllerProvider = FutureProvider.autoDispose
         learnerStateRepository: learnerStateRepository,
         feedbackTracker: await ref.watch(feedbackTrackerProvider.future),
         initialFeedback: bootstrap.feedback,
+        // Not loaded yet: the message then has no number.
+        rules:
+            ref.read(appConfigProvider).valueOrNull?.rules ??
+            const PointRules(),
         workSubmitter: WorkSubmitter(
           ref.read(submissionRepositoryProvider),
           studentId: bootstrap.learnerId,

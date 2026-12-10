@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,7 +15,9 @@ import '../features/gallery/presentation/gallery_screen.dart';
 import '../features/me/presentation/me_screen.dart';
 import '../features/settings/presentation/edit_profile_screen.dart';
 import '../features/welcome/presentation/welcome_screen.dart';
+import '../core/cache/local_cache_provider.dart';
 import '../domain/profile/profile_provider.dart';
+import '../domain/welcome/welcome_seen.dart';
 import '../core/router/app_routes.dart';
 import '../core/router/link_entry.dart';
 
@@ -102,7 +106,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         return AppRoutes.openLink;
       }
 
-      final welcomeShown = ref.read(_welcomeGateProvider);
+      // Once for each student on the phone (issue 12): the gate is also open when
+      // the saved flag says this student saw it before.
+      final cache = ref.read(localCacheProvider).valueOrNull;
+      final welcomeShown =
+          ref.read(_welcomeGateProvider) ||
+          (cache != null && welcomeSeen(cache, profile.learnerId));
       if (!welcomeShown) {
         if (target == AppRoutes.welcome) return null;
         if (_authOnlyRoutes.contains(target) || target == AppRoutes.home) {
@@ -145,7 +154,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => AppRoutes.page(
           state,
           WelcomeBackScreen(
-            onDone: () => ref.read(_welcomeGateProvider.notifier).state = true,
+            onDone: () {
+              ref.read(_welcomeGateProvider.notifier).state = true;
+              final cache = ref.read(localCacheProvider).valueOrNull;
+              final id = ref.read(activeProfileProvider).valueOrNull?.learnerId;
+              if (cache != null && id != null) {
+                unawaited(markWelcomeSeen(cache, id));
+              }
+            },
           ),
         ),
       ),

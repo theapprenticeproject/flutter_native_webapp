@@ -77,7 +77,7 @@ void main() {
     ) async {
       var shared = 0;
       await _pump(tester, onShare: () => shared++);
-      expect(find.text('Your submission'), findsOneWidget);
+      expect(find.text('Your work'), findsOneWidget);
       expect(find.text('Share your work'), findsOneWidget);
       await tester.tap(find.text('Share your work'));
       expect(shared, 1);
@@ -305,7 +305,7 @@ void main() {
     ) async {
       await _pump(tester, grade: '4');
       expect(
-        find.text('Class 4 · same activity · shared from schools across TAP'),
+        find.text('Class 4 · Shared from schools across TAP'),
         findsOneWidget,
       );
     });
@@ -386,7 +386,7 @@ void main() {
       tester,
     ) async {
       await pumpPage(tester);
-      for (final title in ['Your submission', 'From TAP students like you']) {
+      for (final title in ['Your work', 'From TAP students like you']) {
         final st = style(tester, title);
         expect(
           [st.fontSize, st.fontWeight],
@@ -394,10 +394,7 @@ void main() {
           reason: title,
         );
       }
-      final sub = style(
-        tester,
-        'Class 4 · same activity · shared from schools across TAP',
-      );
+      final sub = style(tester, 'Class 4 · Shared from schools across TAP');
       expect([sub.fontSize, sub.fontWeight], [12, FontWeight.w400]);
       expect(sub.color, const Color(0xFF6E6E7A));
     });

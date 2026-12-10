@@ -160,7 +160,7 @@ void main() {
     );
     final cases = {
       ClassroomProgressStage.watchVideo: 'Start Activity',
-      ClassroomProgressStage.submitProject: 'Share Submission',
+      ClassroomProgressStage.submitProject: 'Send your work',
       ClassroomProgressStage.takeQuiz: 'Start Quiz',
       ClassroomProgressStage.awaitingFeedback: 'Check Feedback',
     };

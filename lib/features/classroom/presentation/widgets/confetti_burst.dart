@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 /// One confetti piece, in the 343 x 143 area of the Figma "Celebration" card.
@@ -99,4 +101,120 @@ class _ConfettiBurstState extends State<ConfettiBurst>
       },
     ),
   );
+}
+
+/// One piece of the shower: where it starts (0 to 1 of the width), when it
+/// starts and how far it spins.
+class _Piece {
+  const _Piece(
+    this.x,
+    this.delay,
+    this.size,
+    this.color,
+    this.round,
+    this.spin,
+  );
+  final double x, delay, size, spin;
+  final Color color;
+  final bool round;
+}
+
+final _shower = () {
+  final r = Random(8); // the same fall every time
+  return [
+    for (var i = 0; i < 44; i++)
+      _Piece(
+        r.nextDouble(),
+        r.nextDouble() * 0.35,
+        6 + r.nextDouble() * 6,
+        _colors[r.nextInt(_colors.length)],
+        r.nextBool(),
+        (r.nextDouble() - 0.5) * 8,
+      ),
+  ];
+}();
+
+/// A confetti shower over the whole screen that ends a step (product team,
+/// 8 Dec, issue 16): it falls for 3 seconds and is gone. It does not take taps,
+/// and with "reduce motion" on it does nothing.
+// shortcut: 44 plain pieces drawn by a painter, no Lottie. Swap it if the
+// designers send a file.
+class ConfettiShower extends StatefulWidget {
+  const ConfettiShower({super.key});
+
+  static const duration = Duration(seconds: 3);
+
+  @override
+  State<ConfettiShower> createState() => _ConfettiShowerState();
+}
+
+class _ConfettiShowerState extends State<ConfettiShower>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: ConfettiShower.duration)
+        ..addStatusListener((s) {
+          if (s == AnimationStatus.completed && mounted) setState(() {});
+        })
+        ..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_c.isCompleted || MediaQuery.disableAnimationsOf(context)) {
+      return const SizedBox.shrink();
+    }
+    return IgnorePointer(
+      child: RepaintBoundary(
+        child: CustomPaint(
+          key: const Key('confetti-shower'),
+          size: Size.infinite,
+          painter: _ShowerPainter(_c),
+        ),
+      ),
+    );
+  }
+}
+
+class _ShowerPainter extends CustomPainter {
+  _ShowerPainter(this.t) : super(repaint: t);
+  final Animation<double> t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint();
+    for (final p in _shower) {
+      final f = ((t.value - p.delay) / (1 - p.delay)).clamp(0.0, 1.0);
+      if (f == 0) continue;
+      final y = -20 + (size.height + 40) * Curves.easeIn.transform(f);
+      final x = p.x * size.width + sin(f * 6 + p.spin) * 14;
+      paint.color = p.color.withValues(alpha: f > 0.8 ? (1 - f) * 5 : 1);
+      canvas.save();
+      canvas.translate(x, y);
+      canvas.rotate(f * p.spin);
+      if (p.round) {
+        canvas.drawCircle(Offset.zero, p.size / 2, paint);
+      } else {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(
+              center: Offset.zero,
+              width: p.size * 0.7,
+              height: p.size * 1.2,
+            ),
+            const Radius.circular(2),
+          ),
+          paint,
+        );
+      }
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ShowerPainter old) => false; // repaints on the animation
 }

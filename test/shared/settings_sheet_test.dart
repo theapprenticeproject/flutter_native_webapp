@@ -38,13 +38,13 @@ void main() {
       'App language',
       'Read messages aloud',
       'Theme',
-      'Account Management',
+      'Your account',
       'Deactivate Account',
       'Delete Account',
     ]) {
       expect(find.text(t), findsOneWidget, reason: t);
     }
-    expect(find.textContaining('Hi Aarav,'), findsOneWidget);
+    expect(find.textContaining('Hi Aarav!'), findsOneWidget);
   });
 
   testWidgets(
@@ -69,7 +69,7 @@ void main() {
       'App language',
       'Read messages aloud',
       'Theme',
-      'Account Management',
+      'Your account',
     ]) {
       final card = find.byKey(ValueKey('settings-card-$t'));
       expect(tester.widget<Opacity>(card).opacity, 0.5, reason: t);

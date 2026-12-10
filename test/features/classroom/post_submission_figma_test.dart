@@ -19,8 +19,8 @@ void main() {
     expect(t('chatStartQuiz'), 'Let’s start the {unit} Quiz🚀🚀🚀'); // M-C20
     expect(
       t('chatQuizEnd'),
-      'You are very smart {name}!🤩\nYou answered {correct}/{total} questions '
-      'correctly🥳 and earned {points} points 🪙 in total!😱💃\n\n'
+      'You are very smart {name}!🤩\nYou answered *{correct}/{total}* questions '
+      'correctly🥳 and earned *{points} points* 🪙 in total!😱💃\n\n'
       'Amazing champ!🙂',
     ); // M-C22
     expect(
@@ -30,7 +30,7 @@ void main() {
     ); // M-C24
     expect(
       t('chatProTip'),
-      contains('I’m excited to see what you made🤩'),
+      contains('I can’t wait to see what you made! 🤩'),
     ); // M-C25
     expect(
       t('chatWaitingHi'),
@@ -42,7 +42,7 @@ void main() {
     );
     expect(
       t('chatWaitingKeep'),
-      'Keep doing the activities, share your submissions to keep winning 🥳💎!'
+      'Keep completing the activities and share your work to win more! 💎'
       '\n\nI will meet you again ✌️\n\nByeeee 👋👋',
     ); // M-C29
   });
@@ -77,16 +77,18 @@ void main() {
       const Size(280, 280),
     );
     final title = tester
-        .widget<Text>(find.textContaining('I am not able to talk'))
+        .widget<Text>(find.textContaining('not working right now'))
         .style!;
     expect([title.fontSize, title.fontWeight], [18, FontWeight.w600]);
-    final hint = tester.widget<Text>(find.textContaining('offline')).style!;
+    final hint = tester
+        .widget<Text>(find.textContaining('internet is off'))
+        .style!;
     expect([hint.fontSize, hint.fontWeight], [14, FontWeight.w400]);
     expect(
       tester
           .getSize(
             find.ancestor(
-              of: find.text('Retry'),
+              of: find.text('Try again'),
               matching: find.byType(ElevatedButton),
             ),
           )

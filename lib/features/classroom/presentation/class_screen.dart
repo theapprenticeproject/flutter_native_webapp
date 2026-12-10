@@ -25,6 +25,7 @@ import 'widgets/class_chat_row.dart';
 import 'widgets/class_message_content.dart';
 import 'widgets/class_loading_skeleton.dart';
 import 'widgets/class_reveal_widgets.dart';
+import 'widgets/confetti_burst.dart';
 import '../../../domain/learning_progress/picture_pieces.dart';
 import '../../../domain/progress/app_config_provider.dart';
 import 'widgets/picture_badge.dart';
@@ -445,6 +446,12 @@ class _ClassChatViewState extends ConsumerState<ClassChatView> {
                   pieces: widget.controller.unlockedPictureCount,
                   unitIndex: widget.controller.unitIndex,
                   onTap: _openPicture,
+                ),
+              ),
+            if (widget.controller.celebrationCount > 0)
+              Positioned.fill(
+                child: ConfettiShower(
+                  key: ValueKey(widget.controller.celebrationCount),
                 ),
               ),
           ],

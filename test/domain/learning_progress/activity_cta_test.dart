@@ -4,7 +4,7 @@ import 'package:tapapp/domain/learning_progress/activity_models.dart';
 import 'package:tapapp/domain/submission/feedback_state.dart';
 
 /// Product team (7 Dec, row 4): the button of the activity card changes with the
-/// milestone: Start Activity, Share Submission, Start Quiz, Check Feedback,
+/// milestone: Start Activity, Send your work, Start Quiz, Check Feedback,
 /// Reshare Submission.
 void main() {
   ActivityCta cta(LearningStage s, [FeedbackStage? f]) => activityCta(s, f);
@@ -12,7 +12,7 @@ void main() {
   test('video not watched: Start Activity', () {
     expect(cta(LearningStage.startActivity), ActivityCta.start);
   });
-  test('video watched, work not shared: Share Submission', () {
+  test('video watched, work not shared: Send your work', () {
     expect(cta(LearningStage.sendProject), ActivityCta.shareSubmission);
   });
   test('work shared, quiz not done: Start Quiz', () {

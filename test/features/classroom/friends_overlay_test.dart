@@ -24,6 +24,8 @@ class _Notifier extends GalleryNotifier {
   }
 }
 
+final _see = lookupAppLocalizations(const Locale('en')).classSeeFriends;
+
 String _pos(int n, int total) =>
     lookupAppLocalizations(const Locale('en')).galleryPosition(n, total);
 
@@ -71,7 +73,7 @@ void main() {
 
   testWidgets('the label opens the first work', (tester) async {
     await _pump(tester, [_item('a'), _item('b')]);
-    await tester.tap(find.text('See what friends made 👀'));
+    await tester.tap(find.text(_see));
     await tester.pumpAndSettle();
     expect(find.text(_pos(1, 2)), findsOneWidget);
   });
@@ -83,7 +85,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('viewer-close')));
     await tester.pumpAndSettle();
     expect(find.byType(GalleryViewer), findsNothing);
-    expect(find.text('See what friends made 👀'), findsOneWidget);
+    expect(find.text(_see), findsOneWidget);
   });
 
   testWidgets('no work to show yet: the Gallery page opens as before', (

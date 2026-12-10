@@ -1,5 +1,4 @@
 import '../../../shared/text/first_name.dart';
-import 'not_valid_text.dart';
 import 'quiz_end_art.dart';
 import 'video_reward.dart';
 import '../../../l10n/gen/app_localizations.dart';
@@ -50,6 +49,7 @@ class ClassChatController extends ChangeNotifier {
     required FeedbackTracker feedbackTracker,
     FeedbackStage? initialFeedback,
     VoidCallback? onProgressSaved,
+    this.rules = const PointRules(),
     this.stepPause = const Duration(milliseconds: 800),
     this.typingPause = const Duration(seconds: 3),
   }) : _flow = flow,
@@ -76,6 +76,9 @@ class ClassChatController extends ChangeNotifier {
   final String learnerId;
   final String phone;
   final String studentName;
+
+  /// The points the Worker gives for each step (`/app/config`).
+  final PointRules rules;
   final String courseDisplay;
   final int unitIndex;
 
@@ -148,6 +151,17 @@ class ClassChatController extends ChangeNotifier {
   bool _videoProgressSaved = false;
   bool _submissionProgressSaved = false;
   bool _quizProgressSaved = false;
+
+  /// How many times a step was finished in this visit (Watch, Make, Quiz, and the
+  /// activity itself). The screen drops confetti for each one (product team,
+  /// 8 Dec). Opening a finished activity does not count.
+  int _celebrations = 0;
+  int get celebrationCount => _celebrations;
+  void _celebrate() {
+    _celebrations++;
+    notifyListeners();
+  }
+
   bool _submissionRewardShown = false;
 
   SubmissionAnswer? _pendingWorkAnswer;
@@ -442,6 +456,12 @@ class ClassChatController extends ChangeNotifier {
     );
     _awaitingInput = true;
     notifyListeners();
+    // Issue 14: TAP Buddy writes (the dots, 3 s), then says to watch it all.
+    if (!_videoWatchedThisUnit) {
+      _scheduleAutoAdvance(0, () {
+        if (!_videoWatchedThisUnit) _say(l.chatWatchFull);
+      }, typing: true);
+    }
   }
 
   Future<void> markVideoWatched() async {
@@ -792,7 +812,7 @@ class ClassChatController extends ChangeNotifier {
         'pointsLabel': earned > 0 ? l.classActivityPoints : l.classYourPoints,
       },
     );
-    notifyListeners();
+    _celebrate(); // the activity is done (it also notifies)
   }
 
   /// The Results chat is over: mark the submission step as done on the phone,
@@ -813,17 +833,26 @@ class ClassChatController extends ChangeNotifier {
   /// can send again, as often as needed: there is no limit on attempts.
   void _showNotValid() {
     _dropStatus();
-    // Design M-C25: the reason, a pro tip, then the upload box.
+    // Design M-C25A: the "Wrong submission!" picture, the Worker's reason when
+    // it sent one, TAP Buddy's message, then the upload box.
+    final name = firstName(studentName);
+    _pushCheckpoint(
+      stepId: 'NOT-VALID-ART',
+      image: 'assets/class-screen/wrong-submission.webp',
+      text: '',
+      buttonLabel: '',
+      action: 'wrong_submission_art',
+    );
+    final reason = _latestSubmission?.feedback?.trim() ?? '';
+    if (reason.isNotEmpty) _say(reason, warning: true, status: true);
+    // The review-valid points, like the project page (product team, 8 Dec).
     _say(
-      notValidText(
-        l,
-        feedback: _latestSubmission?.feedback,
-        name: firstName(studentName),
-      ),
+      rules.reviewValid > 0
+          ? l.chatWrongSubmission(name, rules.reviewValid)
+          : l.chatWrongSubmissionNoPoints(name),
       warning: true,
       status: true,
     );
-    _say(l.chatProTip, warning: true, status: true);
     _pushCheckpoint(
       stepId: 'NOT-VALID',
       image: null,
@@ -1436,7 +1465,10 @@ class ClassChatController extends ChangeNotifier {
       saved = false;
     }
     _videoProgressSaved = saved;
-    if (saved) _onProgressSaved?.call();
+    if (saved) {
+      _onProgressSaved?.call();
+      _celebrate();
+    }
     return saved;
   }
 
@@ -1463,7 +1495,10 @@ class ClassChatController extends ChangeNotifier {
       saved = false;
     }
     _submissionProgressSaved = saved;
-    if (saved) _onProgressSaved?.call();
+    if (saved) {
+      _onProgressSaved?.call();
+      _celebrate();
+    }
     return saved;
   }
 
@@ -1498,7 +1533,10 @@ class ClassChatController extends ChangeNotifier {
       saved = false;
     }
     _quizProgressSaved = saved;
-    if (saved) _onProgressSaved?.call();
+    if (saved) {
+      _onProgressSaved?.call();
+      _celebrate();
+    }
     return saved;
   }
 

@@ -24,8 +24,7 @@ extension MyProjectText on MyProject {
       case FeedbackStage.valid:
         return text.isEmpty ? l.projectValidDetail : text;
       case FeedbackStage.notValid:
-        return '${text.isEmpty ? l.projectNotValidDefault : text}\n\n'
-            '${l.projectNotValidHint}';
+        return text.isEmpty ? l.projectNotValidDefault : text;
     }
   }
 }

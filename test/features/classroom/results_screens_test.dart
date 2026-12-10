@@ -27,14 +27,16 @@ void main() {
       ClassOfflineCard(name: 'Aarav', onRetry: () => retried++),
     );
     expect(
-      find.text('Hey Aarav\nI am not able to talk to you'),
+      find.text('Hi Aarav!\nThe app is not working right now.'),
       findsOneWidget,
     );
     expect(
-      find.text("Looks like you're offline. Click below to try again."),
+      find.text(
+        "Looks like your internet is off. Tap the button below to try again.",
+      ),
       findsOneWidget,
     );
-    await tester.tap(find.text('Retry'));
+    await tester.tap(find.text('Try again'));
     expect(retried, 1);
   });
 
@@ -48,7 +50,7 @@ void main() {
       ClassResendCard(onAdd: () => add++, onLater: () => later++),
     );
     expect(find.text('1 photo needed'), findsOneWidget);
-    await tester.tap(find.text('Add my work 📷'));
+    await tester.tap(find.text('Add your work 📷'));
     await tester.tap(find.textContaining("I'll do it later"));
     expect([add, later], [1, 1]);
   });

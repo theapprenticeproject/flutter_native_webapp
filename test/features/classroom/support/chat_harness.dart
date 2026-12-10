@@ -175,6 +175,7 @@ class ChatHarness {
 
     /// The student comes back after the work was sent: it waits for feedback.
     bool waiting = false,
+    PointRules rules = const PointRules(),
   }) async {
     final h = ChatHarness();
     FlutterSecureStorage.setMockInitialValues({});
@@ -230,6 +231,7 @@ class ChatHarness {
           : waiting
           ? FeedbackStage.waiting
           : null,
+      rules: rules,
       stepPause: const Duration(milliseconds: 50),
       typingPause: const Duration(milliseconds: 50),
     );

@@ -131,7 +131,7 @@ abstract class AppLocalizations {
   /// No description provided for @navMe.
   ///
   /// In en, this message translates to:
-  /// **'Me'**
+  /// **'Profile'**
   String get navMe;
 
   /// No description provided for @linkOpening.
@@ -365,19 +365,19 @@ abstract class AppLocalizations {
   /// No description provided for @homeToDoSend.
   ///
   /// In en, this message translates to:
-  /// **'To do: Send project'**
+  /// **'Pending: Submission'**
   String get homeToDoSend;
 
   /// No description provided for @homeSendProject.
   ///
   /// In en, this message translates to:
-  /// **'Send my project'**
+  /// **'Send your work'**
   String get homeSendProject;
 
   /// No description provided for @meSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Here is how you are doing this year'**
+  /// **'Here’s how you’re doing this year'**
   String get meSubtitle;
 
   /// No description provided for @meClass.
@@ -395,13 +395,13 @@ abstract class AppLocalizations {
   /// No description provided for @mePointsHelp.
   ///
   /// In en, this message translates to:
-  /// **'Earn points by doing TAP Activities every week!'**
+  /// **'Earn points by completing TAP Activities every week!'**
   String get mePointsHelp;
 
   /// No description provided for @meProjectsTitle.
   ///
   /// In en, this message translates to:
-  /// **'My projects this year'**
+  /// **'Projects this year'**
   String get meProjectsTitle;
 
   /// No description provided for @meProjectsOfTotal.
@@ -449,7 +449,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectWrongFormat.
   ///
   /// In en, this message translates to:
-  /// **'Wrong format'**
+  /// **'Not a photo or video'**
   String get projectWrongFormat;
 
   /// No description provided for @projectNotSentDetail.
@@ -476,12 +476,6 @@ abstract class AppLocalizations {
   /// **'This project needs another try.'**
   String get projectNotValidDefault;
 
-  /// No description provided for @projectNotValidHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the activity from Home to send it again.'**
-  String get projectNotValidHint;
-
   /// No description provided for @galleryThisActivity.
   ///
   /// In en, this message translates to:
@@ -491,7 +485,7 @@ abstract class AppLocalizations {
   /// No description provided for @galleryYourSubmission.
   ///
   /// In en, this message translates to:
-  /// **'Your submission'**
+  /// **'Your work'**
   String get galleryYourSubmission;
 
   /// No description provided for @galleryFromStudents.
@@ -569,7 +563,7 @@ abstract class AppLocalizations {
   /// No description provided for @galleryPosition.
   ///
   /// In en, this message translates to:
-  /// **'{n} of {total}'**
+  /// **'{n}/{total}'**
   String galleryPosition(int n, int total);
 
   /// No description provided for @gallerySwipe.
@@ -647,7 +641,7 @@ abstract class AppLocalizations {
   /// No description provided for @profilePickPrompt.
   ///
   /// In en, this message translates to:
-  /// **'Hi Champ, please select who I will talk to'**
+  /// **'Who is learning with me today?'**
   String get profilePickPrompt;
 
   /// No description provided for @profilesNone.
@@ -767,13 +761,13 @@ abstract class AppLocalizations {
   /// No description provided for @buttonRetry.
   ///
   /// In en, this message translates to:
-  /// **'Retry'**
+  /// **'Try again'**
   String get buttonRetry;
 
   /// No description provided for @settingsPersonal.
   ///
   /// In en, this message translates to:
-  /// **'Personal Details'**
+  /// **'Your details'**
   String get settingsPersonal;
 
   /// No description provided for @settingsFirstName.
@@ -905,13 +899,13 @@ abstract class AppLocalizations {
   /// No description provided for @classFriendsSaid.
   ///
   /// In en, this message translates to:
-  /// **'Friends said 👀'**
+  /// **'See what your friends wrote 👀'**
   String get classFriendsSaid;
 
   /// No description provided for @classSeeFriends.
   ///
   /// In en, this message translates to:
-  /// **'See what friends made 👀'**
+  /// **'See what your friends made 👀'**
   String get classSeeFriends;
 
   /// No description provided for @classKindEmoji.
@@ -1067,7 +1061,7 @@ abstract class AppLocalizations {
   /// No description provided for @classTodaysPicture.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s picture'**
+  /// **'Today’s puzzle'**
   String get classTodaysPicture;
 
   /// No description provided for @classPictureUnlocked.
@@ -1115,7 +1109,7 @@ abstract class AppLocalizations {
   /// No description provided for @classNotQuite.
   ///
   /// In en, this message translates to:
-  /// **'Not quite'**
+  /// **'Oh no champ 😭'**
   String get classNotQuite;
 
   /// No description provided for @classCorrectAnswerIs.
@@ -1139,8 +1133,14 @@ abstract class AppLocalizations {
   /// No description provided for @classWatchVideo.
   ///
   /// In en, this message translates to:
-  /// **'Watch the video by clicking on the link below📹 and earn *10 points*🪙\n\nClick here 👇👇👇'**
+  /// **'Watch the video 📹 below to earn *10 points* 🪙👇👇👇'**
   String get classWatchVideo;
+
+  /// No description provided for @chatWatchFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Champ watch the full video till end to win points 🪙'**
+  String get chatWatchFull;
 
   /// No description provided for @classWatchTitle.
   ///
@@ -1163,7 +1163,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatVideoReward.
   ///
   /// In en, this message translates to:
-  /// **'Wow! That’s amazing 🤩  {name}, you just earned {points} points🪙 for watching the video 🥳🥳🥳\n\nNow it’s time to do the activity submission 🌟'**
+  /// **'Wow! That’s amazing {name} 🤩, you just earned {points} points🪙 for watching the video 🥳🥳🥳\n\nNow it’s time to make your project 🌟'**
   String chatVideoReward(String name, int points);
 
   /// No description provided for @chatTryPractice.
@@ -1193,7 +1193,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatSendCorrected.
   ///
   /// In en, this message translates to:
-  /// **'{reason}\n\nNo worries; please send it again!'**
+  /// **'{reason}\n\nNo worries, just send it again!'**
   String chatSendCorrected(String reason);
 
   /// No description provided for @chatReadyShare.
@@ -1235,7 +1235,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatProTip.
   ///
   /// In en, this message translates to:
-  /// **'Pro tip: Take the photo in good light and show your full work 📸✨\n\nI’m excited to see what you made🤩\nYou can do this! ⭐💪'**
+  /// **'Pro tip: Take the photo in good lighting and make sure your whole work is in it 📸.\n\nI can’t wait to see what you made! 🤩 You can do this! 💪'**
   String get chatProTip;
 
   /// No description provided for @chatQuizComplete.
@@ -1259,13 +1259,13 @@ abstract class AppLocalizations {
   /// No description provided for @chatTodayPlay.
   ///
   /// In en, this message translates to:
-  /// **'Today we\'re going to play with {unit}!\nWatch a short video, then make your own project.'**
+  /// **'Today we will build with {unit}!\nWatch a short video, then make your own project.'**
   String chatTodayPlay(String unit);
 
   /// No description provided for @chatWatchButton.
   ///
   /// In en, this message translates to:
-  /// **'Watch'**
+  /// **'Watch video'**
   String get chatWatchButton;
 
   /// No description provided for @chatSaveQuizFailed.
@@ -1307,7 +1307,7 @@ abstract class AppLocalizations {
   /// No description provided for @classPictureFullTitle.
   ///
   /// In en, this message translates to:
-  /// **'You opened the full picture! 🥳'**
+  /// **'You completed the whole puzzle! 🥳'**
   String get classPictureFullTitle;
 
   /// No description provided for @classPictureFullBody.
@@ -1337,13 +1337,25 @@ abstract class AppLocalizations {
   /// No description provided for @chatSendCorrectedOnly.
   ///
   /// In en, this message translates to:
-  /// **'Hi {name} 👋\nI couldn\'t review your work 🥺 Because the photo was either a bit unclear or not of today\'s activity.\n\nNo worries; please send it again!'**
+  /// **'Hi {name} 👋\nI couldn’t check your work 🥺 The photo was a bit blurry, or it wasn’t from today’s activity.\n\nNo worries, just send it again!'**
   String chatSendCorrectedOnly(String name);
+
+  /// TAP Buddy, a work that is not valid (Figma M-C25A). The points are the config's.
+  ///
+  /// In en, this message translates to:
+  /// **'*Oh no {name}!!!*💔\nYou did not submit the work correctly🥺\n\nYou will get {points} points only if you submit your work as photo/video📷\n\nI know you will do better next time 💪'**
+  String chatWrongSubmission(String name, int points);
+
+  /// The same, when the points are not known.
+  ///
+  /// In en, this message translates to:
+  /// **'*Oh no {name}!!!*💔\nYou did not submit the work correctly🥺\n\nYou will get points only if you submit your work as photo/video📷\n\nI know you will do better next time 💪'**
+  String chatWrongSubmissionNoPoints(String name);
 
   /// No description provided for @profileWelcome.
   ///
   /// In en, this message translates to:
-  /// **'Welcome'**
+  /// **'Hi Champ! I am TAP Buddy 😊'**
   String get profileWelcome;
 
   /// No description provided for @profileClass.
@@ -1379,7 +1391,7 @@ abstract class AppLocalizations {
   /// No description provided for @classStepResults.
   ///
   /// In en, this message translates to:
-  /// **'Results'**
+  /// **'Result'**
   String get classStepResults;
 
   /// No description provided for @classGreatJob.
@@ -1394,11 +1406,17 @@ abstract class AppLocalizations {
   /// **'I am so proud of you {name}🤩👑'**
   String chatSubmissionProud(String name);
 
-  /// No description provided for @welcomeHeading.
+  /// Welcome screen, the class is known (copy sheet TXT-0113).
   ///
   /// In en, this message translates to:
-  /// **'Welcome Back, {name}!\nAre you ready for a New Year?'**
-  String welcomeHeading(String name);
+  /// **'Welcome back, {name}!\nYou\'re now in Class {grade}! Let\'s see what\'s new.'**
+  String welcomeHeading(String name, String grade);
+
+  /// The same, when the class is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back, {name}!\nLet\'s see what\'s new.'**
+  String welcomeHeadingNoClass(String name);
 
   /// No description provided for @headerPoints.
   ///
@@ -1415,7 +1433,7 @@ abstract class AppLocalizations {
   /// No description provided for @classAddMyWork.
   ///
   /// In en, this message translates to:
-  /// **'Add my work 📷'**
+  /// **'Add your work 📷'**
   String get classAddMyWork;
 
   /// No description provided for @classCheckBeforeSending.
@@ -1499,7 +1517,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatResultsAsk.
   ///
   /// In en, this message translates to:
-  /// **'Great job {name}!\nDo you want to know your total points collected so far?'**
+  /// **'Great job {name}!\nDo you want to know the total points you collected so far?'**
   String chatResultsAsk(String name);
 
   /// No description provided for @chatWaitingHi.
@@ -1517,7 +1535,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatWaitingKeep.
   ///
   /// In en, this message translates to:
-  /// **'Keep doing the activities, share your submissions to keep winning 🥳💎!\n\nI will meet you again ✌️\n\nByeeee 👋👋'**
+  /// **'Keep completing the activities and share your work to win more! 💎\n\nI will meet you again ✌️\n\nByeeee 👋👋'**
   String get chatWaitingKeep;
 
   /// No description provided for @classActivityPoints.
@@ -1535,13 +1553,13 @@ abstract class AppLocalizations {
   /// No description provided for @classOfflineTitle.
   ///
   /// In en, this message translates to:
-  /// **'Hey {name}\nI am not able to talk to you'**
+  /// **'Hi {name}!\nThe app is not working right now.'**
   String classOfflineTitle(String name);
 
   /// No description provided for @classOfflineHint.
   ///
   /// In en, this message translates to:
-  /// **'Looks like you\'re offline. Click below to try again.'**
+  /// **'Looks like your internet is off. Tap the button below to try again.'**
   String get classOfflineHint;
 
   /// No description provided for @headerAskTap.
@@ -1571,7 +1589,7 @@ abstract class AppLocalizations {
   /// No description provided for @askTapHello.
   ///
   /// In en, this message translates to:
-  /// **'Hey there {name}!\nHow may I help you?'**
+  /// **'Hello {name}!\nHow may I help you?'**
   String askTapHello(String name);
 
   /// No description provided for @askTapHint.
@@ -1595,19 +1613,19 @@ abstract class AppLocalizations {
   /// No description provided for @askTapBack.
   ///
   /// In en, this message translates to:
-  /// **'Back to my activity'**
+  /// **'Back to activity'**
   String get askTapBack;
 
   /// No description provided for @chatQuizEnd.
   ///
   /// In en, this message translates to:
-  /// **'You are very smart {name}!🤩\nYou answered {correct}/{total} questions correctly🥳 and earned {points} points 🪙 in total!😱💃\n\nAmazing champ!🙂'**
+  /// **'You are very smart {name}!🤩\nYou answered *{correct}/{total}* questions correctly🥳 and earned *{points} points* 🪙 in total!😱💃\n\nAmazing champ!🙂'**
   String chatQuizEnd(String name, int correct, int total, int points);
 
   /// Quiz end, 0 to 2 answers right (product team, 8 Dec). More than 2 right: chatQuizEnd.
   ///
   /// In en, this message translates to:
-  /// **'You gave your best {name}!🙂\nYou answered {correct}/{total} questions correctly and earned {points} points 🪙 in total!😱💃\n\nI know you will do better next time 🤩'**
+  /// **'You gave your best {name}!🙂\nYou answered *{correct}/{total}* questions correctly and earned *{points} points* 🪙 in total!😱💃\n\nI know you will do better next time 🤩'**
   String chatQuizEndLow(String name, int correct, int total, int points);
 
   /// No description provided for @galleryNotHere.
@@ -1643,13 +1661,13 @@ abstract class AppLocalizations {
   /// No description provided for @galleryFromStudentsSub.
   ///
   /// In en, this message translates to:
-  /// **'Class {grade} · same activity · shared from schools across TAP'**
+  /// **'Class {grade} · Shared from schools across TAP'**
   String galleryFromStudentsSub(String grade);
 
   /// No description provided for @meWelcome.
   ///
   /// In en, this message translates to:
-  /// **'Welcome {name} 👋'**
+  /// **'Welcome, {name} 👋'**
   String meWelcome(String name);
 
   /// No description provided for @meSubtitleNew.
@@ -1661,7 +1679,7 @@ abstract class AppLocalizations {
   /// No description provided for @meMyLevel.
   ///
   /// In en, this message translates to:
-  /// **'My level'**
+  /// **'Level'**
   String get meMyLevel;
 
   /// No description provided for @meYourLevel.
@@ -1673,7 +1691,7 @@ abstract class AppLocalizations {
   /// No description provided for @meSkillsTitle.
   ///
   /// In en, this message translates to:
-  /// **'I\'m getting better at'**
+  /// **'You’re getting better at'**
   String get meSkillsTitle;
 
   /// No description provided for @meSkillsNone.
@@ -1697,7 +1715,7 @@ abstract class AppLocalizations {
   /// No description provided for @meSkill3.
   ///
   /// In en, this message translates to:
-  /// **'🗣️ Sharing my ideas'**
+  /// **'🗣️ Sharing ideas'**
   String get meSkill3;
 
   /// No description provided for @meSkill4.
@@ -1715,7 +1733,7 @@ abstract class AppLocalizations {
   /// No description provided for @meMorePoints.
   ///
   /// In en, this message translates to:
-  /// **'{n} more points to reach {name}'**
+  /// **'You need {n} more points for {name}'**
   String meMorePoints(int n, String name);
 
   /// No description provided for @meFirstActivity.
@@ -1739,7 +1757,7 @@ abstract class AppLocalizations {
   /// No description provided for @meShareSubmission.
   ///
   /// In en, this message translates to:
-  /// **'Share Submission'**
+  /// **'Send your work'**
   String get meShareSubmission;
 
   /// No description provided for @meStartQuiz.
@@ -1811,7 +1829,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectThinks.
   ///
   /// In en, this message translates to:
-  /// **'TAP Buddy thinks'**
+  /// **'What TAP Buddy thinks'**
   String get projectThinks;
 
   /// No description provided for @projectThinksWaiting.
@@ -1823,7 +1841,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectWarning.
   ///
   /// In en, this message translates to:
-  /// **'You will get points only if you submit your work as photo/video 📷\nI know you will do better next time 💪'**
+  /// **'You’ll get points only when you send your work as a photo or video 📷\nI know you’ll do better next time 💪'**
   String get projectWarning;
 
   /// No description provided for @projectSendAgain.
@@ -1889,13 +1907,13 @@ abstract class AppLocalizations {
   /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
-  /// **'Account Management'**
+  /// **'Your account'**
   String get settingsAccount;
 
   /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
-  /// **'Hi {name}, If you need to take a break or want to permanently delete your account, you can manage these options here.'**
+  /// **'Hi {name}! Want to take a break or delete your account forever? You can do that here.'**
   String settingsAccountBody(String name);
 
   /// Design M-ME-04, Settings. Screen only: nothing is saved yet)
@@ -1925,13 +1943,13 @@ abstract class AppLocalizations {
   /// Design M-ME-03, Edit profile. Screen only: nothing is saved yet)
   ///
   /// In en, this message translates to:
-  /// **'Update & continue'**
+  /// **'Save and continue'**
   String get editUpdate;
 
   /// Design M-ME-01 and M-ME-02, Me. The projects left come from the journey; the year from the date
   ///
   /// In en, this message translates to:
-  /// **'Halfway there! Finish {n} more to complete {year} 🎉'**
+  /// **'Halfway there! Finish {n} more projects to complete TAP activities 💪'**
   String meHalfway(int n, String year);
 
   /// Design M-ME-01 and M-ME-02, Me. The projects left come from the journey; the year from the date
@@ -1973,7 +1991,7 @@ abstract class AppLocalizations {
   /// Design M-ME-01 and M-ME-02, Me. The caution box of work that was not right, with the number of points
   ///
   /// In en, this message translates to:
-  /// **'You will get {points} points only if you submit your work as photo/video📷\nI know you will do better next time 💪'**
+  /// **'You’ll get {points} points only when you send your work as a photo or video 📷\nI know you’ll do better next time 💪'**
   String projectWarningPoints(int points);
 
   /// NOT IN THE APP YET (design M-GA-01 to M-GA-03b, Gallery. No deadline in v1 (R-72))
@@ -1991,7 +2009,7 @@ abstract class AppLocalizations {
   /// NOT IN THE APP YET (design M-C01 and M-D-03, Activity. Audio is later (R-17))
   ///
   /// In en, this message translates to:
-  /// **'Hear again'**
+  /// **'Play audio'**
   String get classHearAgain;
 
   /// NOT IN THE APP YET (design M-C01 and M-D-03, Activity. Audio is later (R-17))

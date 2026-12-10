@@ -13,22 +13,28 @@ class ActivityCard extends StatelessWidget {
   const ActivityCard({
     super.key,
     required this.title,
-    required this.buttonLabel,
-    required this.onPressed,
+    this.buttonLabel,
+    this.onPressed,
     this.thumbnailUrl,
+    this.status,
     this.chip,
     this.body,
   });
 
   final String title;
-  final String buttonLabel;
+
+  /// Without a label there is no button (the card is only information).
+  final String? buttonLabel;
   final VoidCallback? onPressed;
+
+  /// Where the activity stands (an [ActivityStatusPill]), above the title.
+  final Widget? status;
 
   /// The activity's picture: the video's picture from YouTube (product bug #35).
   /// Without one, or if it does not load, a grey tile.
   final String? thumbnailUrl;
 
-  /// What is going on (an [ActivityChip]), under the title.
+  /// The points of the activity (an [ActivityChip]), under the title.
   final Widget? chip;
 
   /// A line of explanation under the chip (for example while waiting).
@@ -68,6 +74,7 @@ class ActivityCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (status != null) ...[status!, const SizedBox(height: 12)],
                   Text(title, style: AppText.title()),
                   if (chip != null) ...[const SizedBox(height: 12), chip!],
                   if (body != null) ...[
@@ -77,12 +84,14 @@ class ActivityCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            AppPrimaryButton(
-              label: buttonLabel,
-              onPressed: onPressed,
-              tall: true,
-            ),
+            if (buttonLabel != null) ...[
+              const SizedBox(height: 16),
+              AppPrimaryButton(
+                label: buttonLabel!,
+                onPressed: onPressed,
+                tall: true,
+              ),
+            ],
           ],
         ),
       ),
@@ -132,6 +141,49 @@ class ActivityChip extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: const Color(0xFF9A5B00),
+                  letterSpacing: 0,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Where the activity stands, above the title (Figma "Card v2", product team
+/// 8 Dec): a white pill with a thin line, a small icon and grey text.
+class ActivityStatusPill extends StatelessWidget {
+  const ActivityStatusPill({super.key, required this.text, required this.icon});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        key: const ValueKey('activity-status'),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: const Color(0xFFDEDEE3)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14, color: const Color(0xFFE8A13B)),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                text,
+                style: GoogleFonts.inter(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF6B6B76),
                   letterSpacing: 0,
                 ),
               ),

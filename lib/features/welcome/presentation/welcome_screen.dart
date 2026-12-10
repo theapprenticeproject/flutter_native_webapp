@@ -30,6 +30,9 @@ class _WelcomeBackScreenState extends ConsumerState<WelcomeBackScreen> {
     final isDesktop = size.width > 800;
 
     final activeProfileAsync = ref.watch(activeProfileProvider);
+    // The class comes with the login (copy sheet TXT-0113); without it the
+    // heading has no class line.
+    final grade = activeProfileAsync.valueOrNull?.grade?.trim() ?? '';
     final studentName = firstName(
       activeProfileAsync.valueOrNull?.studentName,
       fallback: context.l10n.welcomeThere,
@@ -96,7 +99,9 @@ class _WelcomeBackScreenState extends ConsumerState<WelcomeBackScreen> {
 
                   // One heading with both lines, as in the design (M-F1-04).
                   Text(
-                    context.l10n.welcomeHeading(studentName),
+                    grade.isEmpty
+                        ? context.l10n.welcomeHeadingNoClass(studentName)
+                        : context.l10n.welcomeHeading(studentName, grade),
                     style: GoogleFonts.inter(
                       fontSize: 24,
                       height: 1.3,

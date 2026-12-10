@@ -225,85 +225,112 @@ class _JourneyMapState extends State<_JourneyMap> {
         color: const Color(0xFFF7F7F8),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: SingleChildScrollView(
-        controller: _scroll,
-        child: LayoutBuilder(
-          builder: (context, box) {
-            // Keep a node inside the box when it is narrower than the Figma 309.
-            double at(double dx, double width) {
-              final room = box.maxWidth / 2 - width / 2 - 8;
-              return dx.clamp(-room, room).toDouble();
-            }
+      child: Stack(
+        children: [
+          SingleChildScrollView(
+            controller: _scroll,
+            child: LayoutBuilder(
+              builder: (context, box) {
+                // Keep a node inside the box when it is narrower than the Figma 309.
+                double at(double dx, double width) {
+                  final room = box.maxWidth / 2 - width / 2 - 8;
+                  return dx.clamp(-room, room).toDouble();
+                }
 
-            // How far node [i] is from the middle. The tag "You are here" (92 wide,
-            // 28 to the left of the ring) must fit inside the map, so the current
-            // node stays far enough to the right (Figma M-ME-01: 38).
-            double nodeDx(int i) {
-              final offset = _offsets[i % _offsets.length];
-              return at(
-                ordered[i].state == PathState.current
-                    ? math.max(offset, 190 - box.maxWidth / 2)
-                    : offset,
-                96,
-              );
-            }
+                // How far node [i] is from the middle. The tag "You are here" (92 wide,
+                // 28 to the left of the ring) must fit inside the map, so the current
+                // node stays far enough to the right (Figma M-ME-01: 38).
+                double nodeDx(int i) {
+                  final offset = _offsets[i % _offsets.length];
+                  return at(
+                    ordered[i].state == PathState.current
+                        ? math.max(offset, 190 - box.maxWidth / 2)
+                        : offset,
+                    96,
+                  );
+                }
 
-            return Column(
-              children: [
-                const SizedBox(height: 16),
-                _Row(
-                  dx: at(33, 64),
-                  child: Container(
-                    key: const ValueKey('journey-finish'),
-                    width: 64,
-                    height: 64,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const AppIcon(
-                      AppIcons.trophy,
-                      size: 28,
-                      color: Color(0xFF6E6E7A),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                for (var i = 0; i < ordered.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 28),
-                    child: _Row(
-                      dx: nodeDx(i),
-                      child: _Node(
-                        // The name is centred under the circle: it may be as wide
-                        // as the room on the nearer side allows, then it wraps.
-                        labelWidth: math.max(
-                          96,
-                          box.maxWidth - 2 * nodeDx(i).abs() - 16,
+                return Column(
+                  children: [
+                    const SizedBox(height: 16),
+                    _Row(
+                      dx: at(33, 64),
+                      child: Container(
+                        key: const ValueKey('journey-finish'),
+                        width: 64,
+                        height: 64,
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
                         ),
-                        key: ordered[i].state == PathState.current
-                            ? _currentKey
-                            : null,
-                        node: ordered[i],
-                        studentName: widget.studentName,
-                        subject: widget.subject,
-                        onOpen: widget.onOpen,
-                        onStart: widget.onStart,
-                        startLabel: widget.startLabel,
-                        canStart: widget.canStart,
+                        child: const AppIcon(
+                          AppIcons.trophy,
+                          size: 28,
+                          color: Color(0xFF6E6E7A),
+                        ),
                       ),
                     ),
+                    const SizedBox(height: 32),
+                    for (var i = 0; i < ordered.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 28),
+                        child: _Row(
+                          dx: nodeDx(i),
+                          child: _Node(
+                            // The name is centred under the circle: it may be as wide
+                            // as the room on the nearer side allows, then it wraps.
+                            labelWidth: math.max(
+                              96,
+                              box.maxWidth - 2 * nodeDx(i).abs() - 16,
+                            ),
+                            key: ordered[i].state == PathState.current
+                                ? _currentKey
+                                : null,
+                            node: ordered[i],
+                            studentName: widget.studentName,
+                            subject: widget.subject,
+                            onOpen: widget.onOpen,
+                            onStart: widget.onStart,
+                            startLabel: widget.startLabel,
+                            canStart: widget.canStart,
+                          ),
+                        ),
+                      ),
+                    Text(
+                      context.l10n.meJourneyStart,
+                      style: AppText.caption(color: _secondary),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                );
+              },
+            ),
+          ),
+          // A soft white fade at the top and the bottom (product team, 8 Dec).
+          for (final top in [true, false])
+            Positioned(
+              top: top ? 0 : null,
+              bottom: top ? null : 0,
+              left: 0,
+              right: 0,
+              height: 32,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  key: ValueKey(
+                    top ? 'journey-fade-top' : 'journey-fade-bottom',
                   ),
-                Text(
-                  context.l10n.meJourneyStart,
-                  style: AppText.caption(color: _secondary),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: top ? Alignment.topCenter : Alignment.bottomCenter,
+                      end: top ? Alignment.bottomCenter : Alignment.topCenter,
+                      colors: const [Colors.white, Color(0x00FFFFFF)],
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 16),
-              ],
-            );
-          },
-        ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -395,6 +422,13 @@ class _Node extends StatelessWidget {
         AppIcons.clock,
         const Color(0xFF9A5B00),
       ),
+      // Wrong submission (product team, 8 Dec, issue 6): a warning, in red.
+      (_, FeedbackStage.notValid) => (
+        'node-badge-wrong',
+        const Color(0xFFFBE4E4),
+        AppIcons.warning,
+        AppTheme.dangerText,
+      ),
       _ => null,
     };
     // The badge is 1.5 times the Figma size (product team, 7 Dec). Its middle is
@@ -446,7 +480,16 @@ class _Node extends StatelessWidget {
                 : upNext
                 ? l.meUpNext
                 : p.labelOf(l),
-            style: AppText.caption(color: current ? _accent : _secondary),
+            // Amber while pending, red for a wrong submission, green when the
+            // feedback is given (the same colours as the chip on the project).
+            style: AppText.caption(
+              color: switch (p.stage) {
+                FeedbackStage.waiting => const Color(0xFFB26A00),
+                FeedbackStage.notValid => AppTheme.dangerText,
+                FeedbackStage.valid => AppTheme.successGreen,
+                FeedbackStage.notSent => current ? _accent : _secondary,
+              },
+            ),
           ),
       ],
     );

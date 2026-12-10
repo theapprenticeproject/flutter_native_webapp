@@ -4,7 +4,7 @@ import 'package:tapapp/domain/gallery/gallery_models.dart';
 import 'package:tapapp/shared/widgets/gallery_viewer.dart';
 import 'package:tapapp/shared/widgets/app_icon.dart';
 
-/// R-6: a full-screen viewer, "1 of 9", previous and next, "Swipe to see more".
+/// R-6: a full-screen viewer, "1/9", previous and next, "Swipe to see more".
 /// A student who has not shared sees "Want to share your work too?".
 GalleryItem _item(String id, {bool video = false}) => GalleryItem(
   submissionId: id,
@@ -57,15 +57,15 @@ Future<void> _pump(
 void main() {
   final three = [_item('a'), _item('b'), _item('c')];
 
-  testWidgets('shows "1 of 3" and the swipe hint', (tester) async {
+  testWidgets('shows "1/3" and the swipe hint', (tester) async {
     await _pump(tester, items: three);
-    expect(find.text('1 of 3'), findsOneWidget);
+    expect(find.text('1/3'), findsOneWidget);
     expect(find.text('Swipe to see more'), findsOneWidget);
   });
 
   testWidgets('starts at the tapped work', (tester) async {
     await _pump(tester, items: three, index: 2);
-    expect(find.text('3 of 3'), findsOneWidget);
+    expect(find.text('3/3'), findsOneWidget);
   });
 
   testWidgets('the next and previous arrows move through the works', (
@@ -74,17 +74,17 @@ void main() {
     await _pump(tester, items: three);
     await tester.tap(find.byTooltip('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('2 of 3'), findsOneWidget);
+    expect(find.text('2/3'), findsOneWidget);
     await tester.tap(find.byTooltip('Previous'));
     await tester.pumpAndSettle();
-    expect(find.text('1 of 3'), findsOneWidget);
+    expect(find.text('1/3'), findsOneWidget);
   });
 
   testWidgets('swiping moves to the next work', (tester) async {
     await _pump(tester, items: three);
     await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
     await tester.pumpAndSettle();
-    expect(find.text('2 of 3'), findsOneWidget);
+    expect(find.text('2/3'), findsOneWidget);
   });
 
   testWidgets('the previous arrow is off at the first work', (tester) async {
@@ -107,7 +107,7 @@ void main() {
     await _pump(tester, items: three);
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
-    expect(find.text('1 of 3'), findsNothing);
+    expect(find.text('1/3'), findsNothing);
     expect(find.text('open'), findsOneWidget);
   });
 
@@ -162,11 +162,11 @@ void main() {
       expect(d.borderRadius, BorderRadius.circular(16));
     });
 
-    testWidgets('"1 of 3" is Label 14 grey; the close button is 48', (
+    testWidgets('"1/3" is Label 14 grey; the close button is 48', (
       tester,
     ) async {
       await _pump(tester, items: three);
-      final s = tester.widget<Text>(find.text('1 of 3')).style!;
+      final s = tester.widget<Text>(find.text('1/3')).style!;
       expect([s.fontSize, s.fontWeight], [14, FontWeight.w500]);
       expect(s.color, const Color(0xFF6E6E7A));
       final close = find.byKey(const ValueKey('viewer-close'));
@@ -239,7 +239,7 @@ void main() {
 
     testWidgets('one work: no swipe row and no arrows', (tester) async {
       await _pump(tester, items: [_item('a')]);
-      expect(find.text('1 of 1'), findsOneWidget);
+      expect(find.text('1/1'), findsOneWidget);
       expect(find.text('Swipe to see more'), findsNothing);
       expect(find.byTooltip('Next'), findsNothing);
       expect(find.byTooltip('Previous'), findsNothing);

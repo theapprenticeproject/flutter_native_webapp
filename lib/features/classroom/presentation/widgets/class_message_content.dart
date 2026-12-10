@@ -176,16 +176,19 @@ class ClassCheckpointCard extends StatelessWidget {
       );
     }
 
-    if ((action == 'quiz_begin_art' || action == 'quiz_complete_art') &&
+    if ((action == 'quiz_begin_art' ||
+            action == 'quiz_complete_art' ||
+            action == 'wrong_submission_art') &&
         image != null) {
       // Figma "KEEP Lets begin" and "KEEP Wow champ": a grey bubble, 300 wide,
-      // radius 14, the picture 277 square at 12 from the left and 8 from the top.
+      // radius 14, the picture 276 square (the Figma 277) with 12 on each side
+      // and 8 from the top: the same grey on the left and the right.
       return Align(
         alignment: Alignment.centerLeft,
         child: Container(
           key: const ValueKey('art-bubble'),
           width: 300,
-          padding: const EdgeInsets.fromLTRB(12, 8, 11, 8),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: AppTheme.classroomMessageSurface,
             borderRadius: BorderRadius.circular(14),
@@ -194,8 +197,8 @@ class ClassCheckpointCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(3),
             child: Image.asset(
               image,
-              width: 277,
-              height: 277,
+              width: 276,
+              height: 276,
               fit: BoxFit.contain,
             ),
           ),
