@@ -153,5 +153,7 @@
   "classCorrectAnswerIs": "सही उत्तर: {answer}",
   "chatWatchFull": "चैंप, पॉइंट्स 🪙 जीतने के लिए पूरा वीडियो 📹 अंत तक देखना",
   "homeSendProject": "अपना काम भेजो",
-  "meShareSubmission": "अपना काम भेजो"
+  "meShareSubmission": "अपना काम भेजो",
+  "welcomeHeading": "{name}, तुम्हें फिर से देखकर अच्छा लगा!\nअब तुम क्लास {grade} में हो! चलो, देखते हैं क्या नया है।",
+  "welcomeHeadingNoClass": "{name}, तुम्हें फिर से देखकर अच्छा लगा!\nचलो, देखते हैं क्या नया है।"
 }

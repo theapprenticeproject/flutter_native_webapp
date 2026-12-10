@@ -463,8 +463,21 @@
       }
     }
   },
-  "welcomeHeading": "Welcome Back, {name}!\nAre you ready for a New Year?",
+  "welcomeHeading": "Welcome back, {name}!\nYou're now in Class {grade}! Let's see what's new.",
   "@welcomeHeading": {
+    "description": "Welcome screen, the class is known (copy sheet TXT-0113).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeHeadingNoClass": "Welcome back, {name}!\nLet's see what's new.",
+  "@welcomeHeadingNoClass": {
+    "description": "The same, when the class is not known.",
     "placeholders": {
       "name": {
         "type": "String"

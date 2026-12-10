@@ -763,8 +763,13 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String welcomeHeading(String name) {
-    return 'Welcome Back, $name!\nAre you ready for a New Year?';
+  String welcomeHeading(String name, String grade) {
+    return '$name, तुम्हें फिर से देखकर अच्छा लगा!\nअब तुम क्लास $grade में हो! चलो, देखते हैं क्या नया है।';
+  }
+
+  @override
+  String welcomeHeadingNoClass(String name) {
+    return '$name, तुम्हें फिर से देखकर अच्छा लगा!\nचलो, देखते हैं क्या नया है।';
   }
 
   @override

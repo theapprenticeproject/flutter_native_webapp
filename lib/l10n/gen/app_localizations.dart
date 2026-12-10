@@ -1406,11 +1406,17 @@ abstract class AppLocalizations {
   /// **'I am so proud of you {name}🤩👑'**
   String chatSubmissionProud(String name);
 
-  /// No description provided for @welcomeHeading.
+  /// Welcome screen, the class is known (copy sheet TXT-0113).
   ///
   /// In en, this message translates to:
-  /// **'Welcome Back, {name}!\nAre you ready for a New Year?'**
-  String welcomeHeading(String name);
+  /// **'Welcome back, {name}!\nYou\'re now in Class {grade}! Let\'s see what\'s new.'**
+  String welcomeHeading(String name, String grade);
+
+  /// The same, when the class is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back, {name}!\nLet\'s see what\'s new.'**
+  String welcomeHeadingNoClass(String name);
 
   /// No description provided for @headerPoints.
   ///
