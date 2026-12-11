@@ -102,6 +102,43 @@ void main() {
     },
   );
 
+  // Feedback-ready link (11 Dec): ?st_id=<id> names the child. The app uses that
+  // child and skips the picker. Every child's token still comes with the answer.
+  test('several students, st_id in the link: that child, no picker', () async {
+    final adapter = FakeWorkerAdapter(
+      (_) => ok({
+        'phone_token': 'phone-tok',
+        'active_student_id': 'S1',
+        'students': [student('S1', 'Durva', '5'), student('S2', 'Manu', '8')],
+      }),
+    );
+    final repo = repoFor(adapter);
+
+    final result = await repo.redeem('CODE', studentId: 'S2');
+
+    expect(result.needsPicker, isFalse);
+    expect(result.activeStudent.studentId, 'S2');
+    expect(await store.readToken(), 'tok-S2', reason: 'the child\'s own token');
+    expect(adapter.seen.single.body, {'code': 'CODE'}, reason: 'only the code');
+    final active = cache.getForeverRaw(CacheKeys.activeProfile());
+    expect(active?['learner_id'], 'S2');
+  });
+
+  test(
+    'st_id of a child that is not on the phone: the picker, as before',
+    () async {
+      final adapter = FakeWorkerAdapter(
+        (_) => ok({
+          'phone_token': 'phone-tok',
+          'active_student_id': 'S1',
+          'students': [student('S1', 'Durva', '5'), student('S2', 'Manu', '8')],
+        }),
+      );
+      final result = await repoFor(adapter).redeem('CODE', studentId: 'NOPE');
+      expect(result.needsPicker, isTrue);
+    },
+  );
+
   test('several students: an old active profile is cleared', () async {
     await cache.setForeverRaw(CacheKeys.activeProfile(), {
       'phone': '',

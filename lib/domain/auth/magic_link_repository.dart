@@ -18,7 +18,9 @@ class MagicLinkRepository {
   final LocalCache _cache;
   final SecureTokenStore _store;
 
-  Future<RedeemResult> redeem(String code) async {
+  /// [studentId]: the child the link names (`st_id`, the feedback-ready message).
+  /// If that child is on the phone, they become the active student.
+  Future<RedeemResult> redeem(String code, {String? studentId}) async {
     final data = await _http.postApi(
       '/auth/redeem',
       body: {'code': code.trim()},
@@ -38,7 +40,10 @@ class MagicLinkRepository {
       if (token is String) tokens[student.studentId] = token;
     }
 
-    final active = students.first;
+    final named = studentId == null
+        ? null
+        : students.where((s) => s.studentId == studentId).firstOrNull;
+    final active = named ?? students.first;
     await _store.saveStudentSession(
       phoneToken: (data['phone_token'] as String?) ?? '',
       studentTokens: tokens,
@@ -49,7 +54,11 @@ class MagicLinkRepository {
       students.map((s) => s.toJson()).toList(),
     );
 
-    final result = RedeemResult(students: students, activeStudent: active);
+    final result = RedeemResult(
+      students: students,
+      activeStudent: active,
+      chosen: named != null,
+    );
     if (result.needsPicker) {
       // The student picks a name first. Forget any profile from an old link.
       await _cache.delete(CacheKeys.activeProfile());

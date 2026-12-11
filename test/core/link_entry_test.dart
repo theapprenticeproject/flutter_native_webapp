@@ -49,4 +49,29 @@ void main() {
       expect(initialLocationFor(Uri.parse(url)), isNull, reason: url);
     }
   });
+
+  // Feedback-ready message (product team, 11 Dec): the backend adds the child to
+  // the link as ?st_id=<student id>. WhatsApp adds its own fbclid after it.
+  test('the child in the link is kept: ?st_id=<id>', () {
+    expect(
+      initialLocationFor(Uri.parse('https://app.example/AbC123xy?st_id=ST001')),
+      '/l/AbC123xy?st_id=ST001',
+    );
+    expect(
+      initialLocationFor(
+        Uri.parse('https://app.example/AbC123xy?st_id=ST001&fbclid=IwdHNh'),
+      ),
+      '/l/AbC123xy?st_id=ST001',
+    );
+  });
+
+  test('an empty or odd st_id is dropped, the code still opens', () {
+    for (final q in ['?st_id=', '?st_id=%20', '?fbclid=x']) {
+      expect(
+        initialLocationFor(Uri.parse('https://app.example/AbC123xy$q')),
+        '/l/AbC123xy',
+        reason: q,
+      );
+    }
+  });
 }

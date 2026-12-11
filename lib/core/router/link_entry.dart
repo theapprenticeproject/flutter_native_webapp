@@ -9,5 +9,12 @@ import 'app_routes.dart';
 String? initialLocationFor(Uri uri) {
   final segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
   if (segments.length != 1 || segments.single.contains('.')) return null;
-  return AppRoutes.linkFor(segments.single);
+  final link = AppRoutes.linkFor(segments.single);
+  // The feedback-ready message names the child: `?st_id=<student id>`
+  // (product team, 11 Dec). WhatsApp adds its own `fbclid` after it, which we
+  // ignore. The id is not signed: a wrong one finds no child and is ignored.
+  final child = uri.queryParameters['st_id']?.trim() ?? '';
+  return child.isEmpty
+      ? link
+      : '$link?st_id=${Uri.encodeQueryComponent(child)}';
 }

@@ -52,13 +52,23 @@ class RedeemedStudent {
 
 /// What opening a magic link gives back.
 class RedeemResult {
-  const RedeemResult({required this.students, required this.activeStudent});
+  const RedeemResult({
+    required this.students,
+    required this.activeStudent,
+    this.chosen = false,
+  });
 
   final List<RedeemedStudent> students;
 
-  /// The first student on the phone. Used straight away when there is only one.
+  /// The child to open: the one the link names (`st_id`), or else the first
+  /// student on the phone (used straight away when there is only one).
   final RedeemedStudent activeStudent;
 
-  /// More than one child on the phone: the student picks their name first.
-  bool get needsPicker => students.length > 1;
+  /// The link named a child that is on the phone, so [activeStudent] is that
+  /// child and nobody needs to pick.
+  final bool chosen;
+
+  /// More than one child on the phone and none named: the student picks their
+  /// name first.
+  bool get needsPicker => !chosen && students.length > 1;
 }

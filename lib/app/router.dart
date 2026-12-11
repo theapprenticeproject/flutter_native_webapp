@@ -146,7 +146,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.link,
         pageBuilder: (context, state) => AppRoutes.page(
           state,
-          LinkSignInScreen(code: state.pathParameters['code'] ?? ''),
+          LinkSignInScreen(
+            code: state.pathParameters['code'] ?? '',
+            studentId: state.uri.queryParameters['st_id'],
+          ),
         ),
       ),
       GoRoute(
