@@ -16,6 +16,10 @@ Make or update clips: `GNANI_API_KEY=... python3 scripts/make_audio.py make --la
 
 Not done yet: the Ask TAP sheet (`askTapHello`), and the "Pro tip" card (`chatProTip`), which is a card and not a bubble.
 
+## Cleaning the text for the voice
+
+`speak_text()` in `scripts/make_audio.py` and `speakText()` in `lib/domain/audio/speak_text.dart` do the same cleaning (no emojis, no `*bold*`, one line, a stop mark at each line end). Both pass `scripts/speak_text_cases.json`. Change one, change the other. The app sends the cleaned text, with every placeholder filled, to the audio API for the dynamic messages.
+
 ## Which texts
 
 `scripts/audio_texts.json` lists the app text keys (`lib/l10n/app_<lang>.arb`). The list comes from the speaker icons in the mobile Figma frames (M-C03, C05, C19, C20, C24, C25, C25A, C26, C29, S-01, S-06 to S-09). It must be re-checked if Figma changes.

@@ -16,8 +16,9 @@ Output:
                                      kept so a new MP3 setting needs no new API call
 A new language needs its folder in pubspec.yaml (a test checks this).
 The hash is sha256 of the spoken text + voice + model + language. A new text gives a
-new hash, so an old clip is never played for a new text (R-54). The Worker must build
-the spoken text with speak_text() below, or its hashes will not match.
+new hash, so an old clip is never played for a new text (R-54). The app has a
+Dart copy of speak_text() (lib/domain/audio/speak_text.dart). Both pass the cases in
+scripts/speak_text_cases.json. Change one, change the other.
 The API key is only read from the environment. It is never printed or saved.
 """
 import hashlib, json, os, re, subprocess, sys, urllib.error, urllib.request
@@ -117,6 +118,9 @@ def selftest():
     assert clip_hash('a', 'hi', 'V') == clip_hash('a', 'hi', 'V') != clip_hash('b', 'hi', 'V')
     assert speak_text('Hi Champ! 👋') == 'Hi Champ!'
     assert speak_text('Hi Champ 👋🤩,\nI looked') == 'Hi Champ, I looked.'
+    # The same cases are tested in Dart (test/domain/audio/speak_text_test.dart).
+    for c in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'speak_text_cases.json'))):
+        assert speak_text(c['in']) == c['out'], c
     print('selftest ok')
 
 
