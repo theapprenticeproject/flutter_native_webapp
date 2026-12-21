@@ -1173,4 +1173,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatIMadeThis => 'मैंने यह बनाया';
+
+  @override
+  String get audioPlay => 'सुनो';
+
+  @override
+  String get audioStop => 'रोको';
 }

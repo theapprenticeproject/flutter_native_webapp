@@ -900,5 +900,7 @@
   "classCameraOption": "Camera",
   "classVideoOption": "Video",
   "classPhotosOption": "Photos",
-  "chatIMadeThis": "I made this"
+  "chatIMadeThis": "I made this",
+  "audioPlay": "Listen",
+  "audioStop": "Stop"
 }

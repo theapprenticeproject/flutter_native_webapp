@@ -2,6 +2,20 @@
 
 The speaker icon plays a voice clip of a TAP Buddy message. Fixed messages are made ahead of time by `scripts/make_audio.py`. This page says which texts get audio and how names are spoken.
 
+## Where the files are
+
+The clips are bundled in the app: `assets/audio/<lang>/<hash>.mp3`, and `assets/audio/index.json` lists them (key, language, hash, source text, spoken text). The 48 kHz master WAVs stay in `build/audio/master` (git ignores it). If a master exists, the script makes the MP3 again without calling the API.
+
+Make or update clips: `GNANI_API_KEY=... python3 scripts/make_audio.py make --lang hi,en`. For a new language, add a voice to `VOICES` in the script and the folder to `pubspec.yaml`. A test checks the folder is listed.
+
+`test/core/audio_assets_test.dart` fails when a clip is missing, or when the text in the `.arb` file changed and the audio was not made again (R-54). Old clips of changed texts stay in `assets/audio`. Delete the ones that `index.json` no longer lists.
+
+## In the app
+
+`SpeakerButton` (`lib/shared/widgets/speaker_button.dart`) shows the icon top right of a bubble. It shows only when `index.json` has a clip for the text key in the app language (R-55). The chat controller gives a message its key with `_say(..., audio: 'chatKey')`. One clip plays at a time. A tap on another icon stops the first. A tap on the playing icon stops it, and a tap after that plays it again. Leaving the screen stops the sound.
+
+Not done yet: the Ask TAP sheet (`askTapHello`), and the "Pro tip" card (`chatProTip`), which is a card and not a bubble.
+
 ## Which texts
 
 `scripts/audio_texts.json` lists the app text keys (`lib/l10n/app_<lang>.arb`). The list comes from the speaker icons in the mobile Figma frames (M-C03, C05, C19, C20, C24, C25, C25A, C26, C29, S-01, S-06 to S-09). It must be re-checked if Figma changes.

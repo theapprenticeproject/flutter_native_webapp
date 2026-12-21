@@ -9,10 +9,12 @@ Texts: the keys in scripts/audio_texts.json, read from lib/l10n/app_<lang>.arb.
 message with only {name} is fixed audio. Another placeholder: the key is skipped.
 To change the word, edit "name_word" and run again: the hash changes, so new files
 are made. See documentation/audio.md.
-Output (upload build/audio/mp3 to R2 as is):
-  <out>/master/<lang>/<hash>.wav            48 kHz master, kept so we can re-encode
-  <out>/mp3/<lang>/<voice>-<model>/<hash>.mp3   mono 24 kHz 64 kbps, goes to the app
-  <out>/mp3/index.json                      key -> lang -> hash, file, spoken text
+Output:
+  assets/audio/<lang>/<hash>.mp3     mono 24 kHz 64 kbps, bundled in the app
+  assets/audio/index.json            key -> lang -> hash, source text, spoken text
+  <out>/master/<lang>/<hash>.wav     48 kHz master (default build/audio, git ignores it),
+                                     kept so a new MP3 setting needs no new API call
+A new language needs its folder in pubspec.yaml (a test checks this).
 The hash is sha256 of the spoken text + voice + model + language. A new text gives a
 new hash, so an old clip is never played for a new text (R-54). The Worker must build
 the spoken text with speak_text() below, or its hashes will not match.
@@ -22,6 +24,7 @@ import hashlib, json, os, re, subprocess, sys, urllib.error, urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 L10N = os.path.join(ROOT, 'lib', 'l10n')
+AUDIO = os.path.join(ROOT, 'assets', 'audio')
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio_texts.json')
 API = 'https://api.vachana.ai/api/v1/tts/inference'
 MODEL = 'timbre-v3.0'
@@ -61,11 +64,11 @@ def tts(spoken, api_lang, voice, key):
 
 def make(langs, out, dry):
     key = os.environ.get('GNANI_API_KEY', '')
-    if not key and not dry:
-        sys.exit('Set GNANI_API_KEY in your shell first.')
     man = json.load(open(MANIFEST))
     keys = man['keys']
-    index, made, reused = {}, 0, 0
+    index_file = os.path.join(AUDIO, 'index.json')
+    index = json.load(open(index_file)) if os.path.exists(index_file) else {}  # keep other languages
+    made, reused = 0, 0
     for lang in langs:
         if lang not in VOICES:
             sys.exit(f'No voice set for "{lang}". Add it to VOICES after a listening test.')
@@ -83,8 +86,8 @@ def make(langs, out, dry):
                 spoken = speak_text(text)
                 h = clip_hash(spoken, lang, voice)
                 wav = os.path.join(out, 'master', lang, h + '.wav')
-                mp3 = os.path.join(out, 'mp3', lang, f'{voice}-{MODEL}'.lower(), h + '.mp3')
-                index.setdefault(k, {})[lang] = {'hash': h, 'file': os.path.relpath(mp3, os.path.join(out, 'mp3')), 'text': spoken}
+                mp3 = os.path.join(AUDIO, lang, h + '.mp3')
+                index.setdefault(k, {})[lang] = {'hash': h, 'source': arb[k], 'text': spoken}
                 if dry:
                     print(f'{lang} {k}: {spoken}')
                     continue
@@ -94,6 +97,8 @@ def make(langs, out, dry):
                     reused += 1
                     continue
                 if not os.path.exists(wav) or os.path.getsize(wav) == 0:
+                    if not key:
+                        sys.exit('Set GNANI_API_KEY in your shell first.')
                     data = tts(spoken, api_lang, voice, key)  # call first, so a failure leaves no empty file
                     open(wav, 'wb').write(data)
                 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-ac', '1', '-ar', '24000',
@@ -101,7 +106,7 @@ def make(langs, out, dry):
                 made += 1
                 print(f'made {lang} {k} -> {os.path.basename(mp3)} ({os.path.getsize(mp3)} bytes)')
     if not dry:
-        json.dump(index, open(os.path.join(out, 'mp3', 'index.json'), 'w'), ensure_ascii=False, indent=1)
+        json.dump(index, open(index_file, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
         print(f'done: {made} made, {reused} already there')
 
 

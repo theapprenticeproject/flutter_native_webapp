@@ -666,6 +666,7 @@ class ClassChatController extends ChangeNotifier {
             sender: ClassChatSender.bot,
             contentType: ClassChatContentType.text,
             text: l.chatLaterReply(firstName(studentName)),
+            data: const {'audio': 'chatLaterReply'},
           ),
         );
         _showQuizStartCheckpoint();
@@ -686,14 +687,25 @@ class ClassChatController extends ChangeNotifier {
   }
 
   /// A bubble from TAP Buddy. [warning] makes it pink (design M-C25).
-  void _say(String text, {bool warning = false, bool status = false}) => _push(
+  /// [audio] is the app text key of its clip (assets/audio/index.json), so the
+  /// bubble can show the speaker icon.
+  void _say(
+    String text, {
+    bool warning = false,
+    bool status = false,
+    String? audio,
+  }) => _push(
     ClassChatMessage(
       id: _newId(),
       stepId: 'SAY',
       sender: ClassChatSender.bot,
       contentType: ClassChatContentType.text,
       text: text,
-      data: {if (warning) 'warning': true, if (status) 'status': true},
+      data: {
+        if (warning) 'warning': true,
+        if (status) 'status': true,
+        'audio': ?audio,
+      },
     ),
   );
 
@@ -717,9 +729,13 @@ class ClassChatController extends ChangeNotifier {
     // app checks by itself, so there is no "Check again" button (product #53).
     // TAP Buddy "writes" first, as after the quiz result (PM, feedback.png).
     _scheduleAutoAdvance(stepPause.inMilliseconds, () {
-      _say(l.chatWaitingHi(firstName(studentName)), status: true);
-      _say(l.chatWaitingStill, status: true);
-      _say(l.chatWaitingKeep, status: true);
+      _say(
+        l.chatWaitingHi(firstName(studentName)),
+        status: true,
+        audio: 'chatWaitingHi',
+      );
+      _say(l.chatWaitingStill, status: true, audio: 'chatWaitingStill');
+      _say(l.chatWaitingKeep, status: true, audio: 'chatWaitingKeep');
       _pushCheckpoint(
         stepId: 'WAITING',
         image: null,
@@ -772,9 +788,9 @@ class ClassChatController extends ChangeNotifier {
     _dropStatus();
     final name = firstName(studentName);
     // Design M-C24 and M-C26: three bubbles, then "Yes Yes Yes".
-    _say(l.chatResultsHi(name));
+    _say(l.chatResultsHi(name), audio: 'chatResultsHi');
     _say(_feedbackText(fallback: l.chatValidDefault));
-    _say(l.chatResultsAsk(name));
+    _say(l.chatResultsAsk(name), audio: 'chatResultsAsk');
     _pushCheckpoint(
       stepId: 'RESULTS-ASK',
       image: null,
@@ -881,6 +897,7 @@ class ClassChatController extends ChangeNotifier {
           : l.chatWrongSubmissionNoPoints(name),
       warning: true,
       status: true,
+      audio: rules.reviewValid > 0 ? null : 'chatWrongSubmissionNoPoints',
     );
     _pushCheckpoint(
       stepId: 'NOT-VALID',
@@ -1426,6 +1443,7 @@ class ClassChatController extends ChangeNotifier {
         _sentBefore
             ? l.chatAlreadySent
             : l.chatSubmissionProud(firstName(studentName)),
+        audio: _sentBefore ? null : 'chatSubmissionProud',
       );
       _scheduleAutoAdvance(
         stepPause.inMilliseconds,

@@ -206,5 +206,7 @@
   "homeKeepWinning": "जीतते रहो",
   "homePoints": "पॉइंट्स",
   "homeSeeYouNextWeek": "अगले हफ़्ते नए वीडियो के साथ मिलेंगे, चैंप!",
-  "homeCourseNotReady": "तुम्हारा कोर्स अभी तैयार नहीं है। कृपया अपने टीचर को बताओ।"
+  "homeCourseNotReady": "तुम्हारा कोर्स अभी तैयार नहीं है। कृपया अपने टीचर को बताओ।",
+  "audioPlay": "सुनो",
+  "audioStop": "रोको"
 }

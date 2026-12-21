@@ -1174,4 +1174,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatIMadeThis => 'I made this';
+
+  @override
+  String get audioPlay => 'Listen';
+
+  @override
+  String get audioStop => 'Stop';
 }

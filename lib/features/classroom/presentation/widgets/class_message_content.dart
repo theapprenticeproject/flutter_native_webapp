@@ -16,6 +16,7 @@ import 'class_video_reward_card.dart';
 import 'class_video_card.dart';
 import '../../../../core/theme/app_text.dart';
 import '../../../../shared/widgets/app_icon.dart';
+import '../../../../shared/widgets/speaker_button.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
 import '../../../../shared/widgets/app_tonal_button.dart';
 import '../../../../shared/text/emoji_text.dart';
@@ -42,6 +43,7 @@ class ClassMessageContent extends StatelessWidget {
           text: message.text ?? '',
           isUser: isUser,
           isWarning: message.data['warning'] == true,
+          audioKey: message.data['audio'] as String?,
         );
       case ClassChatContentType.checkpoint:
         return ClassCheckpointCard(message: message, controller: controller);
@@ -344,11 +346,16 @@ class ClassTextBubble extends StatelessWidget {
     required this.isUser,
     this.isMuted = false,
     this.isWarning = false,
+    this.audioKey,
   });
 
   final String text;
   final bool isUser;
   final bool isMuted;
+
+  /// The app text key of the clip. The speaker icon shows when the clip exists in
+  /// the app language (Figma M-C03: top right of the bubble).
+  final String? audioKey;
 
   /// A pink bubble: the work was not valid (design M-C25).
   final bool isWarning;
@@ -413,11 +420,19 @@ class ClassTextBubble extends StatelessWidget {
                 : AppTheme.classroomMessageSurface,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: EmojiText(
-            text,
-            style: isMuted
-                ? style.copyWith(fontStyle: FontStyle.italic)
-                : style,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: EmojiText(
+                  text,
+                  style: isMuted
+                      ? style.copyWith(fontStyle: FontStyle.italic)
+                      : style,
+                ),
+              ),
+              if (audioKey != null) SpeakerButton(audioKey: audioKey!),
+            ],
           ),
         ),
       ),

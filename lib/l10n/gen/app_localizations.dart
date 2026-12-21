@@ -2053,6 +2053,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I made this'**
   String get chatIMadeThis;
+
+  /// No description provided for @audioPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get audioPlay;
+
+  /// No description provided for @audioStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get audioStop;
 }
 
 class _AppLocalizationsDelegate
