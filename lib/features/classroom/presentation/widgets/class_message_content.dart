@@ -44,6 +44,7 @@ class ClassMessageContent extends StatelessWidget {
           isUser: isUser,
           isWarning: message.data['warning'] == true,
           audioKey: message.data['audio'] as String?,
+          speak: message.data['speak'] == true,
         );
       case ClassChatContentType.checkpoint:
         return ClassCheckpointCard(message: message, controller: controller);
@@ -347,6 +348,7 @@ class ClassTextBubble extends StatelessWidget {
     this.isMuted = false,
     this.isWarning = false,
     this.audioKey,
+    this.speak = false,
   });
 
   final String text;
@@ -356,6 +358,9 @@ class ClassTextBubble extends StatelessWidget {
   /// The app text key of the clip. The speaker icon shows when the clip exists in
   /// the app language (Figma M-C03: top right of the bubble).
   final String? audioKey;
+
+  /// The Worker reads [text] aloud when the icon is tapped (no bundled clip).
+  final bool speak;
 
   /// A pink bubble: the work was not valid (design M-C25).
   final bool isWarning;
@@ -432,6 +437,7 @@ class ClassTextBubble extends StatelessWidget {
                 ),
               ),
               if (audioKey != null) SpeakerButton(audioKey: audioKey!),
+              if (speak) SpeakerButton(speak: text),
             ],
           ),
         ),

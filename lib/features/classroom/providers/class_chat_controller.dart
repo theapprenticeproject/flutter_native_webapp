@@ -694,6 +694,7 @@ class ClassChatController extends ChangeNotifier {
     bool warning = false,
     bool status = false,
     String? audio,
+    bool speak = false,
   }) => _push(
     ClassChatMessage(
       id: _newId(),
@@ -705,6 +706,8 @@ class ClassChatController extends ChangeNotifier {
         if (warning) 'warning': true,
         if (status) 'status': true,
         'audio': ?audio,
+        if (speak)
+          'speak': true, // the Worker reads this text aloud (no bundled clip)
       },
     ),
   );
@@ -898,6 +901,7 @@ class ClassChatController extends ChangeNotifier {
       warning: true,
       status: true,
       audio: rules.reviewValid > 0 ? null : 'chatWrongSubmissionNoPoints',
+      speak: rules.reviewValid > 0,
     );
     _pushCheckpoint(
       stepId: 'NOT-VALID',
@@ -1151,7 +1155,7 @@ class ClassChatController extends ChangeNotifier {
   void _showQuizStartCheckpoint() {
     // TAP Buddy "writes" first (Figma M-C19 and M-C20, PM quiz_start.png).
     _scheduleAutoAdvance(stepPause.inMilliseconds, () {
-      _say(l.chatStartQuiz(_currentUnit.name));
+      _say(l.chatStartQuiz(_currentUnit.name), speak: true);
       _pushCheckpoint(
         stepId: 'QUIZ-START',
         image: null,
@@ -1329,6 +1333,7 @@ class ClassChatController extends ChangeNotifier {
           total,
           _accumulatedQuizPoints,
         ),
+        speak: true,
       );
     } else if (total > 0) {
       _say(
@@ -1338,6 +1343,7 @@ class ClassChatController extends ChangeNotifier {
           total,
           _accumulatedQuizPoints,
         ),
+        speak: true,
       );
     } else {
       _push(

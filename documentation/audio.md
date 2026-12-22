@@ -43,3 +43,14 @@ Every file name has a hash of the spoken text. A new word gives new hashes, so o
 - A language with no text of its own for a key gets no audio and no speaker icon (R-55).
 - Not covered: the activity title on the task card (from the course files), the AI helper replies and the feedback text. They are dynamic.
 - The API key is read from `GNANI_API_KEY` in the shell. Never write it in a file.
+
+## Voice for texts with numbers or names (from the Worker)
+
+Texts that change per child (quiz start and end, wrong submission with points) have no bundled clip. The speaker icon asks the Worker when the child taps:
+
+`POST /tts/speak` with the student token, body `{"text": "<cleaned text>", "language": "hi-IN" | "en-IN"}`. The reply is an MP3.
+
+- The app cleans the text with `speakText` first (same rules as the script).
+- The app keeps the answer in memory, so the same text is fetched once per visit.
+- Mark a bubble with `speak: true` in `_say(...)`. Hindi and English only.
+- Not done: the video reward card, the Ask TAP replies, and the backend feedback bubble.

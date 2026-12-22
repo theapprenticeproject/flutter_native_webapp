@@ -80,4 +80,38 @@ void main() {
     await pump(tester, locale: 'hi');
     expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget); // "a" only
   });
+
+  testWidgets('a dynamic bubble asks the Worker with the cleaned text', (
+    tester,
+  ) async {
+    final asked = <String>[];
+    final played = <String>[];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          audioIndexProvider.overrideWith((ref) async => {}),
+          speechUrlProvider.overrideWithValue((text, lang) async {
+            asked.add('$lang|$text');
+            return 'blob:x';
+          }),
+          clipEngineProvider.overrideWithValue((path, onEnded) {
+            played.add(path);
+            return () {};
+          }),
+        ],
+        child: MaterialApp(
+          locale: const Locale('hi'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: SpeakerButton(speak: 'अच्छा किया 🎉 *चैंप*'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byType(SpeakerButton));
+    await tester.pump();
+    expect(asked, ['hi-IN|अच्छा किया चैंप।']);
+    expect(played, ['blob:x']);
+  });
 }
