@@ -77,8 +77,24 @@ class HttpClient {
 
   /// Calls a route that answers a file (the voice route answers MP3). An error
   /// answer is the usual JSON envelope and throws an [ApiException].
-  // shortcut: no student token renewal here, add it if voice fails after 30 days.
+  /// An expired student token is renewed once, like [postApi].
   Future<Uint8List> postBytes(String path, {Map<String, dynamic>? body}) async {
+    try {
+      return await _postBytesOnce(path, body);
+    } on ApiException catch (e) {
+      if (e.code != 'UNAUTHORIZED' ||
+          path.startsWith('/auth/') ||
+          !await _renewStudentToken()) {
+        rethrow;
+      }
+      return _postBytesOnce(path, body);
+    }
+  }
+
+  Future<Uint8List> _postBytesOnce(
+    String path,
+    Map<String, dynamic>? body,
+  ) async {
     final response = await _dio.post<List<int>>(
       path,
       data: body,
