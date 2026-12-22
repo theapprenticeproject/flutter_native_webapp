@@ -839,7 +839,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String chatWaitingHi(String name) {
-    return 'Hey $name! 🥳🎉\nThanks for sending me your work.';
+    return 'अरे $name! 🥳🎉\nअपना काम भेजने के लिए शुक्रिया।';
   }
 
   @override
