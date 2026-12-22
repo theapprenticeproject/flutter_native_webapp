@@ -1173,4 +1173,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatIMadeThis => 'मैंने यह बनाया';
+
+  @override
+  String get classDragYourWork => 'अपना काम यहाँ खींचकर लाओ';
+
+  @override
+  String get classOr => 'या';
+
+  @override
+  String get classDropHere => 'यहाँ छोड़ो 📥';
 }

@@ -1000,6 +1000,10 @@ class ClassChatController extends ChangeNotifier {
   /// runs. The preview bubble shows it as "Sending… 60%" (design M-S-04).
   final uploadProgress = ValueNotifier<double?>(null);
 
+  /// A file is dragged over the page and the work card would take it (desktop,
+  /// Figma S-02): the whole chat column is highlighted.
+  final fileDragOver = ValueNotifier<bool>(false);
+
   /// The Worker said this work was sent before (a CONFLICT): no points card.
   bool _sentBefore = false;
 
@@ -1736,6 +1740,7 @@ class ClassChatController extends ChangeNotifier {
     }
     _pendingTimers.clear();
     uploadProgress.dispose();
+    fileDragOver.dispose();
     super.dispose();
   }
 }

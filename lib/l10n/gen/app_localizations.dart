@@ -2053,6 +2053,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I made this'**
   String get chatIMadeThis;
+
+  /// No description provided for @classDragYourWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag your work here'**
+  String get classDragYourWork;
+
+  /// No description provided for @classOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get classOr;
+
+  /// No description provided for @classDropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop it here 📥'**
+  String get classDropHere;
 }
 
 class _AppLocalizationsDelegate
