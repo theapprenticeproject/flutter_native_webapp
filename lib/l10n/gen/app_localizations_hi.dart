@@ -453,10 +453,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classKindPhoto => '📸 फ़ोटो';
 
   @override
-  String get classKindVideo => '🎥 Video';
+  String get classKindVideo => '🎥 वीडियो';
 
   @override
-  String get classKindPhotoVideo => '📸 Photo / 🎥 Video';
+  String get classKindPhotoVideo => '📸 फ़ोटो / 🎥 वीडियो';
 
   @override
   String get classHowToSubmit => 'How to submit';
@@ -1182,4 +1182,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get classDropHere => 'यहाँ छोड़ो 📥';
+
+  @override
+  String get classMakeAndSend => 'चैंप, अपना प्रोजेक्ट बनाओ और यहाँ भेजो 👇';
 }

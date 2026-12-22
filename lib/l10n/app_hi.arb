@@ -209,5 +209,8 @@
   "homeCourseNotReady": "तुम्हारा कोर्स अभी तैयार नहीं है। कृपया अपने टीचर को बताओ।",
   "classDragYourWork": "अपना काम यहाँ खींचकर लाओ",
   "classOr": "या",
-  "classDropHere": "यहाँ छोड़ो 📥"
+  "classDropHere": "यहाँ छोड़ो 📥",
+  "classMakeAndSend": "चैंप, अपना प्रोजेक्ट बनाओ और यहाँ भेजो 👇",
+  "classKindVideo": "🎥 वीडियो",
+  "classKindPhotoVideo": "📸 फ़ोटो / 🎥 वीडियो"
 }

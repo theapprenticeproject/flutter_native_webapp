@@ -1183,4 +1183,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get classDropHere => 'Drop it here 📥';
+
+  @override
+  String get classMakeAndSend => 'Champ, make your project and send it here 👇';
 }

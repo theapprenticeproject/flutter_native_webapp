@@ -426,7 +426,11 @@ class ClassChatController extends ChangeNotifier {
         stepId: step.stepId,
         sender: ClassChatSender.bot,
         contentType: ClassChatContentType.text,
-        text: _interpolate(step.displayText ?? ''),
+        // The flow file has English only. The work step's text is an app text, so
+        // it has Hindi (copy sheet M-S-01).
+        text: step.stepId == 'AF-006'
+            ? l.classMakeAndSend
+            : _interpolate(step.displayText ?? ''),
       ),
     );
     _awaitingInput = false;

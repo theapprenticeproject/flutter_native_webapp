@@ -2071,6 +2071,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drop it here 📥'**
   String get classDropHere;
+
+  /// No description provided for @classMakeAndSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Champ, make your project and send it here 👇'**
+  String get classMakeAndSend;
 }
 
 class _AppLocalizationsDelegate
