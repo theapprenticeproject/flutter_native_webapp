@@ -10,6 +10,7 @@ import '../../domain/tap_buddy/tap_buddy_provider.dart';
 import '../../l10n/l10n.dart';
 import '../text/first_name.dart';
 import '../widgets/app_primary_button.dart';
+import '../widgets/speaker_button.dart';
 import 'ask_tap_chat.dart';
 
 /// Opens the Ask TAP panel (design M-S-06). [screen] says where the student is
@@ -124,7 +125,10 @@ class _AskTapSheetState extends ConsumerState<AskTapSheet> {
                   children: [
                     Center(child: _TodayChip(label: l.askTapToday)),
                     const SizedBox(height: 12),
-                    _Bubble(text: l.askTapHello(firstName(widget.studentName))),
+                    _Bubble(
+                      text: l.askTapHello(firstName(widget.studentName)),
+                      speak: true,
+                    ),
                     for (final line in _chat.lines) _lineView(l, line),
                     if (_chat.sending) const _Bubble(text: '…'),
                     if (widget.fromActivity && _chat.answered) ...[
@@ -152,9 +156,9 @@ class _AskTapSheetState extends ConsumerState<AskTapSheet> {
 
   Widget _lineView(AppLocalizations l, AskTapLine line) => switch (line.kind) {
     AskTapLineKind.user => _Bubble(text: line.text, user: true),
-    AskTapLineKind.bot => _Bubble(text: line.text),
-    AskTapLineKind.busy => _Bubble(text: l.askTapBusy),
-    AskTapLineKind.failed => _Bubble(text: l.askTapFailed),
+    AskTapLineKind.bot => _Bubble(text: line.text, speak: true),
+    AskTapLineKind.busy => _Bubble(text: l.askTapBusy, speak: true),
+    AskTapLineKind.failed => _Bubble(text: l.askTapFailed, speak: true),
   };
 }
 
@@ -236,10 +240,14 @@ class _TodayChip extends StatelessWidget {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.text, this.user = false});
+  const _Bubble({required this.text, this.user = false, this.speak = false});
 
   final String text;
   final bool user;
+
+  /// TAP Buddy's bubbles show the speaker icon (Figma S-06): the Worker reads
+  /// the text aloud when it is tapped.
+  final bool speak;
 
   @override
   Widget build(BuildContext context) => Align(
@@ -256,7 +264,19 @@ class _Bubble extends StatelessWidget {
             : AppTheme.classroomMessageSurface,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Text(text, style: GoogleFonts.inter(fontSize: 14, height: 1.4)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Flexible(
+            child: Text(
+              text,
+              style: GoogleFonts.inter(fontSize: 14, height: 1.4),
+            ),
+          ),
+          if (speak) SpeakerButton(speak: text),
+        ],
+      ),
     ),
   );
 }
