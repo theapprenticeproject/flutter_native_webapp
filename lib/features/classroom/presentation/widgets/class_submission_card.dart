@@ -135,7 +135,11 @@ class _ClassSubmissionCardState extends State<ClassSubmissionCard> {
       _revealed = 1;
       _revealNext();
     }
-    if (widget.message.data['autoPick'] == true) {
+    // Only a phone opens the chooser by itself. A laptop's file dialog needs a
+    // fresh click: without one the browser blocks it and the button spins for
+    // ever. There the student taps "Add my work" on the card.
+    if (widget.message.data['autoPick'] == true &&
+        usesSourceSheet(defaultTargetPlatform)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final kind = SubmissionKindResolver.fromSubTypes(
           widget.message.data['subTypes'] as String? ?? '',
