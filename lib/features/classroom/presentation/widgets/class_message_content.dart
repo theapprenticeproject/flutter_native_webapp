@@ -191,7 +191,11 @@ class ClassCheckpointCard extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ClassTextBubble(text: message.text ?? '', isUser: false),
+            ClassTextBubble(
+              text: message.text ?? '',
+              isUser: false,
+              audioKey: message.data['audio'] as String?,
+            ),
             const SizedBox(height: 16),
             ClassResendCard(
               addLabel: buttonLabel,
@@ -227,6 +231,7 @@ class ClassCheckpointCard extends StatelessWidget {
         buttonLabel: buttonLabel,
         onPressed: () => controller.continueCheckpoint(action),
         fillAvailableHeight: fillAvailableHeight,
+        audioKey: message.data['audio'] as String?,
         hearAgain: action == 'video' && fillAvailableHeight,
         secondaryLabel: message.data['secondaryLabel'] as String?,
         onSecondary: () => controller.continueCheckpoint(

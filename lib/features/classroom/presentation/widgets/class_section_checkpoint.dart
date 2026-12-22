@@ -10,6 +10,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/audio/clip_audio.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
 import '../../../../shared/widgets/hear_again_button.dart';
+import '../../../../shared/widgets/speaker_button.dart';
 
 enum ClassSectionCheckpointKind { video, submission, quiz, finalWin, generic }
 
@@ -24,6 +25,7 @@ class ClassSectionCheckpoint extends StatelessWidget {
     this.secondaryLabel,
     this.onSecondary,
     this.hearAgain = false,
+    this.audioKey,
   });
 
   final ClassSectionCheckpointKind kind;
@@ -38,6 +40,9 @@ class ClassSectionCheckpoint extends StatelessWidget {
 
   /// The start page (Figma C01, M-C01): a pill under TAP Buddy that reads [text].
   final bool hearAgain;
+
+  /// The app text key of a bundled clip: a speaker icon under the text.
+  final String? audioKey;
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +93,7 @@ class ClassSectionCheckpoint extends StatelessWidget {
                   color: AppTheme.textColor,
                 ),
               ),
+              if (audioKey != null) SpeakerButton(audioKey: audioKey!),
               SizedBox(height: fillAvailableHeight ? 16 : 18),
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 343),

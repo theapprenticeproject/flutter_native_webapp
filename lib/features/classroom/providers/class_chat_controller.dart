@@ -1002,6 +1002,7 @@ class ClassChatController extends ChangeNotifier {
         text: l.chatFileTooBig,
         buttonLabel: l.chatSubmitAgain,
         action: 'submission_retry',
+        extra: {'audio': 'chatProTip'}, // the speaker icon (Figma C25)
       );
       return;
     } catch (e) {
