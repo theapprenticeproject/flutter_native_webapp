@@ -177,4 +177,40 @@ void main() {
       });
     },
   );
+
+  testWidgets('desktop: a 440 panel on the right, the page dimmed (S-06)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          tapBuddyRepositoryProvider.overrideWithValue(_FakeRepo()),
+          studentLanguageProvider.overrideWithValue('en'),
+        ],
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showAskTapSheet(
+                context,
+                studentName: 'Aarav Kumar',
+                screen: 'home',
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    final panel = tester.getRect(find.byType(AskTapSheet));
+    expect(panel.width, 440);
+    expect(panel.right, 1440);
+    expect(panel.height, 900);
+    final barrier = tester.widget<ModalBarrier>(find.byType(ModalBarrier).last);
+    expect(barrier.color, const Color(0x80000000));
+  });
 }
