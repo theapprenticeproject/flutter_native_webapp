@@ -882,7 +882,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String askTapHello(String name) {
-    return 'Hello $name!\nHow may I help you?';
+    return 'हेलो $name!\nबताओ, मैं कैसे मदद करूँ?';
   }
 
   @override

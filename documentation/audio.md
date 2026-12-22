@@ -14,7 +14,7 @@ Make or update clips: `GNANI_API_KEY=... python3 scripts/make_audio.py make --la
 
 `SpeakerButton` (`lib/shared/widgets/speaker_button.dart`) shows the icon top right of a bubble. It shows only when `index.json` has a clip for the text key in the app language (R-55). The chat controller gives a message its key with `_say(..., audio: 'chatKey')`. One clip plays at a time. A tap on another icon stops the first. A tap on the playing icon stops it, and a tap after that plays it again. Leaving the screen stops the sound.
 
-Not done yet: the Ask TAP sheet (`askTapHello`), and the "Pro tip" card (`chatProTip`), which is a card and not a bubble.
+Not done yet: the "Pro tip" card (`chatProTip`), which is a card and not a bubble.
 
 ## Cleaning the text for the voice
 
