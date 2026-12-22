@@ -902,5 +902,9 @@
   "classPhotosOption": "Photos",
   "chatIMadeThis": "I made this",
   "audioPlay": "Listen",
-  "audioStop": "Stop"
+  "audioStop": "Stop",
+  "classDragYourWork": "Drag your work here",
+  "classOr": "or",
+  "classDropHere": "Drop it here 📥",
+  "classMakeAndSend": "Champ, make your project and send it here 👇"
 }

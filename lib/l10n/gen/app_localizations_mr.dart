@@ -1180,4 +1180,16 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get audioStop => 'Stop';
+
+  @override
+  String get classDragYourWork => 'Drag your work here';
+
+  @override
+  String get classOr => 'or';
+
+  @override
+  String get classDropHere => 'Drop it here 📥';
+
+  @override
+  String get classMakeAndSend => 'Champ, make your project and send it here 👇';
 }

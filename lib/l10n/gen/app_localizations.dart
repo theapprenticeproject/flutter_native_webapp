@@ -2065,6 +2065,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop'**
   String get audioStop;
+
+  /// No description provided for @classDragYourWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag your work here'**
+  String get classDragYourWork;
+
+  /// No description provided for @classOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get classOr;
+
+  /// No description provided for @classDropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop it here 📥'**
+  String get classDropHere;
+
+  /// No description provided for @classMakeAndSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Champ, make your project and send it here 👇'**
+  String get classMakeAndSend;
 }
 
 class _AppLocalizationsDelegate
