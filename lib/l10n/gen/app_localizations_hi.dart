@@ -1149,6 +1149,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classHearAgain => 'ऑडियो सुनो 🔊';
 
   @override
+  String get classHearAgainAfter => 'फिर से सुनो 🔊';
+
+  @override
   String get classSpeaking => 'बोल रही है...';
 
   @override

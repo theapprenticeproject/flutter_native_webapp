@@ -54,3 +54,4 @@ Texts that change per child (quiz start and end, wrong submission with points) h
 - The app keeps the answer in memory, so the same text is fetched once per visit.
 - Mark a bubble with `speak: true` in `_say(...)`. Hindi and English only.
 - Not done: the video reward card, the Ask TAP replies, and the backend feedback bubble.
+- The start page (Figma C01, M-C01) has a pill under TAP Buddy (`HearAgainButton`): "Play audio" first, "Hear again" after the first tap. The Worker reads the start text. The Hindi for "Hear again" (`classHearAgainAfter`, "फिर से सुनो 🔊") is ours and needs product review: the copy sheet has Hindi only for "Play audio". The "Speaking" label and the pulse are not built.

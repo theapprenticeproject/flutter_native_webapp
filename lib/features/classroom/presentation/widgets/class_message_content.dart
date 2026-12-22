@@ -227,6 +227,7 @@ class ClassCheckpointCard extends StatelessWidget {
         buttonLabel: buttonLabel,
         onPressed: () => controller.continueCheckpoint(action),
         fillAvailableHeight: fillAvailableHeight,
+        hearAgain: action == 'video' && fillAvailableHeight,
         secondaryLabel: message.data['secondaryLabel'] as String?,
         onSecondary: () => controller.continueCheckpoint(
           message.data['secondaryAction'] as String? ?? '',

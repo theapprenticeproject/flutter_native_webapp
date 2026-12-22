@@ -877,11 +877,15 @@
   },
   "classHearAgain": "Play audio",
   "@classHearAgain": {
-    "description": "NOT IN THE APP YET (design M-C01 and M-D-03, Activity. Audio is later (R-17))"
+    "description": "The pill under TAP Buddy on the start page (Figma C01, M-C01): first label."
+  },
+  "classHearAgainAfter": "Hear again",
+  "@classHearAgainAfter": {
+    "description": "The same pill after the first tap (Figma C01, M-C01)."
   },
   "classSpeaking": "Speaking",
   "@classSpeaking": {
-    "description": "NOT IN THE APP YET (design M-C01 and M-D-03, Activity. Audio is later (R-17))"
+    "description": "Under TAP Buddy in the start page circle while a voice plays (Figma C01, M-C01)."
   },
   "chatReadyAddWork": "Ready? Add your work here 👇",
   "@chatReadyAddWork": {

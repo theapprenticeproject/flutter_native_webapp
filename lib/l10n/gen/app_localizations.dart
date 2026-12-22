@@ -2000,13 +2000,19 @@ abstract class AppLocalizations {
   /// **'+{points} points'**
   String homePointsPill(int points);
 
-  /// NOT IN THE APP YET (design M-C01 and M-D-03, Activity. Audio is later (R-17))
+  /// The pill under TAP Buddy on the start page (Figma C01, M-C01): first label.
   ///
   /// In en, this message translates to:
   /// **'Play audio'**
   String get classHearAgain;
 
-  /// NOT IN THE APP YET (design M-C01 and M-D-03, Activity. Audio is later (R-17))
+  /// The same pill after the first tap (Figma C01, M-C01).
+  ///
+  /// In en, this message translates to:
+  /// **'Hear again'**
+  String get classHearAgainAfter;
+
+  /// Under TAP Buddy in the start page circle while a voice plays (Figma C01, M-C01).
   ///
   /// In en, this message translates to:
   /// **'Speaking'**

@@ -1150,6 +1150,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get classHearAgain => 'Play audio';
 
   @override
+  String get classHearAgainAfter => 'Hear again';
+
+  @override
   String get classSpeaking => 'Speaking';
 
   @override
