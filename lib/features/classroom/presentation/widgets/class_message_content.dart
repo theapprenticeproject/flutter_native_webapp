@@ -128,14 +128,6 @@ class ClassCheckpointCard extends StatelessWidget {
         ),
       );
     }
-    if (message.data['resend'] == true) {
-      return ClassResendCard(
-        onAdd: () => controller.continueCheckpoint(action),
-        onLater: () => controller.continueCheckpoint(
-          message.data['secondaryAction'] as String? ?? '',
-        ),
-      );
-    }
     // Figma "Secondary Button/mobile-56": "Quiz" (M-C20), "Yes Yes Yes" (M-C26).
     if (action == 'results_points' || action == 'quiz_start') {
       // Desktop (Figma C20, 2189:11834): 360 x 80 at the left, radius 20, label
@@ -179,7 +171,6 @@ class ClassCheckpointCard extends StatelessWidget {
         action == 'submission' ||
         action == 'submission_retry' ||
         action == 'not_today' ||
-        action == 'send_again' ||
         action == 'quiz') {
       // Desktop (Figma S-08 v2.1, 2189:11455): a chat bubble, the drop zone, and a
       // "Not today" button, all in the chat (not a pop-up). The orb page stays for

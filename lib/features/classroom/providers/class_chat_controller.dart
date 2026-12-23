@@ -115,7 +115,6 @@ class ClassChatController extends ChangeNotifier {
 
   /// "Send again" is running: the next send replaces a not-valid one (R-76).
   bool _resending = false;
-  bool _autoPickResend = true;
   final VoidCallback? _onProgressSaved;
 
   LearnerStateModel _learnerState;
@@ -528,7 +527,9 @@ class ClassChatController extends ChangeNotifier {
     _videoRewardOpen = true;
   }
 
-  void _emitAssignmentStep(FlowStepModel step) {
+  /// [boxOnly]: only the upload box and "I'll do it later", after work that was
+  /// not valid (design C25 and M-C25). It goes away with the other status rows.
+  void _emitAssignmentStep(FlowStepModel step, {bool boxOnly = false}) {
     final assignment = _currentAssignment;
     if (assignment == null || assignment.steps.isEmpty) {
       _submissionAcceptedThisUnit = true;
@@ -553,7 +554,7 @@ class ClassChatController extends ChangeNotifier {
     _push(
       ClassChatMessage(
         id: _newId(),
-        stepId: step.stepId,
+        stepId: boxOnly ? 'NOT-VALID' : step.stepId,
         sender: ClassChatSender.bot,
         contentType: ClassChatContentType.submission,
         data: {
@@ -566,9 +567,7 @@ class ClassChatController extends ChangeNotifier {
           'submissionKind': kind.name,
           'stepNumber': 1,
           'stepTotal': 1,
-          // "Send again" came from an "Add my work" tap: open the picker at
-          // once, so the student does not see a second "Add my work" box.
-          'autoPick': _resending && _autoPickResend,
+          if (boxOnly) ...{'boxOnly': true, 'status': true},
         },
       ),
     );
@@ -651,6 +650,8 @@ class ClassChatController extends ChangeNotifier {
     _awaitingInput = false;
     _pendingAssignment = null;
     _pendingAssignmentStep = null;
+    // Rejected work sent later: back to Home, the quiz is already done.
+    if (_resending) return _leaveForLater();
     _submissionPostponed = true;
     _push(
       ClassChatMessage(
@@ -881,7 +882,7 @@ class ClassChatController extends ChangeNotifier {
     // work step, not the explanation again. Only the first time.
     if (startWithSendAgain && !_sentAgainOnOpen) {
       _sentAgainOnOpen = true;
-      _sendAgain(autoPick: false);
+      _sendAgain();
       return;
     }
     _dropStatus();
@@ -907,27 +908,24 @@ class ClassChatController extends ChangeNotifier {
       audio: rules.reviewValid > 0 ? null : 'chatWrongSubmissionNoPoints',
       speak: rules.reviewValid > 0,
     );
-    _pushCheckpoint(
-      stepId: 'NOT-VALID',
-      image: null,
-      text: '',
-      buttonLabel: l.classAddMyWork,
-      action: 'send_again',
-      secondaryAction: 'not_today',
-      extra: {'resend': true, 'status': true},
-    );
+    final assignment = _currentAssignment;
+    final step = _flow.step('AF-007');
+    if (step == null || assignment == null || assignment.steps.isEmpty) return;
+    _startResend(assignment.assignmentId);
+    _emitAssignmentStep(step, boxOnly: true);
   }
 
-  /// "Send again": a new upload, with a new slot and a new key.
-  ///
-  /// [autoPick]: open the picker at once (the tap was on "Add my work"). From the
-  /// project sheet it stays closed, so the student sees the page first.
-  void _sendAgain({bool autoPick = true}) {
-    final assignmentId = _currentAssignment?.assignmentId ?? '';
-    if (assignmentId.isEmpty || _resending) return; // a second tap
+  /// A new upload of rejected work, with a new slot and a new key.
+  void _startResend(String assignmentId) {
     _workSubmitter.startNewAttempt(assignmentId);
     _resending = true;
-    _autoPickResend = autoPick;
+  }
+
+  /// "Send again" on the project sheet: the whole work step.
+  void _sendAgain() {
+    final assignmentId = _currentAssignment?.assignmentId ?? '';
+    if (assignmentId.isEmpty) return;
+    _startResend(assignmentId);
     _runStep('AF-006');
   }
 
@@ -1298,9 +1296,6 @@ class ClassChatController extends ChangeNotifier {
         return;
       case 'results_done':
         unawaited(_finishResults());
-        return;
-      case 'send_again':
-        _sendAgain();
         return;
       case 'submission_retry':
         _messages.clear();
