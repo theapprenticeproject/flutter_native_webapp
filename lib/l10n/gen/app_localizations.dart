@@ -1013,7 +1013,7 @@ abstract class AppLocalizations {
   /// No description provided for @classPanelPieces1.
   ///
   /// In en, this message translates to:
-  /// **'1 piece open! 🎉\nSend your work to open piece 2'**
+  /// **'1 piece open! 🎉\nSend your work to open piece 2'**
   String get classPanelPieces1;
 
   /// No description provided for @classPanelPieces2.
@@ -1031,13 +1031,13 @@ abstract class AppLocalizations {
   /// No description provided for @classPanelOneQuiz.
   ///
   /// In en, this message translates to:
-  /// **'1 piece collected! 🎉\nFinish the quiz to get piece 2'**
+  /// **'1 piece collected! 🎉\nFinish the quiz to get piece 2'**
   String get classPanelOneQuiz;
 
   /// No description provided for @classPanelTwoSend.
   ///
   /// In en, this message translates to:
-  /// **'Halfway there! 2 pieces open\nAdd your work to open piece 3.'**
+  /// **'Halfway there! 2 pieces open\nAdd your work to open piece 3.'**
   String get classPanelTwoSend;
 
   /// No description provided for @classPanelJustOne.

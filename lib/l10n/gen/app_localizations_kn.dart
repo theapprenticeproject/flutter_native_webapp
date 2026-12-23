@@ -522,7 +522,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get classPanelPieces1 =>
-      '1 piece open! 🎉\nSend your work to open piece 2';
+      '1 piece open! 🎉\nSend your work to open piece 2';
 
   @override
   String get classPanelPieces2 => '2 of 4 pieces collected — halfway!';
@@ -532,11 +532,11 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get classPanelOneQuiz =>
-      '1 piece collected! 🎉\nFinish the quiz to get piece 2';
+      '1 piece collected! 🎉\nFinish the quiz to get piece 2';
 
   @override
   String get classPanelTwoSend =>
-      'Halfway there! 2 pieces open\nAdd your work to open piece 3.';
+      'Halfway there! 2 pieces open\nAdd your work to open piece 3.';
 
   @override
   String get classPanelJustOne =>
