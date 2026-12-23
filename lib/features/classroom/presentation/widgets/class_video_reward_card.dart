@@ -25,6 +25,8 @@ class ClassVideoRewardCard extends StatelessWidget {
 
   /// No button: the chat goes on by itself (product feedback 2026-12).
   final String? buttonLabel;
+
+  /// Null after the tap: the button stays, disabled.
   final VoidCallback? onContinue;
 
   /// The speaker icon at the top right of the text bubble (Figma M-C05, C05): the
@@ -91,7 +93,7 @@ class ClassVideoRewardCard extends StatelessWidget {
               ),
             ),
           ),
-          if (onContinue != null && buttonLabel != null) ...[
+          if (buttonLabel != null) ...[
             const SizedBox(height: 16),
             AppPrimaryButton(
               label: buttonLabel!,
@@ -167,7 +169,7 @@ class ClassVideoRewardCard extends StatelessWidget {
                 ),
               ),
             ),
-            if (onContinue != null && buttonLabel != null) ...[
+            if (buttonLabel != null) ...[
               const SizedBox(height: 14),
               // The Figma button is 343 wide (M-C05): it does not grow on a wide window.
               Center(

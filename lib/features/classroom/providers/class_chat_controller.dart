@@ -1259,6 +1259,16 @@ class ClassChatController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The button of this checkpoint was used: it stays in the thread, disabled.
+  void _markDone(String stepId) {
+    final i = _messages.indexWhere((m) => m.stepId == stepId);
+    if (i < 0) return;
+    _messages[i] = _messages[i].copyWith(
+      data: {..._messages[i].data, 'done': true},
+    );
+    notifyListeners();
+  }
+
   /// The student tapped the video.
   bool get videoWatched => _videoWatchedThisUnit;
 
@@ -1270,6 +1280,7 @@ class ClassChatController extends ChangeNotifier {
       case 'video_reward':
         if (!_videoRewardOpen) return; // a second tap
         _videoRewardOpen = false;
+        _markDone('VIDEO-CHECKPOINT');
         _runStep('AF-006');
         return;
       case 'submission':

@@ -288,7 +288,9 @@ class ClassCheckpointCard extends StatelessWidget {
         image: image,
         text: message.text ?? '',
         buttonLabel: buttonLabel,
-        onContinue: () => controller.continueCheckpoint(action),
+        onContinue: message.data['done'] == true
+            ? null
+            : () => controller.continueCheckpoint(action),
       );
     }
 

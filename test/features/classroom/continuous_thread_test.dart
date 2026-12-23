@@ -56,6 +56,8 @@ void main() {
       h.controller.continueCheckpoint(
         'video_reward',
       ); // a second tap does nothing
+      final reward = h.thread.firstWhere((m) => m.stepId == 'VIDEO-CHECKPOINT');
+      expect(reward.data['done'], isTrue, reason: 'Continue is disabled');
       await h.until(() => h.has('AF-007'));
       expect(h.thread.where((m) => m.stepId == 'AF-007'), hasLength(1));
       expect(h.has('AF-004'), isTrue, reason: 'the thread was cleared');
