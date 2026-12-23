@@ -147,6 +147,16 @@ class _ClassChatViewState extends ConsumerState<ClassChatView> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(
+      const AssetImage(ClassOfflineCard.art),
+      context,
+      onError: (_, _) {}, // no internet yet: the card shows without the picture
+    );
+  }
+
+  @override
   void dispose() {
     widget.controller.removeListener(_onControllerChanged);
     _scrollController.dispose();
