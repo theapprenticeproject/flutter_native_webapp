@@ -1181,6 +1181,165 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatIMadeThis => 'मैंने यह बनाया';
 
   @override
+  String get schoolFieldRequired => 'This field is required.';
+
+  @override
+  String get schoolEntryTitle => 'Sign in through your school';
+
+  @override
+  String get schoolEntryPrompt => 'Enter your school code.';
+
+  @override
+  String get schoolIdHint => 'School code';
+
+  @override
+  String get schoolClassTitle => 'अपना क्लास कोड डालो';
+
+  @override
+  String get schoolClassPrompt => 'अपने टीचर से 6 नंबर वाला कोड माँगो।';
+
+  @override
+  String get schoolClassNext => 'आगे बढ़ो';
+
+  @override
+  String get schoolClassForgotCode => 'कोड याद नहीं?';
+
+  @override
+  String get schoolClassConfirmPrompt => 'क्या यह तुम्हारी क्लास है?';
+
+  @override
+  String get schoolClassConfirmCheck => 'देखो, क्लास और टीचर का नाम सही है ना?';
+
+  @override
+  String get schoolClassConfirmYes => 'हाँ, यही मेरी क्लास है';
+
+  @override
+  String get schoolSearchTitle => 'तुम्हारा नाम क्या है?';
+
+  @override
+  String get schoolSearchPrompt => 'फिर लिस्ट में से अपना नाम चुनो।';
+
+  @override
+  String get schoolNameHint => 'Your first name';
+
+  @override
+  String get schoolSearchButton => 'Search';
+
+  @override
+  String get schoolConfirmTitle => 'क्या यह तुम हो?';
+
+  @override
+  String get schoolConfirmPrompt => 'आगे बढ़ने के लिए \'हाँ\' दबाओ।';
+
+  @override
+  String get schoolConfirmYes => 'हाँ, मैं ही हूँ!';
+
+  @override
+  String get schoolConfirmNo => 'Not me';
+
+  @override
+  String get schoolBackToClass => 'Back to classes';
+
+  @override
+  String get schoolAlreadyInClass =>
+      'This student is already signed in to another class. Please ask your teacher for help.';
+
+  @override
+  String get schoolSearchWholeSchool =>
+      'Not in this class? Search the whole school';
+
+  @override
+  String get schoolNoMatchAnywhere =>
+      'We couldn\'t find that name anywhere at this school.';
+
+  @override
+  String get schoolConfirmPromptWide =>
+      'We found this at your school, not in your class yet.';
+
+  @override
+  String get schoolSwitchSchool => 'Wrong school? Use a different code';
+
+  @override
+  String schoolDivisionLabel(String division) {
+    return 'Division $division';
+  }
+
+  @override
+  String get schoolAskTeacher => 'Ask your teacher for help';
+
+  @override
+  String get schoolNoMatchTitle => 'We couldn\'t find you';
+
+  @override
+  String get schoolNoMatchBody =>
+      'We couldn\'t find your name anywhere at this school. Please ask your teacher for help.';
+
+  @override
+  String get schoolTryAnotherName => 'Try another name';
+
+  @override
+  String get schoolThisIsMe => 'मैं ही हूँ!';
+
+  @override
+  String schoolJoinAsNewStudent(String className) {
+    return '$className में अपना नाम जोड़ो';
+  }
+
+  @override
+  String get schoolLanguageTitle => 'नमस्ते! मैं हूँ TAP Buddy';
+
+  @override
+  String get schoolLanguagePrompt => 'शुरू करने के लिए अपनी भाषा चुनो';
+
+  @override
+  String get schoolStart => 'शुरू करो';
+
+  @override
+  String get schoolHearAgain => 'ऑडियो सुनो 🔊';
+
+  @override
+  String get schoolTeacherSignIn => 'टीचर हैं? साइन इन करें';
+
+  @override
+  String get schoolRateLimitedTitle => 'चलो, थोड़ा आराम करते हैं';
+
+  @override
+  String get schoolRateLimitedBody =>
+      'अरे, इस कंप्यूटर पर बहुत बार कोशिश हो गई!';
+
+  @override
+  String get schoolRateLimitedBody2 => 'कोड पता नहीं? अपने टीचर से पूछो।';
+
+  @override
+  String get schoolRateLimitedReady => 'You can try again now';
+
+  @override
+  String get schoolClassCodeNotFound => 'यह कोड नहीं चला। अपने टीचर से पूछो।';
+
+  @override
+  String get schoolTryAgain => 'फिर से कोशिश करो';
+
+  @override
+  String schoolTryAgainIn(String clock) {
+    return '$clock में फिर से कोशिश करो';
+  }
+
+  @override
+  String get schoolTryAgainInLabel => 'इतनी देर बाद फिर से कोशिश करो:';
+
+  @override
+  String get schoolTypeAtLeastTwoLetters =>
+      'नीचे अपने नाम के कम से कम 2 अक्षर लिखो।';
+
+  @override
+  String schoolNoOneCalled(String query, String className) {
+    return '$className में \"$query\" नाम का कोई नहीं है।';
+  }
+
+  @override
+  String get schoolDidYouMean => 'क्या इनमें से कोई नाम तुम्हारा है?';
+
+  @override
   String get audioPlay => 'सुनो';
 
   @override
