@@ -92,6 +92,27 @@ void main() {
     expect(find.text('Back to activity'), findsNothing);
   });
 
+  testWidgets('desktop only: an emoji button adds to the message', (
+    tester,
+  ) async {
+    await _pump(tester);
+    expect(find.byTooltip('Emoji'), findsNothing);
+
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Hi ');
+    await tester.tap(find.byTooltip('Emoji'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('👍'));
+    await tester.pump();
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      'Hi 👍',
+    );
+  });
+
   testWidgets('the answers can be selected and copied', (tester) async {
     await tester.pumpWidget(
       ProviderScope(

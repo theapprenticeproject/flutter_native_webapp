@@ -571,6 +571,7 @@
       }
     }
   },
+  "askTapEmoji": "Emoji",
   "askTapHint": "Type here...",
   "askTapBusy": "I need a short rest 😅 Please ask me again in a little while.",
   "askTapFailed": "I could not answer right now. Please try again.",

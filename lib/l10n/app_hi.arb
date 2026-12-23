@@ -112,6 +112,7 @@
   "askTapSubtitle": "तुम्हारी पढ़ाई वाली दीदी",
   "askTapToday": "आज",
   "askTapHello": "हेलो {name}!\nबताओ, मैं कैसे मदद करूँ?",
+  "askTapEmoji": "इमोजी",
   "askTapHint": "यहाँ लिखो…",
   "askTapBack": "एक्टिविटी पर वापस जाओ",
   "chatQuizEnd": "आप बहुत होशियार हैं {name}!🤩\nआपने *{correct}/{total}* सवालों के सही जवाब दिए🥳 और कुल मिलाकर *{points} पॉइंट्स* कमाए🪙!😱💃\n\nशानदार चैंप!🙂",

@@ -887,6 +887,9 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
+  String get askTapEmoji => 'Emoji';
+
+  @override
   String get askTapHint => 'Type here...';
 
   @override

@@ -886,6 +886,9 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get askTapEmoji => 'इमोजी';
+
+  @override
   String get askTapHint => 'यहाँ लिखो…';
 
   @override

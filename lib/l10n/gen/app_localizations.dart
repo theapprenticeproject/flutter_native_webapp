@@ -1574,6 +1574,12 @@ abstract class AppLocalizations {
   /// **'Hello {name}!\nHow may I help you?'**
   String askTapHello(String name);
 
+  /// No description provided for @askTapEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji'**
+  String get askTapEmoji;
+
   /// No description provided for @askTapHint.
   ///
   /// In en, this message translates to:

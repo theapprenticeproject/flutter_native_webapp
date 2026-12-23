@@ -363,8 +363,9 @@ class _Bubble extends StatelessWidget {
 /// purple send button with an arrow that points right. The `+`, emoji and mic
 /// of the Figma are left out: Ask TAP takes text only (no attachments), the
 /// phone keyboard has emojis, and the WhatsApp browser has no speech input.
-// shortcut: no `+`, emoji or microphone (product bug #61). Add them when the
-// Worker takes attachments and speech to text is available.
+// Desktop has an emoji button.
+// shortcut: no `+` or microphone (product bug #61). Add them when the Worker
+// takes attachments and speech to text is available.
 class _InputBar extends StatelessWidget {
   const _InputBar({
     required this.controller,
@@ -402,6 +403,9 @@ class _InputBar extends StatelessWidget {
               style: AppText.bodyLarge(),
               decoration: InputDecoration(
                 hintText: hint,
+                suffixIcon: AppBreakpoints.isWide(context)
+                    ? _EmojiButton(controller: controller, enabled: enabled)
+                    : null,
                 hintStyle: AppText.bodyLarge(color: const Color(0xFF6E6E7A)),
                 counterText: '',
                 filled: true,
@@ -428,6 +432,100 @@ class _InputBar extends StatelessWidget {
           ),
         ],
       ),
+    ),
+  );
+}
+
+/// A few common emojis, for a computer: a phone keyboard has its own.
+// shortcut: a fixed list, no search. Use an emoji package if children need all.
+class _EmojiButton extends StatelessWidget {
+  const _EmojiButton({required this.controller, required this.enabled});
+
+  final TextEditingController controller;
+  final bool enabled;
+
+  static const _emojis = [
+    '😀',
+    '😄',
+    '😂',
+    '😊',
+    '😍',
+    '🤩',
+    '😎',
+    '🤔',
+    '😕',
+    '😢',
+    '😮',
+    '😴',
+    '👍',
+    '👎',
+    '👏',
+    '🙏',
+    '🙌',
+    '💪',
+    '❤️',
+    '🔥',
+    '⭐',
+    '🎉',
+    '✅',
+    '❓',
+    '🎨',
+    '📷',
+    '🎥',
+    '📚',
+    '💡',
+    '🚀',
+  ];
+
+  /// Puts [emoji] where the cursor is. The field's limit of 300 still holds.
+  void _insert(String emoji) {
+    final text = controller.text;
+    final selection = controller.selection.isValid
+        ? controller.selection
+        : TextSelection.collapsed(offset: text.length);
+    final next = text.replaceRange(selection.start, selection.end, emoji);
+    if (next.characters.length > 300) return;
+    controller.value = TextEditingValue(
+      text: next,
+      selection: TextSelection.collapsed(
+        offset: selection.start + emoji.length,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => MenuAnchor(
+    menuChildren: [
+      SizedBox(
+        width: 288,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Wrap(
+            children: [
+              for (final emoji in _emojis)
+                InkWell(
+                  onTap: () => _insert(emoji),
+                  borderRadius: BorderRadius.circular(8),
+                  child: SizedBox(
+                    width: 44,
+                    height: 44,
+                    child: Center(
+                      child: Text(emoji, style: const TextStyle(fontSize: 24)),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ],
+    builder: (context, menu, _) => IconButton(
+      tooltip: context.l10n.askTapEmoji,
+      onPressed: enabled
+          ? () => menu.isOpen ? menu.close() : menu.open()
+          : null,
+      // The emoji itself as the icon: the app's icon set has none.
+      icon: const Text('😊', style: TextStyle(fontSize: 22)),
     ),
   );
 }
