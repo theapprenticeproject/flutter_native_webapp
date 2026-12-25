@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class AppTheme {
+import 'app_text.dart';
 
+class AppTheme {
   static const Color imageBgColor = Color(0xFFE8E8FB);
   static const Color buttonColor = Color(0xFF5B5BD6);
   static const Color bgColor = Color(0xFFFFFFFF);
@@ -26,7 +27,7 @@ class AppTheme {
   static const Color imagePlaceholder = Color(0xFFB9BBC8);
   static const Color subtleShadow = Color(0xFF000000);
 
-  static const Color borderColor = Color(0xFFE1E2EA);
+  static const Color borderColor = Color(0xFFDEDEE3); // Figma "border"
   static const Color dividerColor = Color(0xFFD9DAE4);
   static const Color mutedText = Color(0xFF777887);
   static const Color faintText = Color(0xFF8E8E9F);
@@ -34,9 +35,8 @@ class AppTheme {
 
   static const Color pointColor = Color(0xFFF4A22E);
   static const Color pointBg = Color(0xFFFFEBCF);
-  static const Color gemBg = Color(0xFFE8E5FF);
-  static const Color streakColor = Color(0xFF24A866);
-  static const Color streakBg = Color(0xFFDFF5E8);
+  static const Color softLavender = Color(0xFFE8E5FF);
+  static const Color successGreen = Color(0xFF24A866);
   static const Color successBubble = Color(0xFFE0F2E6);
   static const Color chatSuccessBubble = Color(0xFFE8FAF1);
   static const Color successText = Color(0xFF0F5132);
@@ -54,23 +54,11 @@ class AppTheme {
         onPrimary: Colors.white,
         onSurface: textColor,
       ),
-      textTheme: TextTheme(
-
-        headlineLarge: GoogleFonts.inter(
-          fontSize: 28,
-          fontWeight: FontWeight.w700,
-          color: textColor,
-          height: 36 / 28,
-          letterSpacing: -0.005 * 28,
-        ),
-
-        bodyLarge: GoogleFonts.inter(
-          fontSize: 18,
-          fontWeight: FontWeight.w400,
-          color: subheadingColor,
-          height: 27 / 18,
-          letterSpacing: 0,
-        ),
+      textTheme: AppText.textTheme(),
+      // Figma: every bottom sheet is white. Material 3 tints it lavender otherwise.
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(

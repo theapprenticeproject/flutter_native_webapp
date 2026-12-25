@@ -157,58 +157,28 @@ class LocalCache {
     await _indexBox.deleteAll(keys);
   }
 
-  List<Map<String, dynamic>>? getProfilesIndex(String phone) =>
-      getForeverList(CacheKeys.profilesIndex(phone), (json) => json);
-
-  Future<void> setProfilesIndex(
-    String phone,
-    List<Map<String, dynamic>> profiles,
-  ) async {
-    await setForeverRawList(CacheKeys.profilesIndex(phone), profiles);
-  }
-
-  Future<void> mergeIntoProfilesIndex(
-    String phone,
-    List<Map<String, dynamic>> profiles,
-  ) async {
-    if (profiles.isEmpty) return;
-    final existing = getProfilesIndex(phone) ?? const [];
-    final byLearnerId = {
-      for (final p in existing)
-        if (p['learner_id'] != null) p['learner_id'] as String: p,
-    };
-    for (final p in profiles) {
-      final learnerId = p['learner_id'] as String?;
-      if (learnerId == null) continue;
-      byLearnerId[learnerId] = p;
+  /// Bundled files (course list, course files, chat flow) are also saved here.
+  /// A browser that ran an older build would keep the old copies forever and
+  /// ignore the new files, for example a new course. So saved copies from
+  /// another build are dropped. The student's progress is never touched. A
+  /// build with no stamp (not made by `scripts/build_web.sh`) always drops them.
+  Future<void> dropContentFromOtherBuilds(String build) async {
+    final sameBuild =
+        !build.startsWith('unknown') &&
+        getForeverRaw(_contentBuildKey)?['build'] == build;
+    if (sameBuild) return;
+    for (final prefix in CacheKeys.bundledContentPrefixes) {
+      await deletePrefix(prefix);
     }
-    await setProfilesIndex(phone, byLearnerId.values.toList(growable: false));
+    await setForeverRaw(_contentBuildKey, {'build': build});
   }
 
-  Future<void> patchProfilesIndexRow(
-    String phone,
-    String learnerId,
-    Map<String, dynamic> Function(Map<String, dynamic> row) patch,
-  ) async {
-    final existing = getProfilesIndex(phone);
-    if (existing == null) return;
-    final idx = existing.indexWhere((p) => p['learner_id'] == learnerId);
-    if (idx == -1) return;
-    final updated = List<Map<String, dynamic>>.from(existing);
-    updated[idx] = patch(Map<String, dynamic>.from(updated[idx]));
-    await setProfilesIndex(phone, updated);
-  }
+  static const String _contentBuildKey = 'v2:content_build';
 
   Future<void> invalidateLearner(String learnerId) async {
     await delete(CacheKeys.learnerState(learnerId));
     await delete(CacheKeys.achievements(learnerId));
     await delete(CacheKeys.activityProgress(learnerId));
-    await delete(CacheKeys.weeklyWatchWindow(learnerId));
-  }
-
-  Future<void> invalidateRosterAndProfiles(String phone) async {
-    await deletePrefix(CacheKeys.rosterIndex(phone).replaceAll(':index', ''));
-    await deletePrefix(CacheKeys.profilesIndex(phone).replaceAll(':index', ''));
   }
 
   Future<void> clearAll() async {

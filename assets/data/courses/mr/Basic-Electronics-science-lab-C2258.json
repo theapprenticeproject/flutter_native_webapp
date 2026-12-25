@@ -7,6 +7,7 @@
   "desc": "A test description about the course. To Test the description field about the course. I don't know what more to right. But still I need to right something right? Why course Descriptions are so long? Who reads it anyway",
   "units": [
     {
+      "uid": "LU-DUMMY-C2258-U01",
       "nm": "LEDs Speak Emotions 💡",
       "desc": "LED",
       "rwc": "Diy Card, LED, Coin Cell",
@@ -14,6 +15,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U01-V01",
           "id": 61,
           "nm": "Can LEDs express your emotions? 💡",
           "desc": "--- विद्यार्थी कागदी सर्किट्स तयार करू शकतील आणि तंत्रज्ञानात स्थिरता कशी वापरू शकतात हे शिकतील. ते विजेच्या, सर्किट्सच्या आणि इलेक्ट्रॉनिक्सच्या मूलभूत गोष्टींच्या शिकण्याच्या नाविन्यपूर्ण पद्धती ओळखतील आणि त्यामुळे गुणवत्तापूर्ण शिक्षणाच्या एसडीजी ४साठी योगदान देतील.",
@@ -22,10 +24,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U01",
         "id": 62,
         "nm": "Can copper light a card? 💡",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U01-Q01",
             "q": "या स्क्रिप्टमध्ये मुलांना काय तयार करायला प्रोत्साहित केले जाते?",
             "opts": {
               "1": "A birthday cake",
@@ -35,6 +39,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U01-Q02",
             "q": "एलईडी कार्ड प्रकल्पात कॉपर टेप का वापरली जाते?",
             "opts": {
               "1": "To add weight to the card",
@@ -44,6 +49,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U01-Q03",
             "q": "रोबोट डिझाइन असलेल्या कार्डवर एलईडी कुठे ठेवली पाहिजे?",
             "opts": {
               "1": "On the robot's arm",
@@ -53,6 +59,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U01-Q04",
             "q": "जर एलईडी चमकत नसेल, तर प्रथम कोणती समस्या सोडवण्याची पायरी घ्यावी?",
             "opts": {
               "1": "Check the LED connections to the coin cell",
@@ -62,6 +69,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U01-Q05",
             "q": "कार्ड दाबल्यावर एलईडी चमकण्यासाठी तुम्ही कसे सुनिश्चित करू शकता?",
             "opts": {
               "1": "Make sure the circuit is completed by pressing the side",
@@ -74,6 +82,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U01-A01",
           "id": "Build-a-Glowing-LED-Card-💡-Basic",
           "seq": 57,
           "nm": "Glowing Card",
@@ -125,6 +134,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U02",
       "nm": "Lamp and Fan Born 🔌",
       "desc": "DC Motors",
       "rwc": "Breadboard, Resistor, LED, Battery, Switch, Motor",
@@ -132,6 +142,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U02-V01",
           "id": 62,
           "nm": "Can one circuit light and fan? 🔌",
           "desc": "--- विद्यार्थी बेसिक इलेक्ट्रॉनिक्स आयटम्स वापरून एक अभ्यासाचा दिवा आणि पंखा तयार करतील।",
@@ -140,15 +151,18 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U02",
         "id": 63,
         "nm": "Can light control a lamp? 🔦",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U02-Q01",
             "q": "स्टडी लॅम्प + फॅन प्रोजेक्टमध्ये प्रकाश देण्यासाठी कोणता घटक वापरला जातो?",
             "opts": { "1": "LED", "2": "Fluorescent tube", "3": "Incandescent bulb" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U02-Q02",
             "q": "स्क्रिप्टमध्ये वर्णन केलेल्या प्रोजेक्टमधील डीसी मोटरचा मुख्य उद्देश काय आहे?",
             "opts": {
               "1": "To generate electricity",
@@ -158,6 +172,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U02-Q03",
             "q": "सर्किटमध्ये रेसिस्टर कसा जोडला जातो?",
             "opts": {
               "1": "Between the motor and the battery",
@@ -167,6 +182,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U02-Q04",
             "q": "जर एलईडी चमकत नसेल तर कोणती संभाव्य समस्या असू शकते?",
             "opts": {
               "1": "The switch is turned on",
@@ -176,6 +192,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U02-Q05",
             "q": "जर फॅन चालू आहे पण लाईट चालू नाही, तर कोणती संभाव्य समस्या तपासायला हवी?",
             "opts": {
               "1": "The fan blade might be loose",
@@ -188,6 +205,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U02-A01",
           "id": "Build-a-Study-Lamp-and-Fan-🔌-Remedial",
           "seq": 58,
           "nm": "Study Lamp+Fan",
@@ -239,6 +257,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U03",
       "nm": "Darkness Triggers Light 🌑",
       "desc": "LDR",
       "rwc": "Ldr, Transistor, LED, Resistors, Wires, Battery",
@@ -246,6 +265,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U03-V01",
           "id": 63,
           "nm": "Can darkness flip a switch? 🌑",
           "desc": "विद्यार्थी प्रकाश सेन्सर्स आणि मूलभूत इलेक्ट्रॉनिक्स वापरून एक स्वयंचलित स्ट्रीटलाइट प्रणाली तयार करतील. या हातों-ऑन प्रोजेक्टद्वारे, ते शिकतील की स्मार्ट पायाभूत सुविधा ऊर्जा वाया जाणे कसे कमी करू शकते आणि शहरी जीवन कसे सुधारू शकते. हे त्यांना सेन्सर-आधारित ऑटोमेशनचा नूतनीकरणीय संसाधनांवर होणारा परिणाम समजून घेण्यास मदत करते, जे एसडीजी ७ (स्वस्त आणि स्वच्छ ऊर्जा) आणि एसडीजी ११ (शाश्वत शहरे आणि समुदाय) ला समर्थन देते.",
@@ -254,15 +274,18 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U03",
         "id": 64,
         "nm": "Can darkness switch lights on? 🌃",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U03-Q01",
             "q": "स्मार्ट स्ट्रीट लाइट सिस्टीममध्ये प्रकाश पातळी ओळखण्यासाठी कोणता घटक वापरला जातो?",
             "opts": { "1": "LED", "2": "Transistor", "3": "LDR" },
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U03-Q02",
             "q": "स्ट्रीट लाइट्स दिवसा आपोआप बंद होणे फायदेशीर का आहे?",
             "opts": {
               "1": "It makes the street lights last longer",
@@ -272,16 +295,19 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U03-Q03",
             "q": "एलडीआरवरील प्रकाश कमी झाल्यास एलईडीस काय होते?",
             "opts": { "1": "The LED turns ON", "2": "The LED turns OFF", "3": "The LED blinks" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U03-Q04",
             "q": "जर एका शहरातील स्ट्रीट लाइट्स रात्री आपोआप चालू होत नसतील, तर संभाव्य समस्यांसाठी कोणता घटक प्रथम तपासावा?",
             "opts": { "1": "Battery", "2": "LDR", "3": "Wires" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U03-Q05",
             "q": "एका विद्यार्थ्याने सर्किट बनवताना लक्षात घेतले की एलईडी रात्री चालू होत नाही. याचे संभाव्य कारण काय असू शकते?",
             "opts": {
               "1": "The battery is overcharged",
@@ -294,6 +320,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U03-A01",
           "id": "Build-Automatic-Street-Lights-🌑-Basic",
           "seq": 59,
           "nm": "Automatic Street Lights",
@@ -345,6 +372,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U04",
       "nm": "Buttons Control Traffic 🚦",
       "desc": "Parallel Circuits",
       "rwc": "Motor, Wire, Battery, Switch, Tape, Glue, Cardboard, Scale, Pencil, Scissors",
@@ -352,6 +380,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U04-V01",
           "id": 64,
           "nm": "Can buttons control traffic lights? 🚦",
           "desc": "विद्यार्थी ट्रॅफिक लाईट सर्किट तयार करतील. सर्किटमध्ये तीन एलईडीज असतील, लाल, पिवळा आणि हिरवा. ते तीन पुश बटणांचा वापर करून वैयक्तिक एलईडीज चालू आणि बंद करतील.",
@@ -360,10 +389,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U04",
         "id": 65,
         "nm": "Can a button control traffic? 🚦",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U04-Q01",
             "q": "मॅन्युअल ट्रॅफिक सिस्टीममध्ये वापरलेले एलईडीचे रंग कोणते आहेत?",
             "opts": {
               "1": "Red, Blue, Green",
@@ -373,6 +404,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U04-Q02",
             "q": "स्क्रिप्टमध्ये वर्णन केलेल्या सर्किटमध्ये तुम्ही बटण दाबल्यास काय होते?",
             "opts": {
               "1": "The corresponding LED turns on",
@@ -382,11 +414,13 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U04-Q03",
             "q": "सर्किटमध्ये करंट सप्लाय मर्यादित करण्यासाठी कोणता घटक वापरला जातो?",
             "opts": { "1": "Transistor", "2": "Resistor", "3": "Capacitor" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U04-Q04",
             "q": "जर लाल एलईडी चालू होत नसेल, तर तुमच्या सर्किटमध्ये काय समस्या असू शकते?",
             "opts": {
               "1": "The resistor is connected to the yellow LED",
@@ -396,6 +430,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U04-Q05",
             "q": "जर तुम्हाला हिरवा एलईडी बटण सोडल्यानंतरही चालू ठेवायचा असेल तर तुम्ही सेटअप कसा बदलू शकता?",
             "opts": {
               "1": "Connect a second push button in parallel with the green LED",
@@ -408,6 +443,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U04-A01",
           "id": "Build-a-Manual-Traffic-Simulator-🚦-Remedial",
           "seq": 60,
           "nm": "Traffic simulator",
@@ -459,6 +495,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U05",
       "nm": "Plants Get Their Light 🌿",
       "desc": "LDR",
       "rwc": "Ldr, Transistor, LED, Resistors, Wires, Battery",
@@ -466,6 +503,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U05-V01",
           "id": 65,
           "nm": "Can a plant get auto-light? 🌿",
           "desc": "विद्यार्थी एक स्वयंचलित एलईडी प्रणाली तयार करतील जी सूर्यप्रकाश कमी असताना रोपांचे कुंडे प्रकाशित करते.",
@@ -474,10 +512,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U05",
         "id": 66,
         "nm": "Can darkness trigger a light? 🌙",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U05-Q01",
             "q": "स्क्रिप्टमध्ये वर्णन केलेल्या स्मार्ट सिस्टीम तयार करण्यासाठी कोणते घटक आवश्यक आहेत?",
             "opts": {
               "1": "Capacitors, diodes, resistors, and a solar panel.",
@@ -487,6 +527,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U05-Q02",
             "q": "प्रकाश कमी झाल्यावर एलडीआरचा रेझिस्टन्स काय होतो?",
             "opts": {
               "1": "The resistance increases.",
@@ -496,6 +537,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U05-Q03",
             "q": "स्मार्ट सिस्टीममध्ये एलईडी कसे जोडले जाते?",
             "opts": {
               "1": "The anode to the collector of the transistor and the cathode to the positive terminal of the battery.",
@@ -505,11 +547,13 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U05-Q04",
             "q": "जर तुम्हाला बागेत रात्री आपोआप दिवे चालू करणारी यंत्रणा बसवायची असेल, तर प्रकाशातील बदल ओळखण्यासाठी कोणता घटक आवश्यक आहे?",
             "opts": { "1": "LDR (Light Dependent Resistor).", "2": "Battery.", "3": "Transistor." },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U05-Q05",
             "q": "स्मार्ट होम सेटअपमध्ये ऊर्जा बचत सुनिश्चित करण्यासाठी, इनडोअर लाईटिंगला जोडलेल्या वर्णन केलेल्या सिस्टीमचा काय रोल आहे?",
             "opts": {
               "1": "It requires manual operation to turn lights on and off.",
@@ -522,6 +566,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U05-A01",
           "id": "Build-an-Automatic-Plant-Light-🌿-Intermediate",
           "seq": 61,
           "nm": "Automatic Plant Light",
@@ -573,6 +618,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U06",
       "nm": "Motor Lifts the Weight 🏗️",
       "desc": "Mechanical Advantage, Pulley System Efficiency, Rotational Force, Torque, Data Analysis, Design Refinement",
       "rwc": "Tape, Battery, Switch, Motor, A Small Object",
@@ -580,6 +626,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U06-V01",
           "id": 66,
           "nm": "Can a motor lift objects? 🏗️",
           "desc": "--- विद्यार्थी मोटराइज्ड पुली चॅलेंजमधील अंतिम बांधकाम आणि कार्यक्षमता डेटा विश्लेषित करतात. ते प्रणालीची कार्यक्षमता मूल्यांकित करतात, पुलीद्वारे मिळवलेला यांत्रिक लाभ तपासतात आणि मोटरची सैद्धांतिक वि. वास्तविक उचलण्याची क्षमता गणित करतात. ते एक अंतिम डिझाइन सुधारणा सुचवतील आणि त्याचे समर्थन करतील.",
@@ -588,15 +635,18 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U06",
         "id": 67,
         "nm": "Can a motor lift things up? 🏋️",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U06-Q01",
             "q": "पुली सिस्टीममधील मोटर कोणत्या प्रकारचा मोशन करते?",
             "opts": { "1": "Linear motion", "2": "Rotational motion", "3": "Oscillatory motion" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U06-Q02",
             "q": "स्क्रिप्टमध्ये वर्णन केलेल्या पुली सिस्टीममधील मोटरचे मुख्य कार्य काय आहे?",
             "opts": {
               "1": "To convert electrical energy into rotational motion",
@@ -606,11 +656,13 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U06-Q03",
             "q": "पुली सिस्टीम नियंत्रित करण्यासाठी कोणता घटक मोटर आणि बॅटरी दोघांनाही जोडला पाहिजे?",
             "opts": { "1": "Pulley wheel", "2": "Switch", "3": "Rubber bands" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U06-Q04",
             "q": "जर तुमच्याकडे घरी फक्त पेन्सिल आणि बाटली असेल, तर पुली सिस्टीम तयार करण्यासाठी त्यांचा संभाव्य उपयोग काय होऊ शकतो?",
             "opts": {
               "1": "To replace the battery",
@@ -620,6 +672,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U06-Q05",
             "q": "वस्तू उचलताना मोटराइज्ड पुली कोणती समस्या सोडवते?",
             "opts": {
               "1": "It simplifies lifting by using electrical energy",
@@ -632,6 +685,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U06-A01",
           "id": "Build-a-Motorised-Pulley-System-🏗️-Remedial",
           "seq": 62,
           "nm": "Motorised pulley",
@@ -683,6 +737,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U07",
       "nm": "Coin Cell Glows Small 🔋",
       "desc": "Coin Cell Power Source, Low-Voltage Circuitry, Power Source Comparison, Miniaturization, Safe Current Limiting",
       "rwc": "Resistor, LED, Wire, Battery, Tape, Cardboard",
@@ -690,6 +745,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U07-V01",
           "id": 67,
           "nm": "Can one cell light badges? 🔋",
           "desc": "विद्यार्थी ३व्ही नाणे सेलचा वापर करून एक एलईडी चालवतील ज्यासाठी ४७० ओम (सुरक्षित, दीर्घायुष्य) प्रतिरोधकाचा वापर केला आहे. एक लहान \"बॅज\" तयार करा: नाणे सेलला मागे चिकटवा, वायर एलईडी च्या पायांवर लावा. ९व्ही आवृत्तीच्या तुलनेत प्रकाशाची तिव्रता तुलना करा.",
@@ -698,15 +754,18 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U07",
         "id": 68,
         "nm": "Can a badge actually glow? ✨",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U07-Q01",
             "q": "स्क्रिप्टमध्ये मिनी LED बॅजला पॉवर देण्यासाठी काय वापरले जाते?",
             "opts": { "1": "A 5V USB charger", "2": "A 3V coin cell", "3": "A 12V car battery" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U07-Q02",
             "q": "९V बॅटरीशी जोडलेले LED ३V कॉइन सेलशी जोडलेल्या LED पेक्षा अधिक चमकदार का दिसते?",
             "opts": {
               "1": "Because the LED is larger",
@@ -716,6 +775,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U07-Q03",
             "q": "LED बॅज प्रोजेक्टमध्ये इलेक्ट्रिकल टेप वापरण्याचे उद्दिष्ट काय आहे?",
             "opts": {
               "1": "To change the color of the LED",
@@ -725,6 +785,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U07-Q04",
             "q": "जर एखाद्या विद्यार्थ्याला एका बॅटरीवर अधिक काळ टिकणारा बॅज बनवायचा असेल, तर त्यांना कोणत्या घटकाचा पुनर्विचार करावा?",
             "opts": {
               "1": "The type of battery used",
@@ -734,6 +795,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U07-Q05",
             "q": "एखादा विद्यार्थी लक्षात घेतो की त्यांचा LED बॅज लाइट होत नाही. स्क्रिप्टच्या आधारे त्याने प्रथम काय तपासावे?",
             "opts": {
               "1": "If the cardboard shape is correct",
@@ -746,6 +808,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U07-A01",
           "id": "Build-a-Coin-Cell-Gadget-🔋-Intermediate",
           "seq": 63,
           "nm": "Coin cell gadget",
@@ -797,6 +860,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U08",
       "nm": "Tank Signals Its Full 💧",
       "desc": "Touch Sensor",
       "rwc": "Breadboard, Resistor, LED, Battery, Transistor, Cardboard",
@@ -804,6 +868,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U08-V01",
           "id": 68,
           "nm": "Can a finger sense water? 💧",
           "desc": "स्पर्श (ओला बोट) आणि एलईडीज् वापरून \"टँक\" पूर्ण झाल्यावर दाखवण्यासाठी पाणी पातळी सेन्सरची निर्मिती करा.",
@@ -812,10 +877,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U08",
         "id": 69,
         "nm": "Is your water tank full? 💧",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U08-Q01",
             "q": "स्क्रिप्टमध्ये चर्चिलेल्या पाणी पातळी शोधकाचा प्राथमिक उद्देश काय आहे?",
             "opts": {
               "1": "To improve the taste of water",
@@ -825,6 +892,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U08-Q02",
             "q": "स्क्रिप्टनुसार पाणी पातळी शोधक तयार करणे का महत्वाचे आहे?",
             "opts": {
               "1": "It accelerates water flow in pipes",
@@ -834,11 +902,13 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U08-Q03",
             "q": "पाण्याशी संपर्क साधण्यासाठी अ‍ॅक्टिव्हिटीमध्ये कोणता घटक वापरला जातो?",
             "opts": { "1": "A wet finger", "2": "A piece of cloth", "3": "A pencil" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U08-Q04",
             "q": "जर तुम्हाला लक्षात आले की टाकी पूर्ण झाल्यावर LED चालू होत नाही, तर सेटअप सूचनांनुसार तुम्ही प्रथम काय तपासले पाहिजे?",
             "opts": {
               "1": "Replace the LED with a new one",
@@ -848,6 +918,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U08-Q05",
             "q": "समजा मोटर वस्तू उचलत नाही तशी अपेक्षित आहे. संभाव्य उपाय काय असू शकतो?",
             "opts": {
               "1": "Remove the battery and use direct current from a power outlet",
@@ -860,6 +931,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U08-A01",
           "id": "Build-a-Water-Level-Indicator-💧-Remedial",
           "seq": 64,
           "nm": "Water Level Indicator",
@@ -911,6 +983,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U09",
       "nm": "Knob Dims the Torch 🔦",
       "desc": "Current Control, Ohm's Law Application",
       "rwc": "Potentiometer, LED, Battery, Resistor",
@@ -918,6 +991,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U09-V01",
           "id": 69,
           "nm": "Can a knob dim light? 🔦",
           "desc": "विद्यार्थी त्यांच्या मागील विभागांमध्ये विकसित झालेल्या पोटेंशियोमीटर ज्ञानाची चाचणी घेतील.",
@@ -926,15 +1000,18 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U09",
         "id": 70,
         "nm": "Can you control light brightness? 🔆",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U09-Q01",
             "q": "स्क्रिप्टमध्ये टॉर्चचा प्रकाश कमी-जास्त करण्यासाठी कोणता घटक मदत करतो?",
             "opts": { "1": "Resistor", "2": "Potentiometer", "3": "Breadboard" },
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U09-Q02",
             "q": "स्क्रिप्टनुसार टॉर्च सर्किटमध्ये पोटेंशियोमीटरचे मुख्य कार्य काय आहे?",
             "opts": {
               "1": "To supply power",
@@ -944,11 +1021,13 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U09-Q03",
             "q": "तुमच्याकडे जंपर वायरशिवाय सर्व घटक आहेत, तर स्क्रिप्टनुसार तुम्ही त्याऐवजी काय वापरू शकता?",
             "opts": { "1": "Simple connecting wires", "2": "Resistor", "3": "Breadboard" },
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U09-Q04",
             "q": "स्क्रिप्टमध्ये वर्णन केलेल्या DIY टॉर्चचा प्रकाश बदलायचा असल्यास तुम्ही काय करावे?",
             "opts": {
               "1": "Use a different resistor",
@@ -958,6 +1037,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U09-Q05",
             "q": "स्क्रिप्टमधील सूचनांचे पालन केल्यानंतर तुमचे एलईडी प्रकाशत नसेल, तर कोणती समस्या असू शकते?",
             "opts": {
               "1": "The LED is too bright",
@@ -970,6 +1050,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U09-A01",
           "id": "Build-a-Potentiometer-Flashlight-🔦-Advanced",
           "seq": 65,
           "nm": "Potentiometer DIY Flashlight",
@@ -1021,6 +1102,7 @@
       ]
     },
     {
+      "uid": "LU-DUMMY-C2258-U10",
       "nm": "Hull Finds Its Speed 🚤",
       "desc": "Design Trade-Offs, Hull Drag, Propeller Pitch,",
       "rwc": "Pen, Paper",
@@ -1028,6 +1110,7 @@
       "xp": 20,
       "vids": [
         {
+          "vid": "VC-DUMMY-C2258-U10-V01",
           "id": 70,
           "nm": "Can a bottle boat race? 🚤",
           "desc": "स्थिर आवरण, केंद्रित द्रव्यमान, आणि संतुलित प्रॉप दाखवा. मोठं असणं नेहमीच चांगलं असतं असं का नाही (जड = हळू सुरुवात) हे स्पष्ट करा. ३ प्रयत्नांमधून घेतलेली सरासरी माहिती शेअर करा आणि एक टीप सांगा (प्रॉप पिच किंवा आवरण घर्षण).",
@@ -1036,10 +1119,12 @@
         }
       ],
       "quiz": {
+        "zid": "QZ-DUMMY-C2258-U10",
         "id": 71,
         "nm": "Can a motor sail a boat? ⛵",
         "qs": [
           {
+            "qid": "QN-DUMMY-C2258-U10-Q01",
             "q": "स्क्रिप्टमध्ये वर्णन केलेल्या बोट अ‍ॅक्टिव्हिटीचा मुख्य उद्देश काय आहे?",
             "opts": {
               "1": "To build the largest boat possible.",
@@ -1049,6 +1134,7 @@
             "ans": "2"
           },
           {
+            "qid": "QN-DUMMY-C2258-U10-Q02",
             "q": "बॅटरीला बोटच्या मध्यभागी ठेवणे का महत्त्वाचे आहे?",
             "opts": {
               "1": "To ensure better balance and stability.",
@@ -1058,6 +1144,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U10-Q03",
             "q": "बोटसाठी कोणत्या प्रोपेलर आकाराला सर्वात प्रभावी आढळले?",
             "opts": {
               "1": "A small propeller.",
@@ -1067,6 +1154,7 @@
             "ans": "3"
           },
           {
+            "qid": "QN-DUMMY-C2258-U10-Q04",
             "q": "जर एखाद्या विद्यार्थ्याने लक्षात घेतले की त्यांची बोट झिग-झॅग पॅटर्नमध्ये हलत आहे, तर समस्या सोडवण्यासाठी त्यांना प्रथम काय तपासावे?",
             "opts": {
               "1": "The placement of the battery.",
@@ -1076,6 +1164,7 @@
             "ans": "1"
           },
           {
+            "qid": "QN-DUMMY-C2258-U10-Q05",
             "q": "एका विद्यार्थ्याने पाहिले की त्यांची बोट मजबूत मोटरसह जास्त अंतर व्यापत नाही. अ‍ॅक्टिव्हिटीच्या आधारावर संभाव्य उपाय काय असू शकतो?",
             "opts": {
               "1": "Increase the size of the battery.",
@@ -1088,6 +1177,7 @@
       },
       "assigns": [
         {
+          "aid": "AS-DUMMY-C2258-U10-A01",
           "id": "Optimise-Your-Bottle-Boat-🚤-Remedial",
           "seq": 66,
           "nm": "Boat distance instructor",

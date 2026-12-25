@@ -11,8 +11,18 @@ class AppLanguage {
 }
 
 class AppConstants {
-  static const String workerBaseUrl =
-      'https://tapapp-worker.tapapp-middleware.workers.dev';
+  /// The Worker the app talks to. `scripts/build_web.sh` sets it from the
+  /// `WORKER_URL` environment variable (for example the dev Worker). A build
+  /// without it uses the production Worker.
+  static const String workerBaseUrl = String.fromEnvironment(
+    'WORKER_URL',
+    defaultValue: 'https://tapapp-worker.tapapp-middleware.workers.dev',
+  );
+
+  /// Skips the photo and video upload. Only for a build against the test
+  /// Worker, whose upload address is fake. `scripts/build_web.sh` refuses it
+  /// for a production build.
+  static const bool skipUpload = bool.fromEnvironment('SKIP_UPLOAD');
 
   static const String defaultLanguageCode = 'en';
 
@@ -26,6 +36,16 @@ class AppConstants {
 
   static bool isSupportedLanguage(String code) =>
       supportedLanguages.any((l) => l.code == code);
+
+  /// The app's language code for what the Worker sends: a code ("hi") or a name
+  /// ("Hindi"). Anything else, or nothing, is English.
+  static String languageCodeFor(String? value) {
+    final v = value?.trim().toLowerCase() ?? '';
+    for (final l in supportedLanguages) {
+      if (v == l.code || v == l.label.toLowerCase()) return l.code;
+    }
+    return defaultLanguageCode;
+  }
 
   static const List<String> flowCategories = [
     'auth',
